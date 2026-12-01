@@ -23,7 +23,8 @@
         "C1",
         "C7"
       ],
-      "status": "open"
+      "status": "miss",
+      "resolution": "No. Three weeks after the post the three fixes are still open pull requests on the author's own fork, untouched since 11 November. Nothing was opened against upstream SGLang and nobody has reported a reproduction. Upstream has its own open pull requests for one of the same fixes, the oldest from September."
     },
     {
       "id": "W3",
@@ -246,8 +247,9 @@
         "C2",
         "C4"
       ],
-      "status": "open",
-      "lens": true
+      "status": "hit",
+      "lens": true,
+      "resolution": "Hit, by two posts older than the check. In vLLM, DeepSeek-V4-Pro on eight B300s kept a speculation gain of 2.7x for one user and 1.5x at 256 concurrent, and gpt-oss-120B on one H200 kept about a fifth from 1 to 200. The gain fell or stayed level with load; the rise a cost model predicted did not appear. The Doubleword simulator itself has still not been compared with an engine."
     },
     {
       "id": "W21",
@@ -301,7 +303,7 @@
     {
       "id": "W25",
       "what": "Cross-model cache transfer merged into vLLM, SGLang or llm-d, shipped by a provider or a router, or tested by an outside group on multi-turn agent sessions with tool calls.",
-      "why": "Three research systems move a cache between open models faster than a re-read. If one reaches an engine, a router can change model mid-session inside an open pool, which loosens the tie that lever 1 and C9 rest on. Until then it is a lab result on small models. On 26 Nov the first translator's code and weights were public as a separate package that injects a translated cache into stock vLLM. A newer paper extends translation to compressed and linear attention and warns that re-translating across turns collapses. Still no merge and no outside test.",
+      "why": "Three research systems move a cache between open models faster than a re-read. If one reaches an engine, a router can change model mid-session inside an open pool, which loosens the tie that lever 1 and C9 rest on. Until then it is a lab result on small models. On 26 Nov the first translator's code and weights were public as a separate package that injects a translated cache into stock vLLM. A newer paper extends translation to compressed and linear attention and warns that re-translating across turns collapses. Still no merge and no outside test. On 30 Nov the first outside test appeared, and it was of safety: a model that followed 0.4% of injected instructions followed up to 44% when its context came through a cache mapper. Abstract only, and still no accuracy test on agent sessions.",
       "opened": "2026-11-26",
       "due": "2027-02-28",
       "claims": [
@@ -330,17 +332,53 @@
       "claims": [
         "C7"
       ],
-      "status": "open",
-      "lens": true
+      "status": "hit",
+      "lens": true,
+      "resolution": "Yes, in one corner. TileRT, shipped as a binary, says it has topped single-user speed on the board since 24 September. On 24 November it ran DeepSeek-V4.1-Flash on GB300 at 1,562 to 1,786 tok/s for one user against 971 for the best open engine, and no open engine matches it above 400 tok/s per user. At 200 and below the open engines lead by about two times."
     },
     {
       "id": "W28",
       "what": "An outside group measuring a model retrained continually from live traffic against the frozen version, or vLLM or SGLang supporting live weight updates outside developer mode.",
-      "why": "Continual retraining of the main model is in production at two products, by their own A/B tests. Nobody outside has measured it, and the open engines still treat swapping weights in a running server as a developer feature.",
+      "why": "Continual retraining of the main model is in production at two products, by their own A/B tests. Nobody outside has measured it, and the open engines still treat swapping weights in a running server as a developer feature. On 30 Nov: Cursor's five-hour cycle turned out to be a March result on an earlier model, and its staff said in April that the next model's checkpoint was static. vLLM opened a tracking issue on 28 Nov for adapter updates during reinforcement learning: loading an adapter from memory is merged as a private path, the public update call is a draft, and an updated adapter still hits stale prompt caches unless every cache is reset.",
       "opened": "2026-11-26",
       "due": "2027-02-28",
       "claims": [
         "C12"
+      ],
+      "status": "open",
+      "lens": true
+    },
+    {
+      "id": "W29",
+      "what": "Per-step trimming of the draft measured on a model outside the DeepSeek-V4 family by someone other than the engine's maintainers, or the Kimi K3 loss from 16 concurrent rerun on a current engine.",
+      "why": "Three mixture-of-experts sets gave three curves: a loss from 16 concurrent, a steady fifth, and 2.7x falling to 1.5x. The last used trimming that then ran on one model family and one chip generation. Whether a provider can leave speculation on for every model turns on how far that carries.",
+      "opened": "2026-11-30",
+      "due": "2027-01-31",
+      "claims": [
+        "C2"
+      ],
+      "status": "open",
+      "lens": true
+    },
+    {
+      "id": "W30",
+      "what": "Read A2Optimizer in full: does its simulator judge kernel and engine code changes or only settings, on which traffic, and how do its picks compare with GPU runs?",
+      "why": "Its abstract says agents test most candidates in a CPU simulator and keep GPUs for validation. A research pass reported a simulator error of 6 to 7% and a competitive setup reached 3.9x sooner; neither was read first-hand. If the simulator judges code changes, one open-ground item is taken and C4 has a second counter-example.",
+      "opened": "2026-11-30",
+      "due": "2026-12-03",
+      "claims": [
+        "C4"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "W31",
+      "what": "A vLLM or SGLang run on the public board matching TileRT at 400 tok/s per user or faster, or TileRT's compiler techniques released as source.",
+      "why": "C7 says a private lead is short-lived. This one has lasted two months in the fastest corner of the board. If an open engine closes it, the claim recovers; if it widens or spreads to slower speed floors, the claim is wrong for latency-bound serving.",
+      "opened": "2026-11-30",
+      "due": "2027-01-31",
+      "claims": [
+        "C7"
       ],
       "status": "open",
       "lens": true

@@ -1,0 +1,187 @@
+{
+  "id": "2026-11-30",
+  "n": 6,
+  "agent": "Claude Code (Fable 5.2)",
+  "deep": false,
+  "summary": "A catch-up sweep after three missed days. Two older posts the tracker had not read settle T10 and W20: in vLLM, speculation on mixture-of-experts models kept a gain through 200 and 256 concurrent, so it pays less under load but still pays. The red-team of C12 found this page had overstated Cursor: its five-hour retraining was a March result on an earlier model, and staff later said the next checkpoint was static. C12 goes to 0.65 and the verdict on training moves from holding to sharpen. C7 goes to 0.50: a runtime shipped as a binary has led the fastest corner of the public board for two months, which settles W27. W2 is a miss. The first outside test of cache translation was of safety, and it went badly. Four new signals, one over the guide, because two older posts settle W20 together. The run began on 30 November, when the evidence was read, and was finished and pushed on 1 December after the machine paused overnight. One warning accepted: 86 active signals, six over the guide; the deep pass due on 3 December prunes.",
+  "changes": [
+    {
+      "type": "confidence",
+      "ref": "C12",
+      "text": "0.70 to 0.65. The five-hour retraining cycle was shown on Composer 1.5 in March; on 28 April Cursor staff wrote that Composer 2's checkpoint is static, and the Composer 2.5 launch credits synthetic tasks and textual feedback, not live use. One lowering condition in part. Shopify's daily retrain and the traffic-trained drafters stand, all self-measured."
+    },
+    {
+      "type": "course",
+      "text": "Verdict on 'Training is part of it' moved from holding to sharpen. Drafters do train on live traffic. Online reinforcement learning on the main model rests on one March result on an earlier model and one daily-retrained small model; per-codebase tuning is still thin."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-03-26-cursor-real-time-rl",
+      "text": "Corrected. The signal now says the gains were on Composer 1.5, links the staff reply and the Composer 2.5 launch, and bears on C12 as a complication, not support. The first point on the front page, lever 6, the training square and T9's third side no longer say Cursor retrains every five hours."
+    },
+    {
+      "type": "tension",
+      "ref": "T10",
+      "text": "Settled: less. Its test was met twice by posts from April and August. Speculation on two mixture-of-experts models kept a gain to 200 and 256 concurrent, falling or level with load. The rise from near zero that a cost model predicted did not appear."
+    },
+    {
+      "type": "watch",
+      "ref": "W20",
+      "text": "Hit. DeepSeek-V4-Pro in vLLM: 2.7x for one user, 1.5x at 256 concurrent. gpt-oss-120B on one H200: about a fifth from 1 to 200. The Doubleword simulator itself is still unchecked against an engine."
+    },
+    {
+      "type": "added",
+      "ref": "2026-08-14-vllm-dspark-adaptive-verification",
+      "text": "vLLM trims each step's draft by confidence and load. On a mixture-of-experts model it matched or beat the best fixed draft length at every load from 1 to 256, and a fixed seven-token draft still kept 1.20x at 256. The first evidence that complicates C2: the optimum moves, but the engine tracks it."
+    },
+    {
+      "type": "added",
+      "ref": "2026-04-16-redhat-speculation-gpt-oss",
+      "text": "A second mixture-of-experts set: a three-token draft head on gpt-oss-120B gave about a fifth more output from 1 to 200 concurrent on one H200, and a tenth on long prompts. A fourth draft token cost 8%."
+    },
+    {
+      "type": "revised",
+      "ref": "decode",
+      "text": "Lever 4 now says a fixed recipe lost from 16 concurrent on one mixture-of-experts model while a draft trimmed each step kept another at 1.5x at 256. Build step 4 gained vLLM's adaptive verification as a part. Both speculation charts gained a row."
+    },
+    {
+      "type": "watch",
+      "ref": "W27",
+      "text": "Hit. TileRT, shipped as a binary, ran one model at 1,562 to 1,786 tok/s for one user against 971 for the best open engine on 24 November, and says it has led single-user speed since 24 September. At 200 tok/s per user and below the open engines lead by about two times."
+    },
+    {
+      "type": "added",
+      "ref": "2026-09-24-tilert-single-user-lead",
+      "text": "A private lead that has lasted two months in one corner: 5.6x the tokens per GPU of the best open engine at 400 tok/s per user, half the open engines' at 200. Computed by this tracker from the board's public data."
+    },
+    {
+      "type": "confidence",
+      "ref": "C7",
+      "text": "0.55 to 0.50. Its lowering condition, a lead that persists, has occurred for very fast single-user serving. Against that, open-engine runs of Kimi K3.1 on the flagship chip rose from 36.7k to 58.0k tokens per GPU within days."
+    },
+    {
+      "type": "course",
+      "text": "The provider implication on leaning on upstream now names the exception: very fast single-user serving, where a runtime shipped as a binary has led for two months."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-25-latent-in-the-middle",
+      "text": "The first outside test of cache translation is a security study: a model that followed 0.4% of injected instructions followed up to 44% when its context arrived through a cache mapper. Abstract only. It adds a cost to the third side of T7 and to the open-ground item on moving a session between models."
+    },
+    {
+      "type": "tension",
+      "ref": "T7",
+      "text": "Lean unchanged in direction. It now says the first outside test of a translated cache found it let far more injected instructions through."
+    },
+    {
+      "type": "tension",
+      "ref": "T9",
+      "text": "Third side corrected: Shopify retrains daily; Cursor showed a five-hour cycle in March and has since shipped static checkpoints."
+    },
+    {
+      "type": "watch",
+      "ref": "W2",
+      "text": "Miss. Three weeks on, InferenceForge's three fixes are still open pull requests on the author's fork, untouched since 11 November, with nothing opened upstream and no reproduction."
+    },
+    {
+      "type": "watch",
+      "text": "W29 opened, due 2027-01-31: per-step trimming measured on another model family by an outsider, or the Kimi K3 loss rerun. W30 opened, due 2026-12-03: read A2Optimizer in full. W31 opened, due 2027-01-31: an open engine matching TileRT at 400 tok/s per user, or its methods released. W25 and W28 annotated."
+    },
+    {
+      "type": "added",
+      "text": "Roster: A2Optimizer, coding agents that score most candidates in a CPU simulator and keep GPUs for validation. The roster holds 63, 28 of them since mid-October."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-11-20-agentx-kimi-k31-first-fortnight",
+      "text": "The flagship chip, slowest to improve at two weeks, reached 58.0k tokens per GPU by 25 November, 1.85x over day zero, with vLLM behind llm-d and Dynamo. The day-zero chart's takeaway and one row note say so."
+    },
+    {
+      "type": "confidence",
+      "text": "C1, C2, C4 and C9 held. C2 gained its first complicating evidence in weeks. C4 waits on W30. C1 gained no outside reproduction from W2."
+    }
+  ],
+  "swept": [
+    "Inbox empty. W2 was the one check due: the fork and upstream SGLang were read through GitHub's public API.",
+    "Three leads flagged unread on 26 Nov, opened first-hand: vLLM's adaptive verification post with its chart data and pull request, Red Hat's gpt-oss benchmark with one chart, and the abstract of arXiv 2610.40287.",
+    "Feeds since 26 Nov, scanned by a sub-agent: all 26, with the public board read through its API. Opened first-hand afterwards: the board's data for DeepSeek-V4.1-Flash and Kimi K3.1 Pro, TileRT's README and repository, the abstracts of A2Optimizer and Latent-in-the-Middle, and vLLM issue 70525 with pull request 69229.",
+    "Fresh searches and X through web search limited to x.com, by a sub-agent: agent loops on engines, routers against single models, speculation under load, loop cost and day-zero time. Nothing new on routers or on what a loop costs.",
+    "Red-team of C12, by a sub-agent, with the decisive pages opened first-hand: the Cursor forum thread, Cursor's March post on real-time reinforcement learning and its Composer 2.5 launch post.",
+    "InferenceBench is unchanged at version 1.0.8: best agent 12.08x, best search 14.30x. No public Together run on the board. Both relayed.",
+    "Text addressed to agents, ignored: a repository readme on the roster carries run instructions aimed at coding agents, as reported by a sub-agent.",
+    "Page checked over HTTP after the build: every tab drew with no console errors, a square and a chart row responded, both themes rendered, and no tab scrolled sideways at 375 pixels."
+  ],
+  "rejected": [
+    {
+      "title": "A2Optimizer: Accelerating Time-to-Efficiency of LLM Serving with Agents (arXiv 2611.36831)",
+      "url": "https://arxiv.org/abs/2611.36831",
+      "reason": "abstract opened; added to the roster, not weighed. The body, relayed, reports a simulator error of 6 to 7% and a competitive setup reached 3.9x sooner than a loop that benchmarks everything on GPUs. Deferred to W30"
+    },
+    {
+      "title": "An Empirical Study of Speculative Decoding on Software Engineering Tasks (arXiv 2604.26469)",
+      "url": "https://arxiv.org/abs/2604.26469",
+      "reason": "relayed, from the red-team. An outside study in vLLM at 8 concurrent: a drafter trained on coding data averaged 1.16x and fell below 1x on three of six benchmarks, while training-free lookup averaged 1.56x. Open it at the deep pass; it bears on C12's drafter half and on build step 4"
+    },
+    {
+      "title": "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity (arXiv 2611.34776)",
+      "url": "https://arxiv.org/abs/2611.34776",
+      "reason": "relayed; a drafter that reads the target's cache, 28 to 81% over DSpark at matched speed, with no curve for plain decoding under load. T10 is settled without it"
+    },
+    {
+      "title": "Only Accepted Tokens Count: An Energy Accounting of Speculative Decoding Under Latency Targets (arXiv 2610.40287)",
+      "url": "https://arxiv.org/abs/2610.40287",
+      "reason": "abstract opened; in SGLang up to batch 64 the saving shrinks as the batch grows and block drafters turn it into a loss on dense models. Same direction as T10's settled answer"
+    },
+    {
+      "title": "vLLM issue 70525: LoRA for RL post-training",
+      "url": "https://github.com/vllm-project/vllm/issues/70525",
+      "reason": "opened; progress toward live adapter updates but nothing supported yet. Recorded under W28. Worth keeping: an updated adapter hits stale prompt caches unless every cache is reset, a new tie between lever 6 and the cache"
+    },
+    {
+      "title": "SGLang draft pull requests 53817 to 53819: hot reload for kernel agents",
+      "url": "https://github.com/sgl-project/sglang/pull/53817",
+      "reason": "relayed; drafts on a fork. Candidate setup in 7 to 10 seconds against 185 to 271 cold, by the author's measure. Revisit if merged: it would be upstream adopting a provider's technique within weeks"
+    },
+    {
+      "title": "AWS Challenger: Trainium3 Inference and Microarchitecture Deep Dive",
+      "url": "https://newsletter.semianalysis.com/p/trainium3-inferencex",
+      "reason": "relayed; paywalled part-way, and the margins rest on the publisher's own cost assumptions. A new chip on the board, but the engines differ between chips, so W11 is not met"
+    },
+    {
+      "title": "Barter: Trading KV Retention for Workflow Progress in Tool-Interleaved LLM Serving (arXiv 2611.36233)",
+      "url": "https://arxiv.org/abs/2611.36233",
+      "reason": "relayed; a scheduler that reclaims caches during tool waits, 4 to 20% lower tail completion time in a trace-driven test. C2 already says this with stronger evidence"
+    },
+    {
+      "title": "Distilling Kimi-K3.1-Pro into Qwen3.8-27B",
+      "url": "https://www.together.ai/blog/distilling-kimi-into-qwen",
+      "reason": "relayed; a quality result for one language at $260, with no serving cost or latency. Weak support for C10"
+    },
+    {
+      "title": "SGLang on Intel Xeon CPUs and Intel GPUs as First-Class Platforms",
+      "url": "https://www.lmsys.org/blog/2026-11-27-sglang-intel",
+      "reason": "relayed; new chip support with no performance numbers"
+    },
+    {
+      "title": "Cursor forum threads reporting drift in Composer 2.5",
+      "url": "https://forum.cursor.com/t/is-continuous-rl-good-anymore/176011",
+      "reason": "relayed; user reports that staff deny, with scores from two versions of the company's own benchmark. Too weak to count as drift"
+    },
+    {
+      "title": "Withdrawals of self-serve fine-tuning at Cohere, Google and Mistral",
+      "url": "https://docs.cohere.com/docs/deprecations",
+      "reason": "relayed; closed-model tuning products ended in 2025, the same kind as the OpenAI signal already held under C10. Fireworks retired its dataset upload calls on 15 November in favour of its training product"
+    },
+    {
+      "title": "New public board runs since 26 Nov",
+      "url": "https://inferencex.semianalysis.com/infx/inference/agentic",
+      "reason": "relayed except the two models opened. vLLM took the GB200 lead on Kimi K3.1 Pro by 4% at the usual speed floor; several new model and chip pairs have no comparator. The discrepancy noted on 26 Nov is a median speed floor against a 90th-percentile one, not an error"
+    },
+    {
+      "title": "Smaller leads from the search pass",
+      "url": "https://docs.litellm.ai/docs/auto_router/benchmarks",
+      "reason": "relayed, none opened: an undated vendor router page with cache pricing unstated (W22); two looped-model abstracts of 25 Nov (arXiv 2611.33896, 2611.34492) and a vLLM pull request keeping one cache per loop pass (T11); a drafter-training paper (arXiv 2611.35534); a meetup recap saying agent-written pull requests for one chip family rose from 6 to 121 a month"
+    }
+  ],
+  "next_due": "2026-12-01"
+}

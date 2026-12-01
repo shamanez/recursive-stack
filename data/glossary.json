@@ -307,5 +307,13 @@
       "online-trained"
     ],
     "def": "Training a model continuously from what happens in production, such as which drafted tokens were accepted or which suggestions users kept, instead of in occasional offline runs."
+  },
+  {
+    "term": "adaptive verification",
+    "aka": [
+      "trimmed each step",
+      "trimming each step"
+    ],
+    "def": "Checking only the drafted tokens most likely to be accepted. The engine chooses how many at each step, from how busy it is and how confident the draft model is."
   }
 ]

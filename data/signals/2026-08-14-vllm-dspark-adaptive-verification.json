@@ -1,0 +1,82 @@
+{
+  "id": "2026-08-14-vllm-dspark-adaptive-verification",
+  "title": "Adaptive Verification in vLLM: DSpark confidence-scheduled verification",
+  "url": "https://vllm.ai/blog/2026-08-14-dspark-adaptive-verification",
+  "org": "vLLM team",
+  "authors": "Lucas Wilkinson (Red Hat), Benjamin Chislett (NVIDIA)",
+  "published": "2026-08-14",
+  "added": "2026-11-30",
+  "kind": "blog",
+  "layers": [
+    "serving",
+    "engine"
+  ],
+  "mechanism": "online",
+  "venue": "cluster",
+  "gist": "vLLM added a per-step budget for checking drafted tokens. The drafter's confidence head scores each drafted token's chance of surviving, and the engine keeps the likeliest ones across the whole batch, sized from a cost table it profiles at startup. The post measures DeepSeek-V4-Pro, a mixture-of-experts model, on eight B300s from 1 to 256 concurrent, against fixed draft lengths and no speculation.",
+  "changes": "A mixture-of-experts model measured in a real engine up to 256 concurrent, the test T10 asked for. The gain shrinks with load and never reaches break-even, even with a fixed seven-token draft. The engine matches or beats the best fixed draft length at every load, so this setting needs no tuning per deployment.",
+  "caveats": "Measured by the feature's authors on one model and one node; the numbers here are recovered from the chart's plotted points. Prompts are a public chat-style set with a 16,384-token limit, far shorter than agent sessions. It runs only where decode graphs accept variable lengths, then DeepSeek-V4 on one chip generation; elsewhere the engine refuses it at startup. No LoRA or pipeline parallelism.",
+  "numbers": [
+    {
+      "metric": "Output throughput with speculation, one request",
+      "value": "269 vs 101 tok/s (2.66x)",
+      "baseline": "the same server without speculation",
+      "verification": "self-reported",
+      "setup": "DeepSeek-V4-Pro-0813, 8x B300, tensor parallel 8, draft of up to 7 tokens trimmed each step; read from the chart's plotted points"
+    },
+    {
+      "metric": "Output throughput with speculation, 256 concurrent",
+      "value": "9,719 vs 6,323 tok/s (1.54x)",
+      "baseline": "the same server without speculation",
+      "verification": "self-reported",
+      "setup": "same node; 1.81x at 16, 2.02x at 32, 1.87x at 64, 1.68x at 128"
+    },
+    {
+      "metric": "Fixed seven-token draft, 256 concurrent",
+      "value": "7,609 tok/s (1.20x)",
+      "baseline": "6,323 tok/s without speculation; trimming each step is 1.28x over the fixed draft",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Trimming each step against the best fixed length at that load",
+      "value": "level at 128 and 256 concurrent, 4 to 8% ahead below that",
+      "baseline": "the best of five fixed draft lengths, which moved between 3 and 6 tokens across loads",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Chance a drafted token survives checking, by position",
+      "value": "over 70% for the first, under 10% for the seventh",
+      "baseline": "positions within one seven-token block",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "complicates",
+      "note": "The best fixed draft length moved between three and six tokens as load changed, yet one general policy inside the engine matched or beat it everywhere. The optimum moves, but here nothing outside the engine has to chase it."
+    },
+    {
+      "claim": "C3",
+      "direction": "complicates",
+      "note": "A knob that used to be tuned per deployment is now set by the engine each step, for everyone."
+    },
+    {
+      "claim": "C7",
+      "direction": "supports",
+      "note": "A model lab's production technique, published on 6 July, was merged into the open engine with its load-aware scheduler by 12 August."
+    }
+  ],
+  "also": [
+    {
+      "label": "Pull request",
+      "url": "https://github.com/vllm-project/vllm/pull/47808"
+    },
+    {
+      "label": "A second model using it",
+      "url": "https://vllm.ai/blog/2026-10-16-reflection-beam"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

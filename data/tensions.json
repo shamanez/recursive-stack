@@ -188,7 +188,7 @@
       }
     ],
     "settles_when": "An independent agentic benchmark with caching priced in compares the two on the same tasks. One early result has a trained per-step router halving cost.",
-    "lean": "Split. A router that prices the cache still kept the same model nine turns in ten, and Fireworks moved from every turn to once per task. GitHub went the other way in October, and Databricks names making the switch cheap as its next step. Translating the cache would loosen this inside a pool of open models; no engine or product does it yet.",
+    "lean": "Split. A router that prices the cache still kept the same model nine turns in ten, and Fireworks moved from every turn to once per task. GitHub went the other way in October, and Databricks names making the switch cheap as its next step. Translating the cache would loosen this inside a pool of open models. No engine or product does it yet, and the first outside test found a translated cache let far more injected instructions through.",
     "claims": [
       "C9",
       "C2"
@@ -250,8 +250,8 @@
         ]
       },
       {
-        "held_by": "Cursor, Shopify",
-        "position": "Neither: keep retraining. Retrain from live use every few hours or every day, so the tune follows the product instead of going stale. Google's company model, by contrast, was left on an older base.",
+        "held_by": "Shopify, and Cursor in March",
+        "position": "Neither: keep retraining, so the tune follows the product instead of going stale. Shopify retrains a small model daily. Cursor showed a five-hour cycle on an earlier model; its staff later said the next checkpoint was static. Google's company model was left on an older base.",
         "signals": [
           "2026-03-26-cursor-real-time-rl",
           "2026-08-05-shopify-sidekick-continual-learning",
@@ -260,7 +260,7 @@
       }
     ],
     "settles_when": "A tuned model is followed against each new general release on the same task for six months.",
-    "lean": "It depends on how narrow the job is, and on who owns the feedback. Harvey's August tune was passed by a general model within three months; Cursor and Shopify answer staleness by retraining every few hours or daily, which needs the users' own signals. The wins are on single jobs with their own data and grader; general coding moves fastest.",
+    "lean": "It depends on how narrow the job is, and on who owns the feedback. Harvey's August tune was passed by a general model within three months. Shopify answers staleness by retraining daily, which needs the users' own signals. Cursor showed a five-hour cycle in March and has since shipped static checkpoints trained largely on synthetic tasks. The wins are on single jobs with their own data and grader; general coding moves fastest.",
     "claims": [
       "C10"
     ],
@@ -271,15 +271,17 @@
     "question": "Does speculation pay less as batches fill, or more?",
     "sides": [
       {
-        "held_by": "Measured tables: Inco AI, UC Berkeley, NVIDIA, Together, Nightjar, Openzeka",
-        "position": "Less. About 3x for one request falls to 1 to 1.5x at 32 concurrent. On a large mixture-of-experts model the engines' recipe lost from 16 concurrent. A fixed draft length ran up to 30% slower than none at high load.",
+        "held_by": "Measured tables: Inco AI, UC Berkeley, NVIDIA, Together, Nightjar, Openzeka, the vLLM team, Red Hat",
+        "position": "Less. About 3x for one request falls to 1 to 1.5x at 32 concurrent. On mixture-of-experts models, one fixed recipe lost from 16 concurrent, one draft trimmed each step fell from 2.7x to 1.5x at 256, and one short draft held about a fifth throughout.",
         "signals": [
           "2026-08-18-dflash-2",
           "2025-12-31-speculative-decoding-performance-or-illusion",
           "2026-03-19-speed-bench",
           "2026-03-31-together-aurora",
           "2025-12-27-nightjar",
-          "2026-07-openzeka-kimi-k3-speculation-under-load"
+          "2026-07-openzeka-kimi-k3-speculation-under-load",
+          "2026-08-14-vllm-dspark-adaptive-verification",
+          "2026-04-16-redhat-speculation-gpt-oss"
         ]
       },
       {
@@ -292,11 +294,11 @@
       }
     ],
     "settles_when": "Someone measures a mixture-of-experts model in a real engine, with and without speculation, from 1 to 128 concurrent.",
-    "lean": "Less, on both kinds so far. The first measured mixture-of-experts table, Kimi K3 in two engines, fades like the dense ones: 1.86x for one user, break-even at 16, 0.41x at 64. The modelled rise has not appeared in a real engine; beyond 64 concurrent is still unmeasured.",
+    "lean": "Less. The settling test was met twice, by posts older than this tension. In vLLM one mixture-of-experts model kept 2.7x for one user and 1.5x at 256 concurrent, and another kept about a fifth from 1 to 200. Neither starts near zero or climbs, as the cost model said. Whether the gain turns into a loss depends on the drafter and on trimming the draft as load rises.",
     "claims": [
       "C2"
     ],
-    "status": "leaning"
+    "status": "settled"
   },
   {
     "id": "T11",

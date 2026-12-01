@@ -191,7 +191,7 @@
     "id": "speculation-under-load",
     "type": "pairs",
     "title": "Speculative decoding, alone and under load",
-    "takeaway": "The speed-up shrinks as batches fill, and some drafters fall below break-even.",
+    "takeaway": "The speed-up shrinks as batches fill. A fixed draft can fall below break-even; one trimmed each step stayed ahead at 256.",
     "unit": "x",
     "from_label": "one request at a time",
     "to_label": "32 or more at once",
@@ -232,9 +232,16 @@
         "to": 0.66,
         "note": "Kimi K3 in vLLM with DSpark, 1 then 32 concurrent; 0.41x at 64. Measured by an outsider",
         "signal": "2026-07-openzeka-kimi-k3-speculation-under-load"
+      },
+      {
+        "label": "Mixture-of-experts model, draft trimmed each step",
+        "from": 2.66,
+        "to": 1.54,
+        "note": "DeepSeek-V4-Pro in vLLM, 1 then 256 concurrent; a fixed seven-token draft kept 1.20x. Measured by the vLLM team",
+        "signal": "2026-08-14-vllm-dspark-adaptive-verification"
       }
     ],
-    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. The one mixture-of-experts row falls below break-even, against a cost model that predicted the opposite slope.",
+    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the two mixture-of-experts rows, the fixed recipe fell below break-even and the draft trimmed each step did not. A cost model had predicted the opposite slope for both.",
     "claims": [
       "C2"
     ],
@@ -279,6 +286,13 @@
         "group": "measured",
         "note": "Together Aurora, against a well-trained static drafter",
         "signal": "2026-03-31-together-aurora"
+      },
+      {
+        "label": "Draft trimmed each step by confidence and load",
+        "value": 1.28,
+        "group": "measured",
+        "note": "vLLM on DeepSeek-V4-Pro at 256 concurrent, against a fixed seven-token draft; level with the best fixed length at that load",
+        "signal": "2026-08-14-vllm-dspark-adaptive-verification"
       },
       {
         "label": "Draft length chosen by batch size, best case",
@@ -389,7 +403,7 @@
     "id": "day-zero-gap",
     "type": "bars",
     "title": "How much faster a new model is served two weeks after release",
-    "takeaway": "Day-zero serving left 1.2 to 2.9x on the table. The open engines collected it within two weeks, least on the flagship chip.",
+    "takeaway": "Day-zero serving left 1.2 to 2.9x on the table at two weeks. The flagship chip, lowest then, reached 1.85x by week three.",
     "unit": "x",
     "reference": 1,
     "reference_label": "the first day of public runs",
@@ -436,11 +450,11 @@
         "label": "Kimi K3.1 Pro on GB300",
         "value": 1.17,
         "group": "flagship",
-        "note": "31.3k to 36.7k",
+        "note": "31.3k to 36.7k; five days later vLLM reached 58.0k, 1.85x over day zero",
         "signal": "2026-11-20-agentx-kimi-k31-first-fortnight"
       }
     ],
-    "caption": "Best total tokens per GPU on the public AgentX board at 50 tokens per second per user or faster, 6 Nov against 20 Nov. Computed by this tracker from the board's data.",
+    "caption": "Best total tokens per GPU on the public AgentX board at 50 tokens per second per user or faster, 6 Nov against 20 Nov. Computed by this tracker from the board's data. The GB300 note adds runs of 24 and 25 Nov.",
     "claims": [
       "C6",
       "C7",

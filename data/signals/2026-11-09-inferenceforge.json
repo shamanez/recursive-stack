@@ -16,7 +16,7 @@
   "venue": "cluster",
   "gist": "An off-the-shelf coding agent, placed in a custom environment with a harness and an evaluation suite, tuned SGLang for Kimi K3 under a floor on per-user speed. In nine iterations over three days it found three kernel-level fixes specific to agent traffic, where a few very long contexts share a batch with many short ones, and landed them as pull requests in a fork.",
   "changes": "The first public case of outsiders with no production traffic topping the shared scoreboard using a general-purpose agent. The fixes are new code, not configuration, and each targets a traffic shape that uniform benchmarks never produce.",
-  "caveats": "Measured by the authors on one node. The comparison is against runs published by other teams on other dates, not a same-day rerun. The fixes sit in a personal fork, not upstream. The cost of the agent runs is not given.",
+  "caveats": "Measured by the authors on one node. The comparison is against runs published by other teams on other dates, not a same-day rerun. Three weeks on, the fixes still sat in a personal fork, with nothing opened upstream and no reproduction. The cost of the agent runs is not given.",
   "numbers": [
     {
       "metric": "Kimi K3 throughput at 30 tok/s per user",

@@ -1,0 +1,68 @@
+{
+  "id": "2026-09-24-tilert-single-user-lead",
+  "title": "TileRT: Tile-Based Runtime for Ultra-Low-Latency LLM Inference",
+  "url": "https://github.com/tile-ai/TileRT",
+  "org": "Tile-AI",
+  "published": "2026-09-24",
+  "added": "2026-11-30",
+  "kind": "repo",
+  "layers": [
+    "engine",
+    "compiler"
+  ],
+  "mechanism": "hand",
+  "venue": "cluster",
+  "gist": "A runtime built for speed per user, not throughput. A compiler splits model operators into small tile-level tasks, and the runtime overlaps compute, I/O and communication across GPUs. It ships as a pre-built binary and runs decode behind a vLLM prefill stage. Its README says it has topped single-user speed on the public agent benchmark since 24 September and serves one lab's high-speed tier.",
+  "changes": "A private lead that has lasted. Two months on, no vLLM or SGLang run on the public board matches it where speed per user matters most, and its methods are not upstream. The open engines still lead by about two times at ordinary speeds, so the lead belongs to one corner.",
+  "caveats": "The board comparison was computed by this tracker from the board's public data, for one model on one chip, with rows from different dates. For one user, the runtime's rows used three to seven times as many GPUs as the open engines' rows. The September claim is the project's own. The README says its compiler techniques will be shared gradually, with no date.",
+  "numbers": [
+    {
+      "metric": "Speed for one user, DeepSeek-V4.1-Flash on GB300",
+      "value": "1,562 to 1,786 tok/s (1.6 to 1.8x)",
+      "baseline": "971 tok/s, the best open-engine row (SGLang, 3 Nov)",
+      "verification": "public-run",
+      "setup": "runs of 24 Nov with 4 prefill GPUs and 8 or 24 decode GPUs; the open-engine row used 4 GPUs"
+    },
+    {
+      "metric": "Total tokens per GPU at 400 tok/s per user or faster",
+      "value": "522k per second (5.6x)",
+      "baseline": "94k, the best open-engine row (vLLM on 4 GPUs, 10 Nov)",
+      "verification": "public-run",
+      "setup": "GB300, 12 prefill and 32 decode GPUs, 3,200 concurrent, 24 Nov"
+    },
+    {
+      "metric": "Total tokens per GPU at 200 tok/s per user or faster",
+      "value": "522k per second (0.49x)",
+      "baseline": "1,061k, Dynamo with vLLM, 20 Nov",
+      "verification": "public-run",
+      "setup": "GB300, same model"
+    },
+    {
+      "metric": "Single-user speed claimed in September, GLM-5.3",
+      "value": "469 tok/s",
+      "baseline": "more than 100 tok/s ahead of the second-placed entry, by its own account",
+      "verification": "self-reported",
+      "setup": "8x MI355X, FP8 weights, million-token agent sessions"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C7",
+      "direction": "challenges",
+      "note": "A runtime shipped as a binary has held the fastest single-user serving for two months. No upstream engine has matched it or been given its methods."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "The winner flips with the speed target: this runtime leads above 400 tok/s per user and delivers half the open engines' throughput at 200."
+    }
+  ],
+  "also": [
+    {
+      "label": "Public board",
+      "url": "https://inferencex.semianalysis.com/infx/inference/agentic"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

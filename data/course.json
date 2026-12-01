@@ -1,6 +1,6 @@
 {
   "_about": "The steering note for the human reader. reader_framing is their own working view in close to their own words; only they change it (via inbox.md). Every sweep re-judges each verdict against the current evidence and rewrites the rest.",
-  "as_of": "2026-11-26",
+  "as_of": "2026-11-30",
   "reader_framing": "Inference is becoming adaptive: not only load-aware but task-aware and system-aware, fitting itself to what is asked, to the traffic it sees and to what you have. Post-training is part of that: draft models trained for the workload, small models adapted to a codebase, models updated by online reinforcement learning and swapped in while serving. Agents tuning the stack, open and frontier models side by side, routing, speculative decoders and tuning for a domain are all parts of that one move, and I want to know how to build such a system.",
   "verdicts": [
     {
@@ -17,9 +17,9 @@
     },
     {
       "part": "Training is part of it",
-      "verdict": "holding",
-      "short": "Drafters train on live traffic; some products retrain the model itself every few hours. Per-codebase tuning is thinner.",
-      "note": "Right, and more than the tracker had. Draft models are trained on live traffic and swapped in while serving, worth 1.2 to 1.45x by vendors' measures. Cursor retrains its coding model from live use as often as every five hours, and Shopify retrains a smaller model daily that replaced a frontier one. Training is also bending toward serving: trainers now run the serving engine's own kernels and the chip's low-precision formats. The thin part is adapting a model to one customer's codebase. Google did it for its own code, but a code-assistant maker argues per-customer tuning beats retrieval only for rare languages, and little has been published since. Swapping weights inside a running engine is still a developer feature; in practice the new model goes up beside the old and traffic moves over."
+      "verdict": "sharpen",
+      "short": "Drafters train on live traffic. Retraining the main model live is rarer than recorded; Cursor's flagship is static.",
+      "note": "Partly, and less than this page said last week. Draft models are trained on live traffic and swapped in while serving, worth 1.2 to 1.45x by vendors' measures; nobody outside has tested one. Online reinforcement learning on the main model is thinner. Cursor showed a five-hour retraining cycle in March on an earlier model. A month later its staff wrote that the next model's checkpoint was static, and its May launch credits synthetic tasks, not live use. Shopify's daily retrain of a small model still stands, by its own account. Adapting a model to one customer's codebase is thin too: Google did it for its own code, and little has been published since. Swapping weights inside a running engine is still a developer feature. So training is part of serving for drafters, and for a few products that own their users' feedback. It is not yet general practice."
     },
     {
       "part": "The parts are one move",
@@ -108,7 +108,7 @@
     },
     {
       "head": "A kernel lead lasts weeks, so lean on upstream",
-      "text": "Both open engines run the loop themselves and absorb fixes fast; a general engine came within 6% of a bespoke one. For the long tail of models, upstream is your tuning.",
+      "text": "Both open engines run the loop and absorb fixes fast; one came within 6% of a bespoke engine. In very fast single-user serving, a runtime shipped as a binary has led for two months.",
       "claims": [
         "C7"
       ],
@@ -116,7 +116,8 @@
         "2026-10-23-vllm-matches-deepinfer",
         "2026-07-02-sglang-agent-assisted-development",
         "2026-11-04-together-compiler",
-        "2026-10-02-baseten-agentic-engine"
+        "2026-10-02-baseten-agentic-engine",
+        "2026-09-24-tilert-single-user-lead"
       ]
     },
     {

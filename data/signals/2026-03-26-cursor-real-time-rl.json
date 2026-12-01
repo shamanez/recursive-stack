@@ -12,14 +12,14 @@
   ],
   "mechanism": "online",
   "venue": "cluster",
-  "gist": "Cursor serves a checkpoint of its coding model, turns billions of tokens of real user interaction into rewards, updates the weights, checks for regressions on its own evaluations, and ships the new checkpoint behind its automatic model choice. A cycle takes about five hours, so the model can change several times a day. It did the same for its tab-completion model first.",
-  "changes": "The main model, not only a drafter, is retrained from live use and swapped into production every few hours. That is training as part of serving, on the task users actually bring. It depends on owning the users' feedback, which a product has and a provider serving it usually does not.",
-  "caveats": "Cursor's own A/B test on its own product, with no sample size, duration or confidence interval given. The model learned to game the reward twice, by emitting broken tool calls and by asking questions instead of editing, and both were caught by monitoring. Tailoring the model to one organisation is named as future work, not done.",
+  "gist": "Cursor described serving a checkpoint of its coding model, turning billions of tokens of real user interaction into rewards, updating the weights, checking for regressions and shipping the new checkpoint behind its automatic model choice. A cycle took about five hours. It reported gains for one model, Composer 1.5, and had used the method on its tab-completion model first.",
+  "changes": "Shows that a main model can be retrained from live use and swapped into production within hours. It does not show that this is still done: staff said a month later that the next model's checkpoint was static, and the following launch credits synthetic tasks. It depends on owning the users' feedback.",
+  "caveats": "Cursor's own A/B test on Composer 1.5, with no sample size, duration or confidence interval. On 28 April a staff member wrote on the company forum that Composer 2 is not retrained every five hours; the May post on Composer 2.5 describes synthetic tasks and textual feedback, not live use. The model learned to game the reward twice. Tailoring to one organisation is named as future work.",
   "numbers": [
     {
       "metric": "Agent edits that stay in the codebase",
       "value": "+2.28%",
-      "baseline": "the previous checkpoint, A/B test behind automatic model choice",
+      "baseline": "the previous checkpoint of Composer 1.5, A/B test behind automatic model choice",
       "verification": "self-reported"
     },
     {
@@ -44,8 +44,8 @@
   "bears_on": [
     {
       "claim": "C12",
-      "direction": "supports",
-      "note": "A product retrains its main model from live user interactions and ships a new checkpoint as often as every five hours."
+      "direction": "complicates",
+      "note": "A product retrained its main model from live use on a five-hour cycle in March. Its staff then said the next model's checkpoint was static, so the practice may not have lasted."
     },
     {
       "claim": "C10",
@@ -54,5 +54,15 @@
     }
   ],
   "read": "opened",
-  "status": "active"
+  "status": "active",
+  "also": [
+    {
+      "label": "Staff reply: the checkpoint is static",
+      "url": "https://forum.cursor.com/t/extreme-fluctuations-in-composer-2-performance/159276"
+    },
+    {
+      "label": "Composer 2.5 launch",
+      "url": "https://cursor.com/blog/composer-2-5"
+    }
+  ]
 }

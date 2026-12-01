@@ -13,7 +13,7 @@
   "mechanism": "frame",
   "venue": "cluster",
   "gist": "The public AgentX board has run Kimi K3.1 Pro on five chips since its open weights appeared on 5 November. This tracker compared the board's best result per chip at 50 tokens per second per user or faster on 6 November with the same on 20 November. Throughput per GPU rose 1.2x on GB300 and 1.8 to 2.9x on B200, B300, GB200 and MI355X, mostly from switching engine and moving to disaggregated setups.",
-  "changes": "A first public answer to how long tuned serving takes after a model's release. Day-zero serving left 1.2 to 2.9x on the table and the open engines collected it within about two weeks, least on the flagship chip. A provider serving a new model on day zero runs well below its later speed.",
+  "changes": "A first public answer to how long tuned serving takes after a model's release. Day-zero serving left 1.2 to 2.9x on the table at two weeks; the flagship chip, lowest then, reached 1.85x in week three. A provider serving a new model on day zero runs well below its later speed.",
   "caveats": "Computed by this tracker from the board's public API; SemiAnalysis has not published this comparison. Best per chip at a speed floor mixes engines, precisions and topologies, so it tracks the best setup available, not one engine improving. Total tokens per GPU is mostly cached input. Day zero here is the open weights, twelve days after the API launch, and engine teams may have had early access.",
   "numbers": [
     {
@@ -22,6 +22,13 @@
       "baseline": "31.3k on 6 Nov, the first day of public runs",
       "verification": "public-run",
       "setup": "GB300 NVL72, disaggregated; Dynamo with SGLang, then with vLLM"
+    },
+    {
+      "metric": "The same, GB300, five days later",
+      "value": "58.0k (1.85x)",
+      "baseline": "31.3k on 6 Nov",
+      "verification": "public-run",
+      "setup": "runs of 24 and 25 Nov: vLLM behind Dynamo and behind llm-d, disaggregated, 32 prefill and 32 decode GPUs"
     },
     {
       "metric": "The same, GB200",

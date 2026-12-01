@@ -1,0 +1,49 @@
+{
+  "id": "2026-11-25-latent-in-the-middle",
+  "title": "Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems",
+  "url": "https://arxiv.org/abs/2611.34278",
+  "org": "Manit Baser and co-authors",
+  "authors": "Manit Baser, Vyoman Jain, Rachel Yeo Hui Min, Xianglin Yang, Meenatchi Sundaram Muthu Selva Annamalai, Dinil Mon Divakaran",
+  "published": "2026-11-25",
+  "added": "2026-11-30",
+  "kind": "paper",
+  "layers": [
+    "routing",
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "A security study of handing one model's cache to another through a learned mapper, the mechanism behind cache translation. The receiving model works from context it never encoded itself, and its safety training holds less well. The authors attack through the source model, the mapper and the handoff, and propose a guard on the receiving side that corrects transferred caches.",
+  "changes": "The first outside test of cache translation, and it is of safety, not accuracy. A model that ignored almost every injected instruction followed up to 44% of them when its context arrived as a translated cache. For agent sessions full of tool output, that is a cost the accuracy charts do not show.",
+  "caveats": "Abstract only; the models, mappers and benchmarks are not named there. The setting is agents passing context to each other, not a router switching model mid-session, though the mechanism is the same. The figures are the worst cases found. The proposed guard is the authors' own and the abstract gives no number for it.",
+  "numbers": [
+    {
+      "metric": "Injected instructions the receiving model followed",
+      "value": "up to 44.2%",
+      "baseline": "0.4% when the same model read the text itself",
+      "verification": "self-reported",
+      "setup": "context handed over through a cache mapper; benchmark not named in the abstract"
+    },
+    {
+      "metric": "Jailbreak success after a transfer",
+      "value": "up to 24.6 points higher within a model family, 69.2 points for zero-shot attacks",
+      "baseline": "the same attacks on the receiving model directly",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Attack optimised through the mapper",
+      "value": "92.5% success",
+      "baseline": "37.5% for a standard optimised attack on the same model",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C9",
+      "direction": "complicates",
+      "note": "Translating the cache is the one proposed way to change model mid-session without a re-read. If it lets injected instructions through, the tie between a cache and its model, which C9 rests on, holds for longer."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

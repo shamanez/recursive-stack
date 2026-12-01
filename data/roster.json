@@ -3,6 +3,17 @@
   "recent_from": "2026-10-15",
   "entries": [
     {
+      "who": "Taekwon Lee and co-authors",
+      "system": "A2Optimizer",
+      "kind": "Research group, affiliation not shown",
+      "when": "2026-11-27",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Coding agents score most candidates in a CPU simulator of the serving stack and keep GPUs for validation. No numbers in the abstract.",
+      "url": "https://arxiv.org/abs/2611.36831",
+      "read": "opened"
+    },
+    {
       "who": "Ankit Gupta",
       "system": "Agent-built FPGA inference engine",
       "kind": "Independent researcher",

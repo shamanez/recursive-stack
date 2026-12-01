@@ -12,7 +12,7 @@
       "clock": "request",
       "status": "working",
       "bought": "Vendors report 35 to 74% lower cost against their own baselines. An outside index found all six shipped routers beaten on score and cost by some single model; the best cost a third of its pool's top model for 3.9 points less.",
-      "connects": "Nine-tenths of agent tokens are cached re-reads, and a cache belongs to one model, so routes change only at session start, compaction or sub-agent launch. Research translators now move a cache between open models for a few points of accuracy. Each routed model needs its own drafter and engine.",
+      "connects": "Most agent tokens are cached re-reads, and a cache belongs to one model, so routes change only at session start, compaction or sub-agent launch. Translators move a cache between open models for some accuracy; one test found the receiver's defences weakened. Each routed model needs its own drafter and engine.",
       "signals": [
         "2026-08-13-databricks-smart-routing",
         "2026-10-05-together-link",
@@ -26,7 +26,8 @@
         "2026-09-01-cachebridge",
         "2026-08-04-cross-model-kv-transfer-linear",
         "2026-10-28-github-copilot-fusion",
-        "2026-11-03-vals-router-index"
+        "2026-11-03-vals-router-index",
+        "2026-11-25-latent-in-the-middle"
       ],
       "claims": [
         "C9"
@@ -98,8 +99,8 @@
       "listens": "How predictable the output is in this domain (code and maths speculate well, chat does not), how full the batches are right now, and how many recent guesses were accepted.",
       "clock": "request",
       "status": "working",
-      "bought": "About 3x for one request, 1 to 1.5x at 32 concurrent; on a large mixture-of-experts model the recipe setting lost from 16. A load-aware scheduler raised throughput by half. Draft length by batch size added up to 15%. A self-training drafter adds 1.25x.",
-      "connects": "A drafter fits one model and quantisation: tune or swap the model (levers 1 and 6) and it is rebuilt. One analysis says mixture-of-experts models pay most at small batches; one measurement shows the usual fade. Checking competes with real requests for batch room, so tune with lever 3.",
+      "bought": "About 3x for one request, 1 to 1.5x at 32 concurrent. A fixed recipe lost from 16 on one mixture-of-experts model; trimming the draft each step kept another at 1.5x at 256. A load-aware scheduler raised throughput by half. A self-training drafter adds 1.25x.",
+      "connects": "A drafter fits one model and quantisation: tune or swap the model (levers 1 and 6) and it is rebuilt. A cost model had mixture-of-experts gains rising with load; three measured sets show them falling or level. Checking competes with real requests for batch room, so tune with lever 3.",
       "signals": [
         "2026-07-06-dspark",
         "2026-08-18-dflash-2",
@@ -111,7 +112,9 @@
         "2025-12-27-nightjar",
         "2026-06-22-doubleword-adaptive-speculation",
         "2026-06-08-economics-of-speculative-decoding",
-        "2026-07-openzeka-kimi-k3-speculation-under-load"
+        "2026-07-openzeka-kimi-k3-speculation-under-load",
+        "2026-08-14-vllm-dspark-adaptive-verification",
+        "2026-04-16-redhat-speculation-gpt-oss"
       ],
       "claims": [
         "C2",
@@ -165,7 +168,7 @@
       "listens": "The domain's tasks and tool-calling format, logged production outputs to learn from, and where the general model fails or is slower than it needs to be.",
       "clock": "release",
       "status": "working",
-      "bought": "In production: a coding model retrained from live use every five hours kept 2.3% more edits; a company-tuned model kept 17% more code; a daily-retrained small model replaced a frontier one at an estimated 96% less. Tunes go stale within months.",
+      "bought": "A company-tuned model kept 17% more code; a daily-retrained small model replaced a frontier one at an estimated 96% less. A five-hour retraining cycle kept 2.3% more edits on one coding model, whose successors ship as static checkpoints. Tunes go stale within months.",
       "connects": "A tuned model lets lever 1 send more sessions down the cheap path. It needs its own drafter (lever 4) and compiled engine (lever 5), and it dies when its base model is withdrawn. General models passed one tune within three months. Adapters sharing one deployment keep it affordable.",
       "signals": [
         "2026-08-05-shopify-sidekick-continual-learning",
@@ -182,7 +185,7 @@
       "claims": [
         "C10"
       ],
-      "story": "Under all of it sits the model itself. If the product retrains it from live use, as one does every five hours, or the provider keeps training its drafter on this traffic, part of the fit happened before the request arrived.",
+      "story": "Under all of it sits the model itself. If the product retrains it from live use, as one does daily, or the provider keeps training its drafter on this traffic, part of the fit happened before the request arrived.",
       "tags": [
         "task",
         "system"
@@ -364,7 +367,7 @@
       ],
       "do": "Measure how well your traffic speculates, by domain, by load and by model, before building anything. Train a draft model for each target model, and let the draft length follow the live batch size, down to zero.",
       "bought": "About 3x for a single request, 1 to 1.5x at 32 concurrent. A load-aware scheduler with a new drafter: about half more live throughput. Draft length by batch size alone: up to 15%. Tuning the drafter to the workload: 20 to 45%.",
-      "watch": "Under load some drafters fall below break-even; the engines' recipe for one mixture-of-experts model lost from 16 concurrent. A purpose-trained drafter only matched the shipped one in an outside test. Rebuild it whenever the model changes.",
+      "watch": "A fixed draft can fall below break-even under load: one mixture-of-experts recipe lost from 16 concurrent, while a draft trimmed each step stayed ahead to 256. A purpose-trained drafter only matched the shipped one.",
       "signals": [
         "2026-08-18-dflash-2",
         "2026-07-06-dspark",
@@ -374,7 +377,9 @@
         "2025-12-27-nightjar",
         "2026-06-22-doubleword-adaptive-speculation",
         "2026-06-08-economics-of-speculative-decoding",
-        "2026-07-openzeka-kimi-k3-speculation-under-load"
+        "2026-07-openzeka-kimi-k3-speculation-under-load",
+        "2026-08-14-vllm-dspark-adaptive-verification",
+        "2026-04-16-redhat-speculation-gpt-oss"
       ],
       "parts": [
         {
@@ -396,6 +401,11 @@
           "label": "inference-lab",
           "url": "https://github.com/doublewordai/inference-lab",
           "note": "Doubleword, MIT licence. Simulates a vLLM-shaped engine so a draft-length policy can be priced before it is built. Its figures are upper bounds until calibrated against a real engine."
+        },
+        {
+          "label": "Adaptive verification in vLLM",
+          "url": "https://vllm.ai/blog/2026-08-14-dspark-adaptive-verification",
+          "note": "Merged upstream in August. Trims each step's draft by the drafter's confidence and the load. At that time it ran on one model family and one chip generation."
         }
       ]
     },
@@ -578,7 +588,7 @@
         "C4"
       ],
       "checks": [
-        "W20"
+        "W30"
       ],
       "signals": [
         "2026-11-inferact-autonomous-inference-system",
@@ -633,7 +643,7 @@
     },
     {
       "head": "Moving a session between models without a re-read",
-      "text": "Three research systems translate a cache between open models for a few points of accuracy. None is in production or crosses a closed model's API, and one was tested on agent tasks.",
+      "text": "Three systems translate a cache between open models for a few points of accuracy. None is in production or crosses a closed model's API. An outside test found translated caches let injected instructions through.",
       "claims": [
         "C9"
       ],
@@ -643,7 +653,8 @@
       "signals": [
         "2026-11-baseten-speculative-encoding",
         "2026-09-01-cachebridge",
-        "2026-08-04-cross-model-kv-transfer-linear"
+        "2026-08-04-cross-model-kv-transfer-linear",
+        "2026-11-25-latent-in-the-middle"
       ]
     }
   ],
@@ -751,7 +762,8 @@
         "signals": [
           "2026-11-04-vllm-sglang-controlled-evaluation",
           "2026-09-08-vllm-agentx",
-          "2026-06-08-economics-of-speculative-decoding"
+          "2026-06-08-economics-of-speculative-decoding",
+          "2026-08-14-vllm-dspark-adaptive-verification"
         ],
         "claims": [
           "C2"
@@ -761,18 +773,18 @@
         "by": "train",
         "to": "task",
         "head": "Retrain the model on the work it does",
-        "stat": "Retrained from live use every five hours",
+        "stat": "Tuned on company code: 17% more kept",
         "text": "A product retrains its own model on what users do with it, or tunes a model on one company's code or one field's tasks, and ships new weights behind an A/B test. It must be redone as base models change.",
-        "number": "Cursor retrains its model from live use as often as every five hours; in an A/B test 2.3% more edits were kept. Google's model tuned on its own code kept 17% more code for 29,000 engineers.",
+        "number": "Google's model tuned on its own code kept 17% more code for 29,000 engineers. Shopify retrains a small model daily. Cursor's five-hour cycle kept 2.3% more edits in March; its later models are static checkpoints.",
         "status": "working",
         "levers": [
           "weights",
           "model"
         ],
         "signals": [
-          "2026-03-26-cursor-real-time-rl",
           "2026-05-15-google-gemini-for-google",
           "2026-08-05-shopify-sidekick-continual-learning",
+          "2026-03-26-cursor-real-time-rl",
           "2026-11-24-baseten-harvey-post-training"
         ],
         "claims": [

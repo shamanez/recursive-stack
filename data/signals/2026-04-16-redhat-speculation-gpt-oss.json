@@ -1,0 +1,59 @@
+{
+  "id": "2026-04-16-redhat-speculation-gpt-oss",
+  "title": "Performance improvements with speculative decoding in vLLM for gpt-oss",
+  "url": "https://developers.redhat.com/articles/2026/04/16/performance-improvements-speculative-decoding-vllm-gpt-oss",
+  "org": "Red Hat",
+  "authors": "Harshith Umesh",
+  "published": "2026-04-16",
+  "added": "2026-11-30",
+  "kind": "benchmark",
+  "layers": [
+    "serving",
+    "engine",
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "A Red Hat engineer benchmarked gpt-oss-120B, a mixture-of-experts model, in vLLM on one H200 with and without a three-token draft head, at 1 to 200 concurrent requests on chat, long-document and coding prompts. Speculation was ahead at every level: about a fifth more output on chat and coding, and a tenth on long prompts, where reading the prompt dominates.",
+  "changes": "A second mixture-of-experts model that keeps a speculation gain through 200 concurrent, this time on one GPU. The gain is modest and roughly level across loads. It neither collapses like the Kimi K3 recipe nor climbs from near zero as a cost model predicted.",
+  "caveats": "Measured by a vendor that ships the engine, with 100 prompts per level and different prompts at each level. The summary figures are geometric means over six levels, which hide the slope; per-level values are only in charts. One model, one GPU type, an older vLLM and another vendor's draft head. On two GPUs, first-token time got 9% worse.",
+  "numbers": [
+    {
+      "metric": "Output throughput, geometric mean over 1 to 200 concurrent, chat prompts",
+      "value": "1,172 vs 971 tok/s (+20.7%)",
+      "baseline": "the same server without speculation, prefix caching on",
+      "verification": "self-reported",
+      "setup": "gpt-oss-120b, 1x H200, vLLM 0.13.0, Eagle3 head with 3 draft tokens, ShareGPT prompts"
+    },
+    {
+      "metric": "Output throughput, geometric mean over 1 to 200 concurrent, coding prompts",
+      "value": "1,378 vs 1,144 tok/s (+20.5%)",
+      "baseline": "the same server without speculation",
+      "verification": "self-reported",
+      "setup": "SWE-bench prompts; at the peak, 100 concurrent, about 3,250 vs 2,621 tok/s (+24%)"
+    },
+    {
+      "metric": "Output throughput, geometric mean, long prompts",
+      "value": "+9.5% on one GPU, +16% on two",
+      "baseline": "the same server without speculation",
+      "verification": "self-reported",
+      "setup": "MLPerf prompts averaging about 5,000 tokens"
+    },
+    {
+      "metric": "Output throughput with a fourth draft token",
+      "value": "8% lower",
+      "baseline": "three draft tokens; acceptance fell from 36% to 28%",
+      "verification": "self-reported",
+      "setup": "ShareGPT prompts, geometric mean over six levels"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "The gain follows the prompt mix and the draft length: a fifth on chat and code, a tenth on long prompts, and a fourth draft token cost 8%."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}
