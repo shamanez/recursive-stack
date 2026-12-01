@@ -15,6 +15,18 @@
       "signal": "2026-11-27-a2optimizer"
     },
     {
+      "who": "Eric Zhang",
+      "system": "Resin",
+      "kind": "Independent developer",
+      "when": "2026-08-18",
+      "updated": "2026-10-26",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A shared engine core in Rust; a coding agent writes each model's forward pass and kernels. Its DeepSeek engine came within 5 to 10% of the bespoke DeepInfer.",
+      "url": "https://x.com/ekzhang1/status/2114516258188153215",
+      "read": "opened"
+    },
+    {
       "who": "Ankit Gupta",
       "system": "Agent-built FPGA inference engine",
       "kind": "Independent researcher",

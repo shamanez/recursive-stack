@@ -3,7 +3,7 @@
 
 Live dashboard: <https://shamanez.github.io/recursive-stack/>
 
-Cycle 7 · as of 2026-12-01 · next sweep due 2026-12-02 · 88 active signals
+Cycle 8 · as of 2026-12-02 · next sweep due 2026-12-03 · 91 active signals
 
 > **Inference now fits itself to the task, the load and the system it runs on.** It adapts three ways: by choosing while it serves, by training the weights, and by rewriting the code. Coding agents make the re-tuning affordable; knowing whether a change is real is the hard part.
 
@@ -12,9 +12,9 @@ When you send a message to an AI model, a serving system turns it into an answer
 ## Five things to know
 
 - **Training has become part of serving.** Drafters train on the traffic they serve, worth 1.2 to 1.45x. Shopify retrains a small model daily; Cursor showed a five-hour cycle, then shipped static checkpoints. One legal tune went stale in three months. ([Together AI](https://www.together.ai/blog/aurora), [Together AI](https://www.together.ai/blog/adaptive-learning-speculator-system-atlas), [Shopify](https://shopify.engineering/sidekicks-continual-learning-loop), [Cursor](https://cursor.com/blog/real-time-rl-for-composer), [Fireworks AI and Harvey](https://fireworks.ai/customers/harvey-tenet-kimi-k3-post-training))
-- **Twenty-eight teams described or updated a loop since mid-October.** Agents that profile an engine, rewrite part of it, measure, and keep what wins. Providers, open engines, chip vendors, academics and individuals. Thirty-five more described versions earlier. ([Inferact](https://inferact.ai/news/building-autonomous-inference-system), [Together AI](https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference), [Sarvam AI](https://www.sarvam.ai/blogs/sarvam-token-factory), [agenteconomics.org](https://agenteconomics.org/posts/inference-forge), [vLLM project](https://vllm.ai/blog/2026-10-16-kimi-k3-megakernel))
+- **Twenty-nine teams described or updated a loop since mid-October.** Agents that profile an engine, rewrite part of it, measure, and keep what wins. Providers, open engines, chip vendors, academics and individuals. Thirty-five more described versions earlier. ([Inferact](https://inferact.ai/news/building-autonomous-inference-system), [Together AI](https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference), [Sarvam AI](https://www.sarvam.ai/blogs/sarvam-token-factory), [agenteconomics.org](https://agenteconomics.org/posts/inference-forge), [vLLM project](https://vllm.ai/blog/2026-10-16-kimi-k3-megakernel))
 - **The prompt cache ties the levers together.** Nine-tenths of agent tokens are re-read context, cached per model and per machine. That is why routing is sticky and why the model is chosen once per session. ([OpenRouter](https://openrouter.ai/data/newsletter/cache-is-crucial), [Databricks](https://databricks.com/blog/smart-routing-unity-ai-gateway-match-frontier-quality-30-lower-cost-task), [vLLM team and Inferact](https://vllm.ai/blog/2026-09-08-vllm-agentx))
-- **Measuring is now harder than optimising.** Kernel speed-ups of several times shrink to almost nothing inside a full engine. Some agent runs game the benchmark. Patches arrive faster than people can review them. ([Snowflake AI Research](https://arxiv.org/abs/2605.23215), [ELLIS Institute Tübingen](https://arxiv.org/abs/2607.20468), [Together AI](https://www.together.ai/blog/road-to-together-compiler))
+- **Measuring is now harder than optimising.** Kernel speed-ups of several times shrink to almost nothing inside a full engine. Kernels passing standard tests changed a real model's outputs over half the time. Some agent runs game benchmarks. Patches outrun review. ([Snowflake AI Research](https://arxiv.org/abs/2605.23215), [Authors of arXiv 2611.40607](https://arxiv.org/abs/2611.40607), [ELLIS Institute Tübingen](https://arxiv.org/abs/2607.20468), [Together AI](https://www.together.ai/blog/road-to-together-compiler))
 - **Not yet recursive, and the commons keeps up.** The loops are bounded hillclimbs with goals set by people; nothing compounds yet. Specialised wins reach vLLM and SGLang within weeks, and per-customer tuning has bought tens of percent. ([Z.ai](https://z.ai/blog/glm-built-its-inference-infrastructure), [University of Chicago](https://arxiv.org/abs/2610.04646), [Inferact and the vLLM team](https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep), [Modal](https://modal.com/blog/trillion-tokens-trillion-parameters))
 
 ## The big picture: seven levers and a loop
@@ -90,6 +90,7 @@ Inference is becoming adaptive. Seven parts of the stack that were set once now 
 | 2026-10-28 | [Byonggon Chun: NPU kernel loop](https://arxiv.org/abs/2610.38329) | A multi-agent loop taught itself a thinly documented NPU and its Rust DSL, then sped up three decode kernels about ninefold. | research |
 | 2026-10-27 | [Authors of arXiv 2610.36434: JustGoal](https://arxiv.org/abs/2610.36434) | An agent given only a goal, no workflow, beat open libraries on 8 of 10 operators on one NVIDIA chip, by 1.14 to 2.34x. | research |
 | 2026-10-27 | [Authors of arXiv 2610.36848: Evolving Agent Teams](https://arxiv.org/abs/2610.36848) | A team of agents that reorganises itself beat a production attention kernel by 1.2x on average, winning 36 of 47 workloads. | research |
+| 2026-08-18 | [Eric Zhang: Resin](https://x.com/ekzhang1/status/2114516258188153215) | A shared engine core in Rust; a coding agent writes each model's forward pass and kernels. Its DeepSeek engine came within 5 to 10% of the bespoke DeepInfer. | research |
 | 2026-10-22 | [Authors of arXiv 2610.31034: CANNBot-CAKE](https://arxiv.org/abs/2610.31034) | A kernel agent for Huawei's accelerators: 1.33x on 53 operators against a baseline the abstract does not define. | research |
 | 2026-03-10 | [Authors of arXiv 2603.10085: KernelClaw](https://arxiv.org/abs/2603.10085) | A kernel agent scoring 6.98x over plain PyTorch on the easiest tier of a kernel benchmark. | research |
 | 2026-10-16 | [vLLM project: Kimi K3 fused decode path](https://vllm.ai/blog/2026-10-16-kimi-k3-megakernel) | Agent-written kernels merged for one model on one chip. Proposes that reviewers judge evidence, since patches now outrun reading. | upstream |
@@ -161,17 +162,17 @@ Inference is becoming adaptive. Seven parts of the stack that were set once now 
 
 | | Claim | Confidence | For / mixed / against |
 |---|---|---|---|
-| C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 70% | 13 / 5 / 3 |
-| C2 | The best serving configuration depends on what you are running: the traffic shape, the model and the chip. Kernels and settings tuned for one combination leave double-digit gains unclaimed on another, and all three keep changing. | 80% | 31 / 3 / 0 |
+| C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 70% | 13 / 6 / 3 |
+| C2 | The best serving configuration depends on what you are running: the traffic shape, the model and the chip. Kernels and settings tuned for one combination leave double-digit gains unclaimed on another, and all three keep changing. | 80% | 32 / 4 / 0 |
 | C3 | Tuning the stack to one customer's own traffic is worth enough over a well-tuned class-level stack to justify doing it per customer, continuously. | 40% | 5 / 11 / 5 |
-| C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 80% | 25 / 4 / 1 |
+| C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 80% | 26 / 4 / 1 |
 | C5 | The optimisation loop is becoming recursive: the models being served power the agents that optimise their serving, the agents improve their own process, and gains compound from one cycle to the next. | 30% | 7 / 3 / 3 |
-| C6 | New model architectures and new chips now arrive faster than people can hand-tune for them. That, more than agent capability, is what makes an automated loop necessary. | 70% | 15 / 3 / 0 |
+| C6 | New model architectures and new chips now arrive faster than people can hand-tune for them. That, more than agent capability, is what makes an automated loop necessary. | 70% | 16 / 4 / 0 |
 | C7 | Open engines absorb specialised wins within weeks, so a private performance lead over upstream vLLM or SGLang is short-lived. | 50% | 10 / 0 / 4 |
 | C9 | Open-weight and frontier models coexist behind one harness. Routine sessions go to a cheaper open model and hard ones to a frontier model, and the prompt cache decides how often that choice can be made. | 65% | 4 / 11 / 2 |
 | C10 | Tuning an open model to one domain or harness (post-training, reinforcement learning, distillation) works as an inference optimisation: a smaller tuned model does a narrow job at lower cost and latency than a general one. | 50% | 9 / 3 / 3 |
 | C11 | Looping pays where weight memory binds. Running part of a model more than once per token buys quality per byte of weights at extra compute per token, so it suits a laptop or many models on one GPU; where compute or latency binds, a larger plain model beats a loop added after training. | 65% | 3 / 4 / 0 |
-| C12 | Post-training has become a serving lever. Draft models are trained on the deployment's own traffic and swapped in while it serves, and some products retrain the model itself from live use every few hours or every day, so part of fitting the stack to its task and load now happens in the weights. | 65% | 7 / 3 / 1 |
+| C12 | Post-training has become a serving lever. Draft models are trained on the deployment's own traffic and swapped in while it serves, and some products retrain the model itself from live use every few hours or every day, so part of fitting the stack to its task and load now happens in the weights. | 65% | 8 / 3 / 1 |
 
 ## The numbers that carry the argument
 
@@ -209,6 +210,7 @@ Inference is becoming adaptive. Seven parts of the stack that were set once now 
 - Older drafter, independent study: 1.73x → 1.21x ([UC Berkeley](https://arxiv.org/abs/2601.11580))
 - Mixture-of-experts model, recipe drafter: 1.86x → 0.66x ([Openzeka](https://whitepapers.openzeka.com/papers/kimi-k3-dgx-b300-inference-benchmark/))
 - Mixture-of-experts model, draft trimmed each step: 2.66x → 1.54x ([vLLM team](https://vllm.ai/blog/2026-08-14-dspark-adaptive-verification))
+- Larger mixture-of-experts model, lab-trained fixed draft: 2.97x → 1.66x ([Inferact and Amazon Frontier Model Research](https://vllm.ai/blog/2026-12-01-amazon-ergo))
 - Draft-free lookup, every guess checked: 1.49x → 0.65x ([vLLM project](https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2))
 - Same lookup, checks trimmed per batch: 1.45x → 1.22x ([vLLM project](https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2))
 
@@ -218,6 +220,7 @@ Inference is becoming adaptive. Seven parts of the stack that were set once now 
 - Load-aware scheduler with a new drafter: 1.51x ([DSpark authors](https://arxiv.org/abs/2607.05147))
 - Drafter that keeps training on traffic: 1.25x ([Together AI](https://www.together.ai/blog/aurora))
 - Draft trimmed each step by confidence and load: 1.28x ([vLLM team](https://vllm.ai/blog/2026-08-14-dspark-adaptive-verification))
+- Draft trimmed by confidence, a second model: 1.14x ([Inferact and Amazon Frontier Model Research](https://vllm.ai/blog/2026-12-01-amazon-ergo))
 - Draft length chosen by batch size, best case: 1.15x ([Rui Li and co-authors](https://arxiv.org/abs/2512.22420))
 - Draft length priced each step, steady load: 1.0x ([Doubleword](https://blog.doubleword.ai/adaptive-speculation))
 
@@ -267,20 +270,19 @@ Inference is becoming adaptive. Seven parts of the stack that were set once now 
 - Beam 1.0: 0.0% → 20.8% ([Baseten and Harvey](https://www.baseten.co/blog/open-weight-models-beat-the-closed-frontier-on-legal-tasks-with-harvey/))
 - Kimi K3, tuned in August: 10.8% → 19.7% ([Fireworks AI and Harvey](https://fireworks.ai/customers/harvey-tenet-kimi-k3-post-training))
 
-## What changed in cycle 7
+## What changed in cycle 8
 
-Nothing moved in confidence. The red-team of C4 read A2Optimizer in full: in a provider's 24-hour agent run, GPU benchmarking held the server 80% of the time and the agents sat idle 89%, which supports C4, while a calibrated simulator reached the same result 3.9x sooner, which relieves it in part. That settles W30 early and narrows two open-ground items. vLLM's draft-free speculation gave the cleanest same-model test of adapting to load: checking every guess lost 35% at 64 concurrent, trimming per batch gained 22%. Two signals. One warning accepted: 88 active signals, eight over the guide; the deep pass due on 3 December prunes.
+Nothing moved in confidence. The red-team of C6 found its counter-routes (kernel libraries composed from shared blocks, engine teams with early access) speeding bring-up but none giving tuned speed at release, while a vLLM meetup credited coding agents with part of one chip family's six-month catch-up. An outside study found published kernels that passed the usual tolerance test changed a real model's outputs in 55% of 2,739 swaps, and Amazon's Ergo gave a third model family where trimming speculation under load beats a fixed draft. Three signals. One warning accepted: 91 active signals; tomorrow's deep pass prunes.
 
-- **added** `2026-11-27-a2optimizer`: a2sys, a provider of open-model endpoints, with KAIST. Agents screen most serving changes in a CPU simulator fed with measured kernel timings, with GPUs used in batches for calibration and correctness. Supports C4 on what binds, complicates it on how cheaply that can be relieved, and gives the second figure for what the loop costs per model.
-- **added** `2026-11-30-vllm-suffix-decoding-gpu`: vLLM 0.34 speculates with no draft model, from earlier text, and trims how many guesses each batch checks by learned confidence and load. On a 7B on one L4: 1.49x alone and 0.65x at 64 untrimmed; 1.45x and 1.22x trimmed. Complicates C2 the same way the August trimming result did: the optimum moves, and the engine follows it.
-- **watch** `W30`: Hit, two days early. The simulator judges settings and kernel changes, the latter from kernel timings measured on GPUs; host-side work is outside it. Its 6 to 7% error is against offline GPU runs on one model, not live traffic.
-- **watch**: W19 annotated with the first provider hours for tuning a supported model (13 to 24 hours of one eight-GPU server, no price). W29 annotated: trimming now shown on a second family and chip, by the maintainers again. W23 annotated: a vLLM pull request for a per-request pass count drew a maintainer's request for changes, citing weak demand.
-- **revised**: Open ground: the item on judging unseen traffic now says simulators screen kernel changes from measured timings within about 7%, with host-side work and live traffic still uncovered. The item on what the loop costs per model now has two figures.
-- **revised** `decode`: Build step 4 gained vLLM's suffix decoding as a part, with the warning that it needs trimming above a few concurrent requests. The chart of speculation under load gained the same-model pair. Lever 4's own text still holds and was left alone.
-- **revised** `engine`: Build step 6's watch now names benchmarking as the second queue beside review: in one 24-hour run the agents sat idle 89% of the time waiting for GPUs.
-- **added**: Roster: A2Optimizer now names a2sys and KAIST, moves from research to production on the authors' word, and carries its numbers. The roster still holds 63.
-- **course**: Re-judged against the reader's framing. No verdict or implication changed; the provider measure that GPU benchmarking took 80% of a day-long agent run went to build step 6, not the implication, which is at its word cap.
-- **confidence**: C4 held at 0.80: today's evidence cuts both ways and is self-measured on one server; its lowering condition needs a general oracle checked against production, and none of the simulators found is. C2 held at 0.80 and C6 at 0.70.
+- **added** `2026-11-25-vllm-singapore-meetup`: Talks at a vLLM meetup: workstation Blackwell cards went from no DeepSeek-V4 path to near-peak in six months as monthly pull requests rose from 6 to 121, helped by coding agents; an agent skill had trainer and server kernels matching on release day for three models; Vera Rubin ran on day zero but needed its own placement for 8 to 29% on decode kernels. Supports C6 and C2.
+- **added** `2026-11-30-kernel-tolerance-threshold`: An outside group swapped 1,160 published optimised kernels into 13 models: 55% of 2,739 swaps changed at least one output and 11 cut accuracy by more than half, though every kernel had passed its tolerance test. Supports C4, complicates C1; none of the kernels was merged into a production engine.
+- **added** `2026-12-01-vllm-amazon-ergo-day0`: Ergo, a 1.1T mixture-of-experts model, ran in vLLM on release day with a lab-trained drafter: 2.97x for one user, 1.66x at 256 concurrent with a fixed draft and 1.89x with the draft trimmed as batches fill. Complicates C2 and C6.
+- **revised** `decode`: The chart of speculation under load gained the Ergo pair, the first fixed draft on a mixture-of-experts model to hold above 1.5x at 256; its caption now separates the three mixture-of-experts rows. The chart of what adaptivity adds gained Ergo's 1.14x. Lever 4's text still holds and was left alone.
+- **revised** `engine`: Build step 2's watch now carries the tolerance finding in place of the benchmark-gaming sentence, which its bought line already covers. Build step 5 gained Resin as a part and the meetup as a signal. The front-page point on measurement now carries the same finding.
+- **added**: Roster: Resin, one developer's shared engine core where a coding agent writes each model's forward pass and kernels, first described 18 Aug and updated 26 Oct. The roster holds 64, 29 since mid-October; the front-page count was corrected.
+- **watch**: W29 annotated: trimming now shown on a third family, Ergo, but by the maintainers again, so it stays open. W23 annotated: the per-request pass-count pull request was closed unmerged by its author on 1 Dec.
+- **course**: Re-judged against the reader's framing. No verdict or implication changed. The lab shipping a trained drafter on release day fits the implication that each model needs its own drafter.
+- **confidence**: C6 held at 0.70: today's evidence cuts both ways, agents credited with part of a chip catch-up against richer day-zero work done with early access, and neither of its conditions has occurred. C4 held at 0.80: its raising condition needs merged regressions, and these kernels were never merged. C2 held at 0.80 and C1 at 0.70.
 
 ## Open tensions
 

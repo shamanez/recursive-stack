@@ -1,0 +1,69 @@
+{
+  "id": "2026-12-01-vllm-amazon-ergo-day0",
+  "title": "Day 0 support for Amazon Ergo on vLLM",
+  "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo",
+  "org": "Inferact and Amazon Frontier Model Research, on the vLLM blog",
+  "authors": "David Cheung, Ao Shen (Inferact); Hao Liu, Younggyo Seo, Justin Chiu (Amazon)",
+  "published": "2026-12-01",
+  "added": "2026-12-02",
+  "kind": "blog",
+  "layers": [
+    "serving",
+    "engine",
+    "kernels"
+  ],
+  "mechanism": "online",
+  "venue": "any",
+  "gist": "Amazon's 1.1T-parameter mixture-of-experts model ran in vLLM on release day with recipes for four NVIDIA chips, custom fused kernels and a five-layer draft model the lab trained and released with it. On eight B300s the drafter tripled single-user decode speed. At 256 concurrent requests a fixed eight-token draft still gave 1.66x, and trimming low-confidence guesses as batches filled gave 1.89x.",
+  "changes": "A third model family where trimming speculation under load beats a fixed draft, by 14% at 256 concurrent, again by vLLM's maintainers. Day zero now arrives with a lab-trained drafter and custom kernels, built before release. The default recipe stays fixed, since trimming conflicts with balancing long mixed-length batches.",
+  "caveats": "Measured by the engine's maintainers with the lab, on one benchmark and one eight-GPU server; the trimmed setting is opt-in, not the default. Release-day readiness came from working with the lab before launch, and the post does not say how long that took or whether agents helped. The 98% cache-hit rate it quotes has no baseline.",
+  "numbers": [
+    {
+      "metric": "Single-user decode speed with the fixed eight-token draft",
+      "value": "300.9 tok/s (2.97x)",
+      "baseline": "101.4 tok/s without speculation",
+      "verification": "self-reported",
+      "setup": "8x B300, MXFP4, SPEED-Bench"
+    },
+    {
+      "metric": "Aggregate throughput at 256 concurrent, fixed eight-token draft",
+      "value": "12,590 tok/s (1.66x)",
+      "baseline": "7,600 tok/s without speculation",
+      "verification": "self-reported",
+      "setup": "8x B300, MXFP4, SPEED-Bench"
+    },
+    {
+      "metric": "Aggregate throughput at 256 concurrent, draft trimmed by confidence as batches fill",
+      "value": "14,368 tok/s (1.89x; 14.1% over the fixed draft)",
+      "baseline": "7,600 without speculation; 12,590 with the fixed draft",
+      "verification": "self-reported",
+      "setup": "8x B300, MXFP4, SPEED-Bench"
+    },
+    {
+      "metric": "GPU cache capacity with FP8 only on the global and draft layers",
+      "value": "1.91x",
+      "baseline": "BF16 cache on every layer, at matched accuracy",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "complicates",
+      "note": "The best draft length moves with load and the engine now follows it itself, but only for compute-bound batches; for long mixed-length traffic the default stays fixed."
+    },
+    {
+      "claim": "C6",
+      "direction": "complicates",
+      "note": "Release-day serving came with a lab-trained drafter, fused kernels and four chip recipes, built by people with early access, which leaves less for a loop to recover afterwards."
+    }
+  ],
+  "also": [
+    {
+      "label": "SGLang's day-0 post",
+      "url": "https://www.lmsys.org/blog/2026-12-01-amazon-ergo"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

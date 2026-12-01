@@ -1,0 +1,81 @@
+{
+  "id": "2026-11-25-vllm-singapore-meetup",
+  "title": "vLLM Singapore Meetup: Faster Prefill, Agent-Written Kernels and the Road to Vera Rubin",
+  "url": "https://pytorch.org/blog/vllm-singapore-meetup-faster-prefill-agent-written-kernels-and-the-road-to-vera-rubin/",
+  "org": "PyTorch blog, recapping talks by Inferact, NVIDIA and Alibaba Cloud",
+  "published": "2026-11-25",
+  "added": "2026-12-02",
+  "kind": "blog",
+  "layers": [
+    "kernels",
+    "engine",
+    "hardware"
+  ],
+  "mechanism": "hand",
+  "venue": "any",
+  "gist": "A recap of talks at a vLLM meetup on 13 November. NVIDIA described its workstation Blackwell cards going from no DeepSeek-V4 path in vLLM to near-peak in six months, with coding agents helping. Inferact's agent skill for exact kernels had trainer and server matching on release day for three new models. On Vera Rubin, vLLM ran from day zero on unchanged Blackwell kernels, and placing memory beside compute sped memory-bound decode kernels 8 to 29%.",
+  "changes": "For C6, the first account crediting coding agents with part of keeping pace on a chip family, where monthly pull requests rose twentyfold. Release-day readiness for three models came from an agent skill. For C2, a new chip ran on day zero yet needed its own kernels and placement to reach peak.",
+  "caveats": "A recap of talks with no slides or code linked. Each speaker measured their own work. It does not say what share of the pull requests agents wrote. The release-day readiness is trainer and server agreeing for reinforcement learning, not tuned serving. The workstation cards are NVIDIA's own, so this is not the non-NVIDIA parity that C6's raising condition names.",
+  "numbers": [
+    {
+      "metric": "FlashInfer feature categories with dedicated kernels for workstation Blackwell cards",
+      "value": "14 of 17 by October",
+      "baseline": "0 of 17 in January",
+      "verification": "self-reported",
+      "setup": "RTX PRO and DGX Spark (SM12x)"
+    },
+    {
+      "metric": "Pull requests a month for these cards",
+      "value": "121",
+      "baseline": "6 a month earlier in the year",
+      "verification": "self-reported",
+      "setup": "vLLM and FlashInfer, helped by coding agents in an unstated share"
+    },
+    {
+      "metric": "Throughput after a one-line kernel dispatch fix",
+      "value": "+17.7%",
+      "baseline": "the same cards before the fix",
+      "verification": "self-reported",
+      "setup": "SM12x"
+    },
+    {
+      "metric": "Memory-bound decode kernels with memory placed beside compute",
+      "value": "8 to 29% faster",
+      "baseline": "default placement, where about half a kernel's memory traffic crosses between the two dies",
+      "verification": "self-reported",
+      "setup": "NVIDIA Vera Rubin"
+    },
+    {
+      "metric": "Maximum prefill throughput with two-stage pipeline parallelism",
+      "value": "up to 1.37x",
+      "baseline": "two-way tensor and expert parallelism with sequence parallelism",
+      "verification": "self-reported",
+      "setup": "MiniMax-M3.1-Flash on 2x GB300; the order reverses at a 0.75 s first-token target"
+    },
+    {
+      "metric": "Time per reinforcement-learning update with exact kernels and asynchronous training",
+      "value": "20.6 s (2.40x faster), at 48.80% accuracy",
+      "baseline": "49.4 s and 48.91% with synchronous training",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C6",
+      "direction": "supports",
+      "note": "A chip family went from no path to near-peak in six months as monthly pull requests rose twentyfold with agents helping, and an agent skill had three new models matched on release day."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "A new chip ran from day zero on the previous generation's kernels but needed its own kernels and memory placement for peak; the better parallel layout flipped with the first-token target."
+    },
+    {
+      "claim": "C12",
+      "direction": "supports",
+      "note": "Exact kernels let reinforcement learning run asynchronously at the same accuracy, 2.4x faster per update, which makes retraining a served model cheaper."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

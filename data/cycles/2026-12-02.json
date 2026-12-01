@@ -1,0 +1,118 @@
+{
+  "id": "2026-12-02",
+  "n": 8,
+  "agent": "Claude Code (Opus 5.5)",
+  "deep": false,
+  "summary": "Nothing moved in confidence. The red-team of C6 found its counter-routes (kernel libraries composed from shared blocks, engine teams with early access) speeding bring-up but none giving tuned speed at release, while a vLLM meetup credited coding agents with part of one chip family's six-month catch-up. An outside study found published kernels that passed the usual tolerance test changed a real model's outputs in 55% of 2,739 swaps, and Amazon's Ergo gave a third model family where trimming speculation under load beats a fixed draft. Three signals. One warning accepted: 91 active signals; tomorrow's deep pass prunes.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-11-25-vllm-singapore-meetup",
+      "text": "Talks at a vLLM meetup: workstation Blackwell cards went from no DeepSeek-V4 path to near-peak in six months as monthly pull requests rose from 6 to 121, helped by coding agents; an agent skill had trainer and server kernels matching on release day for three models; Vera Rubin ran on day zero but needed its own placement for 8 to 29% on decode kernels. Supports C6 and C2."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-30-kernel-tolerance-threshold",
+      "text": "An outside group swapped 1,160 published optimised kernels into 13 models: 55% of 2,739 swaps changed at least one output and 11 cut accuracy by more than half, though every kernel had passed its tolerance test. Supports C4, complicates C1; none of the kernels was merged into a production engine."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-01-vllm-amazon-ergo-day0",
+      "text": "Ergo, a 1.1T mixture-of-experts model, ran in vLLM on release day with a lab-trained drafter: 2.97x for one user, 1.66x at 256 concurrent with a fixed draft and 1.89x with the draft trimmed as batches fill. Complicates C2 and C6."
+    },
+    {
+      "type": "revised",
+      "ref": "decode",
+      "text": "The chart of speculation under load gained the Ergo pair, the first fixed draft on a mixture-of-experts model to hold above 1.5x at 256; its caption now separates the three mixture-of-experts rows. The chart of what adaptivity adds gained Ergo's 1.14x. Lever 4's text still holds and was left alone."
+    },
+    {
+      "type": "revised",
+      "ref": "engine",
+      "text": "Build step 2's watch now carries the tolerance finding in place of the benchmark-gaming sentence, which its bought line already covers. Build step 5 gained Resin as a part and the meetup as a signal. The front-page point on measurement now carries the same finding."
+    },
+    {
+      "type": "added",
+      "text": "Roster: Resin, one developer's shared engine core where a coding agent writes each model's forward pass and kernels, first described 18 Aug and updated 26 Oct. The roster holds 64, 29 since mid-October; the front-page count was corrected."
+    },
+    {
+      "type": "watch",
+      "text": "W29 annotated: trimming now shown on a third family, Ergo, but by the maintainers again, so it stays open. W23 annotated: the per-request pass-count pull request was closed unmerged by its author on 1 Dec."
+    },
+    {
+      "type": "course",
+      "text": "Re-judged against the reader's framing. No verdict or implication changed. The lab shipping a trained drafter on release day fits the implication that each model needs its own drafter."
+    },
+    {
+      "type": "confidence",
+      "text": "C6 held at 0.70: today's evidence cuts both ways, agents credited with part of a chip catch-up against richer day-zero work done with early access, and neither of its conditions has occurred. C4 held at 0.80: its raising condition needs merged regressions, and these kernels were never merged. C2 held at 0.80 and C1 at 0.70."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due today; W26, due 3 Dec, is left for the deep pass.",
+    "Feeds since 30 Nov, all 25 besides X, scanned by a sub-agent. Opened first-hand afterwards: arXiv 2611.40607 (abstract and the setup and conclusion of the full text), vLLM's Ergo post, and pull request 70924's state through GitHub's API.",
+    "Red-team of C6, the rotation's next focus claim: searched for architectures converging, a library covering new models at release, and day-zero work done without agents. Opened Furiosa's SDK 2026.3 post, the TokenSpeed-kernel post on the PyTorch blog, DeepInfra's post on why open models get faster after launch, and Hugging Face's announcement making its kernels library a default. Composed kernels speed bring-up; none claims tuned speed at release.",
+    "Fresh searches: inference serving news since 30 Nov, agents optimising engines this week, drafters that keep training, and new open-weight models in December. The meetup recap came from these.",
+    "X through web search limited to x.com: day-zero support and agent-written kernels, and serving launches. Found Hugging Face's kernels post and Resin; both opened.",
+    "InferenceBench unchanged at version 1.0.8: best agent 12.08x, best search 14.30x. Relayed.",
+    "Text addressed to agents: the sub-agent saw the Fireworks changelog's standard docs-index hint for automated readers and did not act on it. Nothing else was seen, by me or by the sub-agent.",
+    "Page checked over HTTP in the browser pane: no console errors, both new chart rows drawn and their source sheet opens with a working link, the Who timeline has 64 marks, and the page does not scroll sideways at 375 pixels. The template is unchanged, so the themes were not re-checked."
+  ],
+  "rejected": [
+    {
+      "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open",
+      "url": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding",
+      "reason": "relayed; drafters released for two models, up to 3.53x at 1 to 32 concurrent against no speculation. Nothing under heavier load or on adaptivity that the charts lack"
+    },
+    {
+      "title": "SGLang and Miles add day-0 support for Amazon Ergo",
+      "url": "https://www.lmsys.org/blog/2026-12-01-amazon-ergo",
+      "reason": "relayed; linked from the Ergo signal. Similar speculation numbers on GB300, and a host-memory cache result like the one lever 3 already holds"
+    },
+    {
+      "title": "TorchTLX and TLX.ops (PyTorch blog, Meta)",
+      "url": "https://pytorch.org/blog/torchtlx",
+      "reason": "relayed; kernel-level gains of 1.15 to 1.5x over vendor libraries with no end-to-end numbers. Its framing, agents for one-off kernels and compilers to generalise them, is noted for C6's compiler route"
+    },
+    {
+      "title": "Furiosa SDK 2026.3: a new kernel framework, and the models it unlocks",
+      "url": "https://furiosa.ai/blog/furiosa-sdk-2026-3-a-new-kernel-framework-and-the-models-it-unlocks",
+      "reason": "opened; June. New models are composed from shared kernel blocks, so bring-up scales with blocks rather than models. Bring-up only, with no times or speeds, so it does not meet C6's lowering condition"
+    },
+    {
+      "title": "TokenSpeed-Kernel: portable APIs and high-performance kernels for multi-silicon LLM inference",
+      "url": "https://pytorch.org/blog/lightseek-tokenspeed-kernel/",
+      "reason": "opened; June. A kernel registry lets a new model run on portable kernels first and pick up tuned ones later; kernel-level numbers only. It presents the registry as a clean boundary for agents, which complements the loop"
+    },
+    {
+      "title": "Why open models get faster weeks after launch",
+      "url": "https://deepinfra.com/blog/why-open-models-get-faster",
+      "reason": "opened; 31 Oct. Launch support means correct output, with speed added by hand over weeks. The same story as the public-board fortnight signal already held"
+    },
+    {
+      "title": "Hugging Face transformers makes its kernels library a default dependency",
+      "url": "https://x.com/art_zucker/status/2127384327608561802",
+      "reason": "opened; 30 Nov. Default kernels for a reference library across chips, with no numbers. Not tuned serving"
+    },
+    {
+      "title": "vLLM issue 71086: a looped Inkling 2 diverges with cache sharing on when the batch size changes",
+      "url": "https://github.com/vllm-project/vllm/issues/71086",
+      "reason": "relayed; a correctness report on one looped model. Noted for T11 and W23, not weighed"
+    },
+    {
+      "title": "vLLM pull request 70988: a separate state pool for Inkling 2's short convolutions",
+      "url": "https://github.com/vllm-project/vllm/pull/70988",
+      "reason": "relayed; the engine catching up with a new architecture's memory layout, 33% more long requests on H100 by the author's account. The churn C6 already holds"
+    },
+    {
+      "title": "vLLM RFCs 71139 (cache offload straight to NVMe) and 70892 (per-GPU expert load counts)",
+      "url": "https://github.com/vllm-project/vllm/issues/71139",
+      "reason": "relayed; a prototype on a consumer GPU inside a virtual machine, and a proposal with no numbers"
+    },
+    {
+      "title": "KVSeal (arXiv 2611.40469) and Civil-Relay (arXiv 2611.40679)",
+      "url": "https://arxiv.org/abs/2611.40679",
+      "reason": "relayed; lossless cache compression, which does not adapt, and a cache passed from a vision-language model to a text model, which does not meet W25"
+    }
+  ],
+  "next_due": "2026-12-03"
+}

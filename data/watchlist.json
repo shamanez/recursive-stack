@@ -279,7 +279,7 @@
     {
       "id": "W23",
       "what": "vLLM, SGLang, llama.cpp or MLX supporting a looped model upstream with depth chosen per token or per request, rather than a fixed number of passes.",
-      "why": "vLLM runs Ouro at its full four passes and ignores the learned early exit, Inkling 2 Mini supports only three passes, and the rest lives in research forks. Upstream support is what would make depth a lever a provider can pull. On 30 Nov a pull request to vLLM let each request choose from one to five passes on a variable-loop research checkpoint, with matching scores and 11 to 15% from skipping finished rows; a maintainer asked for changes the next day, seeing too little demand for the complexity.",
+      "why": "vLLM runs Ouro at its full four passes and ignores the learned early exit, Inkling 2 Mini supports only three passes, and the rest lives in research forks. Upstream support is what would make depth a lever a provider can pull. On 30 Nov a pull request to vLLM let each request choose from one to five passes on a variable-loop research checkpoint, with matching scores and 11 to 15% from skipping finished rows; a maintainer asked for changes the next day, seeing too little demand for the complexity, and its author closed it unmerged that night.",
       "opened": "2026-11-22",
       "due": "2027-02-28",
       "claims": [
@@ -351,7 +351,7 @@
     {
       "id": "W29",
       "what": "Per-step trimming of the draft measured on a model outside the DeepSeek-V4 family by someone other than the engine's maintainers, or the Kimi K3 loss from 16 concurrent rerun on a current engine.",
-      "why": "Three mixture-of-experts sets gave three curves: a loss from 16 concurrent, a steady fifth, and 2.7x falling to 1.5x. The last used trimming that then ran on one model family and one chip generation. Whether a provider can leave speculation on for every model turns on how far that carries. On 30 Nov vLLM showed trimming on a draft-free speculator with a dense 7B on one L4: 1.22x at 64 concurrent, where checking every guess fell to 0.65x. A second family and chip, but measured by the maintainers again.",
+      "why": "Three mixture-of-experts sets gave three curves: a loss from 16 concurrent, a steady fifth, and 2.7x falling to 1.5x. The last used trimming that then ran on one model family and one chip generation. Whether a provider can leave speculation on for every model turns on how far that carries. On 30 Nov vLLM showed trimming on a draft-free speculator with a dense 7B on one L4: 1.22x at 64 concurrent, where checking every guess fell to 0.65x. A second family and chip, but measured by the maintainers again. On 1 Dec trimming reached a third family, Amazon's 1.1T Ergo on eight B300s: 1.89x at 256 concurrent against 1.66x for a fixed draft. Measured by the maintainers again, so the check stays open.",
       "opened": "2026-11-30",
       "due": "2027-01-31",
       "claims": [

@@ -241,6 +241,13 @@
         "signal": "2026-08-14-vllm-dspark-adaptive-verification"
       },
       {
+        "label": "Larger mixture-of-experts model, lab-trained fixed draft",
+        "from": 2.97,
+        "to": 1.66,
+        "note": "Amazon Ergo in vLLM on 8x B300, 1 then 256 concurrent; trimming the draft as batches filled gave 1.89x. Measured by Inferact",
+        "signal": "2026-12-01-vllm-amazon-ergo-day0"
+      },
+      {
         "label": "Draft-free lookup, every guess checked",
         "from": 1.49,
         "to": 0.65,
@@ -255,7 +262,7 @@
         "signal": "2026-11-30-vllm-suffix-decoding-gpu"
       }
     ],
-    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the two mixture-of-experts rows, the fixed recipe fell below break-even and the draft trimmed each step did not. A cost model had predicted the opposite slope for both. The last two rows are one model on one chip: trimming turned a 35% loss at 64 concurrent into a 22% gain.",
+    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the first two mixture-of-experts rows, the fixed recipe fell below break-even and the trimmed draft did not, the opposite of a cost model's prediction for both. A lab-trained fixed draft on a third held 1.66x at 256. The last two rows are one model on one chip: trimming turned a 35% loss at 64 concurrent into a 22% gain.",
     "claims": [
       "C2"
     ],
@@ -307,6 +314,13 @@
         "group": "measured",
         "note": "vLLM on DeepSeek-V4-Pro at 256 concurrent, against a fixed seven-token draft; level with the best fixed length at that load",
         "signal": "2026-08-14-vllm-dspark-adaptive-verification"
+      },
+      {
+        "label": "Draft trimmed by confidence, a second model",
+        "value": 1.14,
+        "group": "measured",
+        "note": "vLLM on Amazon Ergo at 256 concurrent, against a fixed eight-token draft. Opt-in; the default stays fixed",
+        "signal": "2026-12-01-vllm-amazon-ergo-day0"
       },
       {
         "label": "Draft length chosen by batch size, best case",
