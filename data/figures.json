@@ -239,9 +239,23 @@
         "to": 1.54,
         "note": "DeepSeek-V4-Pro in vLLM, 1 then 256 concurrent; a fixed seven-token draft kept 1.20x. Measured by the vLLM team",
         "signal": "2026-08-14-vllm-dspark-adaptive-verification"
+      },
+      {
+        "label": "Draft-free lookup, every guess checked",
+        "from": 1.49,
+        "to": 0.65,
+        "note": "vLLM suffix decoding, Qwen2.5-7B on one L4, 1 then 64 concurrent. Measured by the vLLM team",
+        "signal": "2026-11-30-vllm-suffix-decoding-gpu"
+      },
+      {
+        "label": "Same lookup, checks trimmed per batch",
+        "from": 1.45,
+        "to": 1.22,
+        "note": "Same model, chip and load, with adaptive verification on",
+        "signal": "2026-11-30-vllm-suffix-decoding-gpu"
       }
     ],
-    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the two mixture-of-experts rows, the fixed recipe fell below break-even and the draft trimmed each step did not. A cost model had predicted the opposite slope for both.",
+    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the two mixture-of-experts rows, the fixed recipe fell below break-even and the draft trimmed each step did not. A cost model had predicted the opposite slope for both. The last two rows are one model on one chip: trimming turned a 35% loss at 64 concurrent into a 22% gain.",
     "claims": [
       "C2"
     ],

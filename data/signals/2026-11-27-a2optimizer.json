@@ -1,0 +1,77 @@
+{
+  "id": "2026-11-27-a2optimizer",
+  "title": "A2Optimizer: Accelerating Time-to-Efficiency of LLM Serving with Agents",
+  "url": "https://arxiv.org/abs/2611.36831",
+  "org": "a2sys and KAIST",
+  "authors": "Taekwon Lee, Kyoungho Jeun, Hyeseong Kim, Jiin Kim, Gunho Park and ten others, with Minsoo Rhu",
+  "published": "2026-11-27",
+  "added": "2026-12-01",
+  "kind": "paper",
+  "layers": [
+    "loop",
+    "serving",
+    "engine",
+    "kernels"
+  ],
+  "mechanism": "agent",
+  "venue": "cluster",
+  "gist": "A company selling pay-per-token endpoints for open models, with KAIST. Coding agents propose serving changes; a CPU simulator of the serving stack, fed the kernel timings the agents measure, scores most of them. GPUs run in batches to calibrate it, check correctness and test what it cannot model. Tested on vLLM with four open models on one eight-GPU H100 server, on a public agent-coding trace and a chat set. The authors say it runs in production.",
+  "changes": "Measured support for C4: in a 24-hour agent run, benchmarking held the GPUs 80% of the time and the agents sat idle 89%. The remedy was a cheaper judge, not a better agent. The simulator now covers kernel changes, from measured timings, but not host-side work or live traffic.",
+  "caveats": "The authors' own numbers on their own server. The simulator error is reported for one model, before calibration, against offline GPU runs. No comparison with plain search. Host-side overhead is outside the simulator. The largest speed-up in time, 15.1x, is a case where the baseline loop improved only 5%. No token or dollar cost, and no run-to-run variance. The agents were Claude Code on Claude Opus 5.5.",
+  "numbers": [
+    {
+      "metric": "Time a 24-hour agent run spent benchmarking on GPUs",
+      "value": "18.8 of 24 hours; each agent idle 89% of its time",
+      "baseline": "a loop of the same agents that benchmarks every candidate on GPUs",
+      "verification": "self-reported",
+      "setup": "8x H100, vLLM 0.32 with LMCache"
+    },
+    {
+      "metric": "Time to reach the best throughput the benchmark-everything loop found in 24 hours",
+      "value": "1.5 to 21.2 hours, against 12.8 to 23.8 (3.9x sooner, geometric mean)",
+      "baseline": "the same agents benchmarking every candidate on GPUs",
+      "verification": "self-reported",
+      "setup": "Four open models, an agent-coding trace and a chat set, 8x H100"
+    },
+    {
+      "metric": "Per-GPU throughput at the target concurrency after 24 hours",
+      "value": "1.12 to 1.52x",
+      "baseline": "the vLLM recipe configuration; 1.06 to 1.11x over the benchmark-everything loop",
+      "verification": "self-reported",
+      "setup": "8x H100"
+    },
+    {
+      "metric": "Simulator error on per-GPU throughput",
+      "value": "6.0 to 7.3% mean absolute",
+      "baseline": "GPU measurements, before each calibration",
+      "verification": "self-reported",
+      "setup": "GLM-5.3-Flash only"
+    },
+    {
+      "metric": "Simulator speed",
+      "value": "a 30-minute trace replayed in about 4 minutes on one CPU core",
+      "baseline": "at least 30 minutes on GPUs plus engine start-up",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C4",
+      "direction": "complicates",
+      "note": "Judging candidates, not writing them, was the bottleneck by its own measure. A calibrated simulator removed most of it, but still needs GPUs for calibration, correctness and host-side changes."
+    },
+    {
+      "claim": "C6",
+      "direction": "supports",
+      "note": "A provider of open-model endpoints says new models arrive weeks apart while tuning can take months, and automates the tuning to keep up: 13 to 24 hours per model on one server with agents alone."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text",
+      "url": "https://arxiv.org/html/2611.36831v1"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

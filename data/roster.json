@@ -3,15 +3,16 @@
   "recent_from": "2026-10-15",
   "entries": [
     {
-      "who": "Taekwon Lee and co-authors",
+      "who": "a2sys and KAIST",
       "system": "A2Optimizer",
-      "kind": "Research group, affiliation not shown",
+      "kind": "Provider of pay-per-token endpoints for open models, with a university",
       "when": "2026-11-27",
       "means": "agent",
-      "stage": "research",
-      "gist": "Coding agents score most candidates in a CPU simulator of the serving stack and keep GPUs for validation. No numbers in the abstract.",
+      "stage": "production",
+      "gist": "Agents screen most changes in a CPU simulator fed measured kernel timings. On one 8-GPU server it matched a benchmark-everything loop 3.9x sooner; said to run in production.",
       "url": "https://arxiv.org/abs/2611.36831",
-      "read": "opened"
+      "read": "opened",
+      "signal": "2026-11-27-a2optimizer"
     },
     {
       "who": "Ankit Gupta",

@@ -1,0 +1,64 @@
+{
+  "id": "2026-11-30-vllm-suffix-decoding-gpu",
+  "title": "Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2",
+  "url": "https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2",
+  "org": "vLLM project",
+  "authors": "Nishant Revur",
+  "published": "2026-11-30",
+  "added": "2026-12-01",
+  "kind": "blog",
+  "layers": [
+    "serving",
+    "engine"
+  ],
+  "mechanism": "online",
+  "venue": "any",
+  "gist": "vLLM 0.34 guesses the next tokens with no draft model: it finds the latest earlier text matching what the model just wrote, in the request and in a store of finished replies, and proposes what followed. It learns from live acceptance how far to trust each guess, and each batch checks only the guesses worth their cost at that load. Measured on small dense models on one L4.",
+  "changes": "A clean test of adapting to load on one model and chip. Checking all eight guessed tokens gained 1.49x alone and lost 35% at 64 concurrent; trimming per batch kept 1.22x. A second model family for per-step trimming, measured by the maintainers again, so W29 stays open.",
+  "caveats": "The vLLM team's own runs, one per point, on small 2025 dense models and one inference card. Greedy decoding with outputs capped at 256 tokens. Gains depend on outputs repeating; open chat gains least. First-token time at one request rose from 73 to 126 ms. The shared store lets one customer's replies speed another's, which matters where tenants must not influence each other.",
+  "numbers": [
+    {
+      "metric": "Online throughput, all eight guessed tokens checked",
+      "value": "1.49x at 1 concurrent, 0.84x at 32, 0.65x at 64",
+      "baseline": "no speculation, same release",
+      "verification": "self-reported",
+      "setup": "Qwen2.5-7B, one L4"
+    },
+    {
+      "metric": "Online throughput, checks trimmed per batch",
+      "value": "1.45x at 1, 1.35x at 32, 1.22x at 64",
+      "baseline": "no speculation, same release",
+      "verification": "self-reported",
+      "setup": "Qwen2.5-7B, one L4"
+    },
+    {
+      "metric": "Reinforcement-learning rollouts, 32 concurrent",
+      "value": "1.47x trimmed, 0.92x untrimmed",
+      "baseline": "no speculation; the earlier CPU implementation gave 1.16x",
+      "verification": "self-reported",
+      "setup": "Qwen2.5-1.5B, GSM8K, eight samples per prompt"
+    },
+    {
+      "metric": "Offline throughput at 256 concurrent",
+      "value": "1.04x",
+      "baseline": "no speculation on the same attention backend; the earlier implementation fell to 0.77x",
+      "verification": "self-reported",
+      "setup": "Qwen2.5-1.5B, one L4"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "complicates",
+      "note": "The best speculation setting moved from all eight tokens to far fewer between one and 64 requests, worth the difference between a 35% loss and a 22% gain. A generic rule inside the engine tracked it with no per-deployment tuning."
+    }
+  ],
+  "also": [
+    {
+      "label": "Pull request",
+      "url": "https://github.com/vllm-project/vllm/pull/60339"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

@@ -114,7 +114,8 @@
         "2026-06-08-economics-of-speculative-decoding",
         "2026-07-openzeka-kimi-k3-speculation-under-load",
         "2026-08-14-vllm-dspark-adaptive-verification",
-        "2026-04-16-redhat-speculation-gpt-oss"
+        "2026-04-16-redhat-speculation-gpt-oss",
+        "2026-11-30-vllm-suffix-decoding-gpu"
       ],
       "claims": [
         "C2",
@@ -379,7 +380,8 @@
         "2026-06-08-economics-of-speculative-decoding",
         "2026-07-openzeka-kimi-k3-speculation-under-load",
         "2026-08-14-vllm-dspark-adaptive-verification",
-        "2026-04-16-redhat-speculation-gpt-oss"
+        "2026-04-16-redhat-speculation-gpt-oss",
+        "2026-11-30-vllm-suffix-decoding-gpu"
       ],
       "parts": [
         {
@@ -406,6 +408,11 @@
           "label": "Adaptive verification in vLLM",
           "url": "https://vllm.ai/blog/2026-08-14-dspark-adaptive-verification",
           "note": "Merged upstream in August. Trims each step's draft by the drafter's confidence and the load. At that time it ran on one model family and one chip generation."
+        },
+        {
+          "label": "Suffix decoding in vLLM",
+          "url": "https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2",
+          "note": "No draft model: guesses from earlier text in the request and in past replies. Turn on adaptive verification above a few concurrent requests; without it one 7B lost 35% at 64."
         }
       ]
     },
@@ -450,13 +457,14 @@
       ],
       "do": "Give coding agents the rig, an engine that reloads code in seconds, and a plain goal. Start with the models that carry most of your traffic, and let short profiles of live deployments pick the targets. People review the evidence and approve what ships.",
       "bought": "43% under a speed floor in three days; merged kernels worth 1.3 to 1.9x on decode; a whole bespoke engine in a week for about 200 GPU-hours; across a hyperscaler's fleet, 3 to 6% per fix on 50 to 100 deployments.",
-      "watch": "Curated knowledge and expert playbooks made one team's agents worse. Review is the queue: patches arrive faster than people can read them.",
+      "watch": "Curated knowledge and expert playbooks made one team's agents worse. Review is one queue; benchmarking is the other: in one 24-hour run, agents sat idle 89% of the time waiting for GPUs.",
       "signals": [
         "2026-11-09-inferenceforge",
         "2026-10-16-vllm-kimi-k3-megakernel",
         "2026-10-02-baseten-agentic-engine",
         "2026-11-16-together-deleted-megakernels",
-        "2026-09-30-alibaba-herschel"
+        "2026-09-30-alibaba-herschel",
+        "2026-11-27-a2optimizer"
       ],
       "parts": [
         {
@@ -583,20 +591,19 @@
     },
     {
       "head": "Judging a change on traffic you have not seen",
-      "text": "Replay covers only what was recorded; another model's traces overstated capacity by 1.7x. A simulator picks scheduling policies that hold on hardware. None judges engine or kernel changes or is checked against live traffic.",
+      "text": "Replay covers only recorded traffic; another model's traces overstated capacity by 1.7x. Simulators screen settings, and kernel changes from measured timings, within 7%. None models host-side work or is checked against live traffic.",
       "claims": [
         "C4"
       ],
-      "checks": [
-        "W30"
-      ],
+      "checks": [],
       "signals": [
         "2026-11-inferact-autonomous-inference-system",
         "2026-04-22-applied-compute-agentic-benchmark",
         "2026-06-22-doubleword-adaptive-speculation",
         "2026-11-19-validation-driven-deployment",
         "2026-10-09-blis-simulate-before-you-scale",
-        "2026-11-16-sarvam-token-factory"
+        "2026-11-16-sarvam-token-factory",
+        "2026-11-27-a2optimizer"
       ]
     },
     {
@@ -614,7 +621,7 @@
     },
     {
       "head": "What the loop costs per model",
-      "text": "One figure exists: about 200 GPU-hours for one bespoke engine. With many models, cost per model per month decides whether any of this pays.",
+      "text": "About 200 GPU-hours bought one bespoke engine; 13 to 24 hours of an eight-GPU server per model bought 1.1 to 1.5x over the recipe. Nobody gives cost per model per month.",
       "claims": [
         "C3",
         "C6"
@@ -624,7 +631,8 @@
         "W19"
       ],
       "signals": [
-        "2026-10-02-baseten-agentic-engine"
+        "2026-10-02-baseten-agentic-engine",
+        "2026-11-27-a2optimizer"
       ]
     },
     {

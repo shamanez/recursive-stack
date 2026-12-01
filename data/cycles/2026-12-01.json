@@ -1,0 +1,102 @@
+{
+  "id": "2026-12-01",
+  "n": 7,
+  "agent": "Claude Code (Opus 5.5)",
+  "deep": false,
+  "summary": "Nothing moved in confidence. The red-team of C4 read A2Optimizer in full: in a provider's 24-hour agent run, GPU benchmarking held the server 80% of the time and the agents sat idle 89%, which supports C4, while a calibrated simulator reached the same result 3.9x sooner, which relieves it in part. That settles W30 early and narrows two open-ground items. vLLM's draft-free speculation gave the cleanest same-model test of adapting to load: checking every guess lost 35% at 64 concurrent, trimming per batch gained 22%. Two signals. One warning accepted: 88 active signals, eight over the guide; the deep pass due on 3 December prunes.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-11-27-a2optimizer",
+      "text": "a2sys, a provider of open-model endpoints, with KAIST. Agents screen most serving changes in a CPU simulator fed with measured kernel timings, with GPUs used in batches for calibration and correctness. Supports C4 on what binds, complicates it on how cheaply that can be relieved, and gives the second figure for what the loop costs per model."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-30-vllm-suffix-decoding-gpu",
+      "text": "vLLM 0.34 speculates with no draft model, from earlier text, and trims how many guesses each batch checks by learned confidence and load. On a 7B on one L4: 1.49x alone and 0.65x at 64 untrimmed; 1.45x and 1.22x trimmed. Complicates C2 the same way the August trimming result did: the optimum moves, and the engine follows it."
+    },
+    {
+      "type": "watch",
+      "ref": "W30",
+      "text": "Hit, two days early. The simulator judges settings and kernel changes, the latter from kernel timings measured on GPUs; host-side work is outside it. Its 6 to 7% error is against offline GPU runs on one model, not live traffic."
+    },
+    {
+      "type": "watch",
+      "text": "W19 annotated with the first provider hours for tuning a supported model (13 to 24 hours of one eight-GPU server, no price). W29 annotated: trimming now shown on a second family and chip, by the maintainers again. W23 annotated: a vLLM pull request for a per-request pass count drew a maintainer's request for changes, citing weak demand."
+    },
+    {
+      "type": "revised",
+      "text": "Open ground: the item on judging unseen traffic now says simulators screen kernel changes from measured timings within about 7%, with host-side work and live traffic still uncovered. The item on what the loop costs per model now has two figures."
+    },
+    {
+      "type": "revised",
+      "ref": "decode",
+      "text": "Build step 4 gained vLLM's suffix decoding as a part, with the warning that it needs trimming above a few concurrent requests. The chart of speculation under load gained the same-model pair. Lever 4's own text still holds and was left alone."
+    },
+    {
+      "type": "revised",
+      "ref": "engine",
+      "text": "Build step 6's watch now names benchmarking as the second queue beside review: in one 24-hour run the agents sat idle 89% of the time waiting for GPUs."
+    },
+    {
+      "type": "added",
+      "text": "Roster: A2Optimizer now names a2sys and KAIST, moves from research to production on the authors' word, and carries its numbers. The roster still holds 63."
+    },
+    {
+      "type": "course",
+      "text": "Re-judged against the reader's framing. No verdict or implication changed; the provider measure that GPU benchmarking took 80% of a day-long agent run went to build step 6, not the implication, which is at its word cap."
+    },
+    {
+      "type": "confidence",
+      "text": "C4 held at 0.80: today's evidence cuts both ways and is self-measured on one server; its lowering condition needs a general oracle checked against production, and none of the simulators found is. C2 held at 0.80 and C6 at 0.70."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due today; W30, due 3 Dec, was settled early as part of the red-team.",
+    "Feeds since 29 Nov, all 25 besides X, scanned by a sub-agent. Opened first-hand afterwards: vLLM's suffix-decoding post and vLLM pull request 70924 with its review, through GitHub's public API.",
+    "Red-team of C4, the rotation's next focus claim: A2Optimizer's full text opened first-hand, and searches for a serving simulator validated against production traffic and for agent-written kernels reverted for correctness in vLLM or SGLang. The simulators found are checked against testbeds only; no revert was found.",
+    "Fresh searches: inference serving news since 30 Nov, and coding agents optimising engines in December. Nothing new.",
+    "X through web search limited to x.com: agent optimisation of vLLM and SGLang, and router or speculation launches by providers. Only older posts came back.",
+    "InferenceBench unchanged at version 1.0.8: best agent 12.08x, best search 14.30x. Relayed.",
+    "No text addressed to agents was seen on any page read today, by me or by the sub-agent.",
+    "Page not checked in a browser: starting the local server was declined in this unattended run, and the file could not be opened directly. The template is unchanged, the two new chart rows use an existing chart type, and the built page was confirmed to carry them and the roster change. The deep pass on 3 Dec checks the page in full."
+  ],
+  "rejected": [
+    {
+      "title": "vLLM pull request 70924: per-request loop count for variable-loop Inkling 2 checkpoints",
+      "url": "https://github.com/vllm-project/vllm/pull/70924",
+      "reason": "opened; an open pull request on a research checkpoint, which a maintainer asked to revisit once demand appears. Recorded under W23, not weighed"
+    },
+    {
+      "title": "vLLM RFC 70780: draft temperature calibration for lossless speculative sampling",
+      "url": "https://github.com/vllm-project/vllm/issues/70780",
+      "reason": "relayed; a static setting that does not follow load, with no measurements in vLLM. Its paper, arXiv 2611.33111, gives no models, chips or baselines in what was read"
+    },
+    {
+      "title": "Safety monitoring in SGLang with Reflection's Project Iris",
+      "url": "https://www.lmsys.org/blog/2026-11-30-project-iris",
+      "reason": "relayed; activation probes that cost 0.71 to 4.81% of throughput. Safety monitoring, outside the levers"
+    },
+    {
+      "title": "Serving simulators found by the red-team search: LLMServingSim 2.0 and Frontier",
+      "url": "https://arxiv.org/abs/2602.23036",
+      "reason": "from search results, not opened. Both report small errors against vLLM on testbeds, the same kind of evidence as BLIS, so neither meets C4's lowering condition"
+    },
+    {
+      "title": "Reducing Batch Makespan for LLM Agent Workloads through Inference-Environment Coordination (arXiv 2611.16661)",
+      "url": "https://arxiv.org/abs/2611.16661",
+      "reason": "from search results, not opened; agent-aware scheduling, which C2 already holds with stronger evidence"
+    },
+    {
+      "title": "OpenRouter's rebuilt provider router and Architect's Liquid Inference",
+      "url": "https://x.com/OpenRouter/status/2115852889835114689",
+      "reason": "from search results, not opened; October posts on markets where providers compete per request on price and quality. Worth reading at the deep pass against the provider implication on defaults; no outside numbers"
+    },
+    {
+      "title": "New public board runs of 29 Nov",
+      "url": "https://inferencex.semianalysis.com/infx/inference/agentic",
+      "reason": "relayed; three runs of one new model on SGLang across three chips, with no comparator yet"
+    }
+  ],
+  "next_due": "2026-12-02"
+}
