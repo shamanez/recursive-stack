@@ -303,11 +303,12 @@
     {
       "id": "W25",
       "what": "Cross-model cache transfer merged into vLLM, SGLang or llm-d, shipped by a provider or a router, or tested by an outside group on multi-turn agent sessions with tool calls.",
-      "why": "Three research systems move a cache between open models faster than a re-read. If one reaches an engine, a router can change model mid-session inside an open pool, which loosens the tie that lever 1 and C9 rest on. Until then it is a lab result on small models. On 26 Nov the first translator's code and weights were public as a separate package that injects a translated cache into stock vLLM. A newer paper extends translation to compressed and linear attention and warns that re-translating across turns collapses. Still no merge and no outside test. On 30 Nov the first outside test appeared, and it was of safety: a model that followed 0.4% of injected instructions followed up to 44% when its context came through a cache mapper. Abstract only, and still no accuracy test on agent sessions.",
+      "why": "Three research systems move a cache between open models faster than a re-read. If one reaches an engine, a router can change model mid-session inside an open pool, which loosens the tie that lever 1 and C9 rest on. Until then it is a lab result on small models. On 26 Nov the first translator's code and weights were public as a separate package that injects a translated cache into stock vLLM. A newer paper extends translation to compressed and linear attention and warns that re-translating across turns collapses. Still no merge and no outside test. On 30 Nov the first outside test appeared, and it was of safety: a model that followed 0.4% of injected instructions followed up to 44% when its context came through a cache mapper. Abstract only, and still no accuracy test on agent sessions. On 2 Dec the paper on compressed and hybrid caches was read in full: two 27B hybrids switched at native quality, timed outside a serving engine. A second paper used translation inside each request, reading with an 8B and writing with a 1B, 3x faster than the 8B alone on one GPU. This check now also tests C13.",
       "opened": "2026-11-26",
       "due": "2027-02-28",
       "claims": [
-        "C9"
+        "C9",
+        "C13"
       ],
       "status": "open",
       "lens": true
@@ -383,6 +384,18 @@
       ],
       "status": "open",
       "lens": true
+    },
+    {
+      "id": "W32",
+      "what": "A looped model of 7B parameters or more decoded with its own shallow passes as the drafter in vLLM, SGLang or at a provider, with throughput at 32 or more concurrent against plain decoding.",
+      "why": "Floodgates showed a looped model drafting for itself at 5.6x for one request and 2.1x at a full batch, on models of 1.4 to 3.5B in its own engine on one A100. It matters to a provider only at the sizes and loads it serves, and only if looped models ship at those sizes. It would also lean T12.",
+      "opened": "2026-12-02",
+      "due": "2027-03-31",
+      "claims": [
+        "C11",
+        "C2"
+      ],
+      "status": "open"
     }
   ],
   "feeds": [

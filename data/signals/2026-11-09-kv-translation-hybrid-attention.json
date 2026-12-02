@@ -1,0 +1,69 @@
+{
+  "id": "2026-11-09-kv-translation-hybrid-attention",
+  "title": "Translating KV Caches Between Hybrid-Attention Language Models: MLA Latents, Linear-Attention States and Sparse-Attention Indexers",
+  "url": "https://arxiv.org/abs/2611.12062",
+  "org": "Povilas Kvedaras and Tomas Rasymas",
+  "authors": "Povilas Kvedaras, Tomas Rasymas",
+  "published": "2026-11-09",
+  "added": "2026-12-02",
+  "kind": "paper",
+  "layers": [
+    "serving",
+    "model",
+    "routing"
+  ],
+  "mechanism": "hand",
+  "venue": "any",
+  "gist": "Earlier cache translators handled plain attention. The open models providers now serve cache other things: compressed latents, the fixed-size state of linear-attention layers and sparse-attention index keys. This paper gives a recipe for each, tested on two hybrid pairs of 27 to 48 billion parameters in both directions and on one sparse-attention target.",
+  "changes": "Answers the objection that translation works only on small plain-attention models. Two 27B hybrids switched at native quality in both directions, the first token up to 47x sooner at 64,000 tokens. It also marks the multi-turn limit: translating again each turn collapses.",
+  "caveats": "Two authors, their own results. Timed in Hugging Face Transformers rather than a serving engine, which slows the re-read it is compared with; the harder direction gained 3 to 4x. The Kimi pair is a scaled-down stand-in, and the 300B case is a stated hypothesis. Multi-turn transfer only matched re-reading. The sparse-attention test used one seed.",
+  "numbers": [
+    {
+      "metric": "Time to first token after a switch, two 27B hybrids at 64,000 tokens",
+      "value": "46.8x sooner (319 ms against 14.9 s)",
+      "baseline": "the receiving model re-reading the prompt",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-27B to Qwen3.8-27B on two GPUs over PCIe, Transformers in bf16; the source's own read not counted"
+    },
+    {
+      "metric": "Same, a 48B hybrid handing to a full latent-attention model at 64,000 tokens",
+      "value": "18.7x sooner",
+      "baseline": "the receiving model re-reading",
+      "verification": "self-reported",
+      "setup": "Kimi-Linear-48B to Kimi-VL-A3B on one GPU"
+    },
+    {
+      "metric": "Same, the harder direction at 32,000 tokens",
+      "value": "3.3x sooner",
+      "baseline": "the receiving model re-reading, adjusted for a one-off cost a serving engine would not pay",
+      "verification": "self-reported",
+      "setup": "Full latent attention handing to the hybrid; 64,000 tokens did not fit"
+    },
+    {
+      "metric": "Long-range recall after translating compressed latents",
+      "value": "0.99 from 2,000 to 32,000 tokens, 0.83 to 1.00 at 64,000",
+      "baseline": "0.09 without passing token identity",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C13",
+      "direction": "supports",
+      "note": "Translation now reaches the compressed and hybrid caches of the open models providers serve, at native quality on two 27B hybrids."
+    },
+    {
+      "claim": "C6",
+      "direction": "supports",
+      "note": "Each new cache format needs its own recipe and capture point: one more job per architecture when a model family changes."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text",
+      "url": "https://arxiv.org/html/2611.12062v1"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

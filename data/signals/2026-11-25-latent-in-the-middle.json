@@ -42,6 +42,11 @@
       "claim": "C9",
       "direction": "complicates",
       "note": "Translating the cache is the one proposed way to change model mid-session without a re-read. If it lets injected instructions through, the tie between a cache and its model, which C9 rests on, holds for longer."
+    },
+    {
+      "claim": "C13",
+      "direction": "challenges",
+      "note": "A translated cache weakened the receiving model's defences against injected instructions, a cost a provider has to close before shipping it."
     }
   ],
   "read": "opened",

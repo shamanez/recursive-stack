@@ -32,12 +32,14 @@ LOOP_STATUS = {"working", "bottleneck", "unproven"}
 FIGURE_TYPES = {"pairs", "bars"}
 LEVER_STATUS = {"working", "early", "planned"}
 ROSTER_STAGES = {"production", "upstream", "research", "claimed", "retracted"}
+HOW_IDS = {"choose", "train", "rewrite"}
 
 # Word caps. The page is figure-first; prose that outgrows these belongs behind a link.
 CAPS = {"intro": 120, "roster.gist": 28, "map.umbrella": 60, "lever.question": 24, "lever.adapts": 34, "lever.listens": 34,
         "lever.bought": 44, "lever.connects": 50, "step.do": 44, "step.bought": 48, "step.watch": 36, "picture.head": 9, "picture.text": 34, "verdict.short": 18, "figure.takeaway": 22,
         "signal.gist": 85, "signal.changes": 55, "signal.caveats": 70,
-        "matrix.intro": 50, "axis.desc": 36, "cell.head": 9, "cell.stat": 8, "cell.text": 42, "cell.number": 36, "lever.story": 42, "walk.request": 50}
+        "matrix.intro": 50, "axis.desc": 36, "cell.head": 9, "cell.stat": 8, "cell.text": 42, "cell.number": 36, "lever.story": 42, "walk.request": 50,
+        "picture.intro": 50, "picture.note": 24, "lever.then": 14, "lever.now": 14, "cache.text": 60, "move.what": 36, "move.bought": 44}
 
 errors, warnings = [], []
 
@@ -186,14 +188,21 @@ def main():
         for field in ("gist", "changes", "caveats"):
             cap(sig.get(field), f"signal.{field}", f"{where} {field}")
 
+    inactive = {sig.get("id") for sig in signals if sig.get("status") != "active"}
+
     def known_signals(ids, where):
         for sid in ids or []:
             if sid not in signal_ids:
                 err(f"{where}: names unknown signal '{sid}'")
+            elif sid in inactive:
+                warn(f"{where}: cites '{sid}', which is retired or superseded. Cite its replacement or drop it.")
 
     active_signals = [s for s in signals if s.get("status") == "active"]
-    if len(active_signals) > 80:
-        warn(f"{len(active_signals)} active signals. Each lever and the loop need about ten; past eighty, retire or merge.")
+    # About ten signals for each part of the picture: every lever, the loop, and the cache when it is drawn.
+    parts = len(bigmap.get("levers") or []) + 1 + (1 if bigmap.get("cache") else 0)
+    if len(active_signals) > 10 * parts:
+        warn(f"{len(active_signals)} active signals. Each of the {parts} parts of the picture needs about ten; past {10 * parts}, "
+             "retire or merge (playbooks/prune.md).")
 
     # ---- model
     for stage in model.get("loop", []):
@@ -202,9 +211,6 @@ def main():
         if stage.get("status") not in LOOP_STATUS:
             err(f"{where}: status must be one of {sorted(LOOP_STATUS)}")
         known_signals(stage.get("signals"), where)
-    shift = model.get("shift") or {}
-    for side in ("then", "now"):
-        need(shift.get(side) or {}, ["label", "steps"], f"model.json shift.{side}")
 
     # ---- thesis
     need(thesis, ["headline", "subhead", "intro", "picture", "claims"], "thesis.json")
@@ -275,6 +281,50 @@ def main():
     need(bigmap.get("loop") or {}, ["name", "hint", "text", "connects"], "map.json loop")
     cap((bigmap.get("loop") or {}).get("story"), "lever.story", "map.json loop story")
 
+    # The front-page picture: each box shown as it was set before and as it adapts now, coloured by how it adapts.
+    pic = bigmap.get("picture")
+    if pic:
+        need(pic, ["intro", "then_label", "now_label", "then_note", "now_note"], "map.json picture")
+        cap(pic.get("intro"), "picture.intro", "map.json picture intro")
+        for field in ("then_note", "now_note"):
+            cap(pic.get(field), "picture.note", f"map.json picture {field}")
+        boxes = [(f"map.json lever '{lv.get('id')}'", lv) for lv in bigmap.get("levers") or []]
+        boxes.append(("map.json loop", bigmap.get("loop") or {}))
+        if bigmap.get("cache"):
+            boxes.append(("map.json cache", bigmap["cache"]))
+        for where, box in boxes:
+            need(box, ["then", "now"], where)
+            cap(box.get("then"), "lever.then", f"{where} then")
+            cap(box.get("now"), "lever.now", f"{where} now")
+        for lever in bigmap.get("levers") or []:
+            how = lever.get("how")
+            if not how or any(h not in HOW_IDS for h in how):
+                err(f"map.json lever '{lever.get('id')}': 'how' must list one or more of {sorted(HOW_IDS)}, primary first")
+
+    # The cache: what ties the levers together, and the three ways it moves.
+    cache = bigmap.get("cache")
+    if cache:
+        need(cache, ["name", "hint", "text", "connects", "moves"], "map.json cache")
+        cap(cache.get("text"), "cache.text", "map.json cache text")
+        cap(cache.get("connects"), "lever.connects", "map.json cache connects")
+        cap(cache.get("story"), "lever.story", "map.json cache story")
+        known_signals(cache.get("signals"), "map.json cache")
+        for cid in cache.get("claims") or []:
+            if cid not in claim_ids:
+                err(f"map.json cache: names unknown claim '{cid}'")
+        move_ids = set()
+        for mv in cache.get("moves") or []:
+            where = f"map.json cache move '{mv.get('id')}'"
+            need(mv, ["id", "name", "path", "what", "status", "bought", "signals"], where)
+            if mv.get("id") in move_ids:
+                err(f"{where}: duplicate id")
+            move_ids.add(mv.get("id"))
+            if mv.get("status") not in LEVER_STATUS:
+                err(f"{where}: status must be one of {sorted(LEVER_STATUS)}")
+            cap(mv.get("what"), "move.what", f"{where} what")
+            cap(mv.get("bought"), "move.bought", f"{where} bought")
+            known_signals(mv.get("signals"), where)
+
     # The front-page picture: what serving adapts to (columns) by how it adapts (rows).
     matrix = bigmap.get("matrix")
     to_ids, by_ids = set(), set()
@@ -336,6 +386,9 @@ def main():
                 err(f"{where}: each part needs a label and an absolute url")
 
     watch_known = {c.get("id") for c in watch.get("checks", [])}
+    for wid in (cache or {}).get("checks") or []:
+        if wid not in watch_known:
+            err(f"map.json cache: names unknown check '{wid}'")
     ground = bigmap.get("open_ground") or []
     if len(ground) > 6:
         err("map.json: open_ground holds at most 6. Drop the least important.")
@@ -573,7 +626,7 @@ def brief(b, evidence):
     levers = b["map"].get("levers") or []
     if levers:
         words = "no one two three four five six seven eight nine ten eleven twelve".split()
-        add(f"## The big picture: {words[len(levers)] if len(levers) < len(words) else len(levers)} levers and a loop")
+        add(f"## The big picture: {words[len(levers)] if len(levers) < len(words) else len(levers)} levers, the cache and a loop")
         add("")
         add(b["map"]["umbrella"])
         add("")
@@ -590,11 +643,21 @@ def brief(b, evidence):
                     row.append(f"**{cell['head']}** ({cell['status']}). {cell['number']}" if cell else "")
                 add(f"| **{by['name']}** ({by['clock']}) | " + " | ".join(row) + " |")
             add("")
-        add("| Lever | The question it answers | Listens to | Stage | Has bought |")
+        add("| Lever | The question it answers | Before → now | Stage | Has bought |")
         add("|---|---|---|---|---|")
         for lv in levers:
-            add(f"| {lv['n']}. {lv['name']} | {lv['question']} | {lv['listens']} | {lv['status']} | {lv['bought']} |")
+            then_now = f"{lv['then']} → {lv['now']}" if lv.get("then") else lv["listens"]
+            add(f"| {lv['n']}. {lv['name']} | {lv['question']} | {then_now} | {lv['status']} | {lv['bought']} |")
         add("")
+        cache = b["map"].get("cache")
+        if cache:
+            add(f"**{cache['name']}.** {cache['text']} {cache['connects']}")
+            add("")
+            add("| How it moves | Stage | What it is | Has bought |")
+            add("|---|---|---|---|")
+            for mv in cache.get("moves") or []:
+                add(f"| {mv['name']} ({' → '.join(mv['path'])}) | {mv['status']} | {mv['what']} | {mv['bought']} |")
+            add("")
         add(f"**{b['map']['loop']['name']}.** {b['map']['loop']['text']}")
         add("")
         if b["map"].get("open_ground"):
@@ -691,7 +754,7 @@ def brief(b, evidence):
         for chk in open_checks:
             add(f"| {chk['due']} | {chk['what']} |")
         add("")
-    add("Open `index.html` for the interactive version: flow diagrams, stack map, evidence ledger, every signal.")
+    add("Open `index.html` for the interactive version: the path of one request before and now, the cache, the evidence ledger, every signal.")
     add("")
     return "\n".join(out)
 

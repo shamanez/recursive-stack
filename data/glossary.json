@@ -315,5 +315,42 @@
       "trimming each step"
     ],
     "def": "Checking only the drafted tokens most likely to be accepted. The engine chooses how many at each step, from how busy it is and how confident the draft model is."
+  },
+  {
+    "term": "looped model",
+    "aka": [
+      "looped models",
+      "looped language models"
+    ],
+    "def": "A model that runs a shared block of its middle layers more than once per token. More passes buy more quality from the same weights, at more compute per token."
+  },
+  {
+    "term": "self-speculative decoding",
+    "aka": [
+      "self-speculation",
+      "self-drafting",
+      "drafts for itself",
+      "draft its own tokens"
+    ],
+    "def": "Speculative decoding in which the model makes its own guesses, with a shallow pass or extra heads, instead of a separate draft model."
+  },
+  {
+    "term": "latent attention",
+    "aka": [
+      "MLA",
+      "multi-head latent attention",
+      "latent-attention"
+    ],
+    "def": "An attention design used by DeepSeek and Kimi models that caches one compressed vector per token instead of full keys and values, so the cache is much smaller."
+  },
+  {
+    "term": "linear attention",
+    "aka": [
+      "linear-attention",
+      "hybrid models",
+      "hybrid model",
+      "hybrids"
+    ],
+    "def": "Attention layers that keep a fixed-size running state instead of a cache that grows with the text. Hybrid models mix them with ordinary attention to save memory on long contexts."
   }
 ]

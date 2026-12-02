@@ -36,6 +36,11 @@
       "claim": "C9",
       "direction": "complicates",
       "note": "Within a family a linear map can replace the re-read after a switch, but one pair in three failed, so the cache still binds wherever the map does not hold."
+    },
+    {
+      "claim": "C13",
+      "direction": "complicates",
+      "note": "Cheap and training-free inside a family, but two of six pairs failed, so every pair has to be tested before a router relies on it."
     }
   ],
   "read": "opened",

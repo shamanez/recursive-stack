@@ -20,6 +20,7 @@ The focused procedures it calls on are separate files, each also a skill:
 | turn a source into a signal | `playbooks/add-signal.md` |
 | act on something the reader said | `playbooks/steer.md` |
 | look for teams missing from the roster | `playbooks/roster-check.md` |
+| retire sources that no longer move anything | `playbooks/prune.md` |
 | check the page still renders | `playbooks/check-page.md` |
 
 ## 0. Orient (read before you search)
@@ -103,10 +104,16 @@ the prose, and leave alone whatever is still true.
 
 - **The lever map** (`data/map.json`). Seven levers, each with what it listens to,
   its clock, its `status` (`working`, `early`, `planned`), what it has `bought`
-  (with a baseline) and how it `connects` to its neighbours. When a signal changes
-  what a lever has bought or how far along it is, update that lever. The `build`
-  steps follow from the levers: update a step's `bought`, `watch` and `parts` when
-  the evidence under it changes.
+  (with a baseline) and how it `connects` to its neighbours. Each also has the
+  `then` and `now` lines and the `how` (choose, train, rewrite) that the
+  front-page picture draws. When a signal changes what a lever has bought, how far
+  along it is, or what it does now, update that lever. The `build` steps follow
+  from the levers: update a step's `bought`, `watch` and `parts` when the evidence
+  under it changes.
+- **The cache** (`cache` in `data/map.json`). Three moves: between memory tiers,
+  between machines and between models, each with a `status` and what it has
+  `bought`. Update a move when its evidence changes; cache translation between
+  models is tested by C13 and W25.
 - **Figures** (`data/figures.json`). If new numbers extend or overturn a figure,
   change its rows. If two or more numbers on one scale now tell a story no figure
   shows, add one (`pairs` for before and after, `bars` for a comparison). Every
@@ -115,8 +122,6 @@ the prose, and leave alone whatever is still true.
   `working`, `bottleneck` or `unproven`. Change one only when the evidence has.
 - **The roster** (`data/roster.json`). Add any team found today. Update `stage`
   when a research result ships or a claim is walked back.
-- **The then/now flow** (`shift` in `data/model.json`). Change it only if the
-  mechanism itself has changed.
 
 Then the words, all of them capped (the build warns when a cap is exceeded):
 
@@ -199,10 +204,11 @@ the cycle record:
    with `read: relayed`, open each source yourself, correct anything wrong, and set
    `read: opened`.
 3. **Red-team every focus claim**, not just today's one.
-4. **Prune.** Retire signals that no longer carry weight (`status: retired`) and
-   mark ones a newer source replaces (`status: superseded`, `superseded_by`). Keep
-   active signals under about eighty. Move `recent_from` in the roster forward so
-   the Who tab's default view covers about the last six weeks.
+4. **Prune.** Follow `playbooks/prune.md`: retire signals that no longer carry
+   weight and mark ones a newer source replaces, keeping active signals under
+   about ten per part of the picture (the build says the number). Move
+   `recent_from` in the roster forward so the Who tab's default view covers about
+   the last six weeks.
 5. **Re-derive** the five points, the implications, the build order and the open
    ground (`open_ground` in `data/map.json`: six at most, things nobody has shown)
    from scratch against the current claims, and rewrite any that have drifted.

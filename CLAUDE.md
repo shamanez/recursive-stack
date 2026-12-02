@@ -3,7 +3,7 @@
 ## Claude Code specifics
 
 - The procedures are skills: `/sweep`, `/add-signal`, `/steer`, `/roster-check`,
-  `/check-page`. Each loads the playbook of the same name.
+  `/prune`, `/check-page`. Each loads the playbook of the same name.
 - For research, parallel sub-agents are fine. Anything a sub-agent reports and you
   have not opened yourself is `read: relayed`.
 - To check the page, follow `playbooks/check-page.md`: serve it with

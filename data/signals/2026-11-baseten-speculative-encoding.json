@@ -51,6 +51,11 @@
       "claim": "C9",
       "direction": "complicates",
       "note": "Inside a pool of open models the cache need not pin a session to one model, if a few points of accuracy are acceptable. Across a closed model's API the claim's cache limit stands."
+    },
+    {
+      "claim": "C13",
+      "direction": "supports",
+      "note": "One network translates among seven models from four families, and its code runs through stock vLLM: the nearest thing yet to a feature an engine could ship."
     }
   ],
   "also": [
@@ -61,6 +66,10 @@
     {
       "label": "Code, served through stock vLLM",
       "url": "https://github.com/b10-tv/speculative-encoding"
+    },
+    {
+      "label": "Ramp Labs' announcement on X",
+      "url": "https://x.com/RampLabs/status/2125627502802653330"
     }
   ],
   "read": "opened",

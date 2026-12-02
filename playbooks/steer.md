@@ -42,6 +42,19 @@ new source did, so treat it as the highest-priority input there is.
 - They see **model routing** as central, for local use too, and asked that
   **moving a cache between models** be tracked with it. It sits under lever 1, the
   third side of T7 and W25; two feeds watch for more.
+- They found the abstract grid on the landing page **hard to read**, and asked how
+  to read the site as a whole. The front page now leads with a concrete picture:
+  the path one request takes, each box shown as it was set before and as it adapts
+  now. A "How to read this site" section sits under it. Keep both plain.
+- They asked whether **moving the KV cache** deserves its own place. It is now a
+  part of the picture and a section of the Big picture (between memory tiers,
+  between machines, between models), with C13 testing whether translation between
+  models becomes a serving feature.
+- They asked whether **looped models, and looped models drafting for themselves**,
+  will matter more. Tracked through lever 7, C11, T11, T12 (who makes the draft
+  model) and W32.
+- When they send a long collection of sources, add only what moves something,
+  and say what was left out and why.
 
 The current wording of their framing lives in `data/course.json`
 (`reader_framing`, `position`).
@@ -59,6 +72,11 @@ The current wording of their framing lives in `data/course.json`
      record the preference in `AGENTS.md` so it survives.
    - *An answer to a question the page asked them.* Record it in
      `data/course.json`, remove the question, and go to step 2.
+   - *A question about whether something will matter* ("will X play a bigger
+     role?"). Research it, answer them directly with the evidence, and make the
+     answer something the tracker keeps score on: a claim with a confidence and
+     conditions named in advance, or a tension when credible sources do opposite
+     things, plus a dated check. Then carry it through as a widening (step 3).
 
 2. **Restate, then re-judge.**
    - Rewrite `reader_framing` in `data/course.json` in close to their own words.

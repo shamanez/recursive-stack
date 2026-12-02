@@ -260,9 +260,16 @@
         "to": 1.22,
         "note": "Same model, chip and load, with adaptive verification on",
         "signal": "2026-11-30-vllm-suffix-decoding-gpu"
+      },
+      {
+        "label": "Looped model drafting for itself",
+        "from": 5.6,
+        "to": 2.14,
+        "note": "Floodgates on Ouro 1.4B, one A100, batch 1 then 80, the most that fit. The authors' own engine and a 1.4B model",
+        "signal": "2026-11-25-floodgates-looped-self-drafting"
       }
     ],
-    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the first two mixture-of-experts rows, the fixed recipe fell below break-even and the trimmed draft did not, the opposite of a cost model's prediction for both. A lab-trained fixed draft on a third held 1.66x at 256. The last two rows are one model on one chip: trimming turned a 35% loss at 64 concurrent into a 22% gain.",
+    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the first two mixture-of-experts rows, the fixed recipe fell below break-even and the trimmed draft did not, the opposite of a cost model's prediction for both. A lab-trained fixed draft on a third held 1.66x at 256. The two lookup rows are one model on one chip: trimming turned a 35% loss at 64 concurrent into a 22% gain. A small looped model that drafts for itself kept 2.1x at 80.",
     "claims": [
       "C2"
     ],
@@ -570,6 +577,78 @@
     "featured": false
   },
   {
+    "id": "cache-translation-speed",
+    "type": "bars",
+    "title": "How much sooner a switched model starts",
+    "takeaway": "A translated cache lets the new model answer 3 to 47x sooner than re-reading at long contexts, by the authors' own measures.",
+    "unit": "x",
+    "groups": [
+      {
+        "id": "one",
+        "name": "One network for seven models"
+      },
+      {
+        "id": "hybrid",
+        "name": "Compressed and hybrid caches"
+      },
+      {
+        "id": "linear",
+        "name": "A linear map within a family"
+      }
+    ],
+    "reference": 1,
+    "reference_label": "as fast as re-reading",
+    "rows": [
+      {
+        "label": "Seven-model translator, 32,000 tokens",
+        "value": 4,
+        "group": "one",
+        "note": "Shallow translator, over 90% of accuracy kept; full depth was about 1.2x at 92%. One H200 with vLLM",
+        "signal": "2026-11-baseten-speculative-encoding"
+      },
+      {
+        "label": "Seven-model translator, 128,000 tokens",
+        "value": 7.5,
+        "group": "one",
+        "note": "Shallow translator, about 81% kept; full depth 2.5x at 83%",
+        "signal": "2026-11-baseten-speculative-encoding"
+      },
+      {
+        "label": "Latent attention to hybrid, 32,000 tokens",
+        "value": 3.3,
+        "group": "hybrid",
+        "note": "The harder direction, adjusted for a one-off cost an engine would not pay; timed in Transformers",
+        "signal": "2026-11-09-kv-translation-hybrid-attention"
+      },
+      {
+        "label": "Hybrid to latent attention, 64,000 tokens",
+        "value": 18.7,
+        "group": "hybrid",
+        "note": "Kimi-Linear-48B handing to Kimi-VL-A3B, one GPU, within noise of native quality; timed in Transformers",
+        "signal": "2026-11-09-kv-translation-hybrid-attention"
+      },
+      {
+        "label": "Two 27B hybrids, 64,000 tokens",
+        "value": 46.8,
+        "group": "hybrid",
+        "note": "Qwen3.5-27B to Qwen3.8-27B on two GPUs, at native quality; timed in Transformers",
+        "signal": "2026-11-09-kv-translation-hybrid-attention"
+      },
+      {
+        "label": "Linear map, mapping step alone, 32,000 tokens",
+        "value": 25,
+        "group": "linear",
+        "note": "Qwen3 14B to 32B; 2.7x at the low end; no training",
+        "signal": "2026-08-04-cross-model-kv-transfer-linear"
+      }
+    ],
+    "caption": "Time to the first token after a switch, against the receiving model re-reading the text, with the source's own reading already done. Each on its own models, lengths and hardware; three were timed outside a serving engine, which slows the re-read. What each keeps in accuracy is in the chart beside it.",
+    "claims": [
+      "C13"
+    ],
+    "featured": false
+  },
+  {
     "id": "cache-translation-loss",
     "type": "bars",
     "title": "What a translated cache costs in accuracy",
@@ -594,7 +673,7 @@
         "label": "Documents up to 8,000 tokens",
         "value": 3.1,
         "group": "one",
-        "note": "Baseten's lab: 96.9% kept on average, 93.1% in the worst of 42 directions",
+        "note": "Ramp Labs and Baseten's lab: 96.9% kept on average, 93.1% in the worst of 42 directions",
         "signal": "2026-11-baseten-speculative-encoding"
       },
       {
@@ -635,7 +714,8 @@
     ],
     "caption": "Share of the receiving model's accuracy lost against re-reading the text, each on its own models and tasks. What it buys: the first token 2.5 to 7.5x sooner at long contexts, 30 to 98% lower first-token time under load, and a mapping 2.7 to 25x faster than a re-read. All three are the authors' own numbers on models of 8 to 32 billion parameters.",
     "claims": [
-      "C9"
+      "C9",
+      "C13"
     ],
     "featured": false
   },

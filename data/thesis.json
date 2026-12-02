@@ -29,12 +29,13 @@
     },
     {
       "head": "The prompt cache ties the levers together",
-      "text": "Nine-tenths of agent tokens are re-read context, cached per model and per machine. That is why routing is sticky and why the model is chosen once per session.",
+      "text": "Nine-tenths of agent tokens are re-read context, cached per model and per machine. That is why routing is sticky and why the model is chosen once per session. Moving it between models is research.",
       "signals": [
         "2026-10-08-openrouter-cache-is-crucial",
         "2026-08-13-databricks-smart-routing",
         "2026-09-08-vllm-agentx"
-      ]
+      ],
+      "more": "cache"
     },
     {
       "head": "Measuring is now harder than optimising",
@@ -303,6 +304,24 @@
       ],
       "raise_if": "An outside group measures a model or drafter retrained on a deployment's own traffic against the frozen one, or a serving engine ships live weight updates as a supported feature rather than a developer mode.",
       "lower_if": "Draft heads shipped with each model match traffic-trained drafters in more outside tests, more products withdraw continual or per-customer training, or continually retrained models are reported to drift or regress in production.",
+      "status": "active"
+    },
+    {
+      "id": "C13",
+      "short": "The cache will move between models",
+      "statement": "Translating a session's cache from one model to another will become a serving feature inside pools of open models, so a session can change model without re-reading its history, for a few points of accuracy.",
+      "plain": "Today a cache works only on the model that built it, so switching model means paying to read everything again. Translators convert one model's cache into another's. If one reaches the engines, routers could switch model mid-session.",
+      "why": "At least nine groups published translators between August and November 2026; one runs through stock vLLM and one handles the compressed and hybrid caches of 27 to 48B open models. Every result so far is the authors' own, mostly on benchmark questions rather than agent sessions.",
+      "confidence": 0.3,
+      "history": [
+        {
+          "cycle": "2026-12-02",
+          "confidence": 0.3,
+          "why": "Opened at the reader's request. Many translators in four months and one served through stock vLLM, against results that are all the authors' own, a multi-turn limit, and one outside test that found the receiver's safeguards weakened."
+        }
+      ],
+      "raise_if": "A translator merged into vLLM, SGLang or llm-d, or used in production by a router or provider; or an outside group showing that agent sessions with tool calls keep their success rate after a switch.",
+      "lower_if": "Outside tests finding accuracy or safety losses that grow over a long agent session; or no engine or provider taking it up by the end of 2027 while routers keep choosing once per session.",
       "status": "active"
     }
   ]

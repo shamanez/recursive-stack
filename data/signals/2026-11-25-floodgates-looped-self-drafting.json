@@ -1,0 +1,79 @@
+{
+  "id": "2026-11-25-floodgates-looped-self-drafting",
+  "title": "Looped Models are Fast Multi-Token Predictors",
+  "url": "https://arxiv.org/abs/2611.33896",
+  "org": "EPFL, University of Maryland and KAIST",
+  "authors": "Ayhan Suleymanzade, Sean McLeish, Sehoon Kim, Jinwoo Kim, Antoine Bosselut",
+  "published": "2026-11-25",
+  "added": "2026-12-02",
+  "kind": "paper",
+  "layers": [
+    "model",
+    "serving"
+  ],
+  "mechanism": "hand",
+  "venue": "any",
+  "gist": "A looped model runs its shared middle layers several times per token. Floodgates appends a block of placeholder tokens and trains a small adapter so that one shallow pass guesses up to twelve tokens at once, which the full-depth pass then checks. The model is its own drafter, the outputs are unchanged, and there is no separate draft model to build. Tested on seven looped models of 1.4 to 3.5 billion parameters.",
+  "changes": "Depth and speculation become one lever. A provider serving a looped model would not train or keep a separate drafter for it, one of the costs that multiplies per model. It also held up under load: 1.65 to 3.2x at the largest batch that fit, ahead of the other methods on three of four models.",
+  "caveats": "The authors' own engine on one A100, not vLLM or SGLang, and small models on maths, code and reasoning tasks. No comparison with a dense model of equal quality and its own drafter. On Ouro 1.4B the gain fell from 5.6x at batch 1 to 2.1x at 80. A cache per pass capped that 1.4B model at 80 sequences on 80 GB.",
+  "numbers": [
+    {
+      "metric": "Decoding throughput, Ouro 1.4B on GSM8K",
+      "value": "5.6x at batch 1, 4.1x at 8, 2.9x at 32, 2.1x at 80",
+      "baseline": "the same model decoding one token per full-depth step",
+      "verification": "self-reported",
+      "setup": "One A100 80GB, continuous batching in the authors' own engine; 80 was the largest batch that fit"
+    },
+    {
+      "metric": "Throughput at the largest batch that fit, four models",
+      "value": "1.65 to 3.22x",
+      "baseline": "plain decoding; the best other method, a training-free looped drafter, reached 1.22 to 1.75x and led on one model",
+      "verification": "self-reported",
+      "setup": "Ouro 1.4B, Ouro 2.6B, Recurrent Llama 3.2 and Ouro 1.4B Thinking"
+    },
+    {
+      "metric": "Speed-up for one request, averaged over five tasks",
+      "value": "up to 7.5x",
+      "baseline": "plain decoding, greedy",
+      "verification": "self-reported",
+      "setup": "Seven looped models of 1.4 to 3.5B"
+    },
+    {
+      "metric": "Checking fewer drafts as the batch grows",
+      "value": "up to 54% more throughput at the largest batch",
+      "baseline": "checking every drafted token for every sequence",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Largest batch that fit, Huginn 3.5B",
+      "value": "320 sequences, peaking at 481 tok/s",
+      "baseline": "24 with a cache per pass, peaking at 380 tok/s",
+      "verification": "self-reported",
+      "setup": "Every pass reads the last pass's cache; plain decoding's accuracy moved by at most 2 points on this model"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C11",
+      "direction": "complicates",
+      "note": "Looping adds compute per token, but a looped model can spend shallow passes drafting, which bought 2 to 6x in decoding speed at small batches. It does nothing for memory: a cache per pass kept batches small."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "The gain fell again as batches filled, and checking fewer drafts at large batches added up to 54%: the draft has to follow the load."
+    }
+  ],
+  "also": [
+    {
+      "label": "Code and trained drafters",
+      "url": "https://github.com/MisakiTaro0414/floodgates"
+    },
+    {
+      "label": "Full text",
+      "url": "https://arxiv.org/html/2611.33896v1"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

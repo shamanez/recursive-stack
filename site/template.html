@@ -97,13 +97,13 @@ main > * { min-width: 0; }
 .hero .intro { font-size: 15.5px; line-height: 1.65; color: var(--ink-2); max-width: 74ch; }
 /* The start path: four jumps down this page, in reading order. */
 .start { display: grid; gap: 8px; margin-top: 6px; }
-.start ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; counter-reset: st; }
+.start ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; counter-reset: st; }
 .start li { counter-increment: st; }
 .start button { width: 100%; height: 100%; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; font: 500 13.5px/1.3 var(--font-text); color: var(--ink); }
 .start button::before { content: counter(st); width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 600 12px/26px var(--font-data); text-align: center; }
 .start button:hover { border-color: var(--accent); }
 .start button small { display: block; font: 400 12px/1.35 var(--font-text); color: var(--ink-3); margin-top: 2px; }
-[id^="go-"] { scroll-margin-top: 120px; }
+[id^="go-"], [id^="sec-"] { scroll-margin-top: 120px; }
 
 /* ---------- figure: what inference adapts to (columns) and how (rows) */
 .mxwrap { display: grid; gap: 14px; }
@@ -127,11 +127,22 @@ main > * { min-width: 0; }
 .mx-detail .kv p { font-size: 14px; color: var(--ink-2); }
 .mx-detail .big { font: 500 15px/1.45 var(--font-display); color: var(--ink); }
 
-/* ---------- figure: one request, step by step */
-.walk { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 18px; display: grid; gap: 16px; }
-.req { display: grid; gap: 8px; }
-.req p { font-size: 14px; color: var(--ink-2); max-width: 82ch; }
-.reqbar { display: flex; height: 16px; gap: 2px; }
+/* ---------- figure: the front-page picture. The path a request takes; each box is a decision, shown before and now.
+   Colour on a box is how it adapts (the means family: chosen live, trained, rewritten); grey dashes mean set by hand. */
+.btn { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 8px; padding: 8px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.tagchip { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--font-data); padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line-2); color: var(--ink-2); background: var(--surface); }
+.tagchip .hwdot { width: 8px; height: 8px; border-radius: 2px; background: var(--h); flex: none; }
+.h-choose { --h: var(--m-online); } .h-train { --h: var(--m-rules); } .h-rewrite { --h: var(--m-agent); } .h-then { --h: var(--m-frame); }
+.stack { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; display: grid; gap: 14px; }
+.stack-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.stack-bar .era-note { flex: 1 1 260px; font-size: 13.5px; color: var(--ink-2); max-width: 64ch; }
+.stack-bar .seg button { padding: 8px 14px; font-weight: 600; }
+.follow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.follow .seg button { padding: 5px 11px; font-size: 12.5px; }
+.stack-req { display: grid; gap: 7px; padding: 10px 12px; background: var(--inset); border-radius: 10px; }
+.stack-req p { font-size: 13.5px; color: var(--ink-2); max-width: 90ch; }
+.reqbar { display: flex; height: 14px; gap: 2px; }
 .reqbar i { display: block; height: 100%; border-radius: 3px; }
 .reqbar .r-old { background: var(--line-2); }
 .reqbar .r-new { background: var(--accent); min-width: 6px; }
@@ -139,33 +150,71 @@ main > * { min-width: 0; }
 .reqkey { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 400 12px/1.4 var(--font-data); color: var(--ink-2); }
 .reqkey span { display: inline-flex; align-items: center; gap: 6px; }
 .reqkey i { width: 12px; height: 10px; border-radius: 2px; display: inline-block; }
-.wsteps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; }
-.wsteps button { width: 100%; display: grid; gap: 6px; text-align: left; background: none; border: 0; padding: 0 2px; cursor: pointer; font: 500 12px/1.25 var(--font-text); color: var(--ink-3); }
-.wsteps button::before { content: ""; height: 6px; border-radius: 3px; background: var(--inset); }
-.wsteps button.is-done::before { background: color-mix(in srgb, var(--accent) 45%, var(--inset)); }
-.wsteps button[aria-current="step"]::before { background: var(--accent); }
-.wsteps button[aria-current="step"] { color: var(--ink); }
-.wsteps button:hover { color: var(--accent); }
-.wcard { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px 32px; min-height: 210px; }
-.wcard h3 { font-size: 21px; }
-.wcard .q { color: var(--ink-2); font-size: 14px; font-style: italic; }
-.wcard .story { font: 500 16px/1.5 var(--font-text); color: var(--ink); max-width: 60ch; }
-.wcard .kv p { font-size: 13.5px; color: var(--ink-2); }
-.wnav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.wnav .count { margin-left: auto; font: 400 12px/1 var(--font-data); color: var(--ink-3); }
-.btn { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 8px; padding: 8px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
-.btn:disabled { opacity: 0.4; cursor: default; }
-.tagchip { display: inline-flex; align-items: center; font: 500 12px/1 var(--font-data); padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line-2); color: var(--ink-2); background: var(--surface); }
+.stack-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 14px; }
+.stack-path li { position: relative; display: grid; }
+.stack-path li + li::before { content: "→"; position: absolute; left: -7px; top: 50%; transform: translate(-50%, -50%); font: 600 13px/1 var(--font-data); color: var(--ink-3); }
+.st, .band { text-align: left; font: inherit; color: var(--ink); cursor: pointer; border: 1px solid var(--line-2); border-radius: 10px; }
+.st { display: grid; gap: 6px; align-content: start; background: var(--surface); border-top: 4px solid var(--h, var(--line-2)); padding: 9px 10px 9px; min-height: 158px; }
+.st:hover, .band:hover { background: var(--inset); }
+.st[aria-pressed="true"], .band[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.st[aria-pressed="true"] { border-top-color: var(--h, var(--accent)); }
+.st-n { font: 500 10.5px/1 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+.st-name { font: 600 14px/1.2 var(--font-display); }
+.st-line { font-size: 12.5px; line-height: 1.38; color: var(--ink-2); }
+.st-how { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: auto; align-items: center; }
+.hw { display: inline-flex; align-items: center; gap: 5px; font: 500 10.5px/1.2 var(--font-data); color: var(--ink-2); }
+.hw i { width: 8px; height: 8px; border-radius: 2px; background: var(--h); flex: none; }
+.bands { display: grid; gap: 6px; }
+.band { display: grid; grid-template-columns: 210px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; width: 100%; border-left: 4px solid var(--h, var(--line-2)); padding: 9px 14px; background: var(--inset); }
+.band > span:first-child { display: grid; gap: 3px; }
+.band .st-line { font-size: 13px; }
+.band .st-how { margin-top: 0; justify-content: flex-end; }
+.band-cache { --h: var(--ink-3); }
+.band-loop { background: var(--accent-soft); --h: var(--accent); }
+.band-loop .st-name { color: var(--accent); }
+.stack[data-era="then"] .st, .stack[data-era="then"] .band { --h: var(--m-frame); border-style: dashed; border-top-style: solid; border-left-style: solid; }
+.stack[data-era="then"] .band-loop { background: var(--inset); }
+.stack[data-era="then"] .band-loop .st-name { color: var(--ink); }
+.stack[data-era="then"] .era-now, .stack[data-era="now"] .era-then { display: none !important; }
+.stack[data-follow] .st:not(.f-on), .stack[data-follow] .band-lever:not(.f-on) { opacity: 0.35; }
+.stack[data-follow] .st.f-on, .stack[data-follow] .band-lever.f-on { box-shadow: 0 0 0 2px var(--accent); }
+.stack-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--ink-2); align-items: center; }
+.stack-key span { display: inline-flex; align-items: center; gap: 6px; }
+.stack-key i { width: 10px; height: 10px; border-radius: 2px; background: var(--h); display: inline-block; flex: none; }
+.stack-key .h-then i { background: transparent; border: 1.5px dashed var(--m-frame); }
+.stack-detail { border-top: 1px solid var(--line); padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px 32px; min-height: 230px; }
+.stack-detail h3 { font-size: 20px; }
+.stack-detail .q { color: var(--ink-2); font-size: 14px; font-style: italic; }
+.stack-detail .story { font: 500 15px/1.5 var(--font-text); color: var(--ink); max-width: 60ch; }
+.stack-detail .kv p { font-size: 13.5px; color: var(--ink-2); }
+.vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.vs > div { border-radius: 8px; padding: 8px 10px; background: var(--inset); display: grid; gap: 4px; align-content: start; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.vs > div.is-on { background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+.moves-mini { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.moves-mini li { display: grid; gap: 4px; }
+.moves-mini li > div { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.moves-mini strong { font: 600 13.5px/1.3 var(--font-display); }
+.moves-mini p { font-size: 13px; color: var(--ink-2); }
+.stack-nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.stack-nav .count { margin-left: auto; font: 400 12px/1 var(--font-data); color: var(--ink-3); }
 
-/* ---------- the site guide */
-.guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.gcol { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; align-content: start; }
-.gcol h3 { font-size: 16px; }
-.gcol > p { font-size: 13px; color: var(--ink-3); }
-.glink { display: grid; gap: 2px; text-decoration: none; padding: 8px 10px; margin: 0 -10px; border-radius: 8px; }
-.glink:hover { background: var(--inset); }
-.glink strong { font: 600 14px/1.3 var(--font-display); color: var(--accent); }
-.glink span { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+/* ---------- how to read this site: four routes by goal, then what the marks mean */
+.routes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.route { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 10px; display: grid; gap: 8px; align-content: start; }
+.route h3 { font-size: 16px; }
+.route > p { font: 400 12px/1.3 var(--font-data); color: var(--ink-3); }
+.route ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: rs; }
+.route li { counter-increment: rs; }
+.route a { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 1px 9px; padding: 7px 6px; margin: 0 -6px; border-radius: 8px; text-decoration: none; }
+.route a::before { content: counter(rs); grid-row: span 2; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 600 11px/20px var(--font-data); text-align: center; }
+.route a:hover { background: var(--inset); }
+.route a strong { font: 600 14px/1.3 var(--font-display); color: var(--accent); }
+.route a span { font-size: 12.5px; color: var(--ink-2); line-height: 1.4; }
+.marks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.marks > h3 { grid-column: 1 / -1; font-size: 15px; }
+.mark { display: grid; gap: 6px; align-content: start; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.mark .cbar { width: 96px; display: block; margin: 4px 0 2px; }
+
 .facts { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 400 13px/1.5 var(--font-data); color: var(--ink-2); }
 .facts b { color: var(--ink); font-weight: 500; }
 .sec { display: grid; gap: 14px; }
@@ -208,48 +257,25 @@ details > summary:hover { color: var(--accent); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
 
-/* ---------- figure: then / now flow */
-.shift { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 14px; }
-.lane { display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 16px; align-items: center; }
-.lane-tag { display: grid; gap: 2px; }
-.lane-tag strong { font: 600 15px/1.2 var(--font-display); }
-.lane-tag span { font-size: 12px; color: var(--ink-3); }
-.flow { display: flex; list-style: none; margin: 0; padding: 0; gap: 3px; }
-.flow li { flex: 1; min-width: 0; min-height: 52px; padding: 8px 20px 8px 26px; font-size: 13.5px; font-weight: 500; line-height: 1.25; display: flex; align-items: center; background: var(--inset); color: var(--ink-2);
-  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%, 13px 50%); }
-.flow li:first-child { padding-left: 16px; clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%); border-radius: 8px 0 0 8px; }
-.lane-now .flow li { background: var(--accent); color: var(--on-accent); }
-.lane-now .lane-tag strong { color: var(--accent); }
-.loopback { margin-left: 174px; display: flex; align-items: center; gap: 10px; font: 500 12px/1.2 var(--font-data); color: var(--accent); }
-.loopback::before { content: ""; width: 26px; height: 12px; border: 2px solid var(--accent); border-top: 0; border-radius: 0 0 8px 8px; }
-.loopback::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); }
-
-/* ---------- figure: the lever map (a request's path, the model under it, the loop around it) */
-.lmap { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px 18px; display: grid; gap: 6px; }
-.lends { display: flex; justify-content: space-between; font: 500 11px/1 var(--font-data); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); padding-bottom: 2px; }
-.lflow { display: flex; gap: 3px; }
-.lstep, .lbase, .lloop { border: 0; cursor: pointer; text-align: left; font: inherit; color: var(--ink); }
-.lstep { flex: 1; min-width: 0; min-height: 66px; padding: 9px 18px 9px 26px; background: var(--inset); display: grid; gap: 4px; align-content: center;
-  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%, 13px 50%); }
-.lstep:first-child { padding-left: 16px; clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%); border-radius: 8px 0 0 8px; }
+/* ---------- shared bits of the lever views */
 .lname { font: 600 13.5px/1.2 var(--font-display); }
 .lmeta { display: flex; align-items: center; gap: 6px; font: 400 10.5px/1 var(--font-data); color: var(--ink-3); }
 .lmeta i { width: 7px; height: 7px; border-radius: 50%; background: var(--tone, var(--ink-3)); flex: none; }
-.lbase { background: var(--inset); border-radius: 8px; padding: 10px 16px; display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; }
-.lbase .lhint, .lloop .lhint { font-size: 12.5px; color: var(--ink-2); }
-.lloop { background: var(--accent-soft); border-radius: 8px; padding: 10px 16px; display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; }
-.lloop .lname { color: var(--accent); }
-.lstep:hover, .lbase:hover { background: var(--line); }
-.lstep[aria-pressed="true"], .lbase[aria-pressed="true"], .lloop[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-[aria-pressed="true"] > .lname, [aria-pressed="true"] .lmeta, [aria-pressed="true"] .lhint { color: var(--on-accent); }
-.lstep:focus-visible { outline: none; text-decoration: underline; }
-.lever-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 32px; padding: 14px 4px 0; }
-.lever-detail h3 { font-size: 19px; }
-.lever-detail .kv p { font-size: 14px; color: var(--ink-2); }
 .lq { display: grid; gap: 10px; align-content: start; }
-.levers { min-width: 860px; }
+.levers { min-width: 900px; }
 .levers td { font-size: 13.5px; }
 .levers th[scope="row"] { font: 600 14px/1.25 var(--font-display); width: 170px; }
+
+/* ---------- figure: how the cache moves (between memory tiers, machines and models) */
+.cachefig { display: grid; gap: 16px; }
+.moves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.move { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.move h3 { font-size: 16px; }
+.move > p { font-size: 13.5px; color: var(--ink-2); }
+.mpath { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+.mpath li { position: relative; font: 500 11.5px/1.2 var(--font-data); background: var(--inset); border: 1px solid var(--line-2); border-radius: 6px; padding: 5px 8px; color: var(--ink); }
+.mpath li + li::before { content: "→"; position: absolute; left: -14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); }
+.cache-foot { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px 28px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 
 /* ---------- figure: the build path */
 .steps { display: grid; gap: 0; counter-reset: s; }
@@ -437,7 +463,7 @@ details > summary:hover { color: var(--accent); }
 .spark polyline { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .spark circle { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
 
-/* ---------- stack map */
+/* ---------- segmented controls, tables, clocks */
 .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
 .seg button { background: none; border: 0; padding: 7px 12px; font-size: 13px; font-weight: 500; cursor: pointer; color: var(--ink-2); }
 .seg button + button { border-left: 1px solid var(--line-2); }
@@ -447,14 +473,6 @@ table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 thead th { font: 500 12px/1.3 var(--font-data); color: var(--ink-2); white-space: nowrap; }
 tbody tr:last-child > * { border-bottom: 0; }
-.map { min-width: 760px; }
-.map th[scope="row"] { width: 190px; font: 600 14px/1.25 var(--font-display); }
-.map td { border-left: 1px solid var(--line); }
-.map td.empty { background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--line) 60%, transparent) 6px 7px); }
-.dots { display: flex; flex-wrap: wrap; gap: 2px; }
-.dot { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 6px; }
-.dot .mg { width: 13px; height: 13px; }
-.dot:hover, .dot:focus-visible { background: var(--inset); }
 .clocks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 8px 14px; }
 .clock { position: relative; padding: 22px 12px 0; display: grid; gap: 4px; align-content: start; }
 .clock::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--line-2); }
@@ -534,11 +552,6 @@ dialog::backdrop { background: rgba(8, 9, 16, 0.6); }
 
 @media (max-width: 860px) {
   .cols, .claim-top, .two, .loop-fig { grid-template-columns: minmax(0, 1fr); }
-  .lane { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .flow { flex-direction: column; gap: 2px; }
-  .flow li, .flow li:first-child { min-height: 0; padding: 12px 16px 16px; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 50% 100%, 0 calc(100% - 8px)); }
-  .flow li + li { padding-top: 18px; clip-path: polygon(0 0, 50% 8px, 100% 0, 100% calc(100% - 8px), 50% 100%, 0 calc(100% - 8px)); }
-  .loopback { margin-left: 0; }
   .ring { margin: 0 auto; }
   .crow { grid-template-columns: 44px minmax(0, 1fr) 46px; }
   .crow .cbar { grid-column: 2 / 4; grid-row: 2; }
@@ -555,23 +568,30 @@ dialog::backdrop { background: rgba(8, 9, 16, 0.6); }
   .frow { grid-template-columns: minmax(0, 1fr) auto; grid-template-columns: subgrid; }
   .frow .ftrack { grid-column: 1 / 3; grid-row: 2; }
   .rrow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .lflow { flex-direction: column; gap: 2px; }
-  .lstep, .lstep:first-child { min-height: 0; padding: 12px 16px 16px; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 50% 100%, 0 calc(100% - 8px)); }
-  .lstep + .lstep { padding-top: 18px; clip-path: polygon(0 0, 50% 8px, 100% 0, 100% calc(100% - 8px), 50% 100%, 0 calc(100% - 8px)); }
-  .lever-detail, .sgrid { grid-template-columns: minmax(0, 1fr); }
+  .sgrid { grid-template-columns: minmax(0, 1fr); }
   .rstage { justify-self: start; }
-  .start ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .start ol { grid-template-columns: minmax(0, 1fr); }
   .mx { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .mx-corner, .mx-col { display: none; }
   .mx-row { border-right: 0; border-bottom: 2px solid var(--line-2); padding: 14px 4px 6px; grid-template-columns: auto auto; justify-content: start; gap: 10px; align-items: baseline; cursor: default; }
   .mx-cell { min-height: 0; }
   .mx-to { display: block; }
-  .mx-detail, .wcard { grid-template-columns: minmax(0, 1fr); }
-  .wsteps { grid-template-columns: repeat(var(--n), minmax(26px, 1fr)); }
-  .wsteps button span { display: none; }
-  .guide { grid-template-columns: minmax(0, 1fr); }
+  .mx-detail, .stack-detail, .cache-foot { grid-template-columns: minmax(0, 1fr); }
+  .stack { padding: 14px 12px 16px; }
+  .stack-path { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .stack-path li + li::before { content: "↓"; left: 50%; top: -6px; transform: translate(-50%, -50%); }
+  .st { min-height: 0; }
+  .band { grid-template-columns: minmax(0, 1fr); }
+  .band .st-how { justify-content: flex-start; }
+  .routes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .marks, .moves { grid-template-columns: minmax(0, 1fr); }
+  .vs { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 480px) { .start ol { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1060px) and (min-width: 861px) {
+  .stack-path { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stack-path li:nth-child(3n + 1)::before { display: none; }
+}
+@media (max-width: 480px) { .routes { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
@@ -670,22 +690,12 @@ dialog::backdrop { background: rgba(8, 9, 16, 0.6); }
   const refLabel = ref => !ref ? '' : ` · ${sigById[ref] ? orgShort(sigById[ref]) : ref}`;
   const head = (eyebrow, title, sub) => el('div', { class: 'view-head' }, el('p', { class: 'eyebrow' }, eyebrow), el('h1', null, title), sub ? el('p', { 'data-prose': true }, sub) : null);
   const section = (title, note, ...body) => el('section', { class: 'sec' }, el('h2', null, title), note ? el('p', { class: 'sec-note', 'data-prose': true }, note) : null, body);
-  const mechLegend = () => el('div', { class: 'legend' }, M.mechanisms.map(m => el('span', { 'data-tip': m.desc, tabindex: '0' }, mech(m.id), m.name)));
 
-  const state = { mapMode: 'mechanism', loopSel: null, roster: 'recent', lever: null, cell: null, walk: 0,sig: { q: '', layer: '', mechanism: '', venue: '', claim: '', kind: '', off: false }, led: { q: '', ver: '' }, focusClaim: null };
+  const state = { loopSel: null, roster: 'recent', part: null, era: 'now', follow: null, cell: null, anchor: null, sig: { q: '', layer: '', mechanism: '', venue: '', claim: '', kind: '', off: false }, led: { q: '', ver: '' }, focusClaim: null };
 
   // =====================================================================
   // FIGURES
   // =====================================================================
-  function figShift() {
-    const sh = M.shift;
-    const lane = (k, cls) => el('div', { class: `lane ${cls}` },
-      el('div', { class: 'lane-tag' }, el('strong', null, sh[k].label), sh[k].note ? el('span', null, sh[k].note) : null),
-      el('ol', { class: 'flow' }, sh[k].steps.map(s => el('li', null, s))));
-    return el('figure', { class: 'shift', 'aria-label': 'How inference optimisation worked before, and how it works now' },
-      lane('then', 'lane-then'), lane('now', 'lane-now'), sh.now.loop ? el('div', { class: 'loopback' }, sh.now.loop) : null);
-  }
-
   function figClaims() {
     const cols = 'supports complicates challenges'.split(' ');
     const focus = D.course.focus_claims || [];
@@ -806,42 +816,7 @@ dialog::backdrop { background: rgba(8, 9, 16, 0.6); }
   const LV_PATH = LV.filter(l => !l.base).length;
   const LVSTAT = { working: ['good', '✓', 'Working today'], early: ['warn', '◐', 'Early'], planned: ['serious', '?', 'Announced, not shown'] };
   const clockOf = id => M.timescales.find(t => t.id === id) || { name: id, span: '' };
-  const leverChip = id => { const l = LV.find(x => x.id === id); return l ? el('button', { class: 'chip', type: 'button', 'data-tip': l.question, onclick: () => { state.lever = id; go('map'); } }, `${l.n} · ${l.name}`) : null; };
-  function figMap() {
-    if (!LV.length) return null;
-    const path = LV.filter(l => !l.base), base = LV.filter(l => l.base);
-    if (!state.lever) state.lever = path[0].id;
-    const detail = el('div', { class: 'lever-detail', 'aria-live': 'polite' });
-    const btns = {};
-    const mk = (l, cls, hint) => { const tone = `var(--${{ good: 'good', warn: 'warn', serious: 'serious' }[LVSTAT[l.status][0]]})`; const b = el('button', { class: cls, type: 'button', onclick: () => { state.lever = l.id; paint(); } },
-      el('span', { class: 'lname' }, `${l.n} · ${l.name}`), el('span', { class: 'lmeta', style: `--tone:${tone}` }, el('i'), LVSTAT[l.status][2].toLowerCase()), hint ? el('span', { class: 'lhint' }, hint) : null); btns[l.id] = b; return b; };
-    const loopBtn = MAP.loop ? el('button', { class: 'lloop', type: 'button', onclick: () => { state.lever = 'loop'; paint(); } }, el('span', { class: 'lname' }, `↻ ${MAP.loop.name}`), el('span', { class: 'lhint' }, MAP.loop.hint)) : null;
-    if (loopBtn) btns.loop = loopBtn;
-    const stepBtns = path.map(l => mk(l, 'lstep')), baseBtns = base.map(l => mk(l, 'lbase', l.hint));
-    function paint() {
-      Object.entries(btns).forEach(([id, b]) => b.setAttribute('aria-pressed', String(id === state.lever)));
-      if (state.lever === 'loop' && MAP.loop) {
-        detail.replaceChildren(el('div', { class: 'lq' }, el('h3', null, MAP.loop.name), el('p', { style: 'color:var(--ink-2)', 'data-prose': true }, MAP.loop.text)),
-          el('div', { class: 'lq' }, el('div', { class: 'kv' }, el('span', { class: 'tag' }, 'How it connects'), el('p', { 'data-prose': true }, MAP.loop.connects)), srcChips(MAP.loop.signals || []), el('a', { href: '#map', class: 'small' }, 'The loop, stage by stage')));
-      } else {
-        const l = LV.find(x => x.id === state.lever) || LV[0], ck = clockOf(l.clock);
-        detail.replaceChildren(
-          el('div', { class: 'lq' }, el('div', { class: 'vhead' }, el('span', { class: 'tag' }, `Lever ${l.n} · ${ck.name.toLowerCase()} · ${ck.span}`), pill(LVSTAT[l.status])), el('h3', null, l.question),
-            el('div', { class: 'kv' }, el('span', { class: 'tag' }, 'What adapts'), el('p', { 'data-prose': true }, l.adapts)),
-            el('div', { class: 'kv' }, el('span', { class: 'tag' }, 'What it listens to'), el('p', { 'data-prose': true }, l.listens), tagChips(l.tags))),
-          el('div', { class: 'lq' },
-            el('div', { class: 'kv' }, el('span', { class: 'tag' }, 'What it has bought'), el('p', { 'data-prose': true }, l.bought)),
-            el('div', { class: 'kv' }, el('span', { class: 'tag' }, 'How it connects to the rest'), el('p', { 'data-prose': true }, l.connects)),
-            srcChips(l.signals || []), (l.claims || []).length ? el('div', { class: 'chips' }, l.claims.map(c => claimChip(c))) : null));
-      }
-      annotate(detail);
-    }
-    paint();
-    return el('div', { class: 'lmap' },
-      el('div', { class: 'lends' }, el('span', null, 'a request comes in →'), el('span', null, '→ tokens go out')),
-      el('div', { class: 'lflow' }, stepBtns), baseBtns, loopBtn, detail);
-  }
-
+  const leverChip = id => { const l = LV.find(x => x.id === id); return l ? el('button', { class: 'chip', type: 'button', 'data-tip': l.question, onclick: () => { state.part = id; goTo('map', 'sec-stack'); } }, `${l.n} · ${l.name}`) : null; };
   // What a lever listens to, named the way the front page names it: the task, the load, the system.
   const MX = MAP.matrix || null;
   const toName = id => ((MX && MX.to.find(t => t.id === id)) || { name: id }).name;
@@ -888,76 +863,188 @@ dialog::backdrop { background: rgba(8, 9, 16, 0.6); }
     return el('div', { class: 'mxwrap' }, grid, detail);
   }
 
-  // One request, followed lever by lever. Back, next, or play; the arrow keys work too.
-  function figWalk() {
+  // Page helpers shared by the views: jump within a page, or go to a tab and land on one of its sections.
+  const jump = id => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+  const withId = (id, node) => { if (node) node.id = id; return node; };
+  const goTo = (tab, anchor) => { state.anchor = anchor; go(tab); };
+  const restBar = id => { const c = claimById[id]; return c ? el('button', { class: 'rest', type: 'button', 'data-tip': c.statement, onclick: () => { state.focusClaim = id; go('thesis'); } },
+    el('span', null, `rests on ${id}`), el('span', { class: 'cbar' }, el('i', { style: `width:${c.confidence * 100}%` }), el('b')), el('span', null, pct(c.confidence))) : null; };
+  const checkChip = w => el('button', { class: 'chip', type: 'button', 'data-tip': (checks.find(x => x.id === w) || {}).what, onclick: () => go('watch') }, `check ${w}`);
+
+  // The front-page picture: the path a request takes through a serving system. Each box is a decision, shown as it
+  // was set before and as it adapts now. Colour is how a box adapts; the filter shows which boxes follow the task,
+  // the load or the system. The same figure, with every source behind each part, opens the Big picture tab.
+  const PIC = MAP.picture || null;
+  const CACHE = MAP.cache || null;
+  const HOW = MX ? Object.fromEntries(MX.by.map(b => [b.id, b])) : {};
+  const HOWWORD = { choose: 'chosen live', train: 'trained', rewrite: 'rewritten by agents' };
+  const statusMeta = s => el('span', { class: 'lmeta era-now', style: `--tone:var(--${LVSTAT[s][0]})` }, el('i'), LVSTAT[s][2].toLowerCase());
+  const howChips = how => [(how || []).map(h => el('span', { class: `hw h-${h} era-now` }, el('i'), HOWWORD[h] || h)), el('span', { class: 'hw h-then era-then' }, el('i'), 'set by hand')];
+  function figStack(full) {
+    if (!LV.length || !PIC) return null;
     const W = MAP.walk;
-    if (!W) return null;
-    const steps = LV.filter(l => !l.base && l.story).concat(LV.filter(l => l.base && l.story)).map(l => ({ l }));
-    if (MAP.loop && MAP.loop.story) steps.push({ loop: MAP.loop });
-    const N = steps.length;
-    state.walk = Math.min(state.walk || 0, N - 1);
+    const path = LV.filter(l => !l.base), base = LV.filter(l => l.base);
+    const parts = [...path.map(l => ({ id: l.id, l })), CACHE ? { id: 'cache', cache: CACHE } : null, ...base.map(l => ({ id: l.id, l })), MAP.loop ? { id: 'loop', loop: MAP.loop } : null].filter(Boolean);
+    if (!parts.some(p => p.id === state.part)) state.part = path[0].id;
+    const fig = el('figure', { class: 'stack', tabindex: '-1', 'aria-label': 'The path a request takes through a serving system. Select a box.' });
+    const detail = el('div', { class: 'stack-detail', 'aria-live': 'polite' });
+    const note = el('p', { class: 'era-note' });
+    const btns = {}, lines = {};
     let timer = null;
-    const total = (W.parts || []).reduce((a, p) => a + p.tokens, 0) + (W.out || 0);
+    const what = p => p.l || p.cache || p.loop;
+    const pick = id => { stop(); state.part = id; paint(); };
+    const card = p => {
+      const l = p.l, how = l.how || [];
+      lines[p.id] = el('span', { class: 'st-line' });
+      return btns[p.id] = el('button', { class: 'st' + (how[0] ? ` h-${how[0]}` : ''), type: 'button', onclick: () => pick(p.id) },
+        el('span', { class: 'st-n' }, `Lever ${l.n}`), el('span', { class: 'st-name' }, l.name), lines[p.id], el('span', { class: 'st-how' }, howChips(how), statusMeta(l.status)));
+    };
+    const band = p => {
+      const x = what(p), how = p.l ? (p.l.how || []) : [];
+      const label = p.l ? `Lever ${p.l.n} · under every box` : p.cache ? 'Shared by every box' : 'Around all of it';
+      const cls = p.l ? `band band-lever h-${how[0] || 'then'}` : p.cache ? 'band band-cache' : 'band band-loop';
+      lines[p.id] = el('span', { class: 'st-line' });
+      return btns[p.id] = el('button', { class: cls, type: 'button', onclick: () => pick(p.id) },
+        el('span', null, el('span', { class: 'st-n' }, label), el('span', { class: 'st-name' }, (p.loop ? '↻ ' : '') + x.name)), lines[p.id],
+        el('span', { class: 'st-how' }, p.l ? [howChips(how), statusMeta(p.l.status)] : null));
+    };
+    const eraBtns = [['then', PIC.then_label], ['now', PIC.now_label]].map(([id, label]) => el('button', { type: 'button', onclick: () => { state.era = id; if (id === 'then') state.follow = null; paint(); } }, label));
+    const eraSeg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Show the boxes as they were set before, or as they adapt now' }, eraBtns);
+    const folBtns = MX ? MX.to.map(t => el('button', { type: 'button', 'data-tip': t.desc, onclick: () => { state.follow = state.follow === t.id ? null : t.id; paint(); } }, t.name.replace(/^The /, 'the '))) : [];
+    const folRow = MX ? el('div', { class: 'follow era-now' }, el('span', { class: 'tag' }, 'Light up the boxes that follow'), el('div', { class: 'seg', role: 'group', 'aria-label': 'Light up the boxes that follow the task, the load or the system' }, folBtns)) : null;
+    const playBtn = W ? el('button', { class: 'btn', type: 'button', onclick: () => (timer ? stop() : start()) }, '▶ Follow one request') : null;
     const fmtK = n => n.toLocaleString('en-GB');
-    const req = el('div', { class: 'req' },
-      el('span', { class: 'tag' }, 'The request'), el('p', { 'data-prose': true }, W.request),
+    const total = W ? (W.parts || []).reduce((a, p) => a + p.tokens, 0) + (W.out || 0) : 0;
+    const req = W ? el('div', { class: 'stack-req' },
+      el('span', { class: 'tag' }, 'The request we follow'), el('p', { 'data-prose': true }, W.request),
       total ? el('div', { class: 'reqbar', role: 'img', 'aria-label': (W.parts || []).map(p => `${fmtK(p.tokens)} tokens ${p.label}`).join(', ') + (W.out ? `, about ${fmtK(W.out)} to write` : '') },
         (W.parts || []).map((p, i) => el('i', { class: i === 0 ? 'r-old' : 'r-new', style: `flex:${p.tokens}` })), W.out ? el('i', { class: 'r-out', style: `flex:${W.out}` }) : null) : null,
       total ? el('div', { class: 'reqkey' }, (W.parts || []).map((p, i) => el('span', null, el('i', { style: i === 0 ? 'background:var(--line-2)' : 'background:var(--accent)' }), `${fmtK(p.tokens)} ${p.label}`)),
-        W.out ? el('span', null, el('i', { style: 'border:2px dashed var(--accent)' }), `about ${fmtK(W.out)} to write`) : null) : null,
-      (W.signals || []).length ? el('div', { class: 'chips', style: 'align-items:center' }, el('span', { class: 'tag' }, 'From'), srcChips(W.signals)) : null);
-    const stepBtns = steps.map((s, i) => el('button', { type: 'button', 'aria-label': `Step ${i + 1}: ${s.l ? s.l.name : s.loop.name}`, onclick: () => { stop(); state.walk = i; paint(); } },
-      el('span', null, s.l ? `${i + 1}. ${s.l.name}` : `↻ ${s.loop.name}`)));
-    const list = el('ol', { class: 'wsteps', style: `--n:${N}`, 'aria-label': 'Steps' }, stepBtns.map(b => el('li', null, b)));
-    const card = el('div', { class: 'wcard', 'aria-live': 'polite' });
+        W.out ? el('span', null, el('i', { style: 'border:2px dashed var(--accent)' }), `about ${fmtK(W.out)} to write`) : null) : null) : null;
+    const key = el('div', { class: 'stack-key' },
+      el('span', { class: 'tag era-now' }, 'Colour: how a box adapts'), MX ? MX.by.map(b => el('span', { class: `h-${b.id} era-now`, 'data-tip': b.desc, tabindex: '0' }, el('i'), `${b.name}, ${b.clock}`)) : null,
+      el('span', { class: 'h-then era-then' }, el('i'), 'Dashed: set once, by hand, the same for every request'));
     const back = el('button', { class: 'ghost', type: 'button', onclick: () => { stop(); move(-1); } }, '← Back');
-    const next = el('button', { class: 'btn', type: 'button', onclick: () => { stop(); move(1); } }, 'Next →');
-    const play = el('button', { class: 'ghost', type: 'button', onclick: () => (timer ? stop() : start()) }, 'Play');
+    const next = el('button', { class: 'ghost', type: 'button', onclick: () => { stop(); move(1); } }, 'Next →');
     const count = el('span', { class: 'count' });
-    function move(d) { state.walk = Math.max(0, Math.min(N - 1, state.walk + d)); paint(); const r = card.getBoundingClientRect(); if (r.top < 110) window.scrollBy({ top: r.top - 130, behavior: 'smooth' }); }
+    const at = () => parts.findIndex(p => p.id === state.part);
+    function move(d) { state.part = parts[Math.max(0, Math.min(parts.length - 1, at() + d))].id; paint(); if (window.innerWidth < 860) detail.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     function start() {
-      if (state.walk >= N - 1) state.walk = 0;
-      play.textContent = 'Pause'; paint();
-      timer = setInterval(() => { if (!document.body.contains(card) || state.walk >= N - 1) return stop(); move(1); }, 6500);
+      state.era = 'now'; state.follow = null;
+      if (at() >= parts.length - 1) state.part = parts[0].id;
+      playBtn.textContent = '❚❚ Pause'; paint();
+      timer = setInterval(() => { if (!document.body.contains(fig) || at() >= parts.length - 1) return stop(); move(1); }, 6500);
     }
-    function stop() { if (timer) clearInterval(timer); timer = null; play.textContent = 'Play'; }
-    function paint() {
-      const i = state.walk, s = steps[i];
-      stepBtns.forEach((b, k) => { b.classList.toggle('is-done', k < i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-      back.disabled = i === 0; next.disabled = i === N - 1;
-      count.textContent = `step ${i + 1} of ${N}`;
-      if (s.l) {
-        const l = s.l, ck = clockOf(l.clock);
-        card.replaceChildren(
-          el('div', { class: 'lq' }, el('div', { class: 'vhead' }, el('span', { class: 'tag' }, `Lever ${l.n} · decided ${ck.name.toLowerCase()}, ${ck.span}`), pill(LVSTAT[l.status])),
-            el('h3', null, l.name), el('p', { class: 'q' }, l.question), el('p', { class: 'story', 'data-prose': true }, l.story), tagChips(l.tags)),
-          el('div', { class: 'lq' }, el('div', { class: 'kv' }, el('span', { class: 'tag' }, 'What it has bought, where it has been measured'), el('p', { 'data-prose': true }, l.bought)),
-            srcChips((l.signals || []).slice(0, 4)), (l.signals || []).length > 4 ? el('span', { class: 'stamp' }, `and ${l.signals.length - 4} more sources in the big picture`) : null, el('button', { class: 'more-link', type: 'button', onclick: () => { stop(); state.lever = l.id; go('map'); } }, 'This lever in the big picture →')));
-      } else {
-        const lp = s.loop;
-        card.replaceChildren(
-          el('div', { class: 'lq' }, el('span', { class: 'tag' }, 'After the request: re-tuning'), el('h3', null, lp.name), el('p', { class: 'story', 'data-prose': true }, lp.story)),
-          el('div', { class: 'lq' }, el('div', { class: 'kv' }, el('span', { class: 'tag' }, 'Where it stands'), el('p', { 'data-prose': true }, lp.connects)),
-            srcChips(lp.signals || []), el('button', { class: 'more-link', type: 'button', onclick: () => { stop(); go('map'); } }, 'The loop, stage by stage →')));
+    function stop() { if (timer) clearInterval(timer); timer = null; if (playBtn) playBtn.textContent = '▶ Follow one request'; }
+    const vs = x => el('div', { class: 'vs' },
+      el('div', { class: state.era === 'then' ? 'is-on' : null }, el('span', { class: 'tag' }, 'Before'), x.then),
+      el('div', { class: state.era === 'now' ? 'is-on' : null }, el('span', { class: 'tag' }, 'Now'), x.now));
+    const storyKv = s => W && s ? el('div', { class: 'kv' }, el('span', { class: 'tag' }, 'What happens to the request here, today'), el('p', { class: 'story', 'data-prose': true }, s)) : null;
+    const kv = (label, text) => text ? el('div', { class: 'kv' }, el('span', { class: 'tag' }, label), el('p', { 'data-prose': true }, text)) : null;
+    function detailOf(p) {
+      if (p.l) {
+        const l = p.l, ck = clockOf(l.clock), sigs = l.signals || [];
+        return [el('div', { class: 'lq' },
+            el('div', { class: 'vhead' }, el('span', { class: 'tag' }, `Lever ${l.n} · ${l.base ? 'under every box' : 'decided ' + ck.name.toLowerCase()}, ${ck.span}`), pill(LVSTAT[l.status])),
+            el('h3', null, l.name), el('p', { class: 'q' }, l.question), vs(l), storyKv(l.story)),
+          el('div', { class: 'lq' },
+            (l.how || []).length ? el('div', { class: 'chips', style: 'align-items:center' }, el('span', { class: 'tag' }, 'Adapts by'), l.how.map(h => el('span', { class: `tagchip h-${h}`, 'data-tip': HOW[h] ? HOW[h].desc : null, tabindex: '0' }, el('i', { class: 'hwdot' }), HOW[h] ? `${HOW[h].name}, ${HOW[h].clock}` : h))) : null,
+            tagChips(l.tags), kv('What it has bought', l.bought),
+            full ? [kv('What adapts', l.adapts), kv('What it listens to', l.listens), kv('How it connects to the rest', l.connects)] : null,
+            srcChips(full ? sigs : sigs.slice(0, 4)), !full && sigs.length > 4 ? el('span', { class: 'stamp' }, `and ${sigs.length - 4} more sources in the big picture`) : null,
+            full && (l.claims || []).length ? el('div', { class: 'chips' }, l.claims.map(c => claimChip(c))) : null,
+            full ? null : el('button', { class: 'more-link', type: 'button', onclick: () => { stop(); goTo('map', 'sec-stack'); } }, 'This lever in the big picture →'))];
       }
-      annotate(card);
+      if (p.cache) {
+        const c = p.cache;
+        return [el('div', { class: 'lq' }, el('span', { class: 'tag' }, 'Shared by every box'), el('h3', null, c.name), el('p', { 'data-prose': true }, c.text), vs(c), storyKv(c.story)),
+          el('div', { class: 'lq' }, el('div', { class: 'kv' }, el('span', { class: 'tag' }, 'How it moves'),
+              el('ul', { class: 'moves-mini' }, (c.moves || []).map(mv => el('li', null, el('div', null, el('strong', null, mv.name), pill(LVSTAT[mv.status])), el('p', { 'data-prose': true }, mv.what))))),
+            kv('How it connects', c.connects), (c.claims || []).length ? el('div', { class: 'rests' }, c.claims.map(restBar)) : null,
+            el('button', { class: 'more-link', type: 'button', onclick: () => { stop(); goTo('map', 'sec-cache'); } }, full ? 'What moving it buys, with sources ↓' : 'How the cache moves, with sources →'))];
+      }
+      const lp = p.loop;
+      return [el('div', { class: 'lq' }, el('span', { class: 'tag' }, 'Around all of it: re-tuning'), el('h3', null, lp.name), el('p', { 'data-prose': true }, lp.text), vs(lp), storyKv(lp.story)),
+        el('div', { class: 'lq' }, kv('Where it stands', lp.connects), srcChips(lp.signals || []),
+          el('button', { class: 'more-link', type: 'button', onclick: () => { stop(); goTo('map', 'sec-loop'); } }, full ? 'The loop, stage by stage ↓' : 'The loop, stage by stage →'))];
     }
-    const wrap = el('div', { class: 'walk', tabindex: '-1' }, req, list, card, el('div', { class: 'wnav' }, back, next, play, count));
-    wrap.addEventListener('keydown', e => { if (e.target.closest('input, textarea')) return; if (e.key === 'ArrowRight') { stop(); move(1); } if (e.key === 'ArrowLeft') { stop(); move(-1); } });
+    function paint() {
+      fig.dataset.era = state.era;
+      if (state.follow && state.era === 'now') fig.dataset.follow = state.follow; else delete fig.dataset.follow;
+      eraBtns.forEach((b, i) => b.setAttribute('aria-pressed', String((i ? 'now' : 'then') === state.era)));
+      folBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(MX.to[i].id === state.follow)));
+      note.textContent = state.era === 'then' ? PIC.then_note : PIC.now_note;
+      parts.forEach(p => {
+        const x = what(p);
+        lines[p.id].textContent = state.era === 'then' ? x.then : x.now;
+        btns[p.id].setAttribute('aria-pressed', String(p.id === state.part));
+        btns[p.id].classList.toggle('f-on', !!(state.follow && p.l && (p.l.tags || []).includes(state.follow)));
+      });
+      const i = at();
+      count.textContent = `${i + 1} of ${parts.length}`; back.disabled = i === 0; next.disabled = i === parts.length - 1;
+      detail.replaceChildren(...detailOf(parts[i]));
+      annotate(detail);
+    }
+    fig.append(el('div', { class: 'stack-bar' }, eraSeg, note, playBtn), folRow, req,
+      el('ol', { class: 'stack-path', style: `--n:${path.length}` }, path.map(l => el('li', null, card(parts.find(p => p.id === l.id))))),
+      el('div', { class: 'bands' }, parts.filter(p => !p.l || p.l.base).map(band)),
+      key, detail, el('div', { class: 'stack-nav' }, back, next, count));
+    fig.addEventListener('keydown', e => { if (e.target.closest('input, textarea')) return; if (e.key === 'ArrowRight') { stop(); move(1); } if (e.key === 'ArrowLeft') { stop(); move(-1); } });
     paint();
-    return wrap;
+    return fig;
+  }
+
+  // How the cache moves: between memory tiers, between machines, and (in research) between models.
+  function figCache() {
+    if (!CACHE) return null;
+    const figs = ['cache-translation-speed', 'cache-translation-loss'].map(id => D.figures.find(f => f.id === id)).filter(Boolean);
+    return el('div', { class: 'cachefig' },
+      el('div', { class: 'moves' }, (CACHE.moves || []).map(mv => el('article', { class: 'move' },
+        el('div', { class: 'vhead' }, el('h3', null, mv.name), pill(LVSTAT[mv.status])),
+        el('ol', { class: 'mpath', 'aria-label': (mv.path || []).join(', then ') }, (mv.path || []).map(s => el('li', null, s))),
+        el('p', { 'data-prose': true }, mv.what),
+        el('div', { class: 'kv' }, el('span', { class: 'tag' }, 'What it has bought'), el('p', { 'data-prose': true }, mv.bought)),
+        srcChips(mv.signals || [])))),
+      el('div', { class: 'cache-foot' }, el('div', { class: 'kv' }, el('span', { class: 'tag' }, 'How it ties the levers together'), el('p', { 'data-prose': true }, CACHE.connects)),
+        el('div', { class: 'lq' }, (CACHE.claims || []).length ? el('div', { class: 'rests' }, CACHE.claims.map(restBar)) : null,
+          (CACHE.checks || []).length ? el('div', { class: 'chips' }, CACHE.checks.map(checkChip)) : null)),
+      figs.length ? el('div', { class: 'fig-grid' }, figs.map(figure)) : null);
+  }
+
+  // How to read this site: four routes by what the reader wants, then what the recurring marks mean.
+  function readGuide() {
+    const tens = D.tensions.filter(t => t.status !== 'settled').length;
+    const ROUTES = [
+      ['Understand the idea', 'about five minutes', [['now', 'The picture above', 'Flip before and now, light up what follows the load, then press Follow one request', 'go-pic'],
+        ['map', 'Big picture', `The ${numWord(LV.length)} levers side by side, how the cache moves, what nobody has shown`], ['glossary', 'Glossary', 'Or hover any dotted word for a plain definition']]],
+      ['Check whether it is true', 'about fifteen minutes', [['thesis', 'Claims', `${claims.length} claims, how sure the tracker is, and what would change its mind`],
+        ['ledger', 'Numbers', 'The charts, then every number with its baseline and who measured it'], ['tensions', 'Tensions', `${tens} places where credible sources disagree`], ['signals', 'Sources', `All ${active.length}, each with what it changes and what to doubt`]]],
+      ['Build one', `for a ${(D.course.position || { label: 'provider' }).label.toLowerCase()}`, [['build', 'Build', 'An order of work, what each step bought others, and parts to reuse'], ['who', 'Who', `${ROSTER.length} teams building the loop, and what each one did`]]],
+      ['Keep up', 'rebuilt every day', [['log', 'Change log', 'What each daily sweep changed, looked at and left out'], ['watch', 'Checks', `${openChecks.length} dated questions, written before the answer is known`]]]];
+    const link = ([id, label, why, anchor]) => el('li', null, el('a', { href: `#${id}`, onclick: anchor ? e => { e.preventDefault(); jump(anchor); } : null }, el('strong', null, label), el('span', null, why)));
+    const mark = (sample, text) => el('div', { class: 'mark' }, sample, el('span', null, text));
+    return el('div', { class: 'sec', style: 'gap:12px' },
+      el('div', { class: 'routes' }, ROUTES.map(([title, time, steps]) => el('article', { class: 'route' }, el('h3', null, title), el('p', null, time), el('ol', null, steps.map(link))))),
+      el('div', { class: 'marks' }, el('h3', null, 'What the marks mean'),
+        mark(el('div', { class: 'chips' }, pill(LVSTAT.working), pill(LVSTAT.early)), 'How far along a part is: running in production somewhere, or shown only in research or one deployment.'),
+        mark(el('div', { class: 'chips' }, pill(VERIF['self-reported']), pill(VERIF['third-party'])), 'Who measured a number: the authors on their own system, or someone else. Most numbers here are self-reported.'),
+        mark(el('div', { class: 'legend' }, DIRS.map(([d, w]) => el('span', null, el('i', { class: `dir dir-${d}` }), w))), 'Whether a source supports a claim, cuts both ways, or goes against it.'),
+        mark(el('span', { class: 'cbar' }, el('i', { style: 'width:65%' }), el('b')), 'How sure the tracker is in a claim. The thin line is a coin flip; it moves only with a written reason.'),
+        mark(el('div', { class: 'chips' }, el('span', { class: 'chip' }, 'Together AI'), el('span', { class: 'chip' }, 'vLLM project')), 'A source. Select one for what it changes, what to doubt, and the link to the original.'),
+        mark(el('span', null, el('span', { class: 'gloss', tabindex: '0', 'data-tip': (D.glossary.find(g => g.term === 'prefill') || {}).def || 'A plain definition.' }, 'prefill')), 'A dotted word. Hover or focus it for a plain definition; the Glossary has them all.')));
   }
   function viewMap() {
     return [head('How the parts connect', 'The big picture', MAP.umbrella),
-      section('Before and after', null, figShift()),
-      section(`${capWord(LV.length)} levers and a loop`, `A request passes ${numWord(LV_PATH)} levers on its way through. The model itself sits under them, and the loop re-tunes all of it. Select any part.`, figMap()),
+      withId('sec-stack', section(`${capWord(LV.length)} levers, the cache and the loop`, 'The front-page picture, with every source behind each part. Flip before and now, light up what follows the task, the load or the system, and select any box.', figStack(true))),
       section('The levers side by side', null, el('div', { class: 'scroll-x' }, el('table', { class: 'levers' },
-        el('thead', null, el('tr', null, ['Lever', 'Listens to', 'Changes every', 'Stage', 'Has bought'].map(t => el('th', { scope: 'col' }, t)))),
-        el('tbody', null, LV.map(l => el('tr', null, el('th', { scope: 'row' }, `${l.n} · ${l.name}`), el('td', { 'data-prose': true }, l.listens), el('td', { class: 'num' }, clockOf(l.clock).span), el('td', null, pill(LVSTAT[l.status])), el('td', { 'data-prose': true }, l.bought))))))),
+        el('thead', null, el('tr', null, ['Lever', 'Before', 'Now', 'Changes every', 'Stage', 'Has bought'].map(t => el('th', { scope: 'col' }, t)))),
+        el('tbody', null, LV.map(l => el('tr', null, el('th', { scope: 'row' }, `${l.n} · ${l.name}`), el('td', { 'data-prose': true }, l.then || ''), el('td', { 'data-prose': true }, l.now || ''), el('td', { class: 'num' }, clockOf(l.clock).span), el('td', null, pill(LVSTAT[l.status])), el('td', { 'data-prose': true }, l.bought))))))),
+      CACHE ? withId('sec-cache', section('The cache, and how it moves', CACHE.text, figCache())) : null,
+      MX ? section('What each part follows, and how it adapts', MX.intro, figMatrix()) : null,
       (MAP.open_ground || []).length ? section('Open ground: what nobody has shown', 'Where the published accounts stop. Each is a gap someone could close, and several have a dated check waiting on it.',
         el('div', { class: 'impl' }, MAP.open_ground.map(g => el('article', { class: 'icard' }, el('h3', null, g.head), el('p', { 'data-prose': true }, g.text),
-          el('div', { class: 'rests' }, el('div', { class: 'chips' }, (g.claims || []).map(c => claimChip(c)), (g.checks || []).map(w => el('button', { class: 'chip', type: 'button', 'data-tip': (checks.find(x => x.id === w) || {}).what, onclick: () => go('watch') }, `check ${w}`))), srcChips(g.signals)))))) : null,
-      section('The loop, stage by stage', 'Every team on the Who tab is building some version of this. The shaded stage is where they all say the difficulty is.', figLoop()),
+          el('div', { class: 'rests' }, el('div', { class: 'chips' }, (g.claims || []).map(c => claimChip(c)), (g.checks || []).map(checkChip)), srcChips(g.signals)))))) : null,
+      withId('sec-loop', section('The loop, stage by stage', 'Every team on the Who tab is building some version of this. The shaded stage is where they all say the difficulty is.', figLoop())),
       section('Four clocks', 'Adaptive covers four very different speeds. Most confusion here comes from mixing them.',
         el('div', { class: 'clocks' }, M.timescales.map(t => el('div', { class: 'clock' }, el('h3', null, t.name), el('span', { class: 'num' }, t.span), el('p', { 'data-prose': true }, t.desc)))))];
   }
@@ -1085,9 +1172,7 @@ dialog::backdrop { background: rgba(8, 9, 16, 0.6); }
     return section(`What this means for a ${D.course.position.label.toLowerCase()}`, 'Each card rests on the claims shown under it, so it is only as firm as they are. Select a claim for its evidence.',
       el('div', { class: 'impl' }, list.map(imp => el('article', { class: 'icard' },
         el('h3', null, imp.head), el('p', { 'data-prose': true }, imp.text),
-        el('div', { class: 'rests' }, imp.claims.map(id => { const c = claimById[id]; return el('button', { class: 'rest', type: 'button', 'data-tip': c.statement, onclick: () => { state.focusClaim = id; go('thesis'); } },
-          el('span', null, `rests on ${id}`), el('span', { class: 'cbar' }, el('i', { style: `width:${c.confidence * 100}%` }), el('b')), el('span', null, pct(c.confidence))); }),
-          srcChips(imp.signals))))));
+        el('div', { class: 'rests' }, imp.claims.map(restBar), srcChips(imp.signals))))));
   }
 
   // =====================================================================
@@ -1101,24 +1186,24 @@ dialog::backdrop { background: rgba(8, 9, 16, 0.6); }
       el('button', { class: 'ghost', type: 'button', onclick: () => { store.set(seenKey, latest.id); location.reload(); } }, 'Mark as seen')) : null;
     if (!seen && latest.id) store.set(seenKey, latest.id);
 
-    const jump = id => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
-    const START = [['go-mx', 'The idea in one picture', 'What adapts, to what, and how'], ['go-walk', 'Follow one request', 'Each decision, in order'],
-      ['go-stand', 'What is proven', 'Five points and how sure each claim is'], ['go-guide', 'Where to go next', 'The other tabs, in three groups']];
+    const START = [['go-pic', 'The idea in one picture', 'What adapts, to what, and how'], ['go-read', 'How to read this site', 'Four ways in, by what you want'],
+      ['go-stand', 'What is proven', 'Five points, and how sure each claim is']];
     const hero = el('section', { class: 'hero' },
-      el('p', { class: 'eyebrow' }, 'A daily tracker of the inference layer'),
+      el('p', { class: 'eyebrow' }, 'A daily tracker of how AI models are served'),
       el('h1', null, D.thesis.headline.split('*').map((part, i) => i % 2 ? el('em', null, part) : part)),
       el('p', { class: 'sub' }, D.thesis.subhead),
       D.thesis.intro ? el('p', { class: 'intro', 'data-prose': true }, D.thesis.intro) : null,
-      el('nav', { class: 'start', 'aria-label': 'Start here' }, el('span', { class: 'tag' }, 'New here? Read this page top to bottom, about five minutes'),
-        el('ol', null, START.filter(([id]) => id !== 'go-mx' || MX).filter(([id]) => id !== 'go-walk' || MAP.walk).map(([id, label, sub]) => el('li', null, el('button', { type: 'button', onclick: () => jump(id) }, el('span', null, label, el('small', null, sub))))))),
+      el('nav', { class: 'start', 'aria-label': 'Start here' }, el('span', { class: 'tag' }, 'New here? Start with these three'),
+        el('ol', null, START.filter(([id]) => id !== 'go-pic' || PIC).map(([id, label, sub]) => el('li', null, el('button', { type: 'button', onclick: () => jump(id) }, el('span', null, label, el('small', null, sub))))))),
       el('p', { class: 'facts' },
         el('span', null, el('b', null, active.length), ' sources'), el('span', null, el('b', null, claims.length), ' claims under test'), el('span', null, el('b', null, ROSTER.length), ' teams'),
         el('span', null, el('b', null, D.tensions.filter(t => t.status !== 'settled').length), ' open tensions'), el('span', null, el('b', null, openChecks.length), ' checks pending')));
 
+    const more = p => p.more === 'roster' && ROSTER.length ? el('button', { class: 'more-link', type: 'button', onclick: () => go('who') }, `All ${ROSTER.length} teams and what each one did →`)
+      : p.more === 'map' && LV.length ? el('button', { class: 'more-link', type: 'button', onclick: () => goTo('map', 'sec-stack') }, 'How the levers connect →')
+      : p.more === 'cache' && CACHE ? el('button', { class: 'more-link', type: 'button', onclick: () => goTo('map', 'sec-cache') }, 'How the cache moves →') : null;
     const points = el('section', { class: 'sec' }, el('h2', null, `${capWord(D.thesis.picture.length)} things to know`),
-      el('div', { class: 'points' }, D.thesis.picture.map(p => el('div', { class: 'point' }, el('h3', null, p.head), el('p', { 'data-prose': true }, p.text), srcChips(p.signals),
-        p.more === 'roster' && ROSTER.length ? el('button', { class: 'more-link', type: 'button', onclick: () => go('who') }, `All ${ROSTER.length} teams and what each one did →`) : null,
-        p.more === 'map' && LV.length ? el('button', { class: 'more-link', type: 'button', onclick: () => go('map') }, 'How the levers connect →') : null))));
+      el('div', { class: 'points' }, D.thesis.picture.map(p => el('div', { class: 'point' }, el('h3', null, p.head), el('p', { 'data-prose': true }, p.text), srcChips(p.signals), more(p)))));
 
     const course = D.course;
     const coursePanel = el('section', { class: 'panel' },
@@ -1138,17 +1223,13 @@ dialog::backdrop { background: rgba(8, 9, 16, 0.6); }
     const reads = (course.read_next || []).length ? el('section', { class: 'sec' }, el('h2', null, 'Twenty minutes? Read these'),
       el('ol', { class: 'reads' }, course.read_next.map(r => { const s = sigById[r.signal]; return el('li', null, el('div', null, sigLink(s), el('p', null, r.why))); }))) : null;
 
-    const withId = (id, node) => { if (node) node.id = id; return node; };
     return [banner, hero,
-      MX ? withId('go-mx', section('The idea in one picture', MX.intro, figMatrix(),
-        el('p', { class: 'small muted' }, 'Hover a row or column name for what it means. Each square names the levers it moves; ', el('a', { href: '#map' }, 'the big picture'), ' shows all seven and how they connect.')))
-        : section('The shift, in one picture', null, figShift()),
-      MAP.walk ? withId('go-walk', section('Follow one request through the stack', MAP.walk.intro, figWalk())) : null,
+      PIC ? withId('go-pic', section('The idea in one picture', PIC.intro, figStack(false))) : null,
+      withId('go-read', section('How to read this site', 'Four ways in, by what you want. The tabs at the top hold the same pages in three groups.', readGuide())),
       withId('go-stand', el('div', { class: 'cols' }, points, coursePanel)),
       implications(),
       section('How sure, claim by claim', 'Bar length is confidence. The counts are sources for, mixed and against. Select a claim for its evidence.', figClaims()),
-      el('div', { class: 'cols' }, changes, reads),
-      withId('go-guide', section('Where to go next', 'The tabs at the top come in three groups. Start with the first group; go to the second when you want to check a number; the third shows what changes day to day.', siteGuide()))];
+      el('div', { class: 'cols' }, changes, reads)];
   }
 
   // =====================================================================
@@ -1196,40 +1277,6 @@ dialog::backdrop { background: rgba(8, 9, 16, 0.6); }
     return [head('Claims that can lose', 'Claims', 'Each claim has a confidence that moves only with evidence, and says in advance what would move it.'),
       el('div', { class: 'claims' }, claims.map(claimCard)),
       retired.length ? section('Retired or merged', null, el('div', { class: 'cards' }, retired.map(c => el('div', { class: 'card is-off' }, el('h3', null, `${c.id} · ${c.short}`), el('p', null, c.retired_why || c.statement))))) : null];
-  }
-
-  // =====================================================================
-  // STACK MAP
-  // =====================================================================
-  function viewStack() {
-    const holder = el('div', { class: 'sec' });
-    const draw = () => {
-      const mode = state.mapMode, cross = mode === 'cross';
-      const cols = mode === 'mechanism' ? M.mechanisms : M.venues;
-      const key = mode === 'mechanism' ? 'mechanism' : 'venue';
-      const rows = cross ? M.mechanisms : M.layers;
-      const inRow = (s, r) => cross ? s.mechanism === r.id : s.layers.includes(r.id);
-      const counts = Object.fromEntries(cols.map(c => [c.id, active.filter(s => s[key] === c.id).length]));
-      const top = cols.slice().sort((a, b) => counts[b.id] - counts[a.id])[0];
-      const empties = cols.filter(c => !counts[c.id]).map(c => c.name);
-      const agentAt = v => active.filter(s => s.mechanism === 'agent' && s.venue === v).length;
-      const reading = cross
-        ? `Agent search on a local device: ${agentAt('local')}. On private hardware: ${agentAt('onprem')}. Everywhere else: ${agentAt('cluster') + agentAt('dedicated') + agentAt('any')}. So far the agent loop lives in the datacenter; other places are fitted by compilers and one-off tuning.`
-        : `${counts[top.id]} of ${active.length} signals sit under “${top.name}”.` + (empties.length ? ` Nothing under ${empties.map(e => `“${e}”`).join(', ')}.` : '') + ' Hatched cells are empty: open ground, or a place this does not work.';
-      const table = el('table', { class: 'map' },
-        el('thead', null, el('tr', null, el('th', null, cross ? 'Means' : 'Layer'), cols.map(c => el('th', { scope: 'col', 'data-tip': c.desc, tabindex: '0' }, mode === 'mechanism' ? [mech(c.id), ' '] : null, `${c.name} · ${counts[c.id]}`)))),
-        el('tbody', null, rows.map(l => el('tr', null,
-          el('th', { scope: 'row', 'data-tip': l.desc, tabindex: '0' }, cross ? [mech(l.id), ' '] : null, l.name),
-          cols.map(c => { const hits = active.filter(s => s[key] === c.id && inRow(s, l)); return el('td', { class: hits.length ? '' : 'empty' },
-            hits.length ? el('div', { class: 'dots' }, hits.map(s => el('button', { class: 'dot', type: 'button', 'aria-label': `${s.title}, ${nameOf(M.mechanisms, s.mechanism)}`, 'data-tip': `${orgShort(s)}: ${s.title}`, onclick: () => openSignal(s.id) }, mech(s.mechanism)))) : null); })))));
-      const seg = (id, label) => el('button', { type: 'button', 'aria-pressed': String(mode === id), onclick: () => { state.mapMode = id; draw(); } }, label);
-      holder.replaceChildren(
-        el('div', { class: 'controls' }, el('div', { class: 'seg', role: 'group', 'aria-label': 'What the map compares' }, seg('mechanism', 'Layer × means'), seg('venue', 'Layer × place'), seg('cross', 'Means × place')), mechLegend()),
-        el('div', { class: 'scroll-x' }, table), el('p', { class: 'sec-note' }, reading));
-    };
-    draw();
-    return [head('Where, how, and on whose hardware', 'Stack map', 'Every signal placed by stack layer, by what produces the optimisation, and by where it runs. Select a mark to open it.'),
-      holder];
   }
 
   // =====================================================================
@@ -1435,15 +1482,17 @@ dialog::backdrop { background: rgba(8, 9, 16, 0.6); }
   // =====================================================================
   // SHELL
   // =====================================================================
-  const VIEWS = { now: viewNow, map: viewMap, build: viewBuild, who: viewWho, thesis: viewThesis, stack: viewStack, ledger: viewLedger, tensions: viewTensions, watch: viewWatch, signals: viewSignals, log: viewLog, glossary: viewGlossary };
+  const VIEWS = { now: viewNow, map: viewMap, build: viewBuild, who: viewWho, thesis: viewThesis, ledger: viewLedger, tensions: viewTensions, watch: viewWatch, signals: viewSignals, log: viewLog, glossary: viewGlossary };
+  // Old addresses that still arrive from shared links land somewhere sensible.
+  const ALIAS = { stack: 'signals' };
   // Tabs in three groups, so a newcomer sees the shape of the site before its detail. The ids in the address stay as they were.
   const TAB_GROUPS = [
     [null, null, [['now', 'Overview']]],
     ['Understand', 'What is changing, how the parts connect, and how to build it.', [['map', 'Big picture'], ['build', 'Build'], ['who', 'Who'], ['glossary', 'Glossary']]],
-    ['Weigh the evidence', 'Every claim, number and source, and where they disagree.', [['thesis', 'Claims'], ['ledger', 'Numbers'], ['tensions', 'Tensions'], ['signals', 'Sources'], ['stack', 'Stack map']]],
+    ['Check the evidence', 'Every claim, number and source, and where they disagree.', [['thesis', 'Claims'], ['ledger', 'Numbers'], ['tensions', 'Tensions'], ['signals', 'Sources']]],
     ['Follow the changes', 'What is due to be settled, and what each daily sweep changed.', [['watch', 'Checks'], ['log', 'Change log']]]];
   const TAB_NOTES = {
-    map: () => `How the ${numWord(LV.length)} levers connect, before and after, the loop that re-tunes them, and what nobody has shown yet.`,
+    map: () => `The ${numWord(LV.length)} levers before and now, how the cache moves, the loop that re-tunes them, and what nobody has shown yet.`,
     build: () => `A build order for a ${(D.course.position || { label: 'provider' }).label.toLowerCase()}, with what each step bought others and open-source parts to reuse.`,
     who: () => `${ROSTER.length} teams building the loop, on a timeline, with what each one actually did.`,
     glossary: () => `${D.glossary.length} terms in plain words. A dotted underline anywhere on the site shows the definition.`,
@@ -1451,28 +1500,25 @@ dialog::backdrop { background: rgba(8, 9, 16, 0.6); }
     ledger: () => 'The charts that carry the argument, then every number with its baseline and who checked it.',
     tensions: () => `${D.tensions.filter(t => t.status !== 'settled').length} places where credible sources do opposite things, and what would settle each.`,
     signals: () => `${active.length} sources, searchable, each with what it changes and what to doubt.`,
-    stack: () => 'Every source placed by layer of the stack, by what produced it, and by where it runs.',
     watch: () => `${openChecks.length} dated questions, written before the answer is known.`,
     log: () => 'What each daily sweep changed, what it looked at, and what it left out.'
   };
-  function siteGuide() {
-    return el('div', { class: 'guide' }, TAB_GROUPS.filter(g => g[0]).map(([name, blurb, list]) => el('div', { class: 'gcol' }, el('h3', null, name), el('p', null, blurb),
-      list.map(([id, label]) => el('a', { class: 'glink', href: `#${id}` }, el('strong', null, label), el('span', null, TAB_NOTES[id] ? TAB_NOTES[id]() : ''))))));
-  }
   const dueSoon = openChecks.filter(c => dayDiff(c.due) <= D.meta.cadence_days).length;
   const tabs = document.getElementById('tabs');
   tabs.append(...TAB_GROUPS.map(([name, blurb, list]) => el('div', { class: 'tgroup', role: 'group', 'aria-label': name || 'Start' }, name ? el('span', { class: 'tglabel', 'aria-hidden': 'true', title: blurb }, name) : null,
     list.map(([id, label]) => el('a', { href: `#${id}`, 'data-tab': id }, label, id === 'watch' && dueSoon ? el('span', { class: 'count', title: 'Checks due by the next sweep' }, dueSoon) : null)))));
   function go(id) { if (location.hash === `#${id}`) render(); else location.hash = id; }
   function render() {
-    const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'now';
+    const raw = location.hash.slice(1);
+    const id = VIEWS[raw] ? raw : (ALIAS[raw] || 'now');
     tabs.querySelectorAll('a').forEach(a => { if (a.dataset.tab === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     app.replaceChildren(...[].concat(VIEWS[id]()).filter(Boolean));
     annotate(app);
     tip.hidden = true;
     const focus = id === 'thesis' && state.focusClaim ? document.getElementById(`claim-${state.focusClaim}`) : null;
-    state.focusClaim = null;
-    if (focus) focus.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+    const anchor = state.anchor ? document.getElementById(state.anchor) : null;
+    state.focusClaim = null; state.anchor = null;
+    if (focus) focus.scrollIntoView({ block: 'start' }); else if (anchor) anchor.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', render);
 

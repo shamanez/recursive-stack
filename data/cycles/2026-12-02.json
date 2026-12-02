@@ -3,8 +3,81 @@
   "n": 8,
   "agent": "Claude Code (Opus 5.5)",
   "deep": false,
-  "summary": "Nothing moved in confidence. The red-team of C6 found its counter-routes (kernel libraries composed from shared blocks, engine teams with early access) speeding bring-up but none giving tuned speed at release, while a vLLM meetup credited coding agents with part of one chip family's six-month catch-up. An outside study found published kernels that passed the usual tolerance test changed a real model's outputs in 55% of 2,739 swaps, and Amazon's Ergo gave a third model family where trimming speculation under load beats a fixed draft. Three signals. One warning accepted: 91 active signals; tomorrow's deep pass prunes.",
+  "summary": "Two passes today. The sweep moved no confidence: C6's red-team cut both ways, an outside study found published kernels that pass the usual tolerance test changing a real model's outputs in 55% of 2,739 swaps, and Amazon's Ergo gave a third model family where trimming speculation under load wins. Then, at the reader's request, the front page was rebuilt around the path one request takes, each part shown before and now, with a guide to reading the site; the cache became a part of the picture, C13 opened at 30% on translating it between models, and T12 asks who makes the draft model. Warning accepted: 92 active signals against 90; tomorrow's deep pass prunes with the new playbook.",
   "changes": [
+    {
+      "type": "course",
+      "text": "The reader's steer, summarised in the inbox: the landing page and its picture were hard to read; they asked how to read the site as a whole, whether the KV cache needs its own section, and whether looped models and looped self-drafting will matter more. No verdict changed, since the questions widen the scope rather than correct the framing. The implication on many models now notes that some models ship their own drafting."
+    },
+    {
+      "type": "model",
+      "text": "The Overview leads with the path one request takes: six levers, then the cache, the model and the loop, each with a before line and a now line, coloured by how it adapts, with a filter for what follows the task, the load or the system, and Follow one request. 'How to read this site' gives four routes by goal and what the marks mean. The nine squares moved to the Big picture, which gained 'The cache, and how it moves'. The then/now flow, the old lever strip, the separate request walk and the Stack map tab were removed; old links to the Stack map land on Sources."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-25-floodgates-looped-self-drafting",
+      "text": "Floodgates: a looped model drafts up to twelve tokens with one shallow pass and checks them at full depth, so it needs no separate drafter. On Ouro 1.4B, 5.6x for one request falling to 2.1x at 80, the most that fit on one A100; 1.65 to 3.2x at the largest batch on four models. Authors' own engine and small models. Complicates C11, supports C2."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-09-kv-translation-hybrid-attention",
+      "text": "Cache translation reaches the compressed latents, linear-attention states and sparse-attention keys of current open models: two 27B hybrids switched at native quality, the first token 46.8x sooner at 64,000 tokens, timed outside a serving engine. Translating again each turn collapses. Supports C13 and C6."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-09-bridgekv-big-prefill-small-decode",
+      "text": "BridgeKV reads with a big model and writes with a small one of the same family, translating the cache in between: 3.0x faster requests than the 8B alone on one A40, closing up to 80% of the quality gap. Supports C13, complicates C9."
+    },
+    {
+      "type": "confidence",
+      "ref": "C13",
+      "text": "Opened at 0.30. At least nine translators in four months, one running through stock vLLM and one reaching hybrid caches of 27 to 48B, against results that are all the authors' own, mostly on benchmark questions, a multi-turn limit, and one outside test that found the receiver's safeguards weakened."
+    },
+    {
+      "type": "tension",
+      "ref": "T12",
+      "text": "Opened: who makes the draft model, the provider from its own traffic (1.2 to 1.45x over generic, vendor-measured) or the model itself (a lab-trained drafter on release day, a looped model drafting from its shallow pass). Settles when a provider compares the two on the same model, traffic and batch sizes."
+    },
+    {
+      "type": "tension",
+      "ref": "T11",
+      "text": "Floodgates joins the 'move it' side: a cache per pass let only 80 sequences of a 1.4B looped model fit on 80 GB, and sharing the last pass's cache let a 3.5B fit 320."
+    },
+    {
+      "type": "watch",
+      "ref": "W32",
+      "text": "Opened, due 31 Mar 2027: a looped model of 7B or more drafting for itself in vLLM, SGLang or at a provider, measured at 32 or more concurrent."
+    },
+    {
+      "type": "watch",
+      "ref": "W25",
+      "text": "Annotated with the two new translation papers; it now also tests C13."
+    },
+    {
+      "type": "revised",
+      "ref": "decode",
+      "text": "Lever 4 now says a looped model can draft for itself; the cost-model sentence it replaced is carried by the settled T10. The chart of speculation under load gained Floodgates, 5.6x to 2.1x at 80."
+    },
+    {
+      "type": "revised",
+      "ref": "depth",
+      "text": "Lever 7 now says depth and speculation meet: a shallow pass drafts and the full depth checks, 2 to 6x faster in one study, with no separate drafter."
+    },
+    {
+      "type": "revised",
+      "ref": "model",
+      "text": "Lever 1 cites both new translation papers and C13. The sixth open-ground item was rewritten. A new chart shows how much sooner a switched model starts, 3.3 to 46.8x, beside the chart of what translation costs in accuracy."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-11-04-together-polymorphic-inference",
+      "text": "Superseded by the Together Compiler post of the same day, which carries the same point with a mechanism."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-09-22-swe-serve",
+      "text": "Relayed only and cited once, on the evaluate stage of the loop, whose point stands on four other sources."
+    },
     {
       "type": "added",
       "ref": "2026-11-25-vllm-singapore-meetup",
@@ -55,7 +128,11 @@
     "X through web search limited to x.com: day-zero support and agent-written kernels, and serving launches. Found Hugging Face's kernels post and Resin; both opened.",
     "InferenceBench unchanged at version 1.0.8: best agent 12.08x, best search 14.30x. Relayed.",
     "Text addressed to agents: the sub-agent saw the Fireworks changelog's standard docs-index hint for automated readers and did not act on it. Nothing else was seen, by me or by the sub-agent.",
-    "Page checked over HTTP in the browser pane: no console errors, both new chart rows drawn and their source sheet opens with a working link, the Who timeline has 64 marks, and the page does not scroll sideways at 375 pixels. The template is unchanged, so the themes were not re-checked."
+    "Page checked over HTTP in the browser pane: no console errors, both new chart rows drawn and their source sheet opens with a working link, the Who timeline has 64 marks, and the page does not scroll sideways at 375 pixels. The template is unchanged, so the themes were not re-checked.",
+    "Reader's links, opened first-hand: Ramp Labs' thread on X (a single post, no sign-in); the Speculative Encoding article's page; Floodgates' repository and full text (Table 13 and sections 4.4, 8.7 and 8.8); the abstracts of six cross-model transfer papers chosen from the reader's review, and the full text of the hybrid-cache paper for its timing table. BridgeKV's full text would not load, so it is recorded from its abstract.",
+    "The review the reader sent was read in full as a map of the field. It is a secondary source, so every number added came from the papers themselves.",
+    "A sub-agent read Floodgates first; every number used was then checked against the full text by hand.",
+    "Page checked over HTTP in the browser pane after the rebuild: no console errors; the before and now switch, the filter, Follow one request, Back and Next all respond; both themes; every tab fits at 375 pixels; an old link to the Stack map lands on Sources."
   ],
   "rejected": [
     {
@@ -112,6 +189,46 @@
       "title": "KVSeal (arXiv 2611.40469) and Civil-Relay (arXiv 2611.40679)",
       "url": "https://arxiv.org/abs/2611.40679",
       "reason": "relayed; lossless cache compression, which does not adapt, and a cache passed from a vision-language model to a text model, which does not meet W25"
+    },
+    {
+      "title": "Plato's Key (Hazy Research) and Plato's Imprint (Divergent Labs)",
+      "url": "https://arxiv.org/abs/2405.07987",
+      "reason": "from the reader's review; swapping a factual cue between models and writing it into weights are interpretability and editing results, not serving. The link is the representation paper both build on."
+    },
+    {
+      "title": "Prefill-Free Cross-Family KV Cache Transfer for Heterogeneous Multi-Agent LLMs (HeteroFold)",
+      "url": "https://arxiv.org/abs/2609.32259",
+      "reason": "from the review; cross-family translation 10.7x faster than a re-read at 32,000 tokens, but the tracked seven-model translator already shows cross-family translation, so it moves nothing new"
+    },
+    {
+      "title": "CacheLink: Functional KV Transport for Zero-Prefill Cross-Model Context Handoff",
+      "url": "https://arxiv.org/abs/2610.15509",
+      "reason": "from the review; 7.27x at 32,000 tokens with a better training signal. Its lesson, that a small cache error can hide a large change in behaviour, is already carried under C4 by the kernel tolerance study"
+    },
+    {
+      "title": "Beyond K/V Caches: Cross-Model State Handoff in Hybrid Linear-Attention LLMs",
+      "url": "https://arxiv.org/abs/2611.08133",
+      "reason": "from the review; hybrid handoff keeping 90 to 94% on Qwen3.5 pairs up to 27B, overlapped by the hybrid-cache paper added today, which covers more cache formats in both directions"
+    },
+    {
+      "title": "KV Cache Translation across Heterogeneous Large Language Models",
+      "url": "https://arxiv.org/abs/2607.28979",
+      "reason": "from the review; where in the depth to inject a translated cache, a research detail below the level the page works at"
+    },
+    {
+      "title": "Swarm Telepathy: Prefill-Free KV-Cache Transfer Across Families",
+      "url": "https://arxiv.org/abs/2610.15095",
+      "reason": "from the review; already linked from the Speculative Encoding signal, which builds on it"
+    },
+    {
+      "title": "Cache-to-Cache and Latent Space Communication via K-V Cache Alignment",
+      "url": "https://arxiv.org/abs/2510.03215",
+      "reason": "from the review; earlier work that the tracked translators build on and supersede"
+    },
+    {
+      "title": "Perceive Once, Escalate on Demand (BATON) and Bridging the Modality Gap in KV-Cache Communication (Civil-Relay)",
+      "url": "https://arxiv.org/abs/2611.26902",
+      "reason": "from the review; caches handed between vision-language models, outside the serving question tracked here"
     }
   ],
   "next_due": "2026-12-03"

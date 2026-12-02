@@ -24,26 +24,31 @@ reload the file, so you would be looking at the old build.
 ## 2. Look at every tab
 
 Overview, then the three groups: Big picture, Build, Who, Glossary; Claims,
-Numbers, Tensions, Sources, Stack map; Checks, Change log. For each:
+Numbers, Tensions, Sources; Checks, Change log. For each:
 
 - The browser console shows no errors.
 - Nothing is clipped, overlapping or spilling out of its box.
-- The Overview drew its picture (nine squares and a detail panel) and its request
-  walk (one step per lever plus the loop), and the four start buttons jump down
-  the page.
-- The figure on that tab drew: the lever map has seven parts and a detail panel,
-  the loop ring has five stages, the Who timeline has one mark per roster entry,
-  the Watch timeline has one marker per check.
+- The Overview drew its picture: the request strip, six boxes on the path, three
+  bands under it (the cache, the model, the loop), a colour key and a detail
+  panel. "How to read this site" shows four routes and the marks, and the three
+  start buttons jump down the page.
+- The figure on that tab drew: the Big picture opens with the same picture, then
+  the levers table, the cache section (three moves and two charts), the nine
+  squares, the loop ring with five stages and the four clocks. The Who timeline
+  has one mark per roster entry; the Watch timeline has one marker per check.
 
 ## 3. Try the things that respond
 
-- Select a square in the Overview picture: it is outlined and the panel below
-  changes. Step the request walk with Next, Back, Play and the arrow keys.
-- Select a lever on the map: the selected part changes colour and the panel
-  below changes with it.
+- In the picture, switch between before and now: every box changes its line, the
+  colours go grey and dashed before, and the filter row hides. Select a box or a
+  band: it is outlined and the panel below changes. Light up the task, the load
+  and the system in turn: the other boxes dim. Press Follow one request: it steps
+  through all nine parts, and Back, Next and the arrow keys move it by hand.
+- Select a square in the nine squares on the Big picture: the panel below it
+  changes.
 - Select a stage in the loop ring: the panel beside it changes.
-- Select a row in a chart, a mark on the stack map, a row in the roster: the
-  source sheet opens, with a working "Read the source" link.
+- Select a row in a chart, a source chip, a row in the roster: the source sheet
+  opens, with a working "Read the source" link.
 - On the Who tab, switch between the recent, all and providers lists.
 - On Signals, a filter narrows the list; on Evidence, a segment of the bar
   filters the table.

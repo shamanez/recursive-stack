@@ -24,16 +24,15 @@ What is on the dashboard. The tabs come in three groups after the overview.
 
 | Group | Tab | What it shows |
 |---|---|---|
-| | Overview | For a newcomer: what adapts, to what and how, in one clickable picture; one request followed through the stack; five things to know; a verdict on your framing; a guide to the rest |
-| Understand | Big picture | Before and after, the seven levers side by side, how they connect, the optimisation loop stage by stage |
+| | Overview | For a newcomer: the path one request takes through serving, each part shown as it was set before and as it adapts now, with one request followed through it; how to read the site; five things to know; a verdict on your framing |
+| Understand | Big picture | The same picture with every source, the seven levers side by side, how the cache moves between tiers, machines and models, what each part follows and how it adapts, the optimisation loop stage by stage |
 | | Build | A build order for a provider: what each step has bought others, what to watch out for, and open-source parts to reuse |
 | | Who | Every team found that has described the loop, on a timeline, with what each one actually did |
 | | Glossary | Plain definitions; dotted words anywhere on the page show them |
-| Weigh the evidence | Claims | Each claim with its confidence, the evidence for and against, and what would move it |
+| Check the evidence | Claims | Each claim with its confidence, the evidence for and against, and what would move it |
 | | Numbers | The charts that carry the argument, then every number with its baseline and who checked it |
 | | Tensions | Where credible sources do opposite things, and what would settle each |
-| | Sources | The sources, searchable and filterable |
-| | Stack map | Every source placed by stack layer, by what produces the optimisation, and by where it runs |
+| | Sources | The sources, searchable and filterable by layer, means and place |
 | Follow the changes | Checks | Dated checks written before the answer is known |
 | | Change log | What each sweep changed, and what it looked at and left out |
 
@@ -76,6 +75,7 @@ Claude Code, `.agents/skills/` for Codex), each backed by a plain playbook:
 | `add-signal` | Turn one source into a signal and carry it through to the map, roster and figures |
 | `steer` | Act on something you said: restate your framing, re-judge it, follow the change through |
 | `roster-check` | Look for teams building the loop that are missing from the Who tab |
+| `prune` | Retire sources that no longer move anything, and every citation of them |
 | `check-page` | Serve the page and check every tab, both themes and a phone width |
 
 ## Steering it

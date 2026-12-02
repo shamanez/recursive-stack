@@ -29,15 +29,16 @@ over paragraphs. What they have said so far is listed at the top of
 ```
 data/                 the source of truth; everything else is generated from it
   thesis.json         headline, intro paragraph, the five points, the claims with confidence history
-  map.json            the big picture: the front-page picture (what adapts, to what, how), seven levers,
-                      one request walked through them, the loop, and the build order
+  map.json            the big picture: the front-page picture (the path of one request, each part
+                      before and now), seven levers, the cache and how it moves, the loop, the nine
+                      squares (what each part follows, by how it adapts), and the build order
   course.json         the reader's framing judged part by part, their position, what the evidence implies for it
   signals/*.json      one file per source that moved something
   roster.json         every team that has described the loop, one line each
   figures.json        charts drawn from numbers in the signals
   tensions.json       where sources do opposite things, and what would settle it
   watchlist.json      dated checks, and the feeds every sweep looks at
-  model.json          vocabulary: stack layers, means, places, timescales, loop stages, the then/now flow
+  model.json          vocabulary: stack layers, means, places, timescales, loop stages
   glossary.json       plain definitions; auto-linked on the page
   cycles/*.json       one record per sweep: what changed, what was left out
   meta.json           title, cadence, repo URL
@@ -64,6 +65,7 @@ skill files are thin pointers; the playbook is the content. Edit the playbook.
 | `add-signal` | `playbooks/add-signal.md` | a source is to be added or weighed against the thesis |
 | `steer` | `playbooks/steer.md` | the reader says what they mean, changes the scope, or leaves something in the inbox |
 | `roster-check` | `playbooks/roster-check.md` | checking whether any team building the loop is missing |
+| `prune` | `playbooks/prune.md` | the weekly deep pass, or when the build warns there are too many active signals |
 | `check-page` | `playbooks/check-page.md` | the template, a figure, a lever or the roster changed |
 
 ## Commands
@@ -104,20 +106,27 @@ figure for anything that can be drawn, a short paragraph where a newcomer would
 otherwise be lost, and never a paragraph that only repeats a figure.
 
 - Before writing a sentence, ask whether a figure already on the page should
-  change instead: a lever's `status` or what it has `bought`, a loop stage, a
-  claim's confidence, a row in `figures.json`.
-- `data/map.json` is the organising picture. Every lever says what it listens to,
-  which of the task, the load and the system it follows (`tags`), how often it
-  changes, what it has bought with a baseline, how it depends on its neighbours,
-  and what happens to one real request there (`story`). The build order follows
-  from it.
+  change instead: a lever's `status`, what it has `bought` or its `now` line, a
+  move of the cache, a loop stage, a claim's confidence, a row in `figures.json`.
+- `data/map.json` is the organising picture. Every lever says how it was set
+  before and how it adapts now (`then`, `now`), how it adapts (`how`: choose,
+  train, rewrite), what it listens to, which of the task, the load and the system
+  it follows (`tags`), how often it changes, what it has bought with a baseline,
+  how it depends on its neighbours, and what happens to one real request there
+  (`story`). The cache that ties the levers together has its own entry (`cache`),
+  with the three ways it moves. The build order follows from it.
 - The Overview tab is written for someone who has never seen the site. Its
-  centre is `matrix` in `data/map.json`: three columns for what serving adapts to
-  (the task, the load, the system), three rows for how (choose while serving,
-  train the weights, rewrite the code), nine squares that each carry one number
-  with its baseline and a status. When evidence changes what a square has bought
-  or how far along it is, change the square. `walk` follows one request through
-  the levers. Keep both plain enough for a newcomer.
+  centre is the picture: the path one request takes through serving, drawn from
+  the levers, `cache` and `loop` in `data/map.json`. Every box shows its `then`
+  line (set once, by hand) or its `now` line, is coloured by how it adapts, and
+  lights up when the reader asks which boxes follow the task, the load or the
+  system. `walk` is the request that "Follow one request" carries through every
+  box. Under the picture, "How to read this site" gives four routes by goal and
+  says what the marks mean. The reader found an abstract grid hard to read, so
+  keep the picture concrete: a box is a decision a serving system makes.
+- The nine squares of `matrix` (what serving follows, by how it adapts, each with
+  one number and a status) sit on the Big picture tab beside the cache section.
+  When evidence changes what a square has bought, change the square.
 - `intro` in `data/thesis.json` is the landing paragraph (120 words). Keep it true
   as the thesis moves.
 - `data/roster.json` lists every team found that has described the loop, with a

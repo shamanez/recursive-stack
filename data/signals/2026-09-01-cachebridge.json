@@ -37,6 +37,11 @@
       "claim": "C9",
       "direction": "complicates",
       "note": "A session could change model mid-task inside an open family without the full re-read the claim assumes."
+    },
+    {
+      "claim": "C13",
+      "direction": "supports",
+      "note": "The only translator tested as part of a serving system under load, on agent tasks, where it beat re-reading end to end."
     }
   ],
   "read": "opened",

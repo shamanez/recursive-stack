@@ -44,5 +44,6 @@
     }
   ],
   "read": "opened",
-  "status": "active"
+  "status": "superseded",
+  "superseded_by": "2026-11-04-together-compiler"
 }

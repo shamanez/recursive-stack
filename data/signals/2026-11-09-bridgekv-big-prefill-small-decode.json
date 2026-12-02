@@ -1,0 +1,57 @@
+{
+  "id": "2026-11-09-bridgekv-big-prefill-small-decode",
+  "title": "BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation",
+  "url": "https://arxiv.org/abs/2611.11761",
+  "org": "Payman Behnam and co-authors",
+  "authors": "Payman Behnam, Debopam Sanyal, Pranav Ponnusamy, Kusum Meda Ravi, Pranav Sastry, Mani Chandana Bandaru, Alind Khare, Myungjin Lee, Alexey Tumanov",
+  "published": "2026-11-09",
+  "added": "2026-12-02",
+  "kind": "paper",
+  "layers": [
+    "serving",
+    "model",
+    "routing"
+  ],
+  "mechanism": "hand",
+  "venue": "any",
+  "gist": "Splits one request across two models of one family. The larger model reads the prompt, a small trained module translates its cache into the smaller model's layout, and the smaller model writes the answer. Both models stay frozen; the module is trained so the small model follows the large one's next-token predictions, with optional adapters for a task.",
+  "changes": "Translation used inside every request rather than at a switch: read with a big model, write with a small one. It joins lever 1 to lever 3, since the split between reading and writing becomes a split between models.",
+  "caveats": "Read from the abstract. The measured result is on one small GPU with models of 1 to 8 billion parameters; the 70B figure is a simulation. It closes up to 80% of the quality gap, so a gap remains. Quality is on five datasets, not agent sessions, against small models tuned with the same parameter budget.",
+  "numbers": [
+    {
+      "metric": "Request speed, Llama 3.1 8B reading and Llama 3.2 1B writing",
+      "value": "3.0x faster, with latency close to the 1B alone",
+      "baseline": "the 8B doing both",
+      "verification": "self-reported",
+      "setup": "One A40"
+    },
+    {
+      "metric": "Quality gap closed",
+      "value": "up to 80%",
+      "baseline": "the gap between the small model alone and the large model doing both",
+      "verification": "self-reported",
+      "setup": "Six pairs, five datasets; ahead of tuned small models in all 30 settings"
+    },
+    {
+      "metric": "Request speed in a serving simulation, 70B reading and 1B writing",
+      "value": "up to 33.86x, with 27.5x less energy",
+      "baseline": "the 70B doing both",
+      "verification": "self-reported",
+      "setup": "Simulated arrivals, queues and cache transfer; not run on hardware"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C13",
+      "direction": "supports",
+      "note": "A second use for translation, inside each request rather than at a switch, with a measured 3x on real hardware."
+    },
+    {
+      "claim": "C9",
+      "direction": "complicates",
+      "note": "A cheap and a strong model need not be chosen per session: one request could read with one and write with the other."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

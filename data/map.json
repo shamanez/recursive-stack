@@ -1,18 +1,30 @@
 {
-  "_about": "The big picture. Seven levers that adapt inference to the load, in the order a request meets them, plus the loop that re-tunes them and a build order for the reader's position. Each lever says what it listens to in the load, how often it changes, what it has bought (with a baseline) and how it depends on its neighbours. Update a lever's status only when the evidence changes.",
+  "_about": "The big picture. The front-page picture (the path a request takes, each part shown as it was set before and as it adapts now), seven levers in the order a request meets them, the cache that ties them together and how it moves, the loop that re-tunes them, and a build order for the reader's position. Each lever says what it listens to, how often it changes, what it has bought (with a baseline) and how it depends on its neighbours. Update a lever's status only when the evidence changes.",
   "umbrella": "Inference is becoming adaptive. Seven parts of the stack that were set once now follow the task, the load or the system underneath, each on its own clock. Some adapt while serving, some through training, some through code that agents rewrite. The prompt cache and the model tie them together, so changing one means redoing others.",
+  "picture": {
+    "intro": "The path a request takes through a serving system, from the prompt to the answer. Each box is a decision. Switch between how those decisions were made before and how they are made now, then select a box or follow one request through.",
+    "then_label": "Before: set once",
+    "now_label": "Now: adapts",
+    "then_note": "Every box set once, by hand, the same for everyone. An engineer re-tuned it when there was time.",
+    "now_note": "Each box follows the task, the load or the system, on its own clock, and agents with a measuring rig re-tune them."
+  },
   "levers": [
     {
       "id": "model",
       "n": 1,
       "name": "Which model answers",
       "question": "Does this session need a frontier model, or will a cheaper open one do?",
+      "then": "One model for every request, chosen when the product launched.",
+      "now": "A router picks a cheap open model or a frontier one for each session.",
+      "how": [
+        "choose"
+      ],
       "adapts": "The model a session is sent to: a small fast open model, a strong open model, or a closed frontier one. Sub-agents can be routed separately.",
       "listens": "How hard the first task of the session looks, live load and price on each model, and whether a cache would be lost by switching.",
       "clock": "request",
       "status": "working",
       "bought": "Vendors report 35 to 74% lower cost against their own baselines. An outside index found all six shipped routers beaten on score and cost by some single model; the best cost a third of its pool's top model for 3.9 points less.",
-      "connects": "Most agent tokens are cached re-reads, and a cache belongs to one model, so routes change only at session start, compaction or sub-agent launch. Translators move a cache between open models for some accuracy; one test found the receiver's defences weakened. Each routed model needs its own drafter and engine.",
+      "connects": "Most agent tokens are cached re-reads and a cache belongs to one model, so routes change at session start, compaction or sub-agent launch. Translating the cache would loosen that; it is still research, and it weakened one receiver's defences. Each routed model needs its own drafter and engine.",
       "signals": [
         "2026-08-13-databricks-smart-routing",
         "2026-10-05-together-link",
@@ -27,10 +39,13 @@
         "2026-08-04-cross-model-kv-transfer-linear",
         "2026-10-28-github-copilot-fusion",
         "2026-11-03-vals-router-index",
-        "2026-11-25-latent-in-the-middle"
+        "2026-11-25-latent-in-the-middle",
+        "2026-11-09-kv-translation-hybrid-attention",
+        "2026-11-09-bridgekv-big-prefill-small-decode"
       ],
       "claims": [
-        "C9"
+        "C9",
+        "C13"
       ],
       "story": "The router leaves this session on the open model it started with. Switching now would mean re-reading all 142,000 tokens, at full price, on a model that has none of them cached.",
       "tags": [
@@ -43,6 +58,11 @@
       "n": 2,
       "name": "Which machine takes it",
       "question": "Which server already holds this session's context?",
+      "then": "Any free server, round-robin, whatever it already holds.",
+      "now": "Sent back to the server that still holds this session's context.",
+      "how": [
+        "choose"
+      ],
       "adapts": "The server each request lands on, and when a session is allowed to move.",
       "listens": "Where the session's cached context lives, and how many uncached tokens or active streams each server has in flight.",
       "clock": "request",
@@ -68,6 +88,11 @@
       "n": 3,
       "name": "How the cluster is divided",
       "question": "How much of the cluster should read prompts, and how much should write answers?",
+      "then": "Every machine reads prompts and writes answers, in a fixed setup.",
+      "now": "Machines move between reading and writing as the traffic mix shifts.",
+      "how": [
+        "choose"
+      ],
       "adapts": "The share of machines doing prefill against decode, the size of batches, and which cached contexts are kept or evicted.",
       "listens": "The mix of long prompts and steady generation, and which contexts agents are still waiting to reuse.",
       "clock": "minutes",
@@ -95,12 +120,18 @@
       "n": 4,
       "name": "How tokens get written",
       "question": "How far ahead can a cheap draft guess before the big model has to check?",
+      "then": "One token per step, or one fixed draft length for all traffic.",
+      "now": "A drafter trained on live traffic guesses ahead, and guesses less when batches fill.",
+      "how": [
+        "choose",
+        "train"
+      ],
       "adapts": "The draft model, how many tokens it guesses ahead for this request, and whether to speculate at all at the current load. The drafter itself can keep training on live traffic.",
       "listens": "How predictable the output is in this domain (code and maths speculate well, chat does not), how full the batches are right now, and how many recent guesses were accepted.",
       "clock": "request",
       "status": "working",
       "bought": "About 3x for one request, 1 to 1.5x at 32 concurrent. A fixed recipe lost from 16 on one mixture-of-experts model; trimming the draft each step kept another at 1.5x at 256. A load-aware scheduler raised throughput by half. A self-training drafter adds 1.25x.",
-      "connects": "A drafter fits one model and quantisation: tune or swap the model (levers 1 and 6) and it is rebuilt. A cost model had mixture-of-experts gains rising with load; three measured sets show them falling or level. Checking competes with real requests for batch room, so tune with lever 3.",
+      "connects": "A drafter fits one model and quantisation: tune or swap the model (levers 1 and 6) and it is rebuilt, unless the model drafts for itself, as looped models can (lever 7). Checking competes with real requests for batch room, so tune with lever 3.",
       "signals": [
         "2026-07-06-dspark",
         "2026-08-18-dflash-2",
@@ -116,7 +147,8 @@
         "2026-08-14-vllm-dspark-adaptive-verification",
         "2026-04-16-redhat-speculation-gpt-oss",
         "2026-11-30-vllm-suffix-decoding-gpu",
-        "2026-12-01-vllm-amazon-ergo-day0"
+        "2026-12-01-vllm-amazon-ergo-day0",
+        "2026-11-25-floodgates-looped-self-drafting"
       ],
       "claims": [
         "C2",
@@ -134,6 +166,12 @@
       "n": 5,
       "name": "How the engine runs it",
       "question": "What are the fastest kernels and settings for this model, on this chip, under this traffic?",
+      "then": "Kernels and settings hand-tuned once per model, revisited when someone had time.",
+      "now": "Coding agents rewrite kernels for this model, chip and traffic; a rig decides.",
+      "how": [
+        "rewrite",
+        "choose"
+      ],
       "adapts": "The kernels, how operations are fused, the parallelism layout and the engine's settings.",
       "listens": "Batch sizes, sequence lengths, cache-hit rates, and which parts of the model real inputs actually exercise.",
       "clock": "days",
@@ -166,6 +204,11 @@
       "base": true,
       "hint": "under every step above: the weights themselves, tuned to a domain or retrained from live use",
       "question": "Could a smaller model, trained on this domain, do the job a bigger general one does now?",
+      "then": "One general model for every customer, changed only at release.",
+      "now": "Tuned to a domain or retrained from live use, in some products daily.",
+      "how": [
+        "train"
+      ],
       "adapts": "The weights: reinforcement learning or fine-tuning on a customer's tasks, code and tool formats, retraining from live use, distilling a frontier model into a small one, and how hard they are quantised.",
       "listens": "The domain's tasks and tool-calling format, logged production outputs to learn from, and where the general model fails or is slower than it needs to be.",
       "clock": "release",
@@ -198,12 +241,17 @@
       "n": 7,
       "name": "How deep each token goes",
       "question": "Should this token run part of the model again, given how hard it is and how busy the machine is?",
+      "then": "Every token runs every layer exactly once.",
+      "now": "A looped model gives hard tokens extra passes, and can draft from shallow ones.",
+      "how": [
+        "choose"
+      ],
       "adapts": "How many passes a looped model makes through its shared middle layers, fixed at release today and per token where a model allows it, or where a token exits early. Weights stay the same.",
       "listens": "How sure the model already is of the next token, how full the batches are, the request's latency budget, and how much cache memory each extra pass would take.",
       "clock": "request",
       "status": "early",
       "bought": "Trained in, loops let one lab ship a 26B it says leads open models under 100B on coding, and a second pass on 7% of tokens adds 3 to 4 points. Retrofitted, a point or two; a plain 14B beat a looped 8B.",
-      "connects": "Extra passes compete for batch room like speculation (lever 4), and the window and step count are found per model like engine settings (lever 5). Trained loops keep a cache per pass over the prompt, so more passes mean fewer sequences per GPU. Training-free loops keep the cache size.",
+      "connects": "Depth and speculation meet here: a looped model can draft tokens with a shallow pass and check them at full depth, 2 to 6x faster in one study, with no separate drafter (lever 4). Trained loops keep a cache per pass, so fewer sequences fit per GPU.",
       "signals": [
         "2026-11-20-inkling-2-mini",
         "2025-11-11-think-at-hard",
@@ -211,7 +259,8 @@
         "2026-10-30-no-free-loop",
         "2026-05-22-training-free-looped-transformers",
         "2026-10-06-hybrid-latent-attention-looped",
-        "2026-11-03-looped-model-serving-speed"
+        "2026-11-03-looped-model-serving-speed",
+        "2026-11-25-floodgates-looped-self-drafting"
       ],
       "claims": [
         "C11"
@@ -226,6 +275,8 @@
   "loop": {
     "name": "The loop",
     "hint": "agents and a measuring rig re-tune every lever as the load changes",
+    "then": "An engineer re-tunes by hand, a few times a year.",
+    "now": "Coding agents re-tune against replayed traffic; a person approves what ships.",
     "text": "None of the seven levers is new. What changed in 2026 is the cost of re-tuning them. Coding agents, pointed at a rig that replays real traffic and measures end to end, now do in a day what took a performance engineer a month, and can do it again when the model, the chip or the traffic changes.",
     "connects": "Today the loop works mostly on lever 5, a little on levers 3 and 4, and has only begun on 1 and 6 (one company had an agent run its fine-tuning). Its limit is not the agent but the rig: knowing whether a change is real.",
     "signals": [
@@ -235,6 +286,82 @@
       "2026-11-16-sarvam-token-factory"
     ],
     "story": "Overnight, agents replay traffic like this against candidate kernels and settings, and keep only what measures faster end to end. A person approves what ships, so tomorrow's request meets a slightly different stack."
+  },
+  "cache": {
+    "name": "The cache",
+    "hint": "context already read, kept per model and per machine",
+    "then": "Kept on one GPU while it fits, then thrown away.",
+    "now": "Moved between memory tiers and machines, and in research between models.",
+    "text": "When a model reads a prompt it stores what it computed, the KV cache, so the next turn need not read it again. In agent work that is nine-tenths of the tokens. The cache belongs to one model on one machine, which is why it ties the levers together.",
+    "story": "Of the 142,000 tokens, 136,000 were read on earlier turns and sit in this server's cache, for this model. Keeping and finding them is what makes the turn cheap; losing them means reading everything again.",
+    "connects": "It is why routing is sticky (lever 2), why the model is chosen once per session (lever 1) and why the cluster decides which context to keep (lever 3). Moving it cheaply between models would loosen all three.",
+    "moves": [
+      {
+        "id": "tiers",
+        "name": "Between memory tiers",
+        "path": [
+          "GPU memory",
+          "host memory",
+          "shared store"
+        ],
+        "what": "When sessions outgrow GPU memory, their context is kept in host memory or a shared store and fetched back, instead of being read again.",
+        "status": "working",
+        "bought": "A host-memory tier gave 3.9x output throughput once sessions outgrew the GPU, against GPU memory alone. A shared cache store cut one provider's prefill machines from 58 to 34.",
+        "signals": [
+          "2026-11-23-llmd-sglang-tiered-kv-cache",
+          "2026-11-16-sarvam-token-factory"
+        ]
+      },
+      {
+        "id": "machines",
+        "name": "Between machines",
+        "path": [
+          "reading machine",
+          "writing machine",
+          "same server next turn"
+        ],
+        "what": "The machine that reads a prompt hands its cache to the one that writes the answer, and each new turn goes back to the server that still holds it.",
+        "status": "working",
+        "bought": "Cache-aware routing gave 2.9x input throughput on code generation against round-robin, and nothing on decode-bound work. In NVIDIA's own test, a router that learned where to send requests cut median first-token time 4x.",
+        "signals": [
+          "2026-08-17-llmd-sticky-until-saturated",
+          "nvidia-dynamo-agentic-inference",
+          "2026-09-08-vllm-agentx"
+        ]
+      },
+      {
+        "id": "models",
+        "name": "Between models",
+        "path": [
+          "model A's cache",
+          "translator",
+          "model B's cache"
+        ],
+        "what": "A trained translator turns one model's cache into the form another model needs, so a switched model need not re-read the history. Research only, open models only.",
+        "status": "early",
+        "bought": "The new model starts up to 47x sooner than re-reading at long contexts, keeping 73 to 100% of its accuracy where the translation works, by the authors' own measures. One outside test found injected instructions slipping through.",
+        "signals": [
+          "2026-11-baseten-speculative-encoding",
+          "2026-11-09-kv-translation-hybrid-attention",
+          "2026-09-01-cachebridge",
+          "2026-11-09-bridgekv-big-prefill-small-decode",
+          "2026-08-04-cross-model-kv-transfer-linear",
+          "2026-11-25-latent-in-the-middle"
+        ]
+      }
+    ],
+    "claims": [
+      "C9",
+      "C13"
+    ],
+    "checks": [
+      "W25"
+    ],
+    "signals": [
+      "2026-10-08-openrouter-cache-is-crucial",
+      "2026-11-23-llmd-sglang-tiered-kv-cache",
+      "2026-11-baseten-speculative-encoding"
+    ]
   },
   "build_intro": "Written for a provider serving many models. The order follows where others report the most gain for the least new code. Steps 4 to 7 repeat for every model, so do them for the few that carry most of your traffic and rely on the open engines for the rest. It is drawn from published accounts, not from a system anyone has documented end to end.",
   "build": [
@@ -659,9 +786,10 @@
     },
     {
       "head": "Moving a session between models without a re-read",
-      "text": "Three systems translate a cache between open models for a few points of accuracy. None is in production or crosses a closed model's API. An outside test found translated caches let injected instructions through.",
+      "text": "Translators now handle compressed and hybrid caches up to 48B. None is in production or crosses a closed model's API, re-translating each turn collapses, and one outside test found injected instructions passing through.",
       "claims": [
-        "C9"
+        "C9",
+        "C13"
       ],
       "checks": [
         "W25"
@@ -670,7 +798,8 @@
         "2026-11-baseten-speculative-encoding",
         "2026-09-01-cachebridge",
         "2026-08-04-cross-model-kv-transfer-linear",
-        "2026-11-25-latent-in-the-middle"
+        "2026-11-25-latent-in-the-middle",
+        "2026-11-09-kv-translation-hybrid-attention"
       ]
     }
   ],
