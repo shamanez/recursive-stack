@@ -23,15 +23,13 @@
       "listens": "How hard the first task of the session looks, live load and price on each model, and whether a cache would be lost by switching.",
       "clock": "request",
       "status": "working",
-      "bought": "Vendors report 35 to 74% lower cost against their own baselines. An outside index found all six shipped routers beaten on score and cost by some single model; the best cost a third of its pool's top model for 3.9 points less.",
+      "bought": "Vendors report 35 to 74% lower cost. Two outside indexes found every shipped router matched or beaten by a single model. A frontier model handing sub-tasks to an open one solved the same tasks for 38 to 43% of the cost.",
       "connects": "Most agent tokens are cached re-reads and a cache belongs to one model, so routes change at session start, compaction or sub-agent launch. Translating the cache would loosen that; it is still research, and it weakened one receiver's defences. Each routed model needs its own drafter and engine.",
       "signals": [
         "2026-08-13-databricks-smart-routing",
-        "2026-10-05-together-link",
         "2026-07-22-cursor-router",
         "2026-10-08-openrouter-cache-is-crucial",
         "2026-09-22-openrouter-token-state-of-play",
-        "2026-10-26-autobench-do-routers-route",
         "2026-05-14-twinrouterbench",
         "2026-11-06-openrouter-auto-code-routers",
         "2026-11-baseten-speculative-encoding",
@@ -41,7 +39,9 @@
         "2026-11-03-vals-router-index",
         "2026-11-25-latent-in-the-middle",
         "2026-11-09-kv-translation-hybrid-attention",
-        "2026-11-09-bridgekv-big-prefill-small-decode"
+        "2026-11-09-bridgekv-big-prefill-small-decode",
+        "2026-11-26-aimultiple-router-benchmark",
+        "2026-11-24-delegent"
       ],
       "claims": [
         "C9",
@@ -130,14 +130,12 @@
       "listens": "How predictable the output is in this domain (code and maths speculate well, chat does not), how full the batches are right now, and how many recent guesses were accepted.",
       "clock": "request",
       "status": "working",
-      "bought": "About 3x for one request, 1 to 1.5x at 32 concurrent. A fixed recipe lost from 16 on one mixture-of-experts model; trimming the draft each step kept another at 1.5x at 256. A load-aware scheduler raised throughput by half. A self-training drafter adds 1.25x.",
+      "bought": "About 3x for one request, 1 to 1.5x at 32 concurrent. Under full load an unmanaged draft can lose; trimming it each step, or capping each request's delay, kept 1.3 to 1.5x. A load-aware scheduler raised throughput by half. A self-training drafter adds 1.25x.",
       "connects": "A drafter fits one model and quantisation: tune or swap the model (levers 1 and 6) and it is rebuilt, unless the model drafts for itself, as looped models can (lever 7). Checking competes with real requests for batch room, so tune with lever 3.",
       "signals": [
         "2026-07-06-dspark",
         "2026-08-18-dflash-2",
         "2026-03-31-together-aurora",
-        "2026-03-19-speed-bench",
-        "2025-12-31-speculative-decoding-performance-or-illusion",
         "2026-09-23-modal-trillion-tokens",
         "2025-10-10-together-atlas",
         "2025-12-27-nightjar",
@@ -148,7 +146,9 @@
         "2026-04-16-redhat-speculation-gpt-oss",
         "2026-11-30-vllm-suffix-decoding-gpu",
         "2026-12-01-vllm-amazon-ergo-day0",
-        "2026-11-25-floodgates-looped-self-drafting"
+        "2026-11-25-floodgates-looped-self-drafting",
+        "2026-11-30-speculate-or-learn",
+        "2026-12-02-cadence-speculation-externality"
       ],
       "claims": [
         "C2",
@@ -176,15 +176,17 @@
       "listens": "Batch sizes, sequence lengths, cache-hit rates, and which parts of the model real inputs actually exercise.",
       "clock": "days",
       "status": "working",
-      "bought": "43% more throughput under a per-user speed floor against the best published run. Merged agent-written kernels: 1.3 to 1.9x on decode. Kernel gains measured alone mostly vanish end to end. Fused decode chosen per step: 1.2 to 2.3x for one user, fading with load.",
-      "connects": "This is where agent loops do most of their work today. Every lever above changes the shapes this one sees, so re-tuning any of them can undo it. It is redone for each new model and each new chip.",
+      "bought": "43% more throughput under a per-user speed floor against the best published run. Merged agent-written kernels: 1.3 to 1.9x on decode. Agent-built engines for one model: 1.4 to 1.7x faster for one user than any published run. Isolated kernel gains mostly vanish.",
+      "connects": "This is where agent loops do most of their work today. Every lever above changes the shapes this one sees, so re-tuning any of them can undo it. It is redone for each new model and each new chip. Agent-built engines that rewrite the core do not port upstream.",
       "signals": [
         "2026-11-09-inferenceforge",
         "2026-10-16-vllm-kimi-k3-megakernel",
         "2026-11-04-together-compiler",
         "2026-05-22-fastkernels",
         "2026-11-18-vllm-flydsl-monokernels",
-        "2026-09-30-alibaba-herschel"
+        "2026-09-30-alibaba-herschel",
+        "2026-11-18-rsibench-infra",
+        "2026-12-01-musmith"
       ],
       "claims": [
         "C1",
@@ -222,8 +224,6 @@
         "2026-08-26-harvey-tenet",
         "2026-11-24-baseten-harvey-post-training",
         "2026-11-18-datadog-fine-tune-baseten",
-        "2026-08-31-fireworks-training-api",
-        "2026-10-19-together-post-training",
         "2026-11-04-cognition-swe-2-flash",
         "2026-05-07-openai-fine-tuning-wind-down"
       ],
@@ -374,12 +374,10 @@
       ],
       "do": "Capture real sessions at your gateway with their timing, context lengths and cache behaviour, strip the content, and replay them against a candidate stack at real concurrency. Replayers exist; the capture and redaction side you write yourself.",
       "bought": "Nothing by itself. It let an academic group with no customers top the public board, and drives one company's loop. Public agent traces overstated capacity by about 1.7x for four models and hid a routing bug.",
-      "watch": "Mean traces overstate throughput by 10 to 20%, reruns hit a warm cache, and traces from another model mislead. One provider's stored prompts leaked through an agent-committed credential; it now defaults new accounts to zero retention.",
+      "watch": "Re-running agents instead of replaying their recordings drifted token load up to 5x, and traces from another model mislead. One provider's stored prompts leaked through an agent-committed credential; it now defaults to zero retention.",
       "signals": [
         "2026-08-24-agentx-inferencex-v3",
-        "2026-04-22-applied-compute-agentic-benchmark",
         "2026-10-28-decagon-autoresearch",
-        "2026-03-19-speed-bench",
         "2026-11-19-validation-driven-deployment",
         "2026-11-21-together-prompt-leak"
       ],
@@ -421,7 +419,6 @@
       "watch": "A standard task-score gate caught 1 of 7 known numerical bugs. Kernels that passed tolerance tests changed a model's outputs in 55% of swaps. An upstream fused kernel garbled about one long code reply in nine.",
       "signals": [
         "2026-05-22-fastkernels",
-        "2026-10-14-vllm-byog-evals-rfc",
         "2026-05-20-inferencebench",
         "2026-10-03-seis-self-evolving-inference",
         "2026-11-16-sarvam-token-factory",
@@ -495,13 +492,12 @@
       "levers": [
         "decode"
       ],
-      "do": "Measure how well your traffic speculates, by domain, by load and by model, before building anything. Train a draft model for each target model, and let the draft length follow the live batch size, down to zero.",
+      "do": "Measure how well your traffic speculates, by domain, load and model, before building anything. Train a drafter for each target model, let the draft length follow the live batch, down to zero, and count the requests it slows.",
       "bought": "About 3x for a single request, 1 to 1.5x at 32 concurrent. A load-aware scheduler with a new drafter: about half more live throughput. Draft length by batch size alone: up to 15%. Tuning the drafter to the workload: 20 to 45%.",
-      "watch": "A fixed draft can fall below break-even under load: one mixture-of-experts recipe lost from 16 concurrent, while a draft trimmed each step stayed ahead to 256. A purpose-trained drafter only matched the shipped one.",
+      "watch": "At full load a default draft raised throughput 3% while slowing 31% of requests, on a dense model. One mixture-of-experts recipe lost from 16 concurrent. A purpose-trained drafter only matched the shipped one.",
       "signals": [
         "2026-08-18-dflash-2",
         "2026-07-06-dspark",
-        "2026-03-19-speed-bench",
         "2026-08-11-thoughtworks-nemotron-test",
         "2026-09-23-modal-trillion-tokens",
         "2025-12-27-nightjar",
@@ -510,7 +506,9 @@
         "2026-07-openzeka-kimi-k3-speculation-under-load",
         "2026-08-14-vllm-dspark-adaptive-verification",
         "2026-04-16-redhat-speculation-gpt-oss",
-        "2026-11-30-vllm-suffix-decoding-gpu"
+        "2026-11-30-vllm-suffix-decoding-gpu",
+        "2026-12-02-cadence-speculation-externality",
+        "2026-11-30-speculate-or-learn"
       ],
       "parts": [
         {
@@ -591,7 +589,7 @@
         "engine"
       ],
       "do": "Give coding agents the rig, an engine that reloads code in seconds, and a plain goal. Start with the models that carry most of your traffic, and let short profiles of live deployments pick the targets. People review the evidence and approve what ships.",
-      "bought": "43% under a speed floor in three days; merged kernels worth 1.3 to 1.9x on decode; a whole bespoke engine in a week for about 200 GPU-hours; across a hyperscaler's fleet, 3 to 6% per fix on 50 to 100 deployments.",
+      "bought": "43% under a speed floor in three days; merged kernels worth 1.3 to 1.9x on decode; bespoke engines per model, 1.4 to 1.7x faster for one user than any published run, for 655 to 7,971 GPU-hours; across a hyperscaler's fleet, 3 to 6% per fix.",
       "watch": "Curated knowledge and expert playbooks made one team's agents worse. Review is one queue; benchmarking is the other: in one 24-hour run, agents sat idle 89% of the time waiting for GPUs.",
       "signals": [
         "2026-11-09-inferenceforge",
@@ -599,7 +597,8 @@
         "2026-10-02-baseten-agentic-engine",
         "2026-11-16-together-deleted-megakernels",
         "2026-09-30-alibaba-herschel",
-        "2026-11-27-a2optimizer"
+        "2026-11-27-a2optimizer",
+        "2026-12-01-musmith"
       ],
       "parts": [
         {
@@ -626,19 +625,19 @@
         "weights"
       ],
       "do": "Start from the best single model for the job and route only where the work is varied, deciding at session start or where no cache is lost. Post-train an open model only for single jobs where you have the data and a grader.",
-      "bought": "Routing: 35 to 74% lower cost by vendors' accounts. An outside index found every shipped router beaten on score and cost by a single model; one vendor reports its router ahead on another public board. Tuning: 11 to 21 points on a legal benchmark for four open models.",
+      "bought": "Routing: 35 to 74% lower cost by vendors' accounts. Two outside indexes found every shipped router they ran matched or beaten by a single model; one vendor reports its router ahead on another board. Tuning: 11 to 21 points on a legal benchmark.",
       "watch": "Nobody has tested a router on live sessions with the cache priced. A tune needs its own drafter and engine, has been passed by general models within three months, and dies with its base model.",
       "signals": [
         "2026-08-13-databricks-smart-routing",
         "2026-11-06-openrouter-auto-code-routers",
-        "2026-10-26-autobench-do-routers-route",
         "2026-08-26-harvey-tenet",
         "2026-11-18-datadog-fine-tune-baseten",
         "2026-11-04-cognition-swe-2-flash",
         "2026-09-21-fireworks-frontier-is-a-router",
         "2026-10-28-github-copilot-fusion",
         "2026-11-24-baseten-harvey-post-training",
-        "2026-11-03-vals-router-index"
+        "2026-11-03-vals-router-index",
+        "2026-11-26-aimultiple-router-benchmark"
       ],
       "parts": [
         {
@@ -733,7 +732,6 @@
       "checks": [],
       "signals": [
         "2026-11-inferact-autonomous-inference-system",
-        "2026-04-22-applied-compute-agentic-benchmark",
         "2026-06-22-doubleword-adaptive-speculation",
         "2026-11-19-validation-driven-deployment",
         "2026-10-09-blis-simulate-before-you-scale",
@@ -743,7 +741,7 @@
     },
     {
       "head": "Tuning the levers together",
-      "text": "Each lever is tuned alone, yet they are coupled through the cache and the model. Two systems set speculation by load; nobody tunes routing, decoding and the engine jointly.",
+      "text": "Each lever is tuned alone, yet they are coupled through the cache and the model. One agent-built engine searched its cluster split and draft length with its kernels; nobody tunes routing with the rest.",
       "claims": [
         "C2"
       ],
@@ -751,12 +749,13 @@
       "signals": [
         "2026-07-06-dspark",
         "2026-10-08-openrouter-cache-is-crucial",
-        "2025-12-27-nightjar"
+        "2025-12-27-nightjar",
+        "2026-12-01-musmith"
       ]
     },
     {
       "head": "What the loop costs per model",
-      "text": "About 200 GPU-hours bought one bespoke engine; 13 to 24 hours of an eight-GPU server per model bought 1.1 to 1.5x over the recipe. Nobody gives cost per model per month.",
+      "text": "Building one model's engine took one lab's agents 655 to 7,971 GPU-hours; another took about 200. Nobody gives what keeping an engine tuned costs per model per month.",
       "claims": [
         "C3",
         "C6"
@@ -767,7 +766,8 @@
       ],
       "signals": [
         "2026-10-02-baseten-agentic-engine",
-        "2026-11-27-a2optimizer"
+        "2026-11-27-a2optimizer",
+        "2026-12-01-musmith"
       ]
     },
     {
@@ -786,7 +786,7 @@
     },
     {
       "head": "Moving a session between models without a re-read",
-      "text": "Translators now handle compressed and hybrid caches up to 48B. None is in production or crosses a closed model's API, re-translating each turn collapses, and one outside test found injected instructions passing through.",
+      "text": "Translators handle compressed and hybrid caches up to 48B. None is in production or crosses a closed model's API, and re-translating each turn collapses. Injected instructions passed through in one outside test.",
       "claims": [
         "C9",
         "C13"
@@ -853,7 +853,7 @@
         "head": "Route by task, think longer on hard tokens",
         "stat": "Extra pass on hard tokens: +3.8 points",
         "text": "A router reads the start of a session and picks a cheap open model or a frontier one. A looped model gives a hard token another pass through its middle layers. Speculation pays most on code and maths.",
-        "number": "A second pass on hard tokens added 3.8 points for 4 to 5% more compute, against a single-pass twin. An outside index found all six shipped routers beaten by a single model.",
+        "number": "A second pass on hard tokens added 3.8 points for 4 to 5% more compute, against a single-pass twin. Two outside indexes found every shipped router they ran matched or beaten by a single model.",
         "status": "working",
         "levers": [
           "model",
@@ -863,7 +863,8 @@
         "signals": [
           "2025-11-11-think-at-hard",
           "2026-11-03-vals-router-index",
-          "2026-07-06-dspark"
+          "2026-07-06-dspark",
+          "2026-11-26-aimultiple-router-benchmark"
         ],
         "claims": [
           "C9",
@@ -943,7 +944,7 @@
         "head": "Train the draft model on live traffic",
         "stat": "Online-trained drafter: 1.25x over static",
         "text": "The small model that guesses tokens ahead is trained on the traffic it actually serves, keeps learning from which guesses were accepted, and is swapped in while the server runs. Here training is part of serving.",
-        "number": "A drafter trained online from live traffic ran about 1.25x faster than a well-trained static one. Drafters trained on one customer's traffic gave 1.2 to 1.45x over generic ones. All vendor-measured.",
+        "number": "A drafter trained online from live traffic ran 1.25x faster than a well-trained static one. Drafters fitted to one customer's work gave 1.2 to 1.45x, vendor-measured. Training on the serving GPU can cost what it gains.",
         "status": "working",
         "levers": [
           "decode"
@@ -952,7 +953,8 @@
           "2026-03-31-together-aurora",
           "2025-10-10-together-atlas",
           "2026-10-28-decagon-autoresearch",
-          "2026-09-23-modal-trillion-tokens"
+          "2026-09-23-modal-trillion-tokens",
+          "2026-11-30-speculate-or-learn"
         ],
         "claims": [
           "C12"
@@ -986,7 +988,7 @@
         "head": "Tune the whole stack to one customer",
         "stat": "One customer: 2.5x, self-reported",
         "text": "A company points agents at its own traffic, adapting engine settings, kernels and drafters to its one workload. So far tuning to one customer has bought tens of percent; tuning to a whole class of traffic has bought multiples.",
-        "number": "One customer-service company's agents raised requests per GPU within its latency limit 2.5x over its starting setup; a drafter adapted to its own traffic gave 1.34x. Both self-reported.",
+        "number": "One customer-service company's agents raised requests per GPU within its latency limit 2.5x over its starting setup; a drafter adapted to its tuned model and workload gave 1.34x. Both self-reported.",
         "status": "early",
         "levers": [
           "engine",

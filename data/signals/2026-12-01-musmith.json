@@ -1,0 +1,88 @@
+{
+  "id": "2026-12-01-musmith",
+  "title": "μSmith: An Agentic Factory for the Fastest Specialized LLM Serving Engines",
+  "url": "https://arxiv.org/abs/2612.02898",
+  "org": "NVIDIA and University of Toronto",
+  "authors": "Yaoyao Ding, Qidong Su, Baorun Mu, Yang Hu, Zihao Ye, Caitlin Wang, Junru Shao, Shang Wang, Gennady Pekhimenko",
+  "published": "2026-12-01",
+  "added": "2026-12-04",
+  "kind": "paper",
+  "layers": [
+    "loop",
+    "engine",
+    "kernels",
+    "serving"
+  ],
+  "mechanism": "agent",
+  "venue": "cluster",
+  "gist": "A coding agent builds a whole serving engine from scratch for one model on one chip, written as a graph of kernels it chooses, fuses and overlaps, and hill-climbs it on the public agent benchmark's traces. On six models on GB300 the engines beat every published open-engine result: up to 1.70x faster for one user, and 1.48 to 3.4x the throughput per GPU on one model when both sides run the same kind of deployment.",
+  "changes": "Agent-built specialised engines now beat the open engines across the whole curve on their own benchmark, and the authors say the gains cannot be ported: a general engine would need its core rewritten. That cuts against C7. It also gives the first per-model cost of the loop: 655 to 7,971 GPU-hours.",
+  "caveats": "The authors measured their own engines against published records run on or before 16 October, so later open-engine gains are not in the baseline. The headline 16x mixes in a different deployment choice. Accuracy was checked on GSM8K plus numerical gates. No engine serves production traffic, and none is released. Claude Code with Opus 5.5 did the building.",
+  "numbers": [
+    {
+      "metric": "Speed for one user",
+      "value": "1.42 to 1.70x",
+      "baseline": "the most interactive published InferenceX record on the same number of GPUs",
+      "verification": "self-reported",
+      "setup": "six models, GB300, AgentX traces"
+    },
+    {
+      "metric": "Throughput per GPU at equal speed per user, aggregated deployments only",
+      "value": "1.48 to 3.4x",
+      "baseline": "published aggregated records for DeepSeek-V4.1-Flash; 2.1 to 5.2x on Qwen3.8-Flash-Next",
+      "verification": "self-reported",
+      "setup": "GB300; the up-to-16x headline also counts a different deployment choice"
+    },
+    {
+      "metric": "Throughput per GPU, DeepSeek-V4.1-Flash on an A100",
+      "value": "up to 1.72x",
+      "baseline": "the best published vLLM result on the newer H100",
+      "verification": "self-reported",
+      "setup": "engine built in 3 days"
+    },
+    {
+      "metric": "GPU time per model campaign",
+      "value": "655 to 7,971 GPU-hours over 4 to 22 days",
+      "baseline": "allocated time from scheduler records, every direction tried counted",
+      "verification": "self-reported",
+      "setup": "GB300; 138 and 186 GPU-hours for DeepSeek-V4.1-Flash on A100 and H100"
+    },
+    {
+      "metric": "GSM8K score of every configuration on the curve",
+      "value": "at least 96.7%, mean within 0.2 points of the reference",
+      "baseline": "the benchmark's reference implementation",
+      "verification": "self-reported",
+      "setup": "163 runs"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C7",
+      "direction": "challenges",
+      "note": "Agent-built engines beat the best published open-engine runs, and the authors say their kernels cannot be adopted by a general engine without rewriting its core."
+    },
+    {
+      "claim": "C1",
+      "direction": "supports",
+      "note": "Agents built engines that beat the best published vLLM, SGLang and TensorRT-LLM runs end to end with accuracy gates, though outside production."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "Specialising the whole engine to one model, chip and traffic shape bought 1.4 to 3.4x on like-for-like deployments."
+    },
+    {
+      "claim": "C6",
+      "direction": "supports",
+      "note": "Agents served a model on an A100, a deployment the general engines do not support, within three days."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text (HTML)",
+      "url": "https://arxiv.org/html/2612.02898v1"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

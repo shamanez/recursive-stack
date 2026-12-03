@@ -1,0 +1,67 @@
+{
+  "id": "2026-11-24-delegent",
+  "title": "Delegent: A Multi-Agent Harness That Reduces Cost without Sacrificing Performance",
+  "url": "https://arxiv.org/abs/2611.33098",
+  "org": "University of Waterloo",
+  "authors": "Lingwei Gu, Jimmy Lin",
+  "published": "2026-11-24",
+  "added": "2026-12-04",
+  "kind": "paper",
+  "layers": [
+    "routing",
+    "serving"
+  ],
+  "mechanism": "rules",
+  "venue": "any",
+  "gist": "A harness on Claude Code in which the frontier model stays in charge of every task and hands easy sub-tasks, such as reading code, running tests or searching, to a small open model served on local GPUs. No router is trained. Each model keeps its own prompt cache: frontier calls share a cache key, and each sub-agent is pinned to one replica.",
+  "changes": "Mixing open and frontier models paid here where routers have not: same tasks solved for 38 to 43% of the cost with caching priced on both sides. The model is chosen per sub-task at sub-agent launch, where no cache is lost, and by the frontier model itself, not by a separate router.",
+  "caveats": "The authors' own runs on public benchmarks: 50 and 75 coding tasks and 694 search questions, at one reasoning effort. The open model's cost counts only at a third party's API price. The median coding task took 38 minutes instead of 25. With Claude Opus 5.5 leading, frontier cost fell less, because it delegated less.",
+  "numbers": [
+    {
+      "metric": "DeepSWE tasks solved, and frontier cost per task",
+      "value": "29 of 50 at $0.70",
+      "baseline": "29 of 50 at $2.11, GPT-6.1-Sol alone, caching priced for both",
+      "verification": "self-reported",
+      "setup": "Qwen3.8-27B-FP8 sub-agents in vLLM"
+    },
+    {
+      "metric": "Total cost per DeepSWE task, open model at API price",
+      "value": "38%",
+      "baseline": "GPT-6.1-Sol alone",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "SWE-bench Pro tasks solved, and total cost",
+      "value": "63 of 75 at 43%",
+      "baseline": "63 of 75, GPT-6.1-Sol alone",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Search questions answered, and frontier cost",
+      "value": "663 of 694 at 41%",
+      "baseline": "663 of 694, GPT-6.1-Sol alone",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Median DeepSWE task time",
+      "value": "38 minutes",
+      "baseline": "25 minutes alone",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C9",
+      "direction": "complicates",
+      "note": "Open and frontier models side by side paid, but the frontier model chose per sub-task at sub-agent launch; no router chose per session."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text (HTML)",
+      "url": "https://arxiv.org/html/2611.33098v1"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

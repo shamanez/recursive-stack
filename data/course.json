@@ -1,6 +1,6 @@
 {
   "_about": "The steering note for the human reader. reader_framing is their own working view in close to their own words; only they change it (via inbox.md). Every sweep re-judges each verdict against the current evidence and rewrites the rest.",
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-04",
   "reader_framing": "Inference is becoming adaptive: not only load-aware but task-aware and system-aware, fitting itself to what is asked, to the traffic it sees and to what you have. Post-training is part of that: draft models trained for the workload, small models adapted to a codebase, models updated by online reinforcement learning and swapped in while serving. Agents tuning the stack, open and frontier models side by side, routing, speculative decoders and tuning for a domain are all parts of that one move, and I want to know how to build such a system.",
   "verdicts": [
     {
@@ -12,32 +12,32 @@
     {
       "part": "Task-aware too",
       "verdict": "holding",
-      "short": "Speculation, depth and tuning follow the task. Routing by task has not yet beaten one strong model.",
-      "note": "Right. The same drafter has its guesses accepted 5.6 tokens at a time on maths, 5.1 on code and 3.5 on chat, so speculation follows the task by nature. Looped models give hard tokens extra passes, and domain tuning is task-awareness in the weights. The weak spot is choosing the model by task: an outside index found every shipped router beaten on score and cost by a single model."
+      "short": "Speculation, depth and tuning follow the task. Routers have not beaten one strong model; delegation did, once.",
+      "note": "Right. The same drafter has its guesses accepted 5.6 tokens at a time on maths, 5.1 on code and 3.5 on chat, so speculation follows the task by nature. Looped models give hard tokens extra passes, and domain tuning is task-awareness in the weights. The weak spot is a separate router choosing the model by task: two outside indexes found every shipped router they ran matched or beaten by a single model. What paid, in one academic test, was the frontier model itself handing easy sub-tasks to an open one: the same tasks solved for 38 to 43% of the cost."
     },
     {
       "part": "Training is part of it",
       "verdict": "sharpen",
       "short": "Drafters train on live traffic. Retraining the main model live is rarer than recorded; Cursor's flagship is static.",
-      "note": "Partly, and less than this page said last week. Draft models are trained on live traffic and swapped in while serving, worth 1.2 to 1.45x by vendors' measures; nobody outside has tested one. Online reinforcement learning on the main model is thinner. Cursor showed a five-hour retraining cycle in March on an earlier model. A month later its staff wrote that the next model's checkpoint was static, and its May launch credits synthetic tasks, not live use. Shopify's daily retrain of a small model still stands, by its own account. Adapting a model to one customer's codebase is thin too: Google did it for its own code, and little has been published since. Swapping weights inside a running engine is still a developer feature. So training is part of serving for drafters, and for a few products that own their users' feedback. It is not yet general practice."
+      "note": "Partly, and less than this page said two weeks ago. Draft models are trained on live traffic and swapped in while serving, worth 1.2 to 1.45x by vendors' measures. The first outside test, an 8B on one GPU, found the traffic-trained drafter better under load, but training it nonstop on the serving GPU cost as much as it gained. One company's 1.34x drafter was trained on public prompts re-answered by its own model, not on its traffic. Online reinforcement learning on the main model is thinner. Cursor showed a five-hour retraining cycle in March on an earlier model; a month later its staff wrote that the next checkpoint was static. Shopify's daily retrain of a small model still stands, by its own account. Swapping weights inside a running engine is still a developer feature. So training is part of serving for drafters, and for a few products that own their users' feedback. It is not yet general practice."
     },
     {
       "part": "The parts are one move",
       "verdict": "holding",
       "short": "They connect through the prompt cache and the model: change one lever and others must be redone.",
-      "note": "Yes, and the connections are concrete. A cache belongs to one model on one machine, so it fixes how often a model can be chosen and where a request must go. A drafter belongs to one exact model, so tuning or swapping the model means a new drafter and a re-tuned engine. Splitting prefill from decode left one provider drafting tokens that decode never used. That coupling is why re-tuning is constant, and why agents doing it cheaply matters. One of those ties is now under attack: three research systems translate a cache from one open model to another, so a switch need not mean a full re-read. Nothing has shipped, each loses a few points of accuracy, and none crosses a closed model's API."
+      "note": "Yes, and the connections are concrete. A cache belongs to one model on one machine, so it fixes how often a model can be chosen and where a request must go. A drafter belongs to one exact model, so tuning or swapping the model means a new drafter and a re-tuned engine. Splitting prefill from decode left one provider drafting tokens that decode never used. That coupling is why re-tuning is constant, and why agents doing it cheaply matters. One of those ties is under attack: research systems translate a cache from one open model to another, so a switch need not mean a full re-read. Nothing has shipped, each loses a few points of accuracy, and none crosses a closed model's API. Tuning them together has begun inside one engine: agents building a model's engine searched its cluster split and draft length along with the kernels."
     },
     {
       "part": "Fits each user",
       "verdict": "sharpen",
-      "short": "Worth 34 to 45% on decoding so far. Most gains are class-level and shared.",
-      "note": "Like for like, tuning a drafter to one customer's own traffic has been worth 34 to 45%, on different baselines. Modal's 20%, once counted here, came from tuning to the coding-agent class, and its recipe carried over to other models, not customers. Tuning the model itself does better on narrow jobs, but those tunes go stale. Most of the gain sits at the level of the workload class and lands in the shared open engines."
+      "short": "Worth 23 to 45% on decoding so far, vendor-measured. Most gains are class-level and shared.",
+      "note": "Like for like, a drafter fitted to one customer has been worth 23 to 45% over a generic one, by vendors' own measures, and only Together's was trained on the customer's own traffic; Decagon's 34% came from public prompts re-answered by its tuned model. Modal's 20%, once counted here, came from tuning to the coding-agent class. Tuning the model itself does better on narrow jobs, but those tunes go stale. A start-up launched on 1 December selling a separately tuned setup per customer; its 10x is one unnamed pilot with no baseline. Most of the gain still sits at the level of the workload class and lands in the shared open engines."
     },
     {
       "part": "Driven by RSI",
       "verdict": "sharpen",
       "short": "Driven by bounded agent hillclimbs. Nothing has been shown to compound.",
-      "note": "Driven by coding agents running bounded hillclimbs inside harnesses that people built, with people setting the goal and approving what ships. The recursive part is true only weakly: a model serves the agents that tune its serving. Nobody has shown gains compounding, and the label already sits on a system with no self-improvement in it."
+      "note": "Driven by coding agents running bounded hillclimbs inside harnesses that people built, with people setting the goal and approving what ships. The recursive part is true only weakly: a model serves the agents that tune its serving, and OpenAI says its model tuned its own kernels and drafter in production, cutting serving cost 20%. Nobody has shown gains compounding from one cycle to the next, and the label already sits on systems with no self-improvement in them."
     }
   ],
   "reframe": "Inference optimisation is turning from a one-off craft into continuous fitting: of settings while serving, of weights trained on real traffic, and of code that agents rewrite against replayed traffic. What is being optimised shrinks from a model to what you actually have: this task, this traffic, this model on this chip, this month. The scarce asset is not the agent or the trainer but the rig that tells you whether a change is real.",
@@ -77,17 +77,17 @@
   "implications": [
     {
       "head": "The rig is the asset, not the agent",
-      "text": "Evaluation is the hard part: replayed traffic, an engine that reloads candidates, gates that catch fake wins. The usual gate misses six of seven numerical bugs; public traces overstated one team's capacity by 1.7x.",
+      "text": "Evaluation is the hard part: replayed traffic, an engine that reloads candidates, gates that catch fake wins. Kernels that passed the usual tolerance test changed a real model's outputs in 55% of swaps.",
       "claims": [
         "C4"
       ],
       "signals": [
         "2026-11-04-together-compiler",
         "2026-05-22-fastkernels",
-        "2026-10-14-vllm-byog-evals-rfc",
         "2026-11-19-validation-driven-deployment",
         "2026-10-09-blis-simulate-before-you-scale",
-        "2026-11-16-sarvam-token-factory"
+        "2026-11-16-sarvam-token-factory",
+        "2026-11-30-kernel-tolerance-threshold"
       ]
     },
     {
@@ -105,35 +105,37 @@
         "2026-08-18-dflash-2",
         "2026-11-inferact-autonomous-inference-system",
         "2026-11-25-floodgates-looped-self-drafting",
-        "2026-11-04-together-compiler"
+        "2026-11-04-together-compiler",
+        "2026-12-01-musmith"
       ]
     },
     {
-      "head": "A kernel lead lasts weeks, so lean on upstream",
-      "text": "Both open engines run the loop and absorb fixes fast; one came within 6% of a bespoke engine. In very fast single-user serving, a runtime shipped as a binary has led for two months.",
+      "head": "Upstream covers most, but not the fastest tier",
+      "text": "Both open engines run the loop and absorb most fixes within weeks. At the fastest single-user speeds, a closed runtime and agent-built engines lead by about 1.7x, and their kernels do not port.",
       "claims": [
         "C7"
       ],
       "signals": [
         "2026-10-23-vllm-matches-deepinfer",
         "2026-07-02-sglang-agent-assisted-development",
-        "2026-11-04-together-compiler",
-        "2026-10-02-baseten-agentic-engine",
-        "2026-09-24-tilert-single-user-lead"
+        "2026-09-24-tilert-single-user-lead",
+        "2026-12-01-musmith",
+        "2026-10-02-baseten-agentic-engine"
       ]
     },
     {
-      "head": "Open models are your volume; defaults are the contest",
-      "text": "Open models carry most tokens and a quarter of spend. An outside index found one cheap open model beating all six shipped routers on score and cost. Be the default, not a pool member.",
+      "head": "Open models are your volume; be the delegate",
+      "text": "Open models carry most tokens and a quarter of spend. Two outside indexes found no shipped router beating one model; delegating legwork to an open one cut cost 57 to 62%. Be the delegate.",
       "claims": [
         "C9"
       ],
       "signals": [
         "2026-09-22-openrouter-token-state-of-play",
         "2026-11-06-openrouter-auto-code-routers",
-        "2026-10-26-autobench-do-routers-route",
+        "2026-11-26-aimultiple-router-benchmark",
         "2026-10-28-github-copilot-fusion",
-        "2026-11-03-vals-router-index"
+        "2026-11-03-vals-router-index",
+        "2026-11-24-delegent"
       ]
     }
   ],

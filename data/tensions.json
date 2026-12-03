@@ -160,12 +160,12 @@
     "question": "Choose the model once per session, or for every request?",
     "sides": [
       {
-        "held_by": "Databricks, Together, Fireworks, and GitHub until October",
-        "position": "Once, at the start, or only where no cache is lost: session start, compaction, sub-agent launch. Switching mid-session re-reads the whole context at full price.",
+        "held_by": "Databricks, Fireworks, GitHub until October, and a University of Waterloo harness",
+        "position": "Once, at the start, or only where no cache is lost: session start, compaction, sub-agent launch. Switching mid-session re-reads the whole context at full price. A frontier model handing sub-tasks to open sub-agents, each keeping its own cache, solved the same tasks for 38 to 43% of the cost.",
         "signals": [
           "2026-08-13-databricks-smart-routing",
-          "2026-10-05-together-link",
-          "2026-09-21-fireworks-frontier-is-a-router"
+          "2026-09-21-fireworks-frontier-is-a-router",
+          "2026-11-24-delegent"
         ]
       },
       {
@@ -189,7 +189,7 @@
       }
     ],
     "settles_when": "An independent agentic benchmark with caching priced in compares the two on the same tasks. One early result has a trained per-step router halving cost.",
-    "lean": "Split. A router that prices the cache still kept the same model nine turns in ten, and Fireworks moved from every turn to once per task. GitHub went the other way in October, and Databricks names making the switch cheap as its next step. Translating the cache would loosen this inside a pool of open models. No engine or product does it yet, and the first outside test found a translated cache let far more injected instructions through.",
+    "lean": "Split. A router that prices the cache still kept the same model nine turns in ten, and Fireworks moved from every turn to once per task. GitHub went the other way in October. The one mix shown to pay changed model at sub-agent launch, chosen by the frontier model, in an academic test. Translating the cache would loosen all this inside a pool of open models; no engine or product does it yet, and an outside test found injected instructions slipping through.",
     "claims": [
       "C9",
       "C2",
@@ -213,11 +213,11 @@
       },
       {
         "held_by": "Independent tests, and one vendor's own board",
-        "position": "No router beat always calling a cheap strong model, several collapsed to one model, and on one vendor's own public board single models from its pool beat its coding router. An outside index then ran six shipped routers on long agentic tasks: each lost on both score and cost to some single model.",
+        "position": "On one vendor's own public board, single models from its pool beat its coding router. Two outside indexes then ran six and eight shipped routers on long agent tasks: each was matched or beaten on score and cost by some single model, and none picked better than chance.",
         "signals": [
-          "2026-10-26-autobench-do-routers-route",
           "2026-11-06-openrouter-auto-code-routers",
-          "2026-11-03-vals-router-index"
+          "2026-11-03-vals-router-index",
+          "2026-11-26-aimultiple-router-benchmark"
         ]
       }
     ],
@@ -226,21 +226,19 @@
       "C9"
     ],
     "status": "leaning",
-    "lean": "Toward a good default model, more firmly. An outside index ran six shipped routers through tasks it chose, and every one lost on score and cost to a single model, usually a cheap open one. That is close to the settling test. It stays open because the sessions were not live, cached tokens were not priced, and the one router since reported ahead on a public board was not among the six."
+    "lean": "Toward a good default model, firmly. Two outside indexes ran six and eight shipped routers through tasks they chose, and every router was matched or beaten on score and cost by a single model, often a cheap one. That is close to the settling test. It stays open because the sessions were not live, cached tokens were priced in neither, and the one router reported ahead on a public board was not tested."
   },
   {
     "id": "T9",
     "question": "Tune a model for the job, or wait for the next general one?",
     "sides": [
       {
-        "held_by": "Harvey, Datadog, Fireworks, Together, Baseten",
+        "held_by": "Harvey, Datadog, Fireworks, Baseten",
         "position": "Tune. On a narrow job it has nearly doubled quality at flat cost, or cut latency by an order of magnitude against a general model.",
         "signals": [
           "2026-08-26-harvey-tenet",
           "2026-11-24-baseten-harvey-post-training",
-          "2026-11-18-datadog-fine-tune-baseten",
-          "2026-08-31-fireworks-training-api",
-          "2026-10-19-together-post-training"
+          "2026-11-18-datadog-fine-tune-baseten"
         ]
       },
       {
@@ -273,34 +271,34 @@
     "question": "Does speculation pay less as batches fill, or more?",
     "sides": [
       {
-        "held_by": "Measured tables: Inco AI, UC Berkeley, NVIDIA, Together, Nightjar, Openzeka, the vLLM team, Red Hat",
-        "position": "Less. About 3x for one request falls to 1 to 1.5x at 32 concurrent. On mixture-of-experts models, one fixed recipe lost from 16 concurrent, one draft trimmed each step fell from 2.7x to 1.5x at 256, and one short draft held about a fifth throughout.",
+        "held_by": "Measured tables: Inco AI, NVIDIA, Together, Nightjar, Openzeka, the vLLM team, Red Hat, Stanford",
+        "position": "Less. About 3x for one request falls to 1 to 1.5x at 32 concurrent. On mixture-of-experts models, one fixed recipe lost from 16 concurrent, one draft trimmed each step fell from 2.7x to 1.5x at 256, and one short draft held about a fifth throughout. At full load in SGLang, dense models broke even with 3 in 10 requests slowed.",
         "signals": [
           "2026-08-18-dflash-2",
-          "2025-12-31-speculative-decoding-performance-or-illusion",
-          "2026-03-19-speed-bench",
           "2026-03-31-together-aurora",
           "2025-12-27-nightjar",
           "2026-07-openzeka-kimi-k3-speculation-under-load",
           "2026-08-14-vllm-dspark-adaptive-verification",
-          "2026-04-16-redhat-speculation-gpt-oss"
+          "2026-04-16-redhat-speculation-gpt-oss",
+          "2026-12-02-cadence-speculation-externality"
         ]
       },
       {
-        "held_by": "Doubleword's cost models",
-        "position": "More, on mixture-of-experts models. A small batch shares few experts, so a guess costs nearly full price; not speculating is close to best at batch 4 and four times worse at 128. Modelled, not measured.",
+        "held_by": "Doubleword's cost models, and one measured small mixture-of-experts model",
+        "position": "More, on mixture-of-experts models. A small batch shares few experts, so a guess costs nearly full price. Modelled first; then measured on Qwen3-30B-A3B in vLLM on one H100, where the stock drafter went from 1.15x for one request to 1.66x at 64 and 1.5x at 256.",
         "signals": [
           "2026-06-08-economics-of-speculative-decoding",
-          "2026-06-22-doubleword-adaptive-speculation"
+          "2026-06-22-doubleword-adaptive-speculation",
+          "2026-11-30-speculate-or-learn"
         ]
       }
     ],
-    "settles_when": "Someone measures a mixture-of-experts model in a real engine, with and without speculation, from 1 to 128 concurrent.",
-    "lean": "Less. The settling test was met twice, by posts older than this tension. In vLLM one mixture-of-experts model kept 2.7x for one user and 1.5x at 256 concurrent, and another kept about a fifth from 1 to 200. Neither starts near zero or climbs, as the cost model said. Whether the gain turns into a loss depends on the drafter and on trimming the draft as load rises.",
+    "settles_when": "Someone measures several mixture-of-experts models of different sizes in one real engine, with and without speculation, from 1 to 128 concurrent, and explains which way each goes.",
+    "lean": "Less, for most models, but not all. Large mixture-of-experts models in vLLM kept 2.7x for one user and 1.5x at 256, or about a fifth throughout, and a dense 8B fell from 1.59x to 0.86x. A small mixture-of-experts model gained with load, as the cost model said. At full load in SGLang three large ones kept 1.5 to 2.2x while dense models broke even. It turns on what a speculative step costs against a plain one.",
     "claims": [
       "C2"
     ],
-    "status": "settled"
+    "status": "leaning"
   },
   {
     "id": "T11",
@@ -336,13 +334,14 @@
     "question": "Who makes the draft model: the provider, from its own traffic, or the model itself?",
     "sides": [
       {
-        "held_by": "Together, Decagon, Modal",
-        "position": "The provider. A drafter trained on the deployment's own traffic, and kept training, beat a generic one by 1.2 to 1.45x. The traffic is the asset, and only the provider has it.",
+        "held_by": "Together, Decagon, Modal, and one academic group",
+        "position": "The provider. A drafter trained for the deployment, on its traffic or a mix shaped like it, beat a generic one by 1.2 to 1.45x. In an outside test, one trained on live requests ran at 1.17x of plain decoding at 256 concurrent where the stock drafter gave 0.93x.",
         "signals": [
           "2026-03-31-together-aurora",
           "2025-10-10-together-atlas",
           "2026-10-28-decagon-autoresearch",
-          "2026-09-23-modal-trillion-tokens"
+          "2026-09-23-modal-trillion-tokens",
+          "2026-11-30-speculate-or-learn"
         ]
       },
       {
@@ -355,7 +354,7 @@
       }
     ],
     "settles_when": "A provider measures a drafter trained on its own traffic against the drafting a model ships with, on the same model, traffic and batch sizes.",
-    "lean": "Open. The traffic-trained gains are measured but all vendor-reported. Built-in drafting removes per-model work for a provider serving many families; looped self-drafting held 1.65 to 3.2x at a full batch, on small models in its authors' own engine.",
+    "lean": "Open. The traffic-trained gains are mostly vendor-reported; the one outside test used an 8B on one GPU and found that training nonstop on the serving GPU cost as much as it gained. Built-in drafting removes per-model work for a provider serving many families; looped self-drafting held 1.65 to 3.2x at a full batch, on small models in its authors' own engine.",
     "claims": [
       "C12",
       "C2"

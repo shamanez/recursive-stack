@@ -155,21 +155,21 @@
         "label": "Customer-trained speculator",
         "value": 1.45,
         "group": "one",
-        "note": "Together, upper end, against its generic speculator",
+        "note": "Together, upper end, against its generic speculator; fine-tuned on each customer's own traffic",
         "signal": "2025-10-10-together-atlas"
       },
       {
-        "label": "Drafter adapted to own traffic",
+        "label": "Drafter adapted to one company's model",
         "value": 1.34,
         "group": "one",
-        "note": "Decagon, against its production drafter",
+        "note": "Decagon, against its production drafter; trained on public prompts re-answered by its tuned model",
         "signal": "2026-10-28-decagon-autoresearch"
       },
       {
         "label": "Draft model tuned on workload traces",
         "value": 1.2,
-        "group": "one",
-        "note": "Modal, against a generic draft model; whether it used the customer's own traffic is unconfirmed",
+        "group": "class",
+        "note": "Modal, against a generic draft model; trained on coding traces for a shared service, so tuned to a class",
         "signal": "2026-09-23-modal-trillion-tokens"
       },
       {
@@ -191,7 +191,7 @@
     "id": "speculation-under-load",
     "type": "pairs",
     "title": "Speculative decoding, alone and under load",
-    "takeaway": "The speed-up shrinks as batches fill. A fixed draft can fall below break-even; one trimmed each step stayed ahead at 256.",
+    "takeaway": "Usually the speed-up shrinks as batches fill, sometimes below break-even; trimming the draft helps. On one small mixture-of-experts model it grew.",
     "unit": "x",
     "from_label": "one request at a time",
     "to_label": "32 or more at once",
@@ -218,13 +218,6 @@
         "to": 1.57,
         "note": "Together Aurora, batch 1 then 32",
         "signal": "2026-03-31-together-aurora"
-      },
-      {
-        "label": "Older drafter, independent study",
-        "from": 1.73,
-        "to": 1.21,
-        "note": "EAGLE in vLLM, batch 1 then 128",
-        "signal": "2025-12-31-speculative-decoding-performance-or-illusion"
       },
       {
         "label": "Mixture-of-experts model, recipe drafter",
@@ -267,9 +260,23 @@
         "to": 2.14,
         "note": "Floodgates on Ouro 1.4B, one A100, batch 1 then 80, the most that fit. The authors' own engine and a 1.4B model",
         "signal": "2026-11-25-floodgates-looped-self-drafting"
+      },
+      {
+        "label": "Dense 8B, its stock drafter",
+        "from": 1.59,
+        "to": 0.86,
+        "note": "Qwen3-8B with EAGLE-3 in vLLM on one H100, 1 then 256 concurrent. Measured by an academic group",
+        "signal": "2026-11-30-speculate-or-learn"
+      },
+      {
+        "label": "Small mixture-of-experts model, its stock drafter",
+        "from": 1.15,
+        "to": 1.5,
+        "note": "Qwen3-30B-A3B, same engine, chip and drafter type; 1.66x at 64. A speculative step cost 1.36x a plain one at 256, against 2.2x on the dense model",
+        "signal": "2026-11-30-speculate-or-learn"
       }
     ],
-    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the first two mixture-of-experts rows, the fixed recipe fell below break-even and the trimmed draft did not, the opposite of a cost model's prediction for both. A lab-trained fixed draft on a third held 1.66x at 256. The two lookup rows are one model on one chip: trimming turned a 35% loss at 64 concurrent into a 22% gain. A small looped model that drafts for itself kept 2.1x at 80.",
+    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the first two mixture-of-experts rows, the fixed recipe fell below break-even and the trimmed draft did not, the opposite of a cost model's prediction for both. A lab-trained fixed draft on a third held 1.66x at 256. The two lookup rows are one model on one chip: trimming turned a 35% loss at 64 concurrent into a 22% gain. A small looped model that drafts for itself kept 2.1x at 80. The two stock-drafter rows share an engine and a chip: the dense model lost under load and the small mixture-of-experts model gained, as the cost model predicted for it.",
     "claims": [
       "C2"
     ],
@@ -279,7 +286,7 @@
     "id": "adaptive-speculation-gain",
     "type": "bars",
     "title": "What making speculation adaptive adds",
-    "takeaway": "Over a fixed setting, adapting has bought 8 to 50% in practice. An oracle shows about 2x is there to find.",
+    "takeaway": "Adapting has bought 8 to 50% over a fixed setting; training a drafter nonstop on the serving GPU bought nothing.",
     "unit": "x",
     "reference": 1,
     "reference_label": "a fixed setting",
@@ -294,13 +301,6 @@
       }
     ],
     "rows": [
-      {
-        "label": "Oracle picking the method per token",
-        "value": 2.2,
-        "group": "bound",
-        "note": "UC Berkeley: an upper bound, against the best fixed method",
-        "signal": "2025-12-31-speculative-decoding-performance-or-illusion"
-      },
       {
         "label": "Load-aware scheduler with a new drafter",
         "value": 1.51,
@@ -342,11 +342,33 @@
         "group": "bound",
         "note": "Doubleword simulation: ties the best fixed length chosen in hindsight",
         "signal": "2026-06-22-doubleword-adaptive-speculation"
+      },
+      {
+        "label": "Drafter trained only when it pays back",
+        "value": 1.08,
+        "group": "measured",
+        "note": "Qwen3-30B-A3B on code at 256 concurrent, one H100, against static speculation. Training shares the serving GPU",
+        "signal": "2026-11-30-speculate-or-learn"
+      },
+      {
+        "label": "Drafter trained nonstop on the serving GPU",
+        "value": 0.96,
+        "group": "measured",
+        "note": "Same model and load; +2.4% and -1.2% on two other workloads. Training cost as much as the better drafter gained",
+        "signal": "2026-11-30-speculate-or-learn"
+      },
+      {
+        "label": "Each request's loss capped every step",
+        "value": 1.26,
+        "group": "measured",
+        "note": "Cadence on Qwen3-32B, one H200, high load, against SGLang's default speculation; requests slowed fell from 31% to 0.5%",
+        "signal": "2026-12-02-cadence-speculation-externality"
       }
     ],
     "caption": "Each bar is a gain over that source's own fixed baseline, and the baselines differ. At a steady load an adaptive policy can only tie the best fixed setting; the gain comes when the load moves.",
     "claims": [
-      "C2"
+      "C2",
+      "C12"
     ],
     "featured": false
   },
@@ -354,7 +376,7 @@
     "id": "routing-savings",
     "type": "bars",
     "title": "What choosing the model saves, by who measured it",
-    "takeaway": "Vendors claim a third to three-quarters off. Outside, the best router saved 65% for 3.9 points less; none beat a cheap model.",
+    "takeaway": "Vendors claim a third to three-quarters off. Two outside indexes found no shipped router beating a single model on score and cost.",
     "unit": "%",
     "groups": [
       {
@@ -386,13 +408,6 @@
         "signal": "2026-07-22-cursor-router"
       },
       {
-        "label": "Together Link",
-        "value": 50,
-        "group": "vendor",
-        "note": "over half, no baseline method given",
-        "signal": "2026-10-05-together-link"
-      },
-      {
         "label": "Databricks Smart Routing",
         "value": 35,
         "group": "vendor",
@@ -414,11 +429,11 @@
         "signal": "2026-05-14-twinrouterbench"
       },
       {
-        "label": "Seven shipped routers",
+        "label": "Eight shipped routers, agent SQL tasks",
         "value": 0,
         "group": "outside",
-        "note": "AutoBench: none beat always using a cheap strong model",
-        "signal": "2026-10-26-autobench-do-routers-route"
+        "note": "AIMultiple: each matched or beaten on score and cost by a single model; the best scored 5 points under GPT-6.1 Sol and cost more",
+        "signal": "2026-11-26-aimultiple-router-benchmark"
       },
       {
         "label": "Perfect choice of one model per task",
@@ -769,6 +784,78 @@
     "caption": "Share of tasks meeting every criterion on Harvey's legal agent benchmark. The provider and the customer ran it, and closed-model scores came from a slightly different harness. The August row is from an earlier write-up; an untuned general model passed it within three months.",
     "claims": [
       "C10"
+    ],
+    "featured": false
+  },
+  {
+    "id": "agents-vs-recipe",
+    "type": "bars",
+    "title": "What eight hours of an agent add over the official recipe",
+    "takeaway": "Every agent beat the engine's official recipe end to end, by a median of 9 to 34%.",
+    "unit": "x",
+    "reference": 1,
+    "reference_label": "the official recipe",
+    "groups": [
+      {
+        "id": "agent",
+        "name": "Agent and model"
+      }
+    ],
+    "rows": [
+      {
+        "label": "GPT-6 Astra in Codex",
+        "value": 1.33,
+        "group": "agent",
+        "note": "16 of 20 tasks above 1.10x",
+        "signal": "2026-11-18-rsibench-infra"
+      },
+      {
+        "label": "Claude Opus 5.5 in Claude Code",
+        "value": 1.34,
+        "group": "agent",
+        "note": "Scored on 10 tasks; the rest hit API errors",
+        "signal": "2026-11-18-rsibench-infra"
+      },
+      {
+        "label": "DeepSeek V4 Flash",
+        "value": 1.28,
+        "group": "agent",
+        "note": "12 of 20 above 1.10x",
+        "signal": "2026-11-18-rsibench-infra"
+      },
+      {
+        "label": "GLM-5.3",
+        "value": 1.28,
+        "group": "agent",
+        "note": "14 of 20 above 1.10x",
+        "signal": "2026-11-18-rsibench-infra"
+      },
+      {
+        "label": "Qwen3.8-Max",
+        "value": 1.21,
+        "group": "agent",
+        "note": "14 of 20 above 1.10x",
+        "signal": "2026-11-18-rsibench-infra"
+      },
+      {
+        "label": "Kimi K3",
+        "value": 1.13,
+        "group": "agent",
+        "note": "12 of 20 above 1.10x",
+        "signal": "2026-11-18-rsibench-infra"
+      },
+      {
+        "label": "Seed Evolving",
+        "value": 1.09,
+        "group": "agent",
+        "note": "10 of 20 above 1.10x; the benchmark's authors' own agent",
+        "signal": "2026-11-18-rsibench-infra"
+      }
+    ],
+    "caption": "Median end-to-end speed-up over the official vLLM, SGLang or TensorRT-LLM recipe, eight hours per task, scored by RSIBench-Infra's own harness with a quality gate. Serving runs at one to four requests at once, and the recipe is not a tuned engine. Compare the chart of agents against plain search.",
+    "claims": [
+      "C1",
+      "C6"
     ],
     "featured": false
   }

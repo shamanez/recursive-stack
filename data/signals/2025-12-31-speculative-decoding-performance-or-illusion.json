@@ -38,5 +38,6 @@
     }
   ],
   "read": "relayed",
-  "status": "active"
+  "status": "superseded",
+  "superseded_by": "2026-11-30-speculate-or-learn"
 }

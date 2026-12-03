@@ -1,7 +1,151 @@
 {
   "_about": "Who has described an optimisation loop for inference, one line each. An entry needs either a signal (it has been weighed against the thesis) or a url (noted, not yet weighed). 'when' is when it was first described; 'updated' is a later post that matters. recent_from sets what the front page shows before 'show all'. Every sweep checks for teams missing from this list.",
-  "recent_from": "2026-10-15",
+  "recent_from": "2026-10-23",
   "entries": [
+    {
+      "who": "NVIDIA and University of Toronto",
+      "system": "μSmith",
+      "kind": "Chip vendor with academics",
+      "when": "2026-12-01",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A coding agent builds a whole serving engine per model and chip. On GB300 its engines beat every published open-engine run, 1.4 to 1.7x faster for one user.",
+      "signal": "2026-12-01-musmith",
+      "read": "opened"
+    },
+    {
+      "who": "Fireworks AI",
+      "system": "Ultra-loop",
+      "kind": "Inference provider",
+      "when": "2026-12-02",
+      "means": "agent",
+      "stage": "production",
+      "gist": "Agents propose, verify and deploy changes to scheduling, the prefill-decode split, cache transfer, routing and kernels, shipping only if nothing regresses. Part of a 5x-faster endpoint, share unstated.",
+      "url": "https://fireworks.ai/blog/ultra-fast-now-generally-available",
+      "read": "opened"
+    },
+    {
+      "who": "AutoInference",
+      "system": "Autonomous inference as a service",
+      "kind": "Startup",
+      "when": "2026-12-01",
+      "means": "agent",
+      "stage": "claimed",
+      "gist": "Builds a serving setup per customer: a calibrated simulator ranks options, agents test the best, and the winner ships and keeps being tuned. Claims 10x for one pilot.",
+      "url": "https://autoinference.ai/blog/autoinference-emerges-from-stealth",
+      "read": "relayed"
+    },
+    {
+      "who": "Weiliang Liu",
+      "system": "WeaveLayer",
+      "kind": "Independent researcher",
+      "when": "2026-12-02",
+      "means": "agent",
+      "stage": "research",
+      "gist": "One engineer directs coding agents that write and review a whole inference framework. On one model on GB300 it reports 1.7 to 2.4x official vLLM and SGLang, aggregated.",
+      "url": "https://arxiv.org/abs/2612.03253",
+      "read": "relayed"
+    },
+    {
+      "who": "Haiyan Qin and co-authors",
+      "system": "EngineTailor",
+      "kind": "Academic group",
+      "when": "2026-11-27",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A manager agent turns profiled bottlenecks into bounded tasks for workers on a minimal engine per target; a gate admits only verified wins: 51% more throughput, one model.",
+      "url": "https://arxiv.org/abs/2611.37129",
+      "read": "relayed"
+    },
+    {
+      "who": "Shuaiwei Huang and co-authors",
+      "system": "KernelShift",
+      "kind": "Academic group",
+      "when": "2026-11-22",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents write Arm CPU kernels. In llama.cpp they made prefill 1.3 to 1.6x faster than its fast path, but reached only 0.7x of Arm's hand-tuned library.",
+      "url": "https://arxiv.org/abs/2611.29590",
+      "read": "relayed"
+    },
+    {
+      "who": "NVIDIA Dynamo team",
+      "system": "Agent optimisation skills",
+      "kind": "Chip vendor",
+      "when": "2026-08-21",
+      "means": "agent",
+      "stage": "upstream",
+      "gist": "A skill pack merged into Dynamo has coding agents hill-climb a deployment overnight; NVIDIA's own tests found 15 to 77% more throughput than the same agents without it.",
+      "url": "https://docs.nvidia.com/dynamo/dev/digest/agent-optimization-skills",
+      "read": "relayed"
+    },
+    {
+      "who": "Modal",
+      "system": "Auto-inference harness",
+      "kind": "Inference provider",
+      "when": "2026-07-08",
+      "means": "agent",
+      "stage": "claimed",
+      "gist": "Its CTO describes an agent that sweeps configurations, reads the profiler, adjusts settings and switches between GPU types, replacing hand tuning by engineers. No numbers.",
+      "url": "https://latent.space/p/modal2026",
+      "read": "relayed"
+    },
+    {
+      "who": "Baseten",
+      "system": "Agentic kernels in production",
+      "kind": "Inference provider",
+      "when": "2026-08-29",
+      "updated": "2026-11-02",
+      "means": "agent",
+      "stage": "production",
+      "gist": "Agent-written kernels ship in production: end-to-end latency fell 42% and 15% on two image models, and an early language-model result added 5.5% tokens per second.",
+      "url": "https://www.baseten.co/blog/agentic-kernels-in-production/",
+      "read": "relayed"
+    },
+    {
+      "who": "Youhe Jiang and co-authors",
+      "system": "Autopoiesis",
+      "kind": "Academic group",
+      "when": "2026-04-08",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An LLM rewrites the serving system's scheduling policy as code while it runs, as traffic shifts. Reports a 34% average gain over unnamed leading systems.",
+      "url": "https://arxiv.org/abs/2604.07144",
+      "read": "relayed"
+    },
+    {
+      "who": "Hamadanian and co-authors",
+      "system": "Glia",
+      "kind": "Academic group",
+      "when": "2025-10-31",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents design routing, scheduling and autoscaling policies for an LLM inference cluster. The abstract gives no numbers.",
+      "url": "https://arxiv.org/abs/2510.27176",
+      "read": "relayed"
+    },
+    {
+      "who": "Cheng, Stoica and co-authors",
+      "system": "ADRS (Barbarians at the Gate)",
+      "kind": "Academic group",
+      "when": "2025-10-07",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An evolutionary loop of LLM-written code attacks systems problems; for inference it rebalanced mixture-of-experts experts across GPUs. Up to 5x across its cases.",
+      "url": "https://arxiv.org/abs/2510.06189",
+      "read": "relayed"
+    },
+    {
+      "who": "Jiajie Li and co-authors",
+      "system": "Agent skills for an NPU",
+      "kind": "Academic group",
+      "when": "2026-05-27",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An agent skill system deployed eight language models on AMD's XDNA 2 laptop NPU, taking half an hour to four hours each.",
+      "url": "https://arxiv.org/abs/2606.07586",
+      "read": "relayed"
+    },
     {
       "who": "a2sys and KAIST",
       "system": "A2Optimizer",
@@ -451,14 +595,14 @@
     },
     {
       "who": "OpenAI",
-      "system": "Self-tuned serving, as reported",
+      "system": "A model tuning its own serving",
       "kind": "Model lab",
-      "when": "2026-09-17",
+      "when": "2026-07-29",
       "means": "agent",
-      "stage": "claimed",
-      "gist": "A trade-press account of a conference talk says a model checkpoint tuned its own serving on new chips for 72 hours and doubled speed. No primary source.",
-      "url": "https://techarena.ai/content/ai-infra-summit-2026-why-the-inference-buildout-isnt-pausing",
-      "read": "relayed"
+      "stage": "production",
+      "gist": "GPT-5.6 Sol in Codex tuned production kernels; with other kernel work, serving cost fell 20% end to end. It improved its own drafter by over 15%.",
+      "url": "https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/",
+      "read": "opened"
     },
     {
       "who": "NVIDIA",

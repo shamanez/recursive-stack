@@ -1,0 +1,74 @@
+{
+  "id": "2026-11-18-rsibench-infra",
+  "title": "RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?",
+  "url": "https://arxiv.org/abs/2611.24395",
+  "org": "ByteDance Seed and Tsinghua University (AIR)",
+  "authors": "Hanlin Wu, Yifei Wang, Zhicheng Cai and seven others",
+  "published": "2026-11-18",
+  "added": "2026-12-03",
+  "kind": "benchmark",
+  "layers": [
+    "loop",
+    "engine",
+    "serving",
+    "kernels"
+  ],
+  "mechanism": "frame",
+  "venue": "cluster",
+  "gist": "A benchmark of 20 tasks, 16 of them serving, on up to 32 NVIDIA GPUs or Ascend NPUs. An agent gets eight hours to beat the official vLLM, SGLang or TensorRT-LLM recipe for a recent model; a separate job replays agent sessions against its changes and checks quality. Seven agent and model pairs were scored.",
+  "changes": "The first outside test of agents across three production engines, two chip families and many new models, measured end to end. Two-thirds of 130 results beat the recipe by more than 10%. That backs C1, but against untuned recipes at one to four concurrent requests, not tuned engines.",
+  "caveats": "The baseline is the official recipe, which the authors say is not optimal, and serving runs at one to four requests at once, where switching on multi-token prediction or a bigger cache is easy. No matched-budget search runs beside the agents. ByteDance's own agent is among those scored; it came last. Half of one agent's tasks hit API errors.",
+  "numbers": [
+    {
+      "metric": "Results more than 1.10x faster end to end",
+      "value": "86 of 130 (66%)",
+      "baseline": "official recipe, same workload, quality gate passed",
+      "verification": "third-party",
+      "setup": "seven agent and model pairs, eight hours each, up to 32 accelerators"
+    },
+    {
+      "metric": "Median speed-up per agent",
+      "value": "1.09 to 1.34x",
+      "baseline": "official recipe",
+      "verification": "third-party",
+      "setup": "GPT-6 Astra best on the full suite, 16 of 20 tasks above 1.10x"
+    },
+    {
+      "metric": "Results scored zero",
+      "value": "9 of 130",
+      "baseline": "four failed deployments, four failed quality gates, one rule breach",
+      "verification": "third-party"
+    },
+    {
+      "metric": "Submissions using speculation or multi-token prediction that cleared 1.10x",
+      "value": "22 of 23",
+      "baseline": "official recipe",
+      "verification": "third-party"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C1",
+      "direction": "supports",
+      "note": "Scored by an outside harness, agents beat the official engine recipe by over 10% end to end in two-thirds of 130 results, across three engines and two chip families."
+    },
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "Nine of 130 scored zero, four for failing the quality gate; one raw 1.25x gain was voided. A judge also reviews each change for shortcuts."
+    },
+    {
+      "claim": "C6",
+      "direction": "supports",
+      "note": "Official recipes for recently released models left a median 1.1 to 1.3x for an eight-hour agent run to find."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text (PDF)",
+      "url": "https://arxiv.org/pdf/2611.24395v2"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

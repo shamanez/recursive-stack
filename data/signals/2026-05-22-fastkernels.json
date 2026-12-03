@@ -49,6 +49,6 @@
       "note": "For LLM serving specifically, agents landed at parity with what already ships."
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

@@ -1,0 +1,287 @@
+{
+  "id": "2026-12-04",
+  "n": 9,
+  "agent": "Claude Code (Opus 5.5)",
+  "deep": true,
+  "summary": "Deep pass, finishing the 3 Dec run, which stopped before recording. C7 fell from 0.50 to 0.45: a closed runtime still beats the best open engine for one user by 1.7 to 1.8x on two chips, and agent-built engines from NVIDIA and Toronto beat every published open-engine run with kernels their authors say do not port. C9 fell from 0.65 to 0.60 on a third outside router test. Six signals were added over the two days, 13 teams joined the roster, and eight signals were retired or superseded, leaving 90 active.",
+  "changes": [
+    {
+      "type": "model",
+      "text": "The 3 Dec sweep stopped after editing data and before writing its cycle record or committing. Its changes were checked against the files and carried into this cycle; they are listed here with today's. The C9 history entry it wrote is dated to this cycle."
+    },
+    {
+      "type": "confidence",
+      "ref": "C7",
+      "text": "0.50 to 0.45. Its lowering condition, a private lead that persists, has strengthened. On the public board, read first-hand today, TileRT gives 1,724 tok/s per user on DeepSeek-V4.1-Flash on GB300 against 962 for the best open engine (1 Dec), and 1,333 against 787 on MI355X (3 Dec). μSmith's engines beat every published open-engine run, and its authors say porting them means rewriting an engine's core. Together's claimed lead never reached the board, so it counts for neither side. Down 0.10 in a week, inside the limit."
+    },
+    {
+      "type": "confidence",
+      "ref": "C9",
+      "text": "0.65 to 0.60, from the 3 Dec work. A third outside test, eight shipped routers on 523 agent tasks, found every one matched or beaten by a single model and none better than a random mix of its own picks. Delegent, added today, keeps it from falling further: open and frontier models together did pay when the frontier model handed out sub-tasks itself."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-01-musmith",
+      "text": "μSmith (NVIDIA and University of Toronto): a coding agent builds a whole serving engine per model and chip. On six models on GB300, 1.42 to 1.70x faster for one user than the best published open-engine run, and 1.48 to 3.4x throughput per GPU on like-for-like deployments of one model. Campaigns cost 655 to 7,971 GPU-hours per model. Challenges C7, supports C1, C2 and C6."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-02-cadence-speculation-externality",
+      "text": "Cadence (Stanford and NVIDIA): at full load SGLang's default speculation raised a dense 32B's throughput 3% while slowing 31% of requests; capping each request's delay gave 1.30x with 0.5% slowed. Large mixture-of-experts models kept 1.5 to 2.2x at saturation with the default. Supports C2 and leans T10."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-24-delegent",
+      "text": "Delegent (University of Waterloo): a frontier model hands easy sub-tasks to an open 27B served locally, each keeping its own cache. Same tasks solved for 38 to 43% of the cost with caching priced on both sides, at 38 minutes per task instead of 25. Complicates C9: the mix pays when chosen per sub-task by the frontier model, not per session by a router."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-18-rsibench-infra",
+      "text": "From 3 Dec. RSIBench-Infra, an outside harness: agents beat the official engine recipe by over 10% end to end in 86 of 130 results across three engines and two chip families, against untuned recipes at one to four concurrent requests. A new figure shows the median per agent. Supports C1, C4 and C6."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-26-aimultiple-router-benchmark",
+      "text": "From 3 Dec. Eight shipped routers on 523 agent SQL tasks: every one matched or beaten by a single model, none better than a random mix in its own call shares, five of nine runs sending 98% of calls to one model. Challenges C9."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-30-speculate-or-learn",
+      "text": "From 3 Dec. In vLLM on one H100 the stock drafter fell from 1.59x to 0.86x with load on a dense 8B and rose from 1.15x to 1.66x at 64 on a small mixture-of-experts model. Training a drafter nonstop on the serving GPU cost as much as it gained. Supports C2, complicates C12."
+    },
+    {
+      "type": "watch",
+      "ref": "W5",
+      "text": "Miss. No Together run is on the board a month after its 2.6x claim, which used parallelism Together chose itself. Checked first-hand through the board's public data."
+    },
+    {
+      "type": "watch",
+      "ref": "W33",
+      "text": "Opened, due 24 Dec, lens: has an open engine matched TileRT's single-user speed on DeepSeek-V4.1-Flash within a quarter of its September lead? C7's own test."
+    },
+    {
+      "type": "watch",
+      "ref": "W26",
+      "text": "From 3 Dec. Miss: RSIBench-Infra's gains are all against official recipes at one to four concurrent requests, not tuned engines, so C1's raise condition is not met."
+    },
+    {
+      "type": "watch",
+      "ref": "W25",
+      "text": "Annotated: vLLM's first serving path for translated caches will sit outside the engine, and translated entries can be reused by later ordinary requests with the same prefix. Read first-hand in the RFC."
+    },
+    {
+      "type": "watch",
+      "text": "From 3 Dec: W10 notes AutoInference's launch selling a tuned setup per customer (named today); W22 notes the second outside router index; W23 notes a 2 Dec vLLM proposal sizing a looped model's cache to the passes each request runs."
+    },
+    {
+      "type": "tension",
+      "ref": "T10",
+      "text": "From 3 Dec, reopened from settled to leaning: on one H100 in vLLM a small mixture-of-experts model gained with load as the cost model said, while a dense 8B lost. Its test now asks for several models of different sizes in one engine. Today Cadence joined the 'less' side: dense models broke even at full load, three large mixture-of-experts models kept 1.5 to 2.2x."
+    },
+    {
+      "type": "tension",
+      "ref": "T7",
+      "text": "Delegent joins the 'choose where no cache is lost' side: the model changed at sub-agent launch, chosen by the frontier model. Together Link left that side on retirement."
+    },
+    {
+      "type": "tension",
+      "ref": "T8",
+      "text": "From 3 Dec, leaning firmly toward a good default: two outside indexes now. Today the independent side was rewritten without AutoBench, which AIMultiple supersedes."
+    },
+    {
+      "type": "tension",
+      "text": "From 3 Dec: T12's provider side gained the outside drafter test and its lean notes that training on the serving GPU cost as much as it gained. T9's tuning side lost Together's post-training service, retired."
+    },
+    {
+      "type": "revised",
+      "text": "From 3 Dec, the five most load-bearing relayed signals were opened first-hand: Together ATLAS and Aurora, FastKernels, vLLM matching DeepInfer, and Decagon. Decagon's 1.34x drafter turned out to be trained on public prompts re-answered by its own model, not its traffic, so its C12 bearing moved from supports to complicates; Modal's drafter row moved from per-customer to class in the specialisation chart."
+    },
+    {
+      "type": "revised",
+      "ref": "engine",
+      "text": "Lever 5 adds agent-built engines, 1.4 to 1.7x faster for one user than any published run, and says such engines do not port upstream. Build step 6 carries their cost per model."
+    },
+    {
+      "type": "revised",
+      "ref": "decode",
+      "text": "Lever 4: under full load an unmanaged draft can lose; trimming it or capping each request's delay kept 1.3 to 1.5x. Build step 4 now asks you to count the requests speculation slows."
+    },
+    {
+      "type": "revised",
+      "ref": "model",
+      "text": "Lever 1: two outside indexes against shipped routers, and delegation's 38 to 43% of cost for the same tasks. Build step 7 cites both indexes."
+    },
+    {
+      "type": "revised",
+      "text": "Deep-pass re-derivation of the open ground: 'What the loop costs per model' now has μSmith's 655 to 7,971 GPU-hours, still with no monthly cost; 'Tuning the levers together' notes one engine searched split and draft length with its kernels, so only routing stays outside; the cache-between-models item was tightened. Build step 1's watch replaced a retired number with the 5x drift from re-running agents."
+    },
+    {
+      "type": "revised",
+      "text": "Figures: speculation under load gained two stock-drafter rows on 3 Dec and lost the retired independent-study row; adaptive speculation gained Cadence (1.26x over SGLang's default) and lost the oracle bound; routing savings lost Together Link and AutoBench. A new chart from 3 Dec shows what eight hours of each agent added over the official recipe."
+    },
+    {
+      "type": "revised",
+      "text": "Front page: point 2 recounted to 33 teams since 23 October (44 earlier); point 3 says the model changes at session start or sub-agent launch; point 5 now says the commons lags at the edge, with bespoke engines leading single-user speed by about 1.7x."
+    },
+    {
+      "type": "added",
+      "text": "Roster check in full. Added: μSmith (opened), Fireworks AI's Ultra-loop in production (opened), AutoInference, WeaveLayer, EngineTailor, KernelShift, NVIDIA Dynamo's agent optimisation skills, Modal's auto-inference harness, Baseten's agentic kernels in production, Autopoiesis, Glia, ADRS and an agent skill system for AMD's laptop NPU. OpenAI's entry now cites OpenAI's own July post, read first-hand, instead of trade press, and moves from claimed to production. recent_from moved to 23 Oct."
+    },
+    {
+      "type": "course",
+      "text": "As of 4 Dec. No verdict changed. 'Task-aware too' now says a separate router has not beaten one strong model while delegation did once. 'Training is part of it' drops 'nobody outside has tested one': an outside test found the traffic-trained drafter better but training on the serving GPU cost what it gained. 'Fits each user' corrected to 23 to 45%, with only Together's drafter trained on customer traffic. 'Driven by RSI' cites OpenAI's model tuning its own kernels and drafter. The kernel-lead implication became 'Upstream covers most, but not the fastest tier', following C7; the open-models implication now says be the delegate."
+    },
+    {
+      "type": "retired",
+      "ref": "2025-12-31-speculative-decoding-performance-or-illusion",
+      "text": "Superseded by the 30 Nov outside study: a newer independent measurement of a learned drafter in vLLM under load. Relayed, never opened."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-10-26-autobench-do-routers-route",
+      "text": "Superseded by AIMultiple's eight-router benchmark, which tests the same thing with more routers, more tasks and a random baseline. Relayed, never opened."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-10-14-vllm-byog-evals-rfc",
+      "text": "Superseded by the 30 Nov tolerance study: a proposal whose point, that the usual gate misses numerical changes, a measured study now carries. The implication citing it was rewritten."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-08-31-fireworks-training-api",
+      "text": "Relayed, 95 days old. Its support for tuning is carried by Harvey on Fireworks and Datadog on Baseten, and the churn it showed by OpenAI's fine-tuning wind-down."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-10-05-together-link",
+      "text": "A vendor routing claim with no baseline method; the vendor range and the once-per-session side stand without it."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-03-19-speed-bench",
+      "text": "Relayed, never opened, and no number of its own on the page. Acceptance by domain is carried by DFlash 2, load-test realism by the validation-driven deployment paper."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-10-19-together-post-training",
+      "text": "From 3 Dec. A product page with no numbers; still linked as a part in build step 7."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-04-22-applied-compute-agentic-benchmark",
+      "text": "From 3 Dec, superseded by the validation-driven deployment paper on trace replay. Its harness stays linked as a part in build step 1."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due today; W5, due 5 Dec and marked lens, was settled a day early from the board's public data.",
+    "Feeds since 1 Dec, all of them, scanned by a sub-agent; most had nothing new. Opened first-hand afterwards: μSmith (abstract and full HTML), Cadence (abstract and full HTML, including its table across eight setups), Delegent (abstract and full HTML), Fireworks' Ultra-fast post, OpenAI's GPT-5.6 efficiency post, vLLM RFC 70410, and the InferenceX benchmark data for DeepSeek-V4.1-Flash.",
+    "X searched through web search limited to x.com by the feed sub-agent; posts returned HTTP 402 and none carried a number of its own.",
+    "Red-team of every focus claim, by two sub-agents. C7: TileRT's lead persists on two chips, confirmed first-hand; one GLM-5.3 gap shrank from 2.8x to 1.2x in eleven weeks (relayed). C6: three new architectures ran on day 0 with no agents credited, but tuned builds still arrived days to weeks later; held. C4: no cheap general oracle; an automatic gate admitted gains only on a shrunken engine; held. C9: AIMultiple and Delegent; held after the 3 Dec move. C12: nothing new against; public draft heads collapsing on Chinese and JSON traffic in a vLLM issue backs the premise; held. C13: the vLLM serving path moves outside the engine and a cache-reuse bug was found; held.",
+    "Roster check in full by kind of team (providers, open engines, model labs, chip vendors, workload owners, start-ups, academics, the public board), plus citations out of A2Optimizer and NoeVera.",
+    "Prune: listed every active signal by citations; retired or superseded six today and two from 3 Dec. Kept the KernelBench-Verified row because it anchors a featured chart, and Thoughtworks because it is C12's only challenge.",
+    "No page addressed to an agent was found. NVIDIA's Dynamo docs point automated readers to an llms.txt file, which is site navigation; ignored."
+  ],
+  "rejected": [
+    {
+      "title": "How GPT-5.6 fuses frontier intelligence with frontier efficiency",
+      "url": "https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/",
+      "reason": "Opened. Not added today only because three signals were enough; the roster now cites it. Weigh it next sweep for C5 and C1: the served model tuned its own kernels and drafter, 20% lower serving cost end to end, over 15% better drafting. It does not meet C5's raise condition."
+    },
+    {
+      "title": "DeepSeek V4.1 Flash Ultra-fast is generally available on Fireworks",
+      "url": "https://fireworks.ai/blog/ultra-fast-now-generally-available",
+      "reason": "Opened; roster entry. The agent loop is credited with part of a 5x-faster endpoint but no share, and Fireworks names C6's premise as its reason for building it. Nothing measurable to weigh."
+    },
+    {
+      "title": "AutoInference emerges from stealth",
+      "url": "https://autoinference.ai/blog/autoinference-emerges-from-stealth",
+      "reason": "relayed; roster entry and W10 note. The 10x is one unnamed pilot with no hardware or baseline; 24 to 46% is against its own rerun of a public baseline on unnamed models."
+    },
+    {
+      "title": "WeaveLayer",
+      "url": "https://arxiv.org/abs/2612.03253",
+      "reason": "relayed, abstract only; roster entry. 1.7 to 2.4x over official vLLM and SGLang on one model, but the abstract does not say who measured. μSmith carries the same point with more evidence."
+    },
+    {
+      "title": "AutoCache: agent-searched programs that compress the prefix cache",
+      "url": "https://arxiv.org/abs/2612.03651",
+      "reason": "relayed, abstract only. 291x compression against 16x for the best baseline, with no accuracy cost stated. Open next sweep; it may bear on the cache's memory tier."
+    },
+    {
+      "title": "LoopD: a looped model's shallow loop as a diffusion-style drafter",
+      "url": "https://arxiv.org/abs/2612.03418",
+      "reason": "relayed, abstract only. 5.76x on Ouro 1.4B with no batch size or hardware stated; Floodgates already carries looped self-drafting with load."
+    },
+    {
+      "title": "AscendInfraBench",
+      "url": "https://arxiv.org/abs/2612.03065",
+      "reason": "relayed. A benchmark on Ascend NPUs whose abstract gives no numbers."
+    },
+    {
+      "title": "GitHub Copilot serving traces",
+      "url": "https://www.alphaxiv.org/abs/2608.00101",
+      "reason": "relayed, abstract only, and the date is unclear. Cache hits of 90% within a turn, 52% across turns and 6% after a model switch would back the cache point; open the full text next sweep before citing it."
+    },
+    {
+      "title": "vLLM issue 71275: public EAGLE-3 heads collapse on Chinese and JSON traffic",
+      "url": "https://github.com/vllm-project/vllm/issues/71275",
+      "reason": "relayed. Acceptance of 1.1 to 1.2 tokens and 0.43 to 0.56x throughput at 64 concurrent on an L4 bears on T12; open it next sweep."
+    },
+    {
+      "title": "Red-Teaming the Reward: experts audit kernel submissions",
+      "url": "https://arxiv.org/abs/2611.38125",
+      "reason": "relayed. Standard checks accepted about 200 of 209 invalid kernels; supports C4, which needs no more kernel-level support, and nothing is end to end."
+    },
+    {
+      "title": "vLLM RFC 71553: prefill lane",
+      "url": "https://github.com/vllm-project/vllm/issues/71553",
+      "reason": "relayed. One developer's fork on consumer AMD cards; a large gain in streaming smoothness for one long prompt, nothing at scale."
+    },
+    {
+      "title": "vLLM Semantic Router v0.5",
+      "url": "https://vllm.ai/blog/2026-12-02-v0.5-vllm-sr-ariadne-release",
+      "reason": "relayed. A router release with no quality or cost results; its default cost baseline is the dearest model in the pool."
+    },
+    {
+      "title": "SGLang paged experts",
+      "url": "https://www.lmsys.org/blog/2026-12-02-paged-experts/",
+      "reason": "relayed. Hand-built offload of experts to host memory on one consumer GPU, 1.5% slower than fully resident; moves no lever."
+    },
+    {
+      "title": "LiteLLM auto-router with prompt caching",
+      "url": "https://docs.litellm.ai/blog/auto-router-prompt-caching-benchmark",
+      "reason": "relayed. 37% cheaper than one cached model on 95 sessions, but quality was not measured and the vendor ran it."
+    },
+    {
+      "title": "Atomic removes its model router (pull request 5381)",
+      "url": "https://github.com/bastani-inc/atomic/pull/5381",
+      "reason": "relayed. A small open project dropping auto-routing with no reason given; too small to meet C9's 'products drop routing' condition."
+    },
+    {
+      "title": "Gartner on open models doing 90% of agent work, via The Register",
+      "url": "https://www.theregister.com/ai-and-ml/2026/11/03/open-models-can-do-90-of-agentic-work-at-a-twentieth-of-the-cost-of-a-frontier-llm-gartner/5307132",
+      "reason": "relayed. Planning assumptions, no measurement."
+    },
+    {
+      "title": "TensorRT-LLM AutoDeploy",
+      "url": "https://developer.nvidia.com/blog/automating-inference-optimizations-with-nvidia-tensorrt-llm-autodeploy/",
+      "reason": "relayed, from the C6 red-team. A compiler matched the hand-tuned backend on NVIDIA's own model within days; beta, one model, February. Noted against C6 without moving it."
+    },
+    {
+      "title": "A Universal Context-Reuse Layer",
+      "url": "https://arxiv.org/abs/2608.30963",
+      "reason": "relayed. Cache translation losing accuracy as context grows, on 116 single prompts with no agents or tool calls; short of C13's lowering condition."
+    },
+    {
+      "title": "Agent benchmarks found by the roster check: ServerBench, ISO-Bench, AutoTuneBench, JAXBench, FlashInfer-Bench",
+      "url": "https://arxiv.org/abs/2611.06841",
+      "reason": "relayed. Benchmarks of agents, not teams running a loop, so not roster entries; ServerBench's best agent-built system scored 4.87x the vLLM reference on one small model. None was weighed today."
+    },
+    {
+      "title": "K-Search on MLX (UC Berkeley and IBM Research)",
+      "url": "https://bair.berkeley.edu/blog/",
+      "reason": "relayed; a roster candidate whose post URL was not captured. Add it next sweep with the post's own link."
+    }
+  ],
+  "next_due": "2026-12-05"
+}

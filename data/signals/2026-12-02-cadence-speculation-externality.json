@@ -1,0 +1,69 @@
+{
+  "id": "2026-12-02-cadence-speculation-externality",
+  "title": "Cadence: Regulating the Speculation Externality in LLM Serving",
+  "url": "https://arxiv.org/abs/2612.04294",
+  "org": "Stanford University and NVIDIA",
+  "authors": "Swapnil Gandhi, Christos Kozyrakis",
+  "published": "2026-12-02",
+  "added": "2026-12-04",
+  "kind": "paper",
+  "layers": [
+    "serving"
+  ],
+  "mechanism": "online",
+  "venue": "cluster",
+  "gist": "In a shared batch every request waits through the same step, so one request's draft tokens slow all of them while only those whose guesses are accepted gain. Cadence caps how much time each request may lose against plain decoding, then spends what is left of the step on the draft tokens most likely to pay. Built on SGLang and tested on eight model and chip setups.",
+  "changes": "Speculation under load has a cost the averages hide: SGLang's default raised throughput 3% at saturation on a dense 32B while making 31% of requests slower than plain decoding. A per-step cap turned that into 1.30x with almost none slowed. Large mixture-of-experts models kept 1.5 to 2.2x at saturation even with the default.",
+  "caveats": "The authors' own measurements, in their own controller on SGLang. Prompts come from four public datasets mixed equally, not a recorded deployment, and the acceptance curve is fitted offline. Saturation only: the paper does not trace each model from one request upward.",
+  "numbers": [
+    {
+      "metric": "Throughput at high load, Qwen3-32B",
+      "value": "1.30x",
+      "baseline": "plain decoding; 1.26x over SGLang's default speculation",
+      "verification": "self-reported",
+      "setup": "EAGLE-3 drafter, one H200, 33.8 requests/s mean"
+    },
+    {
+      "metric": "Requests slower than plain decoding",
+      "value": "31.4% with SGLang's default, 0.53% with Cadence",
+      "baseline": "plain decoding, same requests",
+      "verification": "self-reported",
+      "setup": "Qwen3-32B, one H200, high-load phase"
+    },
+    {
+      "metric": "Throughput at saturation, SGLang's default speculation, dense models",
+      "value": "1.02 to 1.04x, with 27 to 31% of requests slower",
+      "baseline": "plain decoding",
+      "verification": "self-reported",
+      "setup": "Qwen3-32B, Llama-3.3-70B, gpt-oss-120b on H200, B200 or A100"
+    },
+    {
+      "metric": "Throughput at saturation, SGLang's default speculation, large mixture-of-experts models",
+      "value": "2.19x, 1.56x, 1.53x",
+      "baseline": "plain decoding",
+      "verification": "self-reported",
+      "setup": "Qwen3-235B-A22B on 8 H100, DeepSeek-V3 on 8 H200, Llama-4-Maverick on 8 B200"
+    },
+    {
+      "metric": "Throughput at saturation, a fixed seven-token draft, dense models",
+      "value": "0.63 to 0.66x",
+      "baseline": "plain decoding",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "Whether speculation pays at full load depends on the model: dense models broke even with a quarter of requests slowed, large mixture-of-experts models kept 1.5 to 2.2x."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text (HTML)",
+      "url": "https://arxiv.org/html/2612.04294v1"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

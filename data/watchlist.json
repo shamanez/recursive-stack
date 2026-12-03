@@ -61,8 +61,9 @@
         "C7",
         "C4"
       ],
-      "status": "open",
-      "lens": true
+      "status": "miss",
+      "lens": true,
+      "resolution": "Miss. A month on, the board lists no Together run, and Together compared itself against its own parallelism rather than the board's setup, naming no chip for one model. The lead stays unverified, so it counts for neither side of C7."
     },
     {
       "id": "W6",
@@ -114,7 +115,7 @@
     {
       "id": "W10",
       "what": "A provider publishing per-customer against class-level tuning on the same endpoints.",
-      "why": "The only numbers so far are 20 to 45%. One clean result above about 1.5x would change who is expected to capture the value.",
+      "why": "The only numbers so far are 20 to 45%. One clean result above about 1.5x would change who is expected to capture the value. On 1 Dec AutoInference, a start-up, launched selling exactly this, a separate serving setup per customer kept tuned by agents and a calibrated simulator. It claims up to 10x over dedicated endpoints for one unnamed pilot, with no hardware or baseline given.",
       "opened": "2026-11-19",
       "due": "2026-12-31",
       "claims": [
@@ -267,7 +268,7 @@
     {
       "id": "W22",
       "what": "A router compared with the best single model in its pool on live agent sessions rather than benchmark tasks, with the pricing of cached tokens stated.",
-      "why": "On public tasks a vendor's own router lost to the best single models. Live sessions vary more, which is the case routing is meant to win. Whether a provider should build a router or simply pick its default well turns on this. On 26 Nov: an outside index compared six routers with the best model in each pool on benchmark tasks and all lost, but sessions were not live and cached tokens were not priced. One vendor reports a live test with its router just ahead of a model in its own pool.",
+      "why": "On public tasks a vendor's own router lost to the best single models. Live sessions vary more, which is the case routing is meant to win. Whether a provider should build a router or simply pick its default well turns on this. On 26 Nov: an outside index compared six routers with the best model in each pool on benchmark tasks and all lost, but sessions were not live and cached tokens were not priced. One vendor reports a live test with its router just ahead of a model in its own pool. On 3 Dec: a second outside index ran eight routers on 523 agent tasks; none beat GPT-6.1 Sol alone or a random mix of its own picks, with cached tokens only partly recorded. An August test that did price cached tokens found routing 74% cheaper than a frontier model for 6 points, and no better than the cheap open model alone.",
       "opened": "2026-11-21",
       "due": "2026-12-31",
       "claims": [
@@ -279,7 +280,7 @@
     {
       "id": "W23",
       "what": "vLLM, SGLang, llama.cpp or MLX supporting a looped model upstream with depth chosen per token or per request, rather than a fixed number of passes.",
-      "why": "vLLM runs Ouro at its full four passes and ignores the learned early exit, Inkling 2 Mini supports only three passes, and the rest lives in research forks. Upstream support is what would make depth a lever a provider can pull. On 30 Nov a pull request to vLLM let each request choose from one to five passes on a variable-loop research checkpoint, with matching scores and 11 to 15% from skipping finished rows; a maintainer asked for changes the next day, seeing too little demand for the complexity, and its author closed it unmerged that night.",
+      "why": "vLLM runs Ouro at its full four passes and ignores the learned early exit, Inkling 2 Mini supports only three passes, and the rest lives in research forks. Upstream support is what would make depth a lever a provider can pull. On 30 Nov a pull request to vLLM let each request choose from one to five passes on a variable-loop research checkpoint, with matching scores and 11 to 15% from skipping finished rows; a maintainer asked for changes the next day, seeing too little demand for the complexity, and its author closed it unmerged that night. On 2 Dec a contributor proposed that each request hold cache only for the passes it runs: on one workstation GPU, 22 one-pass requests fit where 7 did. A proposal, waiting on a per-request pull request that has not merged.",
       "opened": "2026-11-22",
       "due": "2027-02-28",
       "claims": [
@@ -303,7 +304,7 @@
     {
       "id": "W25",
       "what": "Cross-model cache transfer merged into vLLM, SGLang or llm-d, shipped by a provider or a router, or tested by an outside group on multi-turn agent sessions with tool calls.",
-      "why": "Three research systems move a cache between open models faster than a re-read. If one reaches an engine, a router can change model mid-session inside an open pool, which loosens the tie that lever 1 and C9 rest on. Until then it is a lab result on small models. On 26 Nov the first translator's code and weights were public as a separate package that injects a translated cache into stock vLLM. A newer paper extends translation to compressed and linear attention and warns that re-translating across turns collapses. Still no merge and no outside test. On 30 Nov the first outside test appeared, and it was of safety: a model that followed 0.4% of injected instructions followed up to 44% when its context came through a cache mapper. Abstract only, and still no accuracy test on agent sessions. On 2 Dec the paper on compressed and hybrid caches was read in full: two 27B hybrids switched at native quality, timed outside a serving engine. A second paper used translation inside each request, reading with an 8B and writing with a 1B, 3x faster than the 8B alone on one GPU. This check now also tests C13.",
+      "why": "Three research systems move a cache between open models faster than a re-read. If one reaches an engine, a router can change model mid-session inside an open pool, which loosens the tie that lever 1 and C9 rest on. Until then it is a lab result on small models. On 26 Nov the first translator's code and weights were public as a separate package that injects a translated cache into stock vLLM. A newer paper extends translation to compressed and linear attention and warns that re-translating across turns collapses. Still no merge and no outside test. On 30 Nov the first outside test appeared, and it was of safety: a model that followed 0.4% of injected instructions followed up to 44% when its context came through a cache mapper. Abstract only, and still no accuracy test on agent sessions. On 2 Dec the paper on compressed and hybrid caches was read in full: two 27B hybrids switched at native quality, timed outside a serving engine. A second paper used translation inside each request, reading with an 8B and writing with a 1B, 3x faster than the 8B alone on one GPU. This check now also tests C13. On 1 Dec the author of a vLLM proposal for serving translated caches moved the connector outside the engine, with the translator itself out of scope, and noted that translated entries stored under plain token hashes are reused by later ordinary requests with the same prefix. A merge into vLLM in that form now looks unlikely.",
       "opened": "2026-11-26",
       "due": "2027-02-28",
       "claims": [
@@ -322,7 +323,8 @@
       "claims": [
         "C1"
       ],
-      "status": "open"
+      "status": "miss",
+      "resolution": "Read on 3 Dec: 16 of its 20 tasks are serving, seven agents were scored, and every gain is against the official engine recipe at one to four concurrent requests, not a tuned engine, so C1's condition is not met."
     },
     {
       "id": "W27",
@@ -396,6 +398,18 @@
         "C2"
       ],
       "status": "open"
+    },
+    {
+      "id": "W33",
+      "what": "Has a vLLM or SGLang run on the public board matched the closed TileRT runtime's single-user speed on DeepSeek-V4.1-Flash, on GB300 or MI355X, within a quarter of its September lead?",
+      "why": "C7 names a quarter as its test for a private lead. On 4 Dec the best open runs gave 962 and 787 tok/s per user against TileRT's 1,724 and 1,333, and the authors of an agent-built engine say such kernels cannot be ported without rewriting an engine's core. A match by late December raises C7; none means the lead has outlasted the quarter.",
+      "opened": "2026-12-04",
+      "due": "2026-12-24",
+      "claims": [
+        "C7"
+      ],
+      "status": "open",
+      "lens": true
     }
   ],
   "feeds": [

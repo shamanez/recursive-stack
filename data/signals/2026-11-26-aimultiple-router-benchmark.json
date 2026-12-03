@@ -1,0 +1,64 @@
+{
+  "id": "2026-11-26-aimultiple-router-benchmark",
+  "title": "LLM Router Benchmark: 8 Routers on 523 Agentic Database Tasks",
+  "url": "https://aimultiple.com/llm-router",
+  "org": "AIMultiple",
+  "published": "2026-11-26",
+  "added": "2026-12-03",
+  "kind": "benchmark",
+  "layers": [
+    "routing"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "An analyst firm ran eight shipped routers and about 70 single models through 523 agent tasks that pick a database and write SQL, with the router choosing the model for every call. Every router was matched or beaten on score and cost by some single model, none beat a random mix of models in its own call shares, and five of nine runs sent at least 98% of calls to one model.",
+  "changes": "A third outside test, after AutoBench and Vals, in which no shipped router beats the best single model. Routers that can switch per call mostly did not, and when they did it bought nothing over chance. The case for a provider building a router, rather than being a strong default, is weaker.",
+  "caveats": "One kind of task, text-to-SQL with up to ten calls, run once per router. Pools differ between routers, and only some cached-token use was recorded. Benchmark tasks, not live sessions. Most routers' pools were closed models, so it says less about open against frontier than about routing itself. The page has been updated since first publication.",
+  "numbers": [
+    {
+      "metric": "Best router's score and cost per 1,000 questions",
+      "value": "56.2% at $16.6",
+      "baseline": "61.2% at $15.45 for GPT-6.1 Sol alone, run alongside",
+      "verification": "third-party",
+      "setup": "NVIDIA Switchyard choosing between GPT-6.1 Sol and GPT-6 Luna"
+    },
+    {
+      "metric": "Routers matched or beaten on both score and cost by a single model",
+      "value": "8 of 8",
+      "baseline": "about 70 single models on the same tasks",
+      "verification": "third-party"
+    },
+    {
+      "metric": "Router score against a random mix in the same call shares",
+      "value": "56.2 vs 55.7, 55.1 vs 52.4, 52.8 vs 54.7",
+      "baseline": "random choice per question",
+      "verification": "third-party"
+    },
+    {
+      "metric": "Router runs sending at least 98% of calls to one model",
+      "value": "5 of 9",
+      "baseline": "default settings",
+      "verification": "third-party"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C9",
+      "direction": "challenges",
+      "note": "A third outside test finds no shipped router beating the best single model, and routers no better than chance at picking."
+    },
+    {
+      "claim": "C2",
+      "direction": "complicates",
+      "note": "Choosing the model per call did not pay on this workload; a good fixed choice did."
+    }
+  ],
+  "also": [
+    {
+      "label": "LangChain's escalation test with cached tokens priced (August)",
+      "url": "https://langchain.com/blog/switchyard-agent-routing-benchmark"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

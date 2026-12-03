@@ -42,6 +42,6 @@
       "note": "This parity came from people integrating the vendor's kernels by hand, quickly. Churn was absorbed without an agent loop."
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

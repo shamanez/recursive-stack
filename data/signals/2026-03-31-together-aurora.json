@@ -12,7 +12,7 @@
   ],
   "mechanism": "online",
   "venue": "cluster",
-  "gist": "The serving engine streams accepted and rejected draft tokens to a buffer; a separate training server keeps updating a copy of the drafter and hot-swaps it into serving. The drafter follows the traffic and changes to the target model with no offline pipeline. Its production version is called ATLAS-2.",
+  "gist": "The serving engine streams accepted and rejected draft tokens to a buffer; a separate training server keeps updating a copy of the drafter and hot-swaps it into serving. The drafter follows the traffic and changes to the target model with no offline pipeline. Released as open source.",
   "changes": "A lever that re-tunes itself from live traffic with no agent involved: classical online learning inside the decoding path. It also puts a number on drift, about ten thousand requests to recover after traffic changes abruptly.",
   "caveats": "The traffic shift is simulated and the evaluation sets are small. The cost of running the training server is not given. The gain shrinks with batch size, as with every drafter.",
   "numbers": [
@@ -54,6 +54,6 @@
       "url": "https://www.together.ai/blog/ai-native-conf-research-and-product-announcements"
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

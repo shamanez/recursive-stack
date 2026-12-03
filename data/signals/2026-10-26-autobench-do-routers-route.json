@@ -42,5 +42,6 @@
     }
   ],
   "read": "relayed",
-  "status": "active"
+  "status": "superseded",
+  "superseded_by": "2026-11-26-aimultiple-router-benchmark"
 }

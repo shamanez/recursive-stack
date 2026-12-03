@@ -1,0 +1,81 @@
+{
+  "id": "2026-11-30-speculate-or-learn",
+  "title": "When to Speculate, When to Learn: Workload-Aware Control for Online Self-Evolving Speculative Decoding",
+  "url": "https://arxiv.org/abs/2612.00081",
+  "org": "ETH Zurich, The University of Sydney and Stanford University",
+  "authors": "He Liang, Jingbo Wen, Yue Yang",
+  "published": "2026-11-30",
+  "added": "2026-12-03",
+  "kind": "paper",
+  "layers": [
+    "serving",
+    "model"
+  ],
+  "mechanism": "online",
+  "venue": "cluster",
+  "gist": "A controller in vLLM decides when to speculate and when to spend the serving GPU on training the drafter from live requests, by pricing both in output tokens. On one H100, the stock drafter for a dense 8B went from 1.59x at one request to 0.86x at 256, while on a small mixture-of-experts model it rose from 1.15x to 1.66x at 64.",
+  "changes": "Whether speculation pays under load depends on the model, measured by an outside group in a real engine: a small mixture-of-experts model gained with load, as a cost model predicted. Training a drafter on the serving GPU costs as much as it gains unless something decides when to stop.",
+  "caveats": "One H100, models of 8B and 30B, greedy decoding and short outputs. The traffic is benchmark prompts arranged as domain shifts, not a real deployment. On the dense model most of the controller's gain came from matching plain decoding, not from training. The authors' own measurements, three runs each.",
+  "numbers": [
+    {
+      "metric": "Stock drafter speed-up, 1 then 256 concurrent, dense model",
+      "value": "1.59x to 0.86x",
+      "baseline": "plain decoding",
+      "verification": "self-reported",
+      "setup": "Qwen3-8B, EAGLE-3, vLLM, one H100"
+    },
+    {
+      "metric": "Stock drafter speed-up, 1, 64 and 256 concurrent, mixture-of-experts model",
+      "value": "1.15x, 1.66x, 1.50x",
+      "baseline": "plain decoding",
+      "verification": "self-reported",
+      "setup": "Qwen3-30B-A3B, same engine and chip"
+    },
+    {
+      "metric": "Drafter trained online, at 256 concurrent",
+      "value": "1.17x",
+      "baseline": "plain decoding; the stock drafter gave 0.93x",
+      "verification": "self-reported",
+      "setup": "Qwen3-8B on code"
+    },
+    {
+      "metric": "Throughput at saturation, drafter trained only when it pays back",
+      "value": "+8.0%",
+      "baseline": "static speculation",
+      "verification": "self-reported",
+      "setup": "Qwen3-30B-A3B on code"
+    },
+    {
+      "metric": "Throughput at saturation, drafter trained nonstop",
+      "value": "+2.4%, -1.2%, -3.6%",
+      "baseline": "static speculation, three workloads",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Serving throughput lost while training on the same GPU",
+      "value": "22 to 29% at half the time, 50 to 61% all the time",
+      "baseline": "no training",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "Same engine, chip and drafter type: speculation lost under load on a dense model and gained on a small mixture-of-experts one."
+    },
+    {
+      "claim": "C12",
+      "direction": "complicates",
+      "note": "Training on live requests lifted a drafter from 0.93x to 1.17x of plain decoding at 256 concurrent, but training nonstop on the serving GPU cost as much as it gained."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text (PDF)",
+      "url": "https://arxiv.org/pdf/2612.00081v1"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

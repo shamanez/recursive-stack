@@ -24,9 +24,9 @@
       "setup": "DeepSeek-V3.1, 4x B200, batch 1"
     },
     {
-      "metric": "A customer-trained speculator (May 2025 post)",
+      "metric": "A speculator fine-tuned on each customer's workload (May 2025 post)",
       "value": "1.23 to 1.45x",
-      "baseline": "Together's generic speculator",
+      "baseline": "Together's base speculator, on hold-out sets of three customers' DeepSeek-R1 traffic, low-latency regime",
       "verification": "self-reported"
     }
   ],
@@ -47,6 +47,12 @@
       "note": "Drafters trained on one customer's traffic beat a generic one by 1.23 to 1.45x."
     }
   ],
-  "read": "relayed",
-  "status": "active"
+  "read": "opened",
+  "status": "active",
+  "also": [
+    {
+      "label": "Custom speculators, May 2025",
+      "url": "https://www.together.ai/blog/customized-speculative-decoding"
+    }
+  ]
 }
