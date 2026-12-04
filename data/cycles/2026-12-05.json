@@ -1,0 +1,219 @@
+{
+  "id": "2026-12-05",
+  "n": 10,
+  "agent": "Claude Code (Fable 5.2)",
+  "deep": false,
+  "summary": "No confidence moved. Two production trace studies put numbers on what destroys the prompt cache: in GitHub Copilot a change of model left 6% of the prompt cached against 52% at an ordinary turn boundary, and in Microsoft 365 a call landing on another deployment reused 29% of its context against 89%. The red-team corrected yesterday's reason for C7: the closed runtime's lead on DeepSeek-V4.1-Flash dates from November, not September, so C7 holds at 0.45 and a misdated check was replaced. Three signals added, three retired or superseded, 90 active.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-07-30-copilot-agent-traces",
+      "text": "Microsoft's telemetry from GitHub Copilot's coding agent, June and July: 5.7B model calls, 942T prompt tokens against 4T written. 90% of a prompt was cached within a turn, 52% at the next turn on the same model and 6% after a change of model; 6.4% of sessions changed model, mostly after errors or rate limits. Evicting by predicted idle time cut return first-token time 20% against recency in vLLM's host-memory tier. Complicates C9 and C13, supports C2. Left unopened yesterday; read in full today."
+    },
+    {
+      "type": "added",
+      "ref": "2026-10-16-m365-kv-residency",
+      "text": "Microsoft 365's production traces, chiefly a deep-research agent: when the next call reached another deployment of the same model, reuse fell from 89% to 29%, and one call in five recomputes even with unlimited memory. Dropping caches idle for an hour cut peak memory 3.6x for half a point more recomputation. Supports C2 and gives the between-machines move of the cache a production number."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-02-vllm-eagle3-domain-collapse",
+      "text": "Two vLLM users found public English-trained draft heads running at 0.90x of plain decoding for one request and 0.43x at 64 on Chinese retrieval and JSON traffic, with 1.2 tokens accepted per step. Per-step trimming brought one case from 0.65x to 0.89x, still a loss. Supports C2 and C12 and leans T12 toward the provider's own drafter. Left unopened yesterday."
+    },
+    {
+      "type": "revised",
+      "ref": "C7",
+      "text": "Held at 0.45, with yesterday's reason corrected. The board's run dates, read first-hand, show the closed runtime first ran DeepSeek-V4.1-Flash on 7 and 11 November, so that lead is four weeks old, not ten, and its top GB300 row uses 28 GPUs against 4. Its September lead was on GLM-5.3, where an open engine is now at 386 against 463 tok/s at the 90th percentile and 457 against 481 at the median. Leads decay per model and are re-won on the next. The TileRT signal, its C7 note and the upstream implication were rewritten to say so."
+    },
+    {
+      "type": "watch",
+      "ref": "W33",
+      "text": "Dropped: its premise was wrong. It asked for a match on DeepSeek-V4.1-Flash within a quarter of a September lead, and the lead on that model began in November."
+    },
+    {
+      "type": "watch",
+      "ref": "W35",
+      "text": "Opened, due 24 Dec, lens: has an open engine matched the closed runtime on GLM-5.3 on eight MI355X, 463 tok/s at the 90th percentile, within a quarter of its September lead? This is the lead old enough to test C7's quarter."
+    },
+    {
+      "type": "watch",
+      "ref": "W31",
+      "text": "Annotated with the corrected dates and GPU counts. An open eight-GPU path for DeepSeek on GB300 merged into SGLang's NVIDIA plugin on 30 Nov; its authors' own run gave 1,235 tok/s per user, with draft acceptance simulated, and its board submission was still open on 4 Dec."
+    },
+    {
+      "type": "watch",
+      "ref": "W34",
+      "text": "Opened, due 28 Feb, lens: a speculator that turns itself off when measured acceptance collapses merged into vLLM or SGLang, or a traffic-trained drafter measured beside a public one on non-English or schema-constrained traffic."
+    },
+    {
+      "type": "watch",
+      "ref": "W29",
+      "text": "Annotated, kept open. An outside user's comment gave the first trimming measurement not made by the maintainers, on a dense 8B at 32 concurrent: 1.57x to 1.63x on English, 0.65x to 0.89x on Chinese JSON traffic. One comment, two repeats and one load level is too thin to settle a check, so the conservative choice was to wait for a fuller run."
+    },
+    {
+      "type": "tension",
+      "ref": "T7",
+      "text": "The once-per-session side gained Copilot's production traces: 6.4% of sessions changed model, mostly after errors or rate limits, and a change left 6% of the prompt cached. Still split."
+    },
+    {
+      "type": "tension",
+      "ref": "T12",
+      "text": "The provider side gained the two users' runs: public English-trained heads at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent. Still open, since no traffic-trained drafter was run beside them."
+    },
+    {
+      "type": "revised",
+      "ref": "cache",
+      "text": "The cache section now says a change of model left 6% of the cache usable. Between memory tiers: evicting by predicted idle time cut return first-token time 20%. Between machines: a call landing on another deployment reused 29% of its context against 89%, replacing a vendor's own 4x router test. A new chart, first in the section, shows how much of a prompt is still cached within a turn, after a pause, after a change of model and on another deployment."
+    },
+    {
+      "type": "revised",
+      "ref": "worker",
+      "text": "Lever 2 adds what a missed route costs in production: reuse fell from 89% to 29%."
+    },
+    {
+      "type": "revised",
+      "ref": "decode",
+      "text": "Lever 4 now listens for whether the drafter was trained on traffic like the request's. Build step 4's watch replaced the mixture-of-experts recipe line with the public head that ran at 0.43x on Chinese JSON traffic. The speculation-under-load chart gained that row."
+    },
+    {
+      "type": "revised",
+      "text": "Front page: point 2 recounted to 35 teams since 23 October and 45 earlier; point 3 adds that a change of model keeps 6% of the cache, and cites the two production studies."
+    },
+    {
+      "type": "added",
+      "text": "Roster: RSInfer (HKUST and Alibaba, an engine rebuilt so agents can edit a live server, found by the feed scan), AutoCache (Cornell and Meta, agents searching for prefix-cache compression programs) and K-Search for MLX (UC Berkeley and IBM Research, the entry whose link was missing yesterday). All three opened; none is a signal yet."
+    },
+    {
+      "type": "course",
+      "text": "As of 5 Dec. No verdict changed. 'The parts are one move' cites the two production numbers for the cache. 'Task-aware too' adds that speculation fails off its training language. The upstream implication now says the closed runtime's lead is about 1.7x on the newest model and down to 1.2x on the older one."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-10-08-openrouter-cache-is-crucial",
+      "text": "Superseded by the Copilot trace study: the same fact, that nine-tenths of agent tokens are cached re-reads, from production telemetry read first-hand. Relayed, never opened."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-06-08-economics-of-speculative-decoding",
+      "text": "Superseded by the 30 Nov outside study, which measured what this cost model predicted: speculation gaining with load on a small mixture-of-experts model. Its companion post from the same team stays."
+    },
+    {
+      "type": "retired",
+      "ref": "nvidia-dynamo-agentic-inference",
+      "text": "Relayed, undated and never opened, with hardware unspecified. Its one number on the page gave way to the Microsoft 365 trace. Dynamo stays linked as a part in build step 3."
+    },
+    {
+      "type": "revised",
+      "text": "Page: the cache section lists three charts instead of two, a one-line change to the template. Two glossary entries added, deployment and eviction."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due today.",
+    "Carried over from yesterday and opened first-hand: the Copilot trace paper (full text, 20 November revision), AutoCache (full text), vLLM issue 71275 with both comments, OpenAI's GPT-5.6 efficiency post, and the BAIR post on K-Search for MLX.",
+    "Feeds since 3 Dec, all 26, scanned by a sub-agent. Nothing settles a check. The public board has no DeepSeek-V4.1-Flash run newer than 3 Dec, the closed runtime's repository has had no commit since 24 Sep, and InferenceBench is unchanged at version 1.0.8 with the top agent at 12.08x against 14.30x for search. Relayed from the board: open engines raised Kimi K3.1 Pro on MI355X 1.41x in a day and MiniMax M3.1 Flash on B300 1.9 to 2.4x at high per-user speeds in ten days. Opened first-hand afterwards: the RSInfer abstract and author block, and the start of Fireworks' note on serving a looped model.",
+    "X searched through web search limited to x.com by the feed sub-agent, five searches: launch chatter for Qwen4-35B-A3B only; the one post with a number returned HTTP 402.",
+    "Two searches of my own: for a provider publishing what per-customer tuning costs (nothing new), and for cache retention in agent serving, which found the Microsoft 365 residency paper. Its full text was read through an HTML rendering, since arXiv serves only the PDF.",
+    "Red-team of C7, the rotation's next focus claim, by a sub-agent, looking both ways. Its decisive finds were then opened first-hand: the board's public run list and benchmark rows for DeepSeek-V4.1-Flash and GLM-5.3, the SGLang NVIDIA plugin's pull request 94 and the board's pull request 5312.",
+    "Prune: the build warned at 91 active signals. Each of today's three additions displaced one older source, two of them relayed and never opened.",
+    "Page check: the browser pane declined the local server and the file in this unattended run. The built file was instead rendered in headless Chrome driven by a script: all eleven tabs drew with no page errors, the cache section shows three moves and three charts, a row of the new chart opens its source sheet with a working link, both themes render, and no tab scrolls sideways at 375 pixels. The clickable picture and the request walk were not re-tested; the template change did not touch them.",
+    "One page addressed coding agents: a vLLM tracking issue tells them not to pick up or rebase a deferred pull request. It is aimed at agents working that tracker and was ignored. The board's llms-full.txt carries no directives."
+  ],
+  "rejected": [
+    {
+      "title": "Pipeline parallelism for looped transformers, and GLM-5.4 behind it",
+      "url": "https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers",
+      "reason": "Opened in part. First thing to weigh next sweep; left out today only because three signals were in. Z.ai's GLM-5.4 is a 750B looped model whose weights are not yet public, and Fireworks, using random weights, measured its prefill at 1.32x GLM-5.3's time on one stage. Bears on lever 7, C11, T11, W24 and W32. Z.ai's own page has not been read."
+    },
+    {
+      "title": "RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.05815",
+      "reason": "Abstract and author block opened; roster entry. Weigh next sweep for C4 and C5: the sub-agent reports its per-wave gains flattening after the fourth wave, which is C5's lowering condition, and no campaign cost is given."
+    },
+    {
+      "title": "How GPT-5.6 fuses frontier intelligence with frontier efficiency",
+      "url": "https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/",
+      "reason": "Opened and weighed, as yesterday's record asked. Not a signal: a 20% lower serving cost and a drafter over 15% better, with no baseline detail, would be C1's sixteenth support, and it shows only the first leg of C5, which the claim already grants. It stays as the source behind OpenAI's roster entry."
+    },
+    {
+      "title": "AutoCache: Agentic Search for LLM Prefix Cache Compression",
+      "url": "https://arxiv.org/abs/2612.03651",
+      "reason": "Opened in full; roster entry. Compression ratios at about 95% of benchmark accuracy on four hybrid models, with a 10 GB/s decompression floor but no serving measurement, so it does not yet change what the memory tier has bought."
+    },
+    {
+      "title": "From CUDA to MLX: How K-Search Brings Decades of Kernel Expertise to Apple Silicon",
+      "url": "https://bair.berkeley.edu/blog/2026/07/29/cuda-to-mlx-k-search/",
+      "reason": "Opened; roster entry. Kernel-level results on Apple chips: 0.97x the native attention kernel and up to 20x the community Mamba kernel on prefill. Nothing end to end."
+    },
+    {
+      "title": "SGLang NVIDIA plugin pull request 94 and the board's pull request 5312",
+      "url": "https://github.com/SemiAnalysisAI/InferenceX/pull/5312",
+      "reason": "Both opened. An open eight-GPU single-user path for DeepSeek-V4.1-Flash on GB300, 1,235 tok/s in its authors' pre-merge run with draft acceptance simulated. Noted on W31; a signal only when it is an official board row."
+    },
+    {
+      "title": "SGLang's fastest single-user code moving to vendor-owned plugin repositories",
+      "url": "https://www.lmsys.org/blog/2026-10-18-sglang-low-latency-mode",
+      "reason": "relayed, from the C7 red-team. Apache-licensed and public within weeks, but outside the core repository and its review; a pull request of 1 Dec moves 3,811 lines of DeepSeek speculation code out. Cuts both ways for C7; open it on the next C7 pass."
+    },
+    {
+      "title": "CurveK: Throughput-Curve Estimation for Batched Speculative Decoding",
+      "url": "https://arxiv.org/abs/2612.05252",
+      "reason": "relayed. A draft-length policy that picks the peak of an estimated throughput curve each step: 1.26x where a fixed draft gave 0.88x at batch 64 on a dense 8B, in an old vLLM. The adaptive-speculation chart already shows this; it is the authors' own policy, so it does not settle W29."
+    },
+    {
+      "title": "DStreamer: Acceptance-Aligned Diffusion Streaming for High-Throughput Serving and Online RLVR",
+      "url": "https://arxiv.org/abs/2612.04814",
+      "reason": "relayed. Apple: a drafter that is an adapter inside the target model and shares its cache, 1.9 to 2.7x on a 20B at batch 128 by the authors' measures. Leans T12 toward the model; open it if T12 is revisited."
+    },
+    {
+      "title": "Qwen4-35B-A3B on vLLM: Day-0 Support",
+      "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+      "reason": "relayed. A new model served on day zero with no agents because its architecture was not new. Exact matching between trainer and server cost 7 to 11% of rollout throughput. Noted against C6 without moving it."
+    },
+    {
+      "title": "Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers",
+      "url": "https://arxiv.org/abs/2612.00989",
+      "reason": "relayed. Looped self-drafting in vLLM at 1.6 to 1.9x up to batch 16 on models of 3.5B or less; a trained drafter was faster than the model's own shallow passes. W32 needs 7B and 32 concurrent, so it stays open. Weigh with GLM-5.4."
+    },
+    {
+      "title": "Fireworks: The hidden cost of one default AI model, and its practitioner benchmarks",
+      "url": "https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model",
+      "reason": "relayed. A vendor's case against T8's lean: on 1,259 tasks other models finished 255 that the top model missed, and 93% of its wins had a cheaper finisher. No router was tested and cached tokens are not priced."
+    },
+    {
+      "title": "Fast but Forgetful: Cross-Agent KV Reuse Breaks Decision Fidelity in LLM Security Review",
+      "url": "https://arxiv.org/abs/2612.03697",
+      "reason": "relayed, abstract only. Approximate cache reuse across agents on one model changed 41 to 86% of security reports. Same-model reuse, not translation between models, so it does not meet C13's lowering condition."
+    },
+    {
+      "title": "llama.cpp pull request 33738: pause drafting on busy servers",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33738",
+      "reason": "relayed. One consumer GPU: a small mixture-of-experts model gained 28% for one request and lost about 15% at four in parallel. Unreviewed, and too small to weigh on T10."
+    },
+    {
+      "title": "Two measurement papers: cheaper serving benchmarks picking the wrong deployment, and where greedy evaluation noise comes from",
+      "url": "https://arxiv.org/abs/2612.04608",
+      "reason": "relayed, abstracts only. Flattened sessions admitted deployments 24 to 31 points worse than replay; moving between GPUs flipped 4 to 5% of graded answers at temperature zero. Both support C4, which needs no more support."
+    },
+    {
+      "title": "SpecRouter, xInfer, and vLLM proposals 71976, 71747, 71666 and 71647",
+      "url": "https://arxiv.org/abs/2612.00644",
+      "reason": "relayed. A per-step choice among drafters, an offline batch scheduler, and four small kernel or parallelism proposals worth 3 to 18% on single GPUs. None moves a lever."
+    },
+    {
+      "title": "vLLM tracking issue 54477 on reloading weights during reinforcement learning",
+      "url": "https://github.com/vllm-project/vllm/issues/54477",
+      "reason": "relayed. Direct reload is now the default for weight-update engines and a sweep found silently wrong output after an expert rebalance. Still a training path, so W28 is unchanged; annotate it once opened."
+    },
+    {
+      "title": "The Storage View Of KV Cache, and other cache-retention papers found by search",
+      "url": "https://arxiv.org/abs/2611.10178",
+      "reason": "Abstract opened; CacheWise, UNISON, TripleKV and Contexture not opened. One finds a session-completion signal removes the idle-time trade-off. The two production studies added today carry the point."
+    },
+    {
+      "title": "SemiAnalysis on Amazon's decode chip, PyTorch's quarterly recap, Sarvam on FP8 attention, Modal's Kepler case study",
+      "url": "https://newsletter.semianalysis.com/p/the-everything-store-now-sells-annapurna",
+      "reason": "relayed. A vendor speed claim with no board run, a recap, a provider's upstreamed correctness fix worth 4 to 15% on decode, and a workload owner training small task models with no serving loop. None moves a claim."
+    }
+  ],
+  "next_due": "2026-12-06"
+}

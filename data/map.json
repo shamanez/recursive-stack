@@ -28,7 +28,7 @@
       "signals": [
         "2026-08-13-databricks-smart-routing",
         "2026-07-22-cursor-router",
-        "2026-10-08-openrouter-cache-is-crucial",
+        "2026-07-30-copilot-agent-traces",
         "2026-09-22-openrouter-token-state-of-play",
         "2026-05-14-twinrouterbench",
         "2026-11-06-openrouter-auto-code-routers",
@@ -67,13 +67,13 @@
       "listens": "Where the session's cached context lives, and how many uncached tokens or active streams each server has in flight.",
       "clock": "request",
       "status": "working",
-      "bought": "2.9x input throughput on code generation against round-robin, and nothing on a decode-bound workload. The saturation threshold has to be recalibrated per model and chip.",
+      "bought": "2.9x input throughput on code generation against round-robin, and nothing on a decode-bound workload. The saturation threshold has to be recalibrated per model and chip. A missed route cut reuse from 89% to 29% in one production trace.",
       "connects": "Sticky routing is what makes the prompt cache pay, and the cache is most of an agent workload's cost. It needs the cache map kept by lever 3, and it can take hints from the agent harness about priority and expected length.",
       "signals": [
         "2026-08-17-llmd-sticky-until-saturated",
-        "nvidia-dynamo-agentic-inference",
         "2026-09-08-vllm-agentx",
-        "2026-10-08-openrouter-cache-is-crucial"
+        "2026-07-30-copilot-agent-traces",
+        "2026-10-16-m365-kv-residency"
       ],
       "claims": [
         "C2"
@@ -105,7 +105,8 @@
         "2026-08-24-agentx-inferencex-v3",
         "2026-11-23-llmd-sglang-tiered-kv-cache",
         "2026-09-30-alibaba-herschel",
-        "2026-11-16-sarvam-token-factory"
+        "2026-11-16-sarvam-token-factory",
+        "2026-07-30-copilot-agent-traces"
       ],
       "claims": [
         "C2"
@@ -127,7 +128,7 @@
         "train"
       ],
       "adapts": "The draft model, how many tokens it guesses ahead for this request, and whether to speculate at all at the current load. The drafter itself can keep training on live traffic.",
-      "listens": "How predictable the output is in this domain (code and maths speculate well, chat does not), how full the batches are right now, and how many recent guesses were accepted.",
+      "listens": "How predictable the output is in this domain (code and maths speculate well, chat does not), whether the drafter was trained on such traffic, how full batches are, and how many recent guesses landed.",
       "clock": "request",
       "status": "working",
       "bought": "About 3x for one request, 1 to 1.5x at 32 concurrent. Under full load an unmanaged draft can lose; trimming it each step, or capping each request's delay, kept 1.3 to 1.5x. A load-aware scheduler raised throughput by half. A self-training drafter adds 1.25x.",
@@ -140,7 +141,6 @@
         "2025-10-10-together-atlas",
         "2025-12-27-nightjar",
         "2026-06-22-doubleword-adaptive-speculation",
-        "2026-06-08-economics-of-speculative-decoding",
         "2026-07-openzeka-kimi-k3-speculation-under-load",
         "2026-08-14-vllm-dspark-adaptive-verification",
         "2026-04-16-redhat-speculation-gpt-oss",
@@ -148,7 +148,8 @@
         "2026-12-01-vllm-amazon-ergo-day0",
         "2026-11-25-floodgates-looped-self-drafting",
         "2026-11-30-speculate-or-learn",
-        "2026-12-02-cadence-speculation-externality"
+        "2026-12-02-cadence-speculation-externality",
+        "2026-12-02-vllm-eagle3-domain-collapse"
       ],
       "claims": [
         "C2",
@@ -292,7 +293,7 @@
     "hint": "context already read, kept per model and per machine",
     "then": "Kept on one GPU while it fits, then thrown away.",
     "now": "Moved between memory tiers and machines, and in research between models.",
-    "text": "When a model reads a prompt it stores what it computed, the KV cache, so the next turn need not read it again. In agent work that is nine-tenths of the tokens. The cache belongs to one model on one machine, which is why it ties the levers together.",
+    "text": "When a model reads a prompt it stores what it computed, the KV cache, so the next turn need not read it again. In agent work that is nine-tenths of the tokens. The cache belongs to one model on one machine, which is why it ties the levers together. In Copilot's traces, a model change left 6% of it.",
     "story": "Of the 142,000 tokens, 136,000 were read on earlier turns and sit in this server's cache, for this model. Keeping and finding them is what makes the turn cheap; losing them means reading everything again.",
     "connects": "It is why routing is sticky (lever 2), why the model is chosen once per session (lever 1) and why the cluster decides which context to keep (lever 3). Moving it cheaply between models would loosen all three.",
     "moves": [
@@ -306,10 +307,11 @@
         ],
         "what": "When sessions outgrow GPU memory, their context is kept in host memory or a shared store and fetched back, instead of being read again.",
         "status": "working",
-        "bought": "A host-memory tier gave 3.9x output throughput once sessions outgrew the GPU, against GPU memory alone. A shared cache store cut one provider's prefill machines from 58 to 34.",
+        "bought": "A host-memory tier gave 3.9x output throughput once sessions outgrew the GPU, against GPU memory alone. A shared cache store cut one provider's prefill machines from 58 to 34. Evicting by predicted idle time, not recency, cut return first-token time 20%.",
         "signals": [
           "2026-11-23-llmd-sglang-tiered-kv-cache",
-          "2026-11-16-sarvam-token-factory"
+          "2026-11-16-sarvam-token-factory",
+          "2026-07-30-copilot-agent-traces"
         ]
       },
       {
@@ -322,11 +324,11 @@
         ],
         "what": "The machine that reads a prompt hands its cache to the one that writes the answer, and each new turn goes back to the server that still holds it.",
         "status": "working",
-        "bought": "Cache-aware routing gave 2.9x input throughput on code generation against round-robin, and nothing on decode-bound work. In NVIDIA's own test, a router that learned where to send requests cut median first-token time 4x.",
+        "bought": "Cache-aware routing gave 2.9x input throughput on code generation against round-robin, and nothing on decode-bound work. In Microsoft 365's traces, a call landing on another deployment reused 29% of its context, against 89% when it stayed.",
         "signals": [
           "2026-08-17-llmd-sticky-until-saturated",
-          "nvidia-dynamo-agentic-inference",
-          "2026-09-08-vllm-agentx"
+          "2026-09-08-vllm-agentx",
+          "2026-10-16-m365-kv-residency"
         ]
       },
       {
@@ -346,7 +348,8 @@
           "2026-09-01-cachebridge",
           "2026-11-09-bridgekv-big-prefill-small-decode",
           "2026-08-04-cross-model-kv-transfer-linear",
-          "2026-11-25-latent-in-the-middle"
+          "2026-11-25-latent-in-the-middle",
+          "2026-07-30-copilot-agent-traces"
         ]
       }
     ],
@@ -358,9 +361,10 @@
       "W25"
     ],
     "signals": [
-      "2026-10-08-openrouter-cache-is-crucial",
+      "2026-07-30-copilot-agent-traces",
       "2026-11-23-llmd-sglang-tiered-kv-cache",
-      "2026-11-baseten-speculative-encoding"
+      "2026-11-baseten-speculative-encoding",
+      "2026-10-16-m365-kv-residency"
     ]
   },
   "build_intro": "Written for a provider serving many models. The order follows where others report the most gain for the least new code. Steps 4 to 7 repeat for every model, so do them for the few that carry most of your traffic and rely on the open engines for the rest. It is drawn from published accounts, not from a system anyone has documented end to end.",
@@ -462,7 +466,9 @@
         "2026-11-04-vllm-sglang-controlled-evaluation",
         "2026-05-20-inferencebench",
         "2026-11-23-llmd-sglang-tiered-kv-cache",
-        "2026-10-09-blis-simulate-before-you-scale"
+        "2026-10-09-blis-simulate-before-you-scale",
+        "2026-07-30-copilot-agent-traces",
+        "2026-10-16-m365-kv-residency"
       ],
       "parts": [
         {
@@ -494,7 +500,7 @@
       ],
       "do": "Measure how well your traffic speculates, by domain, load and model, before building anything. Train a drafter for each target model, let the draft length follow the live batch, down to zero, and count the requests it slows.",
       "bought": "About 3x for a single request, 1 to 1.5x at 32 concurrent. A load-aware scheduler with a new drafter: about half more live throughput. Draft length by batch size alone: up to 15%. Tuning the drafter to the workload: 20 to 45%.",
-      "watch": "At full load a default draft raised throughput 3% while slowing 31% of requests, on a dense model. One mixture-of-experts recipe lost from 16 concurrent. A purpose-trained drafter only matched the shipped one.",
+      "watch": "At full load a default draft raised throughput 3% while slowing 31% of requests. On Chinese JSON traffic a public English-trained head ran at 0.43x of plain decoding. A purpose-trained drafter only matched the shipped one.",
       "signals": [
         "2026-08-18-dflash-2",
         "2026-07-06-dspark",
@@ -502,13 +508,13 @@
         "2026-09-23-modal-trillion-tokens",
         "2025-12-27-nightjar",
         "2026-06-22-doubleword-adaptive-speculation",
-        "2026-06-08-economics-of-speculative-decoding",
         "2026-07-openzeka-kimi-k3-speculation-under-load",
         "2026-08-14-vllm-dspark-adaptive-verification",
         "2026-04-16-redhat-speculation-gpt-oss",
         "2026-11-30-vllm-suffix-decoding-gpu",
         "2026-12-02-cadence-speculation-externality",
-        "2026-11-30-speculate-or-learn"
+        "2026-11-30-speculate-or-learn",
+        "2026-12-02-vllm-eagle3-domain-collapse"
       ],
       "parts": [
         {
@@ -748,7 +754,7 @@
       "checks": [],
       "signals": [
         "2026-07-06-dspark",
-        "2026-10-08-openrouter-cache-is-crucial",
+        "2026-07-30-copilot-agent-traces",
         "2025-12-27-nightjar",
         "2026-12-01-musmith"
       ]
@@ -908,7 +914,7 @@
         "signals": [
           "2026-11-04-vllm-sglang-controlled-evaluation",
           "2026-09-08-vllm-agentx",
-          "2026-06-08-economics-of-speculative-decoding",
+          "2026-11-30-speculate-or-learn",
           "2026-08-14-vllm-dspark-adaptive-verification"
         ],
         "claims": [
@@ -975,7 +981,7 @@
         "signals": [
           "2026-08-18-dflash-2",
           "2026-10-14-vllm-train-inference-consistency",
-          "2026-06-08-economics-of-speculative-decoding"
+          "2026-11-30-speculate-or-learn"
         ],
         "claims": [
           "C12",

@@ -33,7 +33,7 @@ Numbers, Tensions, Sources; Checks, Change log. For each:
   panel. "How to read this site" shows four routes and the marks, and the three
   start buttons jump down the page.
 - The figure on that tab drew: the Big picture opens with the same picture, then
-  the levers table, the cache section (three moves and two charts), the nine
+  the levers table, the cache section (three moves and three charts), the nine
   squares, the loop ring with five stages and the four clocks. The Who timeline
   has one mark per roster entry; the Watch timeline has one marker per check.
 

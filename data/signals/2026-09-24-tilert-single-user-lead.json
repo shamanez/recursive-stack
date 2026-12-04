@@ -13,8 +13,8 @@
   "mechanism": "hand",
   "venue": "cluster",
   "gist": "A runtime built for speed per user, not throughput. A compiler splits model operators into small tile-level tasks, and the runtime overlaps compute, I/O and communication across GPUs. It ships as a pre-built binary and runs decode behind a vLLM prefill stage. Its README says it has topped single-user speed on the public agent benchmark since 24 September and serves one lab's high-speed tier.",
-  "changes": "A private lead that has lasted. Two months on, no vLLM or SGLang run on the public board matches it where speed per user matters most, and its methods are not upstream. The open engines still lead by about two times at ordinary speeds, so the lead belongs to one corner.",
-  "caveats": "The board comparison was computed by this tracker from the board's public data, for one model on one chip, with rows from different dates. For one user, the runtime's rows used three to seven times as many GPUs as the open engines' rows. The September claim is the project's own. The README says its compiler techniques will be shared gradually, with no date.",
+  "changes": "A private lead that rolls from model to model. Its September lead on GLM-5.3 has shrunk to 1.2x in ten weeks. On DeepSeek-V4.1-Flash, where it first ran in November, it leads by 1.7 to 1.8x, and its methods are not upstream. The open engines lead by about two times at ordinary speeds.",
+  "caveats": "Computed by this tracker from the board's public data, with rows from different dates. Its runs on DeepSeek-V4.1-Flash date from 7 to 24 November, not September. For one user those rows used three to seven times as many GPUs as the open engines' rows. The September claim is the project's own. The README says its compiler techniques will be shared gradually, with no date.",
   "numbers": [
     {
       "metric": "Speed for one user, DeepSeek-V4.1-Flash on GB300",
@@ -38,6 +38,13 @@
       "setup": "GB300, same model"
     },
     {
+      "metric": "Speed for one user, GLM-5.3 on eight MI355X",
+      "value": "463 tok/s at the 90th percentile (1.20x); 481 against 457 at the median",
+      "baseline": "386 tok/s, SGLang with FP8 weights, 1 Dec, the same eight GPUs",
+      "verification": "public-run",
+      "setup": "the runtime's last run on this model was 7 Oct; the first open-engine run on it was 8 Nov"
+    },
+    {
       "metric": "Single-user speed claimed in September, GLM-5.3",
       "value": "469 tok/s",
       "baseline": "more than 100 tok/s ahead of the second-placed entry, by its own account",
@@ -49,7 +56,7 @@
     {
       "claim": "C7",
       "direction": "challenges",
-      "note": "A runtime shipped as a binary has held the fastest single-user serving for two months. No upstream engine has matched it or been given its methods."
+      "note": "A runtime shipped as a binary has led single-user speed on two successive models since September, and no upstream engine has been given its methods. Per model the gap decays: 1.2x on GLM-5.3 after ten weeks."
     },
     {
       "claim": "C2",

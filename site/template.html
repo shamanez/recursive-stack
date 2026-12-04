@@ -997,7 +997,7 @@ dialog::backdrop { background: rgba(8, 9, 16, 0.6); }
   // How the cache moves: between memory tiers, between machines, and (in research) between models.
   function figCache() {
     if (!CACHE) return null;
-    const figs = ['cache-translation-speed', 'cache-translation-loss'].map(id => D.figures.find(f => f.id === id)).filter(Boolean);
+    const figs = ['cache-survival', 'cache-translation-speed', 'cache-translation-loss'].map(id => D.figures.find(f => f.id === id)).filter(Boolean);
     return el('div', { class: 'cachefig' },
       el('div', { class: 'moves' }, (CACHE.moves || []).map(mv => el('article', { class: 'move' },
         el('div', { class: 'vhead' }, el('h3', null, mv.name), pill(LVSTAT[mv.status])),

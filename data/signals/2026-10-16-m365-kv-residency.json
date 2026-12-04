@@ -1,0 +1,68 @@
+{
+  "id": "2026-10-16-m365-kv-residency",
+  "title": "Understanding KV Residency in Production-Scale Agentic LLM Workloads",
+  "url": "https://arxiv.org/abs/2610.22863",
+  "org": "Microsoft M365 Research and Indian Institute of Science",
+  "authors": "Mayank Arya, Agrim Bari, Anjaly Parayil, Yogesh Simmhan, Renee St. Amant, Victor Rühle, Saravan Rajmohan",
+  "published": "2026-10-16",
+  "added": "2026-12-05",
+  "kind": "paper",
+  "layers": [
+    "serving",
+    "routing"
+  ],
+  "mechanism": "frame",
+  "venue": "cluster",
+  "gist": "Four production traces from Microsoft 365, over 121M model calls, chiefly a deep-research agent across eight days of June 2026. It sizes the memory needed to keep every live session's cache and replays what gets recomputed under limits. Two things destroy reuse: too little memory, and the next call landing on a different deployment of the same model. Keeping a 4-bit copy of an evicted cache beat eviction with perfect foresight.",
+  "changes": "The between-machines move gets a production number. When the next call reached another deployment of the same model, reuse fell from 89% to 29%, and a session touched 4.5 deployments on average. More memory cannot fix that; only routing or moving the cache can. Dropping caches idle for an hour cost almost nothing.",
+  "caveats": "Microsoft's own traces, which it cannot release. Memory is estimated with a public 70B model's cache layout standing in for confidential models, and every policy result is trace replay, not a served system. The 4-bit copy is counted as a hit with no accuracy measured. Read in full through an HTML rendering of the paper, since arXiv serves only the PDF.",
+  "numbers": [
+    {
+      "metric": "Mean reuse of cached context when the next call reaches a different deployment of the same model",
+      "value": "29.0%",
+      "baseline": "88.9% when consecutive calls stay on one deployment",
+      "verification": "self-reported",
+      "setup": "Deep-research agent, 17M model calls in 691,000 sessions over eight days of June 2026; 4.5 deployments per session on average"
+    },
+    {
+      "metric": "Calls that recompute their context even with unlimited memory",
+      "value": "20.2% when a cache is usable only on the deployment that built it",
+      "baseline": "5.4% if any deployment could use it",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Context tokens served from the prefix cache",
+      "value": "80.3%",
+      "baseline": "a count over the deep-research trace, where the agent issues 89.3% of calls",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Peak memory to hold every live session's cache, dropping caches idle for an hour",
+      "value": "140.8 TB",
+      "baseline": "501.8 TB with no idle cap; calls recomputing rose from 4.07% to 4.53%",
+      "verification": "self-reported",
+      "setup": "trace replay with the Llama-2-70B cache layout as a stand-in"
+    },
+    {
+      "metric": "Calls recomputing their context at a tenth of the busiest hour's memory, keeping a 4-bit copy of evicted caches",
+      "value": "13.6%",
+      "baseline": "63% with least-recently-used eviction and 31.1% with perfect foresight",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "Where a call is routed and how long a cache is kept depend on the workload's own call pattern: the same model reused 89% or 29% of its context depending on which deployment the next call reached."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text (HTML rendering)",
+      "url": "https://ar5iv.labs.arxiv.org/html/2610.22863"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

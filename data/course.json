@@ -1,6 +1,6 @@
 {
   "_about": "The steering note for the human reader. reader_framing is their own working view in close to their own words; only they change it (via inbox.md). Every sweep re-judges each verdict against the current evidence and rewrites the rest.",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "reader_framing": "Inference is becoming adaptive: not only load-aware but task-aware and system-aware, fitting itself to what is asked, to the traffic it sees and to what you have. Post-training is part of that: draft models trained for the workload, small models adapted to a codebase, models updated by online reinforcement learning and swapped in while serving. Agents tuning the stack, open and frontier models side by side, routing, speculative decoders and tuning for a domain are all parts of that one move, and I want to know how to build such a system.",
   "verdicts": [
     {
@@ -13,7 +13,7 @@
       "part": "Task-aware too",
       "verdict": "holding",
       "short": "Speculation, depth and tuning follow the task. Routers have not beaten one strong model; delegation did, once.",
-      "note": "Right. The same drafter has its guesses accepted 5.6 tokens at a time on maths, 5.1 on code and 3.5 on chat, so speculation follows the task by nature. Looped models give hard tokens extra passes, and domain tuning is task-awareness in the weights. The weak spot is a separate router choosing the model by task: two outside indexes found every shipped router they ran matched or beaten by a single model. What paid, in one academic test, was the frontier model itself handing easy sub-tasks to an open one: the same tasks solved for 38 to 43% of the cost."
+      "note": "Right. The same drafter has its guesses accepted 5.6 tokens at a time on maths, 5.1 on code and 3.5 on chat, so speculation follows the task by nature. Off its training language it fails: a public English-trained head on Chinese JSON traffic had 1.2 tokens accepted per step and ran slower than no speculation at every load. Looped models give hard tokens extra passes, and domain tuning is task-awareness in the weights. The weak spot is a separate router choosing the model by task: two outside indexes found every shipped router they ran matched or beaten by a single model. What paid, in one academic test, was the frontier model itself handing easy sub-tasks to an open one: the same tasks solved for 38 to 43% of the cost."
     },
     {
       "part": "Training is part of it",
@@ -25,7 +25,7 @@
       "part": "The parts are one move",
       "verdict": "holding",
       "short": "They connect through the prompt cache and the model: change one lever and others must be redone.",
-      "note": "Yes, and the connections are concrete. A cache belongs to one model on one machine, so it fixes how often a model can be chosen and where a request must go. A drafter belongs to one exact model, so tuning or swapping the model means a new drafter and a re-tuned engine. Splitting prefill from decode left one provider drafting tokens that decode never used. That coupling is why re-tuning is constant, and why agents doing it cheaply matters. One of those ties is under attack: research systems translate a cache from one open model to another, so a switch need not mean a full re-read. Nothing has shipped, each loses a few points of accuracy, and none crosses a closed model's API. Tuning them together has begun inside one engine: agents building a model's engine searched its cluster split and draft length along with the kernels."
+      "note": "Yes, and the connections are concrete. A cache belongs to one model on one machine, so it fixes how often a model can be chosen and where a request must go. In GitHub Copilot's traces a change of model left 6% of the prompt cached, against 52% at an ordinary turn boundary. In Microsoft 365's, a call that landed on another deployment reused 29% of its context, against 89%. A drafter belongs to one exact model, so tuning or swapping the model means a new drafter and a re-tuned engine. Splitting prefill from decode left one provider drafting tokens that decode never used. That coupling is why re-tuning is constant, and why agents doing it cheaply matters. One of those ties is under attack: research systems translate a cache from one open model to another, so a switch need not mean a full re-read. Nothing has shipped, each loses a few points of accuracy, and none crosses a closed model's API. Tuning them together has begun inside one engine: agents building a model's engine searched its cluster split and draft length along with the kernels."
     },
     {
       "part": "Fits each user",
@@ -111,7 +111,7 @@
     },
     {
       "head": "Upstream covers most, but not the fastest tier",
-      "text": "Both open engines run the loop and absorb most fixes within weeks. At the fastest single-user speeds, a closed runtime and agent-built engines lead by about 1.7x, and their kernels do not port.",
+      "text": "Upstream absorbs most fixes within weeks. For one user, a closed runtime and agent-built engines lead the newest model by about 1.7x; the runtime's September lead on an older model is down to 1.2x.",
       "claims": [
         "C7"
       ],

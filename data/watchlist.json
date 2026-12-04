@@ -354,7 +354,7 @@
     {
       "id": "W29",
       "what": "Per-step trimming of the draft measured on a model outside the DeepSeek-V4 family by someone other than the engine's maintainers, or the Kimi K3 loss from 16 concurrent rerun on a current engine.",
-      "why": "Three mixture-of-experts sets gave three curves: a loss from 16 concurrent, a steady fifth, and 2.7x falling to 1.5x. The last used trimming that then ran on one model family and one chip generation. Whether a provider can leave speculation on for every model turns on how far that carries. On 30 Nov vLLM showed trimming on a draft-free speculator with a dense 7B on one L4: 1.22x at 64 concurrent, where checking every guess fell to 0.65x. A second family and chip, but measured by the maintainers again. On 1 Dec trimming reached a third family, Amazon's 1.1T Ergo on eight B300s: 1.89x at 256 concurrent against 1.66x for a fixed draft. Measured by the maintainers again, so the check stays open.",
+      "why": "Three mixture-of-experts sets gave three curves: a loss from 16 concurrent, a steady fifth, and 2.7x falling to 1.5x. The last used trimming that then ran on one model family and one chip generation. Whether a provider can leave speculation on for every model turns on how far that carries. On 30 Nov vLLM showed trimming on a draft-free speculator with a dense 7B on one L4: 1.22x at 64 concurrent, where checking every guess fell to 0.65x. A second family and chip, but measured by the maintainers again. On 1 Dec trimming reached a third family, Amazon's 1.1T Ergo on eight B300s: 1.89x at 256 concurrent against 1.66x for a fixed draft. Measured by the maintainers again, so the check stays open. On 3 Dec an outside user gave the first measurement that was not the maintainers', in a comment on a vLLM issue: on a dense 8B at 32 concurrent on one GPU, trimming took a public head from 1.57x to 1.63x on English and from 0.65x to 0.89x on Chinese JSON traffic, still below plain decoding. One comment, two repeats and one load level, so the check stays open for a fuller run.",
       "opened": "2026-11-30",
       "due": "2027-01-31",
       "claims": [
@@ -378,7 +378,7 @@
     {
       "id": "W31",
       "what": "A vLLM or SGLang run on the public board matching TileRT at 400 tok/s per user or faster, or TileRT's compiler techniques released as source.",
-      "why": "C7 says a private lead is short-lived. This one has lasted two months in the fastest corner of the board. If an open engine closes it, the claim recovers; if it widens or spreads to slower speed floors, the claim is wrong for latency-bound serving.",
+      "why": "C7 says a private lead is short-lived. This one has lasted two months in the fastest corner of the board. If an open engine closes it, the claim recovers; if it widens or spreads to slower speed floors, the claim is wrong for latency-bound serving. Corrected on 5 Dec from the board's run dates: on DeepSeek-V4.1-Flash the runtime first ran on 7 November (MI355X) and 11 November (GB300), so that lead is four weeks old, and its top GB300 row uses 28 GPUs against the open engines' 4. Its September lead was on GLM-5.3 and has shrunk to 1.2x. An open eight-GPU path for DeepSeek on GB300 merged into SGLang's NVIDIA plugin on 30 Nov; its authors' own run gave 1,235 tok/s per user, with draft acceptance simulated, against the runtime's 1,515 on twelve GPUs. Its board submission was still open on 4 Dec.",
       "opened": "2026-11-30",
       "due": "2027-01-31",
       "claims": [
@@ -408,7 +408,35 @@
       "claims": [
         "C7"
       ],
+      "status": "dropped",
+      "lens": true,
+      "resolution": "Dropped on 5 Dec: its premise was wrong. The runtime's lead on DeepSeek-V4.1-Flash dates from 7 and 11 November, by the board's own run dates; its September lead was on GLM-5.3. W35 tests that one, and W31 still covers DeepSeek."
+    },
+    {
+      "id": "W34",
+      "what": "A speculator that turns itself off when measured acceptance collapses merged into vLLM or SGLang, or a traffic-trained drafter measured beside a public one on non-English or schema-constrained traffic.",
+      "why": "Two vLLM users found public English-trained draft heads running at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, and per-step trimming did not bring them back to break-even. A provider serving many languages needs either a breaker that is safe to leave on or a drafter per traffic mix. It would also lean T12.",
+      "opened": "2026-12-05",
+      "due": "2027-02-28",
+      "claims": [
+        "C2",
+        "C12"
+      ],
       "status": "open",
+      "resolution": null,
+      "lens": true
+    },
+    {
+      "id": "W35",
+      "what": "Has an SGLang or vLLM run on the public board matched TileRT's single-user speed on GLM-5.3 on eight MI355X, 463 tok/s at the 90th percentile, within a quarter of its September lead?",
+      "why": "C7 names a quarter as its test for a private lead, and this is the one lead old enough to test it: the runtime first ran this model on 23 September and last on 7 October. On 1 Dec SGLang reached 386 at the 90th percentile and 457 against 481 at the median, on the same eight GPUs. A match by 24 December raises C7; none means one lead outlasted its quarter, narrowly.",
+      "opened": "2026-12-05",
+      "due": "2026-12-24",
+      "claims": [
+        "C7"
+      ],
+      "status": "open",
+      "resolution": null,
       "lens": true
     }
   ],

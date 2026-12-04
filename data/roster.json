@@ -3,6 +3,28 @@
   "recent_from": "2026-10-23",
   "entries": [
     {
+      "who": "HKUST and Alibaba Group",
+      "system": "RSInfer",
+      "kind": "Academic and industry group",
+      "when": "2026-12-03",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An engine rebuilt so agents can edit a live server, reloading code in seconds. Its evolved engines gave 19 to 32% more throughput than DeepInfer on unseen traces.",
+      "url": "https://arxiv.org/abs/2612.05815",
+      "read": "opened"
+    },
+    {
+      "who": "Cornell University and Meta",
+      "system": "AutoCache",
+      "kind": "Academic and industry group",
+      "when": "2026-12-02",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Coding agents search for programs that compress the prefix cache per model and workload: 291x on one 9B's attention cache at about 95% of accuracy, against 16x hand-designed.",
+      "url": "https://arxiv.org/abs/2612.03651",
+      "read": "opened"
+    },
+    {
       "who": "NVIDIA and University of Toronto",
       "system": "μSmith",
       "kind": "Chip vendor with academics",
@@ -860,6 +882,17 @@
       "gist": "Says agents ran a continuous optimisation loop on a speech and omni engine and had 14 pull requests merged by its maintainers. The write-up would not load.",
       "url": "https://x.com/OpenRSI/status/2119869682929066288",
       "read": "relayed"
+    },
+    {
+      "who": "UC Berkeley and IBM Research",
+      "system": "K-Search for MLX",
+      "kind": "Academic and industry group",
+      "when": "2026-07-29",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An evolutionary kernel search turns CUDA know-how into kernels for Apple's MLX: 0.97x the native attention kernel, and up to 20x the community Mamba kernel on prefill.",
+      "url": "https://bair.berkeley.edu/blog/2026/07/29/cuda-to-mlx-k-search/",
+      "read": "opened"
     }
   ]
 }

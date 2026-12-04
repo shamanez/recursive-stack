@@ -1,0 +1,91 @@
+{
+  "id": "2026-07-30-copilot-agent-traces",
+  "title": "Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale",
+  "url": "https://arxiv.org/abs/2608.00101",
+  "org": "Microsoft Azure Research and University of Illinois Urbana-Champaign",
+  "authors": "Banruo Liu, Haoran Qiu, Íñigo Goiri, Rodrigo Fonseca, Ricardo Bianchini, Esha Choukse",
+  "published": "2026-07-30",
+  "added": "2026-12-05",
+  "kind": "paper",
+  "layers": [
+    "serving",
+    "routing"
+  ],
+  "mechanism": "frame",
+  "venue": "cluster",
+  "gist": "Two months of sampled telemetry from GitHub Copilot's coding agent, June and July 2026: 7.4M users, 5.7B model calls, 942T prompt tokens against 4T written. It measures how much of each prompt was already cached and what destroys that: pauses between turns and changes of model. The authors then predict idle time and use it twice, to keep a provider's cache alive from the harness and to choose which idle sessions leave host memory.",
+  "changes": "The cache point now rests on production data. A change of model left 6% of the prompt cached, against 52% at an ordinary turn boundary. Only 6.4% of sessions changed model, mostly after errors or rate limits. After a ten-minute pause the cache was mostly gone anyway, so a switch there costs little.",
+  "caveats": "Microsoft's telemetry on its own product, sampled, with no prompt text. Hit rates reflect how long the model providers behind Copilot keep a cache. The eviction test replays token counts, not prompts, on two eight-A100 nodes with Qwen models; the week-long result is simulated. With a large SSD tier the eviction gain fell to 2 to 5% outside overload. Read in its 20 November revision.",
+  "numbers": [
+    {
+      "metric": "Prompt tokens already cached within a turn",
+      "value": "90% on average, median 97.9%",
+      "baseline": "43% on a turn's first call and 86% on its second",
+      "verification": "self-reported",
+      "setup": "GitHub Copilot coding agent, sampled from 103.7M sessions, June to July 2026"
+    },
+    {
+      "metric": "Cache hit rate on the first call after a turn boundary",
+      "value": "52% with the same model, 6% after a change of model",
+      "baseline": "drops of 27 and 69 points from the calls before the boundary",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Sessions that changed model",
+      "value": "6.4%",
+      "baseline": "all sampled sessions; 36% of calls before a switch had failed, against 8% overall",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Median cache hit rate by length of pause between turns",
+      "value": "95% or more under 2 minutes, 70% at 5 minutes, 5% beyond 10 minutes",
+      "baseline": "97.9% median within a turn",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Prompt tokens against output tokens",
+      "value": "942.2T against 4.1T, so output is 0.4% of tokens",
+      "baseline": "a count over two months, 5.7B model calls",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Time to first token on return, evicting by predicted idle time in vLLM's host-memory tier",
+      "value": "20% lower, and 19% lower with prefill and decode on separate machines",
+      "baseline": "vLLM's default least-recently-used eviction on the same replayed traces",
+      "verification": "self-reported",
+      "setup": "Qwen3-32B on 4 A100s; Qwen3-235B-A22B on 8 plus 8 A100s; sessions rebuilt from token counts"
+    },
+    {
+      "metric": "Token cost at turn boundaries with keep-alive requests sent by the harness",
+      "value": "14.9% lower",
+      "baseline": "no keep-alive, a 300-second cache lifetime and cache reads priced at a tenth of input; an oracle saves 26.9%",
+      "verification": "self-reported",
+      "setup": "1.04M turn boundaries from the held-out week of 8 to 14 June"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C9",
+      "direction": "complicates",
+      "note": "Production data confirms the cache fixes when a model can change: 6% of the prompt stayed cached after a switch. But the switches seen were mostly reactions to errors and rate limits, not routing by difficulty."
+    },
+    {
+      "claim": "C13",
+      "direction": "complicates",
+      "note": "It sizes the prize: a switch costs 46 points of cache hit beyond an ordinary turn boundary. Only 6.4% of sessions switch, and the authors propose building the new model's cache ahead of the switch, not translating it."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "Which idle session to evict depends on the traffic: ranking by predicted idle time beat recency by about 20% on return first-token time, more under load and little with a large SSD tier."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text (HTML, 20 November revision)",
+      "url": "https://arxiv.org/html/2608.00101v2"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

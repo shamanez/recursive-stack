@@ -165,7 +165,8 @@
         "signals": [
           "2026-08-13-databricks-smart-routing",
           "2026-09-21-fireworks-frontier-is-a-router",
-          "2026-11-24-delegent"
+          "2026-11-24-delegent",
+          "2026-07-30-copilot-agent-traces"
         ]
       },
       {
@@ -189,7 +190,7 @@
       }
     ],
     "settles_when": "An independent agentic benchmark with caching priced in compares the two on the same tasks. One early result has a trained per-step router halving cost.",
-    "lean": "Split. A router that prices the cache still kept the same model nine turns in ten, and Fireworks moved from every turn to once per task. GitHub went the other way in October. The one mix shown to pay changed model at sub-agent launch, chosen by the frontier model, in an academic test. Translating the cache would loosen all this inside a pool of open models; no engine or product does it yet, and an outside test found injected instructions slipping through.",
+    "lean": "Split. A router that prices the cache still kept the same model nine turns in ten, and Fireworks moved from every turn to once per task. GitHub went the other way in October. In GitHub Copilot's June and July traces, 6.4% of sessions changed model, mostly after errors or rate limits, and a change left 6% of the prompt cached. The one mix shown to pay changed model at sub-agent launch, chosen by the frontier model, in an academic test. Translating the cache would loosen all this inside a pool of open models; no engine or product does it yet, and an outside test found injected instructions slipping through.",
     "claims": [
       "C9",
       "C2",
@@ -287,7 +288,6 @@
         "held_by": "Doubleword's cost models, and one measured small mixture-of-experts model",
         "position": "More, on mixture-of-experts models. A small batch shares few experts, so a guess costs nearly full price. Modelled first; then measured on Qwen3-30B-A3B in vLLM on one H100, where the stock drafter went from 1.15x for one request to 1.66x at 64 and 1.5x at 256.",
         "signals": [
-          "2026-06-08-economics-of-speculative-decoding",
           "2026-06-22-doubleword-adaptive-speculation",
           "2026-11-30-speculate-or-learn"
         ]
@@ -334,14 +334,15 @@
     "question": "Who makes the draft model: the provider, from its own traffic, or the model itself?",
     "sides": [
       {
-        "held_by": "Together, Decagon, Modal, and one academic group",
+        "held_by": "Together, Decagon, Modal, one academic group, and two vLLM users",
         "position": "The provider. A drafter trained for the deployment, on its traffic or a mix shaped like it, beat a generic one by 1.2 to 1.45x. In an outside test, one trained on live requests ran at 1.17x of plain decoding at 256 concurrent where the stock drafter gave 0.93x.",
         "signals": [
           "2026-03-31-together-aurora",
           "2025-10-10-together-atlas",
           "2026-10-28-decagon-autoresearch",
           "2026-09-23-modal-trillion-tokens",
-          "2026-11-30-speculate-or-learn"
+          "2026-11-30-speculate-or-learn",
+          "2026-12-02-vllm-eagle3-domain-collapse"
         ]
       },
       {
@@ -354,7 +355,7 @@
       }
     ],
     "settles_when": "A provider measures a drafter trained on its own traffic against the drafting a model ships with, on the same model, traffic and batch sizes.",
-    "lean": "Open. The traffic-trained gains are mostly vendor-reported; the one outside test used an 8B on one GPU and found that training nonstop on the serving GPU cost as much as it gained. Built-in drafting removes per-model work for a provider serving many families; looped self-drafting held 1.65 to 3.2x at a full batch, on small models in its authors' own engine.",
+    "lean": "Open. The traffic-trained gains are mostly vendor-reported; the one outside test used an 8B on one GPU and found that training nonstop on the serving GPU cost as much as it gained. Public heads trained on English ran at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, in two users' runs; no traffic-trained drafter was run beside them. Built-in drafting removes per-model work for a provider serving many families; looped self-drafting held 1.65 to 3.2x at a full batch, on small models in its authors' own engine.",
     "claims": [
       "C12",
       "C2"

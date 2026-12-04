@@ -1,0 +1,73 @@
+{
+  "id": "2026-12-02-vllm-eagle3-domain-collapse",
+  "title": "[Performance]: Closed-Loop Realized-τ Circuit Breaker for V1 EAGLE-3 Speculative Decoding under Non-English / Domain-Mismatched & XGrammar Structured Workloads",
+  "url": "https://github.com/vllm-project/vllm/issues/71275",
+  "org": "Two vLLM users, in vLLM issue 71275",
+  "authors": "Brinkzee, with a reproduction by QinXi-ai; affiliations not shown",
+  "published": "2026-12-02",
+  "added": "2026-12-05",
+  "kind": "benchmark",
+  "layers": [
+    "serving",
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "A vLLM user served Chinese retrieval and JSON-constrained requests with public draft heads trained on English, on one L4. Each step accepted 1.1 to 1.2 tokens, and speculation ran slower than plain decoding at every load. A second user reproduced the loss on another GPU and found that vLLM's per-step trimming narrowed it without removing it. The issue proposes switching drafting off when measured acceptance collapses, and probing again later.",
+  "changes": "Speculation follows the task as well as the load. A public drafter that helped on English chat cost a tenth for one request and over half at 64 on traffic it was not trained for, and trimming did not rescue it. That is the case for a drafter trained on the deployment's own traffic.",
+  "caveats": "Two users' runs in a GitHub issue, on single small GPUs with 4B and 8B dense models and 160 requests per variant. No maintainer has replied and nothing is merged. No traffic-trained drafter was run beside the public heads, so the gain from fitting one is implied, not measured. In one mixed batch the drafter still raised total throughput while slowing the mismatched request.",
+  "numbers": [
+    {
+      "metric": "Output throughput with a public English-trained draft head on Chinese retrieval and JSON traffic, one request at a time",
+      "value": "0.90x (26.3 against 29.3 tok/s)",
+      "baseline": "the same server without speculation",
+      "verification": "third-party",
+      "setup": "Qwen3-8B-FP8 with a public EAGLE-3 head, four draft tokens, vLLM 0.34.0, one L4"
+    },
+    {
+      "metric": "The same at 64 concurrent",
+      "value": "0.43x (302 against 695 tok/s)",
+      "baseline": "the same server without speculation",
+      "verification": "third-party"
+    },
+    {
+      "metric": "Tokens accepted per step across three public heads",
+      "value": "1.12 to 1.23",
+      "baseline": "1.35 on English instruction chat on the same stack, which ran 1.12x for one request",
+      "verification": "third-party"
+    },
+    {
+      "metric": "Second user at 32 concurrent, fixed four-token draft",
+      "value": "1.48x on repetitive English, 0.59x on Chinese tickets with a JSON schema",
+      "baseline": "the same server without speculation",
+      "verification": "third-party",
+      "setup": "Qwen3-8B-FP8, the same public head, one RTX 6000D, 64 requests per workload, two repeats"
+    },
+    {
+      "metric": "Second user at 32 concurrent, per-step trimming on",
+      "value": "1.63x on repetitive English, 0.89x on the Chinese tickets",
+      "baseline": "the same server without speculation; a fixed draft gave 1.57x and 0.65x on that attention backend",
+      "verification": "third-party"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "The same head gave 1.12x on English chat and 0.90x on Chinese retrieval for one request: whether to speculate depends on the traffic's language and output format as well as the load."
+    },
+    {
+      "claim": "C12",
+      "direction": "supports",
+      "note": "Public heads trained on English collapsed on Chinese and JSON traffic in outside runs, the gap a drafter trained on the deployment's traffic exists to close. No traffic-trained drafter was run beside them."
+    }
+  ],
+  "also": [
+    {
+      "label": "Pull request keeping per-request speculation counts",
+      "url": "https://github.com/vllm-project/vllm/pull/71602"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

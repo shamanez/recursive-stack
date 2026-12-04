@@ -352,5 +352,19 @@
       "hybrids"
     ],
     "def": "Attention layers that keep a fixed-size running state instead of a cache that grows with the text. Hybrid models mix them with ordinary attention to save memory on long contexts."
+  },
+  {
+    "term": "deployment",
+    "aka": [],
+    "def": "One running copy of a model behind an endpoint, on its own group of GPUs. A prompt cache built on one deployment cannot be used by another, even of the same model, unless it is moved there."
+  },
+  {
+    "term": "eviction",
+    "aka": [
+      "evict",
+      "evicting",
+      "evicted"
+    ],
+    "def": "Dropping a session's cached context to free memory. The session's next request has to read its whole history again, unless a copy was kept in slower memory."
   }
 ]
