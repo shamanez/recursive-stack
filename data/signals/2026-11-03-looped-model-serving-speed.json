@@ -58,5 +58,6 @@
     }
   ],
   "read": "opened",
-  "status": "active"
+  "status": "superseded",
+  "superseded_by": "2026-12-02-fireworks-looped-pipeline-glm54"
 }

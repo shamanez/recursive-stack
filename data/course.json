@@ -1,13 +1,13 @@
 {
   "_about": "The steering note for the human reader. reader_framing is their own working view in close to their own words; only they change it (via inbox.md). Every sweep re-judges each verdict against the current evidence and rewrites the rest.",
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "reader_framing": "Inference is becoming adaptive: not only load-aware but task-aware and system-aware, fitting itself to what is asked, to the traffic it sees and to what you have. Post-training is part of that: draft models trained for the workload, small models adapted to a codebase, models updated by online reinforcement learning and swapped in while serving. Agents tuning the stack, open and frontier models side by side, routing, speculative decoders and tuning for a domain are all parts of that one move, and I want to know how to build such a system.",
   "verdicts": [
     {
       "part": "Load-aware and system-aware",
       "verdict": "holding",
       "short": "Seven levers follow the task, the load or the system; five are in production somewhere.",
-      "note": "This is the frame the evidence supports best. Routing follows where the cache is, the cluster split follows the traffic mix, speculation follows the domain and the batch size, and kernels are regenerated per model and chip. One megakernel could not span two chips. The caution: almost all of it is measured on one workload class, coding agents, and one public trace set."
+      "note": "This is the frame the evidence supports best. Routing follows where the cache is, the cluster split follows the traffic mix, speculation follows the domain and the batch size, and kernels are regenerated per model and chip. One megakernel could not span two chips. The caution: almost all of it is measured on coding agents and one public trace set. The first comparison across classes is a vendor's simulator: NVIDIA found retrieval traffic wanted 16 times the cache weighting in routing that reasoning traffic did, and the default was never best."
     },
     {
       "part": "Task-aware too",
@@ -25,7 +25,7 @@
       "part": "The parts are one move",
       "verdict": "holding",
       "short": "They connect through the prompt cache and the model: change one lever and others must be redone.",
-      "note": "Yes, and the connections are concrete. A cache belongs to one model on one machine, so it fixes how often a model can be chosen and where a request must go. In GitHub Copilot's traces a change of model left 6% of the prompt cached, against 52% at an ordinary turn boundary. In Microsoft 365's, a call that landed on another deployment reused 29% of its context, against 89%. A drafter belongs to one exact model, so tuning or swapping the model means a new drafter and a re-tuned engine. Splitting prefill from decode left one provider drafting tokens that decode never used. That coupling is why re-tuning is constant, and why agents doing it cheaply matters. One of those ties is under attack: research systems translate a cache from one open model to another, so a switch need not mean a full re-read. Nothing has shipped, each loses a few points of accuracy, and none crosses a closed model's API. Tuning them together has begun inside one engine: agents building a model's engine searched its cluster split and draft length along with the kernels."
+      "note": "Yes, and the connections are concrete. A cache belongs to one model on one machine, so it fixes how often a model can be chosen and where a request must go. In GitHub Copilot's traces a change of model left 6% of the prompt cached, against 52% at an ordinary turn boundary. In Microsoft 365's, a call that landed on another deployment reused 29% of its context, against 89%. A drafter belongs to one exact model, so tuning or swapping the model means a new drafter and a re-tuned engine. Splitting prefill from decode left one provider drafting tokens that decode never used. That coupling is why re-tuning is constant, and why agents doing it cheaply matters. One of those ties is under attack: research systems translate a cache from one open model to another, so a switch need not mean a full re-read. Nothing has shipped, each loses a few points of accuracy, and none crosses a closed model's API. Tuning them together has begun: agents building a model's engine searched its cluster split and draft length along with the kernels, and NVIDIA's planner tunes routing with autoscaling after a router setting tuned on a fixed fleet lost 14% once the fleet scaled."
     },
     {
       "part": "Fits each user",

@@ -320,10 +320,17 @@
           "2026-10-06-hybrid-latent-attention-looped",
           "2026-11-25-floodgates-looped-self-drafting"
         ]
+      },
+      {
+        "held_by": "Z.ai and Fireworks",
+        "position": "Neither: pay in compute. GLM-5.4's second pass reads the first pass's cache plus its own last 128 tokens, so a 750B loop adds one small window of cache and takes 1.32x the prefill time instead.",
+        "signals": [
+          "2026-12-02-fireworks-looped-pipeline-glm54"
+        ]
       }
     ],
     "settles_when": "A looped and a dense model of equal quality served in the same engine at a provider's batch sizes, with memory and throughput per GPU at several context lengths.",
-    "lean": "By regime. Saved at batch one on short prompts, the laptop case. Moved on long prompts at serving batch sizes, where agent traffic lives, since Ouro's own tests keep every pass's cache for the prompt. Training-free loops keep the cache size but buy little.",
+    "lean": "By regime and by design. Saved at batch one on short prompts, the laptop case. Moved into the cache on long prompts at serving batch sizes when every pass keeps its own, as in Ouro's tests. A loop can be built not to: GLM-5.4's extra pass keeps one small window and pays 1.32x on prefill. Training-free loops keep the cache size but buy little.",
     "claims": [
       "C11"
     ],
@@ -334,7 +341,7 @@
     "question": "Who makes the draft model: the provider, from its own traffic, or the model itself?",
     "sides": [
       {
-        "held_by": "Together, Decagon, Modal, one academic group, and two vLLM users",
+        "held_by": "Together, Decagon, Modal, one academic group, and four vLLM users",
         "position": "The provider. A drafter trained for the deployment, on its traffic or a mix shaped like it, beat a generic one by 1.2 to 1.45x. In an outside test, one trained on live requests ran at 1.17x of plain decoding at 256 concurrent where the stock drafter gave 0.93x.",
         "signals": [
           "2026-03-31-together-aurora",
@@ -355,7 +362,7 @@
       }
     ],
     "settles_when": "A provider measures a drafter trained on its own traffic against the drafting a model ships with, on the same model, traffic and batch sizes.",
-    "lean": "Open. The traffic-trained gains are mostly vendor-reported; the one outside test used an 8B on one GPU and found that training nonstop on the serving GPU cost as much as it gained. Public heads trained on English ran at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, in two users' runs; no traffic-trained drafter was run beside them. Built-in drafting removes per-model work for a provider serving many families; looped self-drafting held 1.65 to 3.2x at a full batch, on small models in its authors' own engine.",
+    "lean": "Open. The traffic-trained gains are mostly vendor-reported; the one outside test used an 8B on one GPU and found that training nonstop on the serving GPU cost as much as it gained. Public heads trained on English ran at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, because their cut-down vocabulary lacks basic tokens of the served language; a head trained on the model's own answers in that language removed the cap, on paper. Built-in drafting removes per-model work for a provider serving many families; looped self-drafting held 1.65 to 3.2x at a full batch, on small models in its authors' own engine.",
     "claims": [
       "C12",
       "C2"

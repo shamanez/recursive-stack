@@ -366,5 +366,17 @@
       "evicted"
     ],
     "def": "Dropping a session's cached context to free memory. The session's next request has to read its whole history again, unless a copy was kept in slower memory."
+  },
+  {
+    "term": "goodput",
+    "aka": [],
+    "def": "Throughput that counts only requests served within their latency targets, such as time to first token and time between tokens. A server that answers fast for some users and too slowly for others has lower goodput than its raw throughput suggests."
+  },
+  {
+    "term": "pipeline parallelism",
+    "aka": [
+      "pipeline split"
+    ],
+    "def": "Splitting a model across GPUs by layers: each GPU holds a block of consecutive layers and passes its output to the next, with chunks of the prompt flowing through like an assembly line. It only runs smoothly when every block takes the same time."
   }
 ]

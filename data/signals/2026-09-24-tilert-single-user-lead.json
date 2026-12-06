@@ -14,7 +14,7 @@
   "venue": "cluster",
   "gist": "A runtime built for speed per user, not throughput. A compiler splits model operators into small tile-level tasks, and the runtime overlaps compute, I/O and communication across GPUs. It ships as a pre-built binary and runs decode behind a vLLM prefill stage. Its README says it has topped single-user speed on the public agent benchmark since 24 September and serves one lab's high-speed tier.",
   "changes": "A private lead that rolls from model to model. Its September lead on GLM-5.3 has shrunk to 1.2x in ten weeks. On DeepSeek-V4.1-Flash, where it first ran in November, it leads by 1.7 to 1.8x, and its methods are not upstream. The open engines lead by about two times at ordinary speeds.",
-  "caveats": "Computed by this tracker from the board's public data, with rows from different dates. Its runs on DeepSeek-V4.1-Flash date from 7 to 24 November, not September. For one user those rows used three to seven times as many GPUs as the open engines' rows. The September claim is the project's own. The README says its compiler techniques will be shared gradually, with no date.",
+  "caveats": "Computed by this tracker from the board's public data, with rows from different dates. Its runs on DeepSeek-V4.1-Flash date from 7 to 24 November, not September. On GB300 its one-user rows used three to seven times the open engines' GPUs; on MI355X, 12 against 16. The September claim is the project's own. The README says its compiler techniques will be shared gradually, with no date.",
   "numbers": [
     {
       "metric": "Speed for one user, DeepSeek-V4.1-Flash on GB300",
@@ -22,6 +22,13 @@
       "baseline": "971 tok/s, the best open-engine row (SGLang, 3 Nov)",
       "verification": "public-run",
       "setup": "runs of 24 Nov with 4 prefill GPUs and 8 or 24 decode GPUs; the open-engine row used 4 GPUs"
+    },
+    {
+      "metric": "Speed for one user, DeepSeek-V4.1-Flash on MI355X",
+      "value": "1,316 tok/s at the 90th percentile (1.67x)",
+      "baseline": "787 tok/s, vLLM on 8 prefill and 8 decode GPUs, 3 Dec",
+      "verification": "public-run",
+      "setup": "run of 5 Dec with 4 prefill and 8 decode GPUs, fewer than the open engine used"
     },
     {
       "metric": "Total tokens per GPU at 400 tok/s per user or faster",

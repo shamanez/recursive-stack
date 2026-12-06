@@ -1,0 +1,70 @@
+{
+  "id": "2026-11-dynamo-planner-retune",
+  "title": "Planner Retune: Staying on the Pareto Frontier as Traffic Drifts",
+  "url": "https://docs.nvidia.com/dynamo/dev/digest/planner-retune",
+  "org": "NVIDIA Dynamo team",
+  "authors": "Hongkuan Zhou",
+  "published": "2026-11",
+  "added": "2026-12-06",
+  "kind": "blog",
+  "layers": [
+    "routing",
+    "serving",
+    "loop"
+  ],
+  "mechanism": "online",
+  "venue": "cluster",
+  "gist": "Dynamo's frontends record every request's timing, token counts and prefix hashes, never the text. Each hour the planner cuts the last window into a trace, replays it in a CPU-only simulator once per candidate router and autoscaling setting, and switches the live deployment to the winner without a restart, but only if it beats the current setting by more than 3% on the same window. A sweep of 108 candidates took about five minutes.",
+  "changes": "The first public answer to how a loop notices drift: it does not detect drift at all, it re-searches every hour and moves only on a clear win. It also tunes routing together with autoscaling, and shows why: a router setting best on a fixed fleet lost 14% once the fleet scaled.",
+  "caveats": "NVIDIA's own runs: two single runs on one 32B model on four H200s, the rest in its simulator. It decides on simulation alone, never checks a switch against live traffic and has no automatic rollback. Marked experimental and not for production clusters, since the router's admin interface has no authentication yet.",
+  "numbers": [
+    {
+      "metric": "Goodput per GPU after the first retune, router settings only",
+      "value": "+13.1%, with requests inside the latency target up from 51% to 58% and median first-token time down 17%",
+      "baseline": "an identical deployment beside it on the default router setting; the two differed by 0.4% in the hour before",
+      "verification": "self-reported",
+      "setup": "Qwen3-32B on vLLM, four H200s, a public multi-turn conversation trace at 1.3 requests a second; one setting changed, chosen from 108"
+    },
+    {
+      "metric": "Goodput per GPU, router and autoscaler retuned together",
+      "value": "+4.6%, with 68.6% of requests inside the latency target against 62.5%",
+      "baseline": "the same deployment without retune, scaling between one and four H200s; it used about 5% fewer GPUs",
+      "verification": "self-reported",
+      "setup": "the same model and trace, reshaped into two waves an hour"
+    },
+    {
+      "metric": "Goodput lost by the default router setting",
+      "value": "2 to 14%",
+      "baseline": "the best setting for each traffic type; cache-heavy retrieval wanted 16 times the cache weighting that reasoning traffic did",
+      "verification": "self-reported",
+      "setup": "simulation, DeepSeek-V4-Pro on 128 B300s, one day each of retrieval, reasoning and agent traffic"
+    },
+    {
+      "metric": "Goodput per GPU the day after traffic switched type",
+      "value": "+11.5% and +10.9%",
+      "baseline": "the same simulated deployment without retune",
+      "verification": "self-reported",
+      "setup": "simulation, four days alternating retrieval and reasoning traces, one retune window per day"
+    },
+    {
+      "metric": "Time from the end of a window to new settings serving",
+      "value": "5 to 7 minutes",
+      "baseline": "none; one-hour windows, CPU-only replays",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "The best router and autoscaling settings changed with the traffic type, the default was never best, and a router setting tuned on a fixed fleet lost 14% once autoscaling was on."
+    },
+    {
+      "claim": "C4",
+      "direction": "complicates",
+      "note": "The loop is cheap because it trusts its simulator: no GPU is used to judge a candidate, and nothing checks the switch on live traffic afterwards. The 3% threshold and a fixed random seed keep it from switching on noise."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

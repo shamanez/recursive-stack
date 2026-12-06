@@ -1,0 +1,155 @@
+{
+  "id": "2026-12-06",
+  "n": 11,
+  "agent": "Claude Code (Opus 5.5)",
+  "deep": false,
+  "summary": "No confidence moved. NVIDIA's Dynamo gave the first public account of how a loop copes with drifting traffic: it never detects drift, it re-searches router and scaling settings hourly in a simulator and switches on a 3% win, worth 13% goodput per GPU in one run. Z.ai's 750B looped GLM-5.4 keeps one small cache window for its second pass, so the loop costs compute rather than cache: 1.32x on prefill, measured by Fireworks. T11 gained a third side. C9 held at 0.60 after its red-team. Active signals stand at 91, one over the guide, accepted until the next deep pass because every remaining candidate still carries a number on the page.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-11-dynamo-planner-retune",
+      "text": "NVIDIA Dynamo's planner records every request without its text, replays the last hour in a CPU-only simulator for each router and autoscaling setting, and switches the live deployment only on a gain above 3%. On four H200s one router change bought 13.1% goodput per GPU; tuning router and autoscaler together bought 4.6%. In simulation the default router setting gave up 2 to 14% and a router tuned on a fixed fleet lost 14% once the fleet scaled. Supports C2 and complicates C4: it decides on simulation alone, with no live check or rollback, and is marked not for production."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-02-fireworks-looped-pipeline-glm54",
+      "text": "Z.ai's GLM-5.4 runs 28 of GLM-5.3's 78 layers twice per token; its second pass reads the first pass's cache plus its own last 128 tokens, so the loop adds one small cache window. Fireworks, with random weights, measured prefill at 1.32x GLM-5.3's time and found a plain pipeline split left GPUs idle about half the time; two layouts restored 96% of the compute ceiling. Z.ai's own page concedes that loops trained from scratch trail plain models at equal training compute and publishes no scores. Complicates C11, supports C2. Carried over from yesterday."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-12-02-vllm-eagle3-domain-collapse",
+      "text": "Folded in vLLM issue 71515 and a new comment on 71275: the public heads draft from 32,000 of the model's 152,000 tokens and miss basic Chinese, Japanese and Indian-script tokens, capping them at 1.2 to 1.8 tokens per step against about 3.8, near what was measured. A head trained on the model's own answers in four Indian languages lifted the cap to 3.98, by calculation. A full-vocabulary drafter trained on English still accepted 1.32 to 1.61 on Chinese, Japanese and Korean against 2.15 on English."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-09-24-tilert-single-user-lead",
+      "text": "Added the board's 5 Dec row, read first-hand through its public data: DeepSeek-V4.1-Flash on MI355X at 1,316 tok/s for one user on 12 GPUs against 787 for vLLM's best on 16, 1.67x with fewer GPUs. The caveat about extra GPUs now applies to GB300 only. C7 held at 0.45: the lead on two chips was counted on 4 Dec, and it fell 0.1 in the last seven days."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-11-03-looped-model-serving-speed",
+      "text": "Superseded by the Fireworks post: both show a looped model carrying its own engine debts, and the newer one does so on a 750B production model with a measured fix, where the older measured 1.4B research models in a research engine."
+    },
+    {
+      "type": "tension",
+      "ref": "T11",
+      "text": "A third side, Z.ai and Fireworks: neither saved nor moved, paid in compute. The lean now says a loop can be built not to multiply its cache. Still open; W24 notes that GLM-5.4 and GLM-5.3 share a trunk, the natural pair once 5.4's weights and scores are public."
+    },
+    {
+      "type": "tension",
+      "ref": "T12",
+      "text": "The provider side's lean gained the mechanism: public heads fail off English because their cut-down vocabulary lacks the served language's basic tokens. Still open, since nothing traffic-trained was timed beside them."
+    },
+    {
+      "type": "watch",
+      "ref": "W35",
+      "text": "Corrected and moved to 7 Jan. The board's data shows the comparable row, on agentic traces, is dated 7 October; the 23 September row is single-turn at 494 tok/s, with no open-engine single-turn row to set against it."
+    },
+    {
+      "type": "watch",
+      "ref": "W31",
+      "text": "Annotated with the 5 Dec MI355X row: 1.67x over vLLM's best, on fewer GPUs."
+    },
+    {
+      "type": "watch",
+      "ref": "W34",
+      "text": "Annotated: a proposed load-time warning when a draft vocabulary cannot cover the served language, and the calculated cap for a head trained on that language. Nothing merged."
+    },
+    {
+      "type": "watch",
+      "ref": "W24",
+      "text": "Annotated with GLM-5.4's one-window cache and its 1.32x prefill cost against GLM-5.3."
+    },
+    {
+      "type": "revised",
+      "ref": "worker",
+      "text": "Lever 2's bought line replaces the per-model saturation threshold with the hourly re-search: 13% more goodput per GPU in one vendor test."
+    },
+    {
+      "type": "revised",
+      "ref": "depth",
+      "text": "Lever 7 adds the 750B looped flagship, unscored, at 1.32x prefill time, and its connects line now says a loop need not keep a cache per pass."
+    },
+    {
+      "type": "revised",
+      "text": "Open ground: 'How to tell that traffic has drifted' now says two vendors skip detection for cheap settings, and nothing triggers a redo of drafters or kernels. 'Tuning the levers together' adds NVIDIA tuning routing with autoscaling. Build step 1 adds Dynamo's content-free request recording; step 8 re-searches cheap settings on a clock and cites the retune result; the build note's missing piece is now the trigger for re-tuning anything costlier than a setting."
+    },
+    {
+      "type": "course",
+      "text": "As of 6 Dec. No verdict changed. 'Load-aware and system-aware' adds the first comparison across traffic classes, from a vendor's simulator. 'The parts are one move' adds routing tuned with autoscaling."
+    },
+    {
+      "type": "added",
+      "text": "Glossary: goodput and pipeline parallelism. Feeds: AA-AgentPerf, a second agent-serving board whose full test set stays private."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; the earliest is W6 on 10 Dec.",
+    "Carried over from yesterday and opened first-hand: RSInfer's full text, Fireworks' post on pipeline parallelism for looped models in full, and Z.ai's GLM-5.4 model page. A third-party write-up on GLM-5.4 sat behind a bot check and was not read.",
+    "Feeds since 5 Dec, all 26, scanned by a sub-agent. Its decisive finds were reopened first-hand: vLLM issues 71515 and 71275 with their comments, and the public board's benchmark rows for GLM-5.3 and DeepSeek-V4.1-Flash on MI355X. InferenceBench is unchanged at version 1.0.8; nothing settles W6, W8, W25 or W28.",
+    "X searched through web search limited to x.com by the feed sub-agent, five searches: GLM-5.4 posts, including its API going live on 2 Dec at one European cloud, seen only in snippets, and one Qwen4 anecdote.",
+    "Three searches of my own: how serving loops detect traffic drift, which found Dynamo's planner retune, read in full; upstream serving support for GLM-5.4, which found none; and AA-AgentPerf, opened and added as a feed.",
+    "Red-team of C9, the rotation's next focus claim, by a sub-agent, looking both ways. Opened first-hand afterwards: Anthropic's API price list and OpenRouter's public model list. No product dropped routing, routers still lose every outside test already counted, and the cheapest open model stays well below the cheapest closed tier. C9 holds at 0.60.",
+    "Prune: one signal superseded against two added; 91 active, one over, accepted as the summary says.",
+    "No page check: the template, figures, levers and roster are unchanged in kind. T11's third side uses the same layout T7 already draws with three sides.",
+    "Pages addressing agents: Dynamo's documentation header points AI agents to an index file, and GitHub's agentic-workflows routing page tells coding agents to load a skill. Both were ignored."
+  ],
+  "rejected": [
+    {
+      "title": "RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.05815",
+      "reason": "Opened in full; already on the roster. Not C5's lowering condition: on GLM-5.3-Flash gains flattened (5.1% in four waves, then 2.5% in four more), but on a 1T model one prefill benchmark climbed from 75% to 198% of SGLang's over 16 waves. Twelve silently corrupting kernels were blocked, support C4 does not need. Campaigns ran 4 to 12 hours on one to four GPUs after a separate port, with no token cost given, so it does not yet answer what the loop costs per model."
+    },
+    {
+      "title": "Anthropic API pricing: Claude Haiku 5.5",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "reason": "Opened. The closed cheap tier is $0.10 in, $0.50 out and $0.01 cached per million tokens under 100,000-token prompts, a tenth of Haiku 4.5. OpenRouter's public list puts DeepSeek-V4.1-Flash at $0.02, $0.20 and $0.001, so the open leg stays cheaper and C9's lowering condition has not occurred. Its cached reads at 0.025x for the top model make leaving a session costlier, which C9 already says."
+    },
+    {
+      "title": "Artificial Analysis Intelligence Index v5",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5",
+      "reason": "relayed. The gap between open and closed models widened from 3 to 12 points, but under a new method with most of the test now private, so it does not show open models stalling like for like."
+    },
+    {
+      "title": "Menlo Ventures: 2026 State of Enterprise AI; GitHub Agentic Workflows issue 81819",
+      "url": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
+      "reason": "relayed. Open models' share of enterprise tokens rose from 11% to 19% while their share of spend fell to 4%, consistent with the point already made. GitHub's workflows pick one model per run, as C9's cache logic predicts; no numbers."
+    },
+    {
+      "title": "vLLM RFC 71427: cache sized to each request's loop count",
+      "url": "https://github.com/vllm-project/vllm/issues/71427",
+      "reason": "Known since 2 Dec and in W23; a 6 Dec comment rebased it with matching outputs. No maintainer has endorsed it, so W23 is unchanged."
+    },
+    {
+      "title": "vLLM RFC 72123: host-memory cache tier for hybrid models",
+      "url": "https://github.com/vllm-project/vllm/issues/72123",
+      "reason": "relayed. One 45-minute run on a 27B hybrid model: recomputation fell from 38% of computed tokens to zero and agent first-token time roughly halved. The memory-tier move already carries a 3.9x result; a single run with scheduler changes mixed in does not change it."
+    },
+    {
+      "title": "SGLang v1.0",
+      "url": "https://www.lmsys.org/blog/2026-12-04-sglang-v1",
+      "reason": "relayed. A cache-aware router written in Rust is now the only router, and formal extension points let vendors add kernels outside the core, which bears on the C7 note about plugin repositories. No performance numbers and no mention of agents."
+    },
+    {
+      "title": "LOON and DLA: looped models drafting on phone chips, and a smaller cache per loop",
+      "url": "https://arxiv.org/abs/2612.05572",
+      "reason": "relayed, abstracts only. Self-drafting at 1.31 to 3.94x on phone chips at small batches, and 15 to 24% less cache memory on 1.4B and 3.5B models with no serving engine. Neither reaches W32's 7B at 32 concurrent."
+    },
+    {
+      "title": "HeadStart and VAI-1.3",
+      "url": "https://arxiv.org/abs/2612.06227",
+      "reason": "relayed, abstracts only. Drafting the next block while the current one is checked, on one H200 with nothing under load; and a Vietnamese draft head whose abstract gives no speeds. Open VAI-1.3's full text if W34 is revisited."
+    },
+    {
+      "title": "Public board: GLM-5.3 on Trainium3",
+      "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.3",
+      "reason": "relayed. vLLM at 467 tok/s at the 90th percentile, but at 24 concurrent on 112 chips of another family, so not a W35 match."
+    },
+    {
+      "title": "Together Step 5 API, Doubleword's government contract, Sarvam's FP8 attention fix, SealKV, XPool and SiblingAttention",
+      "url": "https://www.sarvam.ai/blogs",
+      "reason": "relayed. Cache reuse with no speed figures, an efficiency claim with no baseline, a correctness fix worth 4 to 15% on decode with no agent credited, and three papers seen only in listings. None moves a claim."
+    }
+  ],
+  "next_due": "2026-12-07"
+}

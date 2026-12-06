@@ -1,0 +1,76 @@
+{
+  "id": "2026-12-02-fireworks-looped-pipeline-glm54",
+  "title": "Pipeline parallelism for looped transformers",
+  "url": "https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers",
+  "org": "Fireworks AI, on Z.ai's GLM-5.4",
+  "published": "2026-12-02",
+  "added": "2026-12-06",
+  "kind": "blog",
+  "layers": [
+    "model",
+    "serving",
+    "engine"
+  ],
+  "mechanism": "hand",
+  "venue": "cluster",
+  "gist": "Z.ai's GLM-5.4, a 750B flagship converted from its plain GLM-5 base by continued training, runs layers 27 to 54 twice per token. The second pass builds no cache of its own over the prompt: it reads the first pass's cache at the positions the first pass picked, plus its own last 128 tokens. Fireworks ran it with random weights before release and found the loop unbalances a pipeline split: stages holding looped layers do twice the work. Two layouts restore the balance on four GB300s.",
+  "changes": "A lab shipped a looped flagship whose extra pass costs one small cache window, not a cache per pass, so the loop's price moves from memory to compute: prefill took 1.32x GLM-5.3's time. It also needs its own parallel layout; a plain split left some GPUs idle about half the time.",
+  "caveats": "Random weights of the right shapes, prefill only, in Fireworks' own engine; the faster layout's numbers are modelled. No quality is measured. Z.ai claims parity with 2 to 3 trillion-parameter models but published no scores, and the weights are not public. Z.ai's own page says loops trained from scratch still trail plain models at equal training compute.",
+  "numbers": [
+    {
+      "metric": "Prefill time on one pipeline stage",
+      "value": "1.32x",
+      "baseline": "GLM-5.3, the same trunk without the loop; counting layer visits predicts 1.36x",
+      "verification": "third-party",
+      "setup": "Fireworks' measurement of Z.ai's architecture with random weights"
+    },
+    {
+      "metric": "Two 128,000-token prompts, prefill finished",
+      "value": "8.5 s",
+      "baseline": "11.8 s run back to back on the same layout",
+      "verification": "self-reported",
+      "setup": "four GB300s, looped layers split over two stages and two prompts interleaved, 32,000-token chunks"
+    },
+    {
+      "metric": "Busiest-stage utilisation on 8,000-token prompts",
+      "value": "98 to 99% on three of four stages, 96% of the compute ceiling",
+      "baseline": "a plain three-stage split, where the first stage was busy 46% of the time; the ceiling is about 0.74x GLM-5.3's throughput",
+      "verification": "self-reported",
+      "setup": "four GB300s, concurrency 4, speculator off"
+    },
+    {
+      "metric": "Cache added by the second pass",
+      "value": "one sliding window per looped layer",
+      "baseline": "a naive loop keeping a full-context cache for every pass, doubling the cache",
+      "verification": "self-reported",
+      "setup": "Z.ai's model page; Fireworks' description matches"
+    },
+    {
+      "metric": "Answer length after looping, at 30B",
+      "value": "10 to 14% shorter on most benchmarks",
+      "baseline": "the same 30B unlooped, equal parameters, about 10% less training compute",
+      "verification": "self-reported",
+      "setup": "Z.ai's ablation; scores shown only in a chart"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C11",
+      "direction": "complicates",
+      "note": "A lab chose a loop at 750B, where weight memory is not the laptop's problem, and designed away most of the loop's cache. The price is compute, 1.32x on prefill, which Z.ai says shorter answers partly repay. Z.ai also concedes that loops trained from scratch lose to plain models at equal training compute."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "A new architecture broke the standard way of splitting a model across GPUs; the better layout depends on how many passes the loop makes and how long the prompts are."
+    }
+  ],
+  "also": [
+    {
+      "label": "Z.ai's GLM-5.4 model page",
+      "url": "https://docs.z.ai/guides/llm/glm-5.4"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

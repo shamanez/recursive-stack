@@ -292,7 +292,7 @@
     {
       "id": "W24",
       "what": "A looped and a dense model of equal quality served side by side in one engine, with memory and throughput per GPU at several batch sizes and context lengths.",
-      "why": "It would settle T11 and test C11 where a provider lives: whether a looped model's saving on weights survives its cache at real batch sizes and prompt lengths.",
+      "why": "It would settle T11 and test C11 where a provider lives: whether a looped model's saving on weights survives its cache at real batch sizes and prompt lengths. On 6 Dec: Z.ai's GLM-5.4 loops 28 layers of GLM-5.3's trunk, so the two are the natural pair once 5.4's weights and scores are public. Its second pass keeps one small cache window, and Fireworks measured its prefill at 1.32x GLM-5.3's time with random weights.",
       "opened": "2026-11-22",
       "due": "2027-03-31",
       "claims": [
@@ -378,7 +378,7 @@
     {
       "id": "W31",
       "what": "A vLLM or SGLang run on the public board matching TileRT at 400 tok/s per user or faster, or TileRT's compiler techniques released as source.",
-      "why": "C7 says a private lead is short-lived. This one has lasted two months in the fastest corner of the board. If an open engine closes it, the claim recovers; if it widens or spreads to slower speed floors, the claim is wrong for latency-bound serving. Corrected on 5 Dec from the board's run dates: on DeepSeek-V4.1-Flash the runtime first ran on 7 November (MI355X) and 11 November (GB300), so that lead is four weeks old, and its top GB300 row uses 28 GPUs against the open engines' 4. Its September lead was on GLM-5.3 and has shrunk to 1.2x. An open eight-GPU path for DeepSeek on GB300 merged into SGLang's NVIDIA plugin on 30 Nov; its authors' own run gave 1,235 tok/s per user, with draft acceptance simulated, against the runtime's 1,515 on twelve GPUs. Its board submission was still open on 4 Dec.",
+      "why": "C7 says a private lead is short-lived. This one has lasted two months in the fastest corner of the board. If an open engine closes it, the claim recovers; if it widens or spreads to slower speed floors, the claim is wrong for latency-bound serving. Corrected on 5 Dec from the board's run dates: on DeepSeek-V4.1-Flash the runtime first ran on 7 November (MI355X) and 11 November (GB300), so that lead is four weeks old, and its top GB300 row uses 28 GPUs against the open engines' 4. Its September lead was on GLM-5.3 and has shrunk to 1.2x. An open eight-GPU path for DeepSeek on GB300 merged into SGLang's NVIDIA plugin on 30 Nov; its authors' own run gave 1,235 tok/s per user, with draft acceptance simulated, against the runtime's 1,515 on twelve GPUs. Its board submission was still open on 4 Dec. On 5 Dec the runtime posted DeepSeek-V4.1-Flash on MI355X at 1,316 tok/s for one user on 12 GPUs, against 787 for vLLM's best on 16 (3 Dec): 1.67x, with fewer GPUs.",
       "opened": "2026-11-30",
       "due": "2027-01-31",
       "claims": [
@@ -415,7 +415,7 @@
     {
       "id": "W34",
       "what": "A speculator that turns itself off when measured acceptance collapses merged into vLLM or SGLang, or a traffic-trained drafter measured beside a public one on non-English or schema-constrained traffic.",
-      "why": "Two vLLM users found public English-trained draft heads running at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, and per-step trimming did not bring them back to break-even. A provider serving many languages needs either a breaker that is safe to leave on or a drafter per traffic mix. It would also lean T12.",
+      "why": "Two vLLM users found public English-trained draft heads running at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, and per-step trimming did not bring them back to break-even. A provider serving many languages needs either a breaker that is safe to leave on or a drafter per traffic mix. It would also lean T12. On 6 Dec: issue 71515 proposes a warning at load time when a head's draft vocabulary cannot cover the served language. By calculation, a head trained on the model's own Indian-language answers reached 3.98 tokens per step against 1.45 to 1.66 for the public head; nothing was timed and neither the warning nor the breaker is merged.",
       "opened": "2026-12-05",
       "due": "2027-02-28",
       "claims": [
@@ -428,10 +428,10 @@
     },
     {
       "id": "W35",
-      "what": "Has an SGLang or vLLM run on the public board matched TileRT's single-user speed on GLM-5.3 on eight MI355X, 463 tok/s at the 90th percentile, within a quarter of its September lead?",
-      "why": "C7 names a quarter as its test for a private lead, and this is the one lead old enough to test it: the runtime first ran this model on 23 September and last on 7 October. On 1 Dec SGLang reached 386 at the 90th percentile and 457 against 481 at the median, on the same eight GPUs. A match by 24 December raises C7; none means one lead outlasted its quarter, narrowly.",
+      "what": "Has an SGLang or vLLM run on the public board matched TileRT's single-user speed on GLM-5.3 on eight MI355X, 463 tok/s at the 90th percentile, within a quarter of that run of 7 October?",
+      "why": "C7 names a quarter as its test for a private lead, and this is the one lead old enough to test it. The runtime first ran this model on 23 September, single-turn at 494 tok/s, with no open-engine single-turn row to compare. The comparable row, on the board's agentic traces, is dated 7 October. On 1 Dec SGLang reached 386 at the 90th percentile and 457 against 481 at the median, on the same eight GPUs. A match by 7 January raises C7; none means one lead outlasted its quarter, narrowly. Due date moved from 24 Dec on 6 Dec, when the board's data showed the comparable row's date.",
       "opened": "2026-12-05",
-      "due": "2026-12-24",
+      "due": "2027-01-07",
       "claims": [
         "C7"
       ],
@@ -570,6 +570,11 @@
       "name": "Sarvam AI blog",
       "url": "https://www.sarvam.ai/blogs",
       "why": "A provider running the loop in production, with a simulator in front of live tests. Publishes its own before-and-after tables."
+    },
+    {
+      "name": "AA-AgentPerf (Artificial Analysis)",
+      "url": "https://artificialanalysis.ai/articles/aa-agentperf",
+      "why": "A second public board for agent serving. It replays coding-agent trajectories and counts how many agents a system serves within latency targets; tuners get a sample and the full set stays private, so results resist tuning to the test."
     }
   ]
 }

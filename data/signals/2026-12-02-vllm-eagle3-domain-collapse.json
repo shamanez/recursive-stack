@@ -2,8 +2,8 @@
   "id": "2026-12-02-vllm-eagle3-domain-collapse",
   "title": "[Performance]: Closed-Loop Realized-τ Circuit Breaker for V1 EAGLE-3 Speculative Decoding under Non-English / Domain-Mismatched & XGrammar Structured Workloads",
   "url": "https://github.com/vllm-project/vllm/issues/71275",
-  "org": "Two vLLM users, in vLLM issue 71275",
-  "authors": "Brinkzee, with a reproduction by QinXi-ai; affiliations not shown",
+  "org": "vLLM users, in vLLM issues 71275 and 71515",
+  "authors": "Brinkzee, with a reproduction by QinXi-ai; vocabulary analysis by pratx1906 and ahlag; affiliations not shown",
   "published": "2026-12-02",
   "added": "2026-12-05",
   "kind": "benchmark",
@@ -13,9 +13,9 @@
   ],
   "mechanism": "frame",
   "venue": "any",
-  "gist": "A vLLM user served Chinese retrieval and JSON-constrained requests with public draft heads trained on English, on one L4. Each step accepted 1.1 to 1.2 tokens, and speculation ran slower than plain decoding at every load. A second user reproduced the loss on another GPU and found that vLLM's per-step trimming narrowed it without removing it. The issue proposes switching drafting off when measured acceptance collapses, and probing again later.",
-  "changes": "Speculation follows the task as well as the load. A public drafter that helped on English chat cost a tenth for one request and over half at 64 on traffic it was not trained for, and trimming did not rescue it. That is the case for a drafter trained on the deployment's own traffic.",
-  "caveats": "Two users' runs in a GitHub issue, on single small GPUs with 4B and 8B dense models and 160 requests per variant. No maintainer has replied and nothing is merged. No traffic-trained drafter was run beside the public heads, so the gain from fitting one is implied, not measured. In one mixed batch the drafter still raised total throughput while slowing the mismatched request.",
+  "gist": "A vLLM user served Chinese retrieval and JSON-constrained requests with public draft heads trained on English, on one L4: each step accepted 1.1 to 1.2 tokens and speculation ran slower than plain decoding at every load. A second user reproduced the loss; per-step trimming narrowed it. A companion issue found why: the heads draft from 32,000 of the model's 152,000 tokens, missing basic Chinese, Japanese and Indian-script tokens, which caps them near the measured rate.",
+  "changes": "Speculation follows the traffic's language as well as the load. A public English drafter cost a tenth for one request and over half at 64 on Chinese JSON traffic. Its cut-down vocabulary capped it at 1.2 to 1.8 tokens per step, against about 3.8; a head trained on the served language lifted the cap.",
+  "caveats": "Users' runs in two GitHub issues, on single small GPUs with 4B and 8B dense models. The vocabulary caps are calculations for a perfect drafter, not timed runs, and the full-vocabulary head was measured on a Mac build for acceptance only. No maintainer has replied and nothing is merged. No traffic-trained drafter was timed beside the public heads.",
   "numbers": [
     {
       "metric": "Output throughput with a public English-trained draft head on Chinese retrieval and JSON traffic, one request at a time",
@@ -48,6 +48,27 @@
       "value": "1.63x on repetitive English, 0.89x on the Chinese tickets",
       "baseline": "the same server without speculation; a fixed draft gave 1.57x and 0.65x on that attention backend",
       "verification": "third-party"
+    },
+    {
+      "metric": "Best possible tokens per step within the public head's draft vocabulary",
+      "value": "1.19 to 1.81 on Chinese, Japanese and Korean; 1.45 to 1.74 on four Indian languages",
+      "baseline": "about 3.8 to 4.0 with the full vocabulary, and 3.41 to 3.55 for the same head on English",
+      "verification": "third-party",
+      "setup": "Qwen3-8B, FLORES-200 sentences, three draft tokens, a perfect drafter limited to the head's 32,000 tokens"
+    },
+    {
+      "metric": "The same cap for a head trained on the model's own answers in four Indian languages",
+      "value": "3.98 to 3.99",
+      "baseline": "1.45 to 1.66 for the public head",
+      "verification": "third-party",
+      "setup": "Qwen3-4B; a calculation, not a timed run"
+    },
+    {
+      "metric": "Tokens accepted per step, full-vocabulary block drafter trained on English",
+      "value": "1.32 to 1.61 on Chinese, Japanese and Korean",
+      "baseline": "2.15 on English",
+      "verification": "third-party",
+      "setup": "three draft tokens, 4-bit target on vLLM's Metal build, acceptance only"
     }
   ],
   "bears_on": [
@@ -59,10 +80,14 @@
     {
       "claim": "C12",
       "direction": "supports",
-      "note": "Public heads trained on English collapsed on Chinese and JSON traffic in outside runs, the gap a drafter trained on the deployment's traffic exists to close. No traffic-trained drafter was run beside them."
+      "note": "Public heads trained on English collapsed on Chinese and JSON traffic, and their draft vocabulary lacked basic tokens of the served language. A head trained on the model's own answers in that language restored the ceiling, on paper. That is the gap a drafter trained on the deployment's traffic exists to close."
     }
   ],
   "also": [
+    {
+      "label": "Issue 71515: why the draft vocabulary caps non-English traffic",
+      "url": "https://github.com/vllm-project/vllm/issues/71515"
+    },
     {
       "label": "Pull request keeping per-request speculation counts",
       "url": "https://github.com/vllm-project/vllm/pull/71602"
