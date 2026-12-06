@@ -1,0 +1,125 @@
+{
+  "id": "2026-12-07",
+  "n": 12,
+  "agent": "Claude Code (Opus 5.5)",
+  "deep": false,
+  "summary": "No confidence moved. The red-team of C12 corrected this page: Shopify's October account of its retraining loop counts six training rounds and states no cadence, where its August post said daily, so 'Shopify retrains daily' is gone from the picture, lever 6, a square and T9. The same account gives the numbers: after six rounds a small open model scored 74.5 to the frontier model's 73 on Shopify's own judge, seven times faster, for about 90% less. SGLang 1.0 now documents swapping a model's or a drafter's weights inside a running server, which settles W28 as a hit and meets C12's engine condition in letter; C12 holds at 0.65 because the two cancel. Intent Lab joins the roster. Warning accepted: 92 active signals, two over the guide; the deep pass due by 11 Dec prunes.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-12-04-sglang-v1-weight-updates",
+      "text": "SGLang 1.0 puts weight updates behind an admin key and under its rule that documented routes are not removed without warning. Its guide documents updating the main model, the drafter or both in a running server, with generation paused for each update. Supports C12; built for reinforcement learning, and vLLM still keeps its routes behind developer mode."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-08-05-shopify-sidekick-continual-learning",
+      "text": "Folded in Shopify's 21 Oct post on the same job. Nightly runs repair failed conversations; the model went through six training rounds, from 37.7 untrained to 61.5 after one and 74.5 after six, against 73 for the frontier model on Shopify's judge. Median response 0.87 s against 6.50 s for the frontier API, cost about 90% lower. August's 'daily fine-tune' is now stated as in doubt."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-12-02-vllm-eagle3-domain-collapse",
+      "text": "Added vLLM issue 72243 and pull request 72106, both opened first-hand. On one L4 at 16 clients, the public EAGLE-3 head ran at 0.84 to 0.92x on Chinese, Japanese and Korean, and a full-vocabulary head trained on English at 0.97 to 1.14x, so the vocabulary is not the only cause. An opt-in breaker took Chinese JSON traffic at 64 concurrent from 2,055 to 4,704 tok/s, still below 5,314 without speculation, because a loaded head costs 7 to 9% even when idle."
+    },
+    {
+      "type": "confidence",
+      "ref": "C12",
+      "text": "Held at 0.65 with a written reason. The engine raise condition occurred in letter (SGLang 1.0), but generation pauses for each swap and the docs frame it for reinforcement learning; Shopify's cadence is now unstated, so no product is confirmed retraining its main model daily. The two offset."
+    },
+    {
+      "type": "watch",
+      "ref": "W28",
+      "text": "Hit on its engine half: SGLang 1.0 documents in-place weight updates, drafter included, as supported admin routes. The outside-measurement half moves to W36."
+    },
+    {
+      "type": "watch",
+      "ref": "W36",
+      "text": "Opened, due 28 Feb: an outside group measuring a model or drafter retrained on a deployment's own traffic against the frozen version."
+    },
+    {
+      "type": "watch",
+      "ref": "W37",
+      "text": "Opened, due 31 Jan: whether Shopify's retrained model is still ahead of the frontier model three months after 21 Oct, and how often it retrains. A held lead would meet C10's raise condition."
+    },
+    {
+      "type": "watch",
+      "ref": "W34",
+      "text": "Annotated with the open breaker pull request and the five-language timings. Nothing merged, and no traffic-trained head timed beside the public ones."
+    },
+    {
+      "type": "tension",
+      "ref": "T9",
+      "text": "The third side now says Shopify retrains in rounds from nightly-repaired failures and led the frontier model 74.5 to 73 after six; the lean drops 'daily'."
+    },
+    {
+      "type": "tension",
+      "ref": "T12",
+      "text": "The lean adds that a full-vocabulary head trained on English barely broke even on Chinese, Japanese and Korean, so the drafter's training data matters as well as its vocabulary. Still open."
+    },
+    {
+      "type": "revised",
+      "ref": "weights",
+      "text": "Lever 6: the now line drops 'in some products daily'; bought gives Shopify's 74.5 against 73, seven times faster, for about 90% less; the story says round after round. The train-by-task square and the first of the five points lose 'retrains daily'."
+    },
+    {
+      "type": "added",
+      "text": "Roster: Intent Lab's Fleet (29 Jul), an agent team that took GLM-5.2 in TensorRT-LLM on two Grace Blackwell nodes from 102 to 161 tok/s, then 647 with speculation. Claimed: company figures from two write-ups, concurrency unstated."
+    },
+    {
+      "type": "course",
+      "text": "As of 7 Dec. No verdict changed. 'Training is part of it' now says Shopify's daily cadence is unstated since October, and that SGLang 1.0 documents swapping weights in a running server, where it said the engines treated it as a developer feature."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; the earliest is W6 on 10 Dec. W28 was settled early as part of the red-team.",
+    "Feeds since 5 Dec, all 27, scanned by a sub-agent. Its decisive finds were reopened first-hand: vLLM pull request 72106 with its results table and comments, and vLLM issue 72243. InferenceBench is unchanged at version 1.0.8, so W6 has nothing new; nothing bears on W11.",
+    "X searched through web search limited to x.com by the feed sub-agent, four searches; every result predated 5 Dec. One lead, a 28 Oct post from Intent Lab's founder, returned an error and was seen only in a snippet.",
+    "Three searches of my own: cross-model cache translation in December, which found two sources new to the tracker, both rejected; what agent optimisation costs per model in GPU-hours, which found nothing new; and dynamic prefill-decode rebalancing in production, which found only research systems from 2025.",
+    "Red-team of C12, the rotation's next focus claim, by a sub-agent, looking both ways. Opened first-hand afterwards: Shopify's August and October posts, SGLang's 1.0.0 release notes and its reinforcement-learning guide at the 1.0.0 tag. C12 holds at 0.65.",
+    "Roster check in passing: Intent Lab's Fleet, flagged by the feed sub-agent, opened first-hand in two write-ups (36kr and we0); the company's own blog renders by script and showed nothing.",
+    "Page checked because the roster gained a row. The browser pane's server was declined in this unattended run, so the built page was opened in headless Chrome: all eleven tabs drew at 1280 and 375 pixels with no sideways scroll and no console errors, the theme switched both ways, Intent Lab shows under 'All · 81' on the Who tab, W36 and W37 show on Checks, and 'retrains a small model daily' no longer appears.",
+    "Pages addressing agents: the we0 write-up opens with a pointer for AI agents to its index files. Ignored."
+  ],
+  "rejected": [
+    {
+      "title": "Unified AI Gateway: a framework for joint model routing and KV cache management",
+      "url": "https://arxiv.org/abs/2609.06940",
+      "reason": "relayed. Huawei's 7 Sep paper is an analytical simulation that runs no models and assumes every cache translation succeeds; 1.25 to 13.28x first-token time is modelled, not measured. Does not touch C13's conditions or the open ground on tuning levers together."
+    },
+    {
+      "title": "DroidSpeak: KV cache sharing for cross-LLM communication and multi-LLM serving",
+      "url": "https://arxiv.org/abs/2411.02820",
+      "reason": "relayed. Shares caches only between models fine-tuned from one base, recomputing about 11% of layers. The paper says it was integrated with LMCache, but LMCache's documentation lists no such feature, so it is not the merged translator C13's raise condition needs."
+    },
+    {
+      "title": "MiniMax Forge V2.0: retraining the drafter during reinforcement learning",
+      "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+      "reason": "relayed. A frozen drafter's acceptance fell from 4.42 to 4.23 as the policy changed in RL; training only where drafts were rejected held it at 4.4 to 4.6. RL rollouts, not live traffic, and no speed figure. Lever 4 already says a drafter must follow its model."
+    },
+    {
+      "title": "SGLang roadmaps: GPU-free simulator, live code updates and an agent harness",
+      "url": "https://github.com/sgl-project/sglang/issues/55340",
+      "reason": "relayed. Plans opened 4 Dec, with reload times of 0.4 to 39 s behind a development flag and a probe where a hot reload silently went wrong. No results yet; revisit for C4 and the SGLang roster entry when it ships."
+    },
+    {
+      "title": "ai-muninn: Round 2 EAGLE-3 retrain didn't break the ceiling",
+      "url": "https://ai-muninn.com/en/blog/dgx-spark-eagle3-round2-null-result",
+      "reason": "relayed, from the red-team. On one DGX Spark a drafter retrained for 41 hours on regenerated answers lost to the head shipped with the model, 45 against 53 tok/s in English. Not trained on traffic and a different head design, so not C12's lowering condition; a candidate for T12's model side."
+    },
+    {
+      "title": "Baseten: live draft model training; Nebius: custom speculator training",
+      "url": "https://www.baseten.co/blog/live-draft-model-training-for-speculative-decoding/",
+      "reason": "relayed, from the red-team. Two more providers sell drafters trained on customers' live traffic or logs. Baseten claims 20% more median acceptance with no baseline; Nebius gives no numbers. Practice, not measurement; T12 already holds the provider side."
+    },
+    {
+      "title": "vLLM pull request 65281 and issue 72183: live weight reload bugs",
+      "url": "https://github.com/vllm-project/vllm/pull/65281",
+      "reason": "relayed. A reload once wrote over a neighbouring tensor (GSM8K 0.96 to 0.885, fixed 3 Nov), and reload support now halves the cache on one Intel setup even when unused. Engine plumbing; neither changes W28's resolution."
+    },
+    {
+      "title": "Modular Research announcement",
+      "url": "https://www.modular.com/blog/announcing-modular-research",
+      "reason": "relayed. Names agents that optimise software as a research area; no system and no numbers."
+    }
+  ],
+  "next_due": "2026-12-08"
+}

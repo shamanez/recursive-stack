@@ -13,9 +13,9 @@
   ],
   "mechanism": "online",
   "venue": "cluster",
-  "gist": "Shopify mines low-scoring production conversations from its store agent, repairs them with a panel of frontier models, and trains a smaller model on the repaired runs, first by imitation and then by reinforcement learning against a calibrated judge. The pipeline and a full fine-tune run daily. It also trained a short sequence of learned tokens to stand in for a 6,000-token system prompt.",
-  "changes": "A product replaced a frontier model with a smaller one it retrains every day from its own failures, and trained part of the prompt into the weights to serve it faster. Both are training done for serving: one for the task, one for the cost of every request.",
-  "caveats": "Shopify's own figures. The 96% saving is estimated from average token prices, not measured spend, and the quality lead over the frontier model is asserted without a number. The page shows only an update date. How new weights reach production is not described, and the agent serves one narrow job, writing queries against its own API.",
+  "gist": "Shopify mines low-scoring production conversations from its store agent's query-writing sub-agent, has a frontier model repair them with hints, and post-trains a small open model on the repaired runs against a calibrated judge. Repair runs nightly. In August Shopify said a full fine-tune ran on the same cadence; its October account counts six retraining rounds and gives no cadence. It also trained learned tokens to stand in for a 6,000-token system prompt.",
+  "changes": "A product replaced a frontier model on one narrow job with a small open model it keeps retraining from its own failures, and trained part of the prompt into the weights to serve it faster. Both are training done for serving; how often the model is retrained is now unclear.",
+  "caveats": "Shopify's own figures, on its own judge; the frontier model is not named. The August 96% saving was estimated from average token prices; October says about 90%. August says the fine-tune runs daily; October counts six training rounds beside 86 recent nightly repair runs and states no training cadence. How new weights reach production is not described. One narrow job: queries against Shopify's own API.",
   "numbers": [
     {
       "metric": "Estimated yearly serving cost",
@@ -35,20 +35,46 @@
       "value": "about 14% fewer",
       "baseline": "the full system prompt on identical GPUs",
       "verification": "self-reported"
+    },
+    {
+      "metric": "Judge score on the query-writing task (October account)",
+      "value": "74.5 after six training rounds; 61.5 after one; 37.7 untrained",
+      "baseline": "73 for the frontier model on the same judge",
+      "verification": "self-reported",
+      "setup": "Nemotron 3.5 Lightning, 30B with 3B active, 61,000 repaired examples"
+    },
+    {
+      "metric": "Median response time on replayed production traffic (October account)",
+      "value": "0.87 s; the slowest 1% finished 8x sooner",
+      "baseline": "6.50 s for the frontier model's API",
+      "verification": "self-reported",
+      "setup": "AIPerf replay of production traffic, self-hosted"
+    },
+    {
+      "metric": "Serving cost (October account)",
+      "value": "about 90% lower",
+      "baseline": "the frontier model's pricing on the same traffic",
+      "verification": "self-reported"
     }
   ],
   "bears_on": [
     {
       "claim": "C12",
       "direction": "supports",
-      "note": "A smaller model is retrained daily from the product's own production failures, and a prompt was trained into learned tokens to cut serving cost."
+      "note": "A small model is retrained in rounds from the product's own repaired failures. August said daily; October counts six rounds and states no cadence."
     },
     {
       "claim": "C10",
       "direction": "supports",
-      "note": "A smaller tuned model replaced a frontier one on a narrow job at an estimated 96% lower serving cost."
+      "note": "After six rounds of retraining, a small open model scored 74.5 to the frontier model's 73 on the job, seven times faster, for about 90% less."
     }
   ],
   "read": "opened",
-  "status": "active"
+  "status": "active",
+  "also": [
+    {
+      "label": "How Shopify turns open models into task experts, 21 Oct 2026",
+      "url": "https://shopify.engineering/open-model-task-experts"
+    }
+  ]
 }

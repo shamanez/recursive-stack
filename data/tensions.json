@@ -252,7 +252,7 @@
       },
       {
         "held_by": "Shopify, and Cursor in March",
-        "position": "Neither: keep retraining, so the tune follows the product instead of going stale. Shopify retrains a small model daily. Cursor showed a five-hour cycle on an earlier model; its staff later said the next checkpoint was static. Google's company model was left on an older base.",
+        "position": "Neither: keep retraining, so the tune follows the product instead of going stale. Shopify repairs failed conversations nightly and retrains a small model on them in rounds; after six it led the frontier model it replaced, 74.5 to 73. Cursor showed a five-hour cycle on an earlier model; its staff later said the next checkpoint was static. Google's company model was left on an older base.",
         "signals": [
           "2026-03-26-cursor-real-time-rl",
           "2026-08-05-shopify-sidekick-continual-learning",
@@ -261,7 +261,7 @@
       }
     ],
     "settles_when": "A tuned model is followed against each new general release on the same task for six months.",
-    "lean": "It depends on how narrow the job is, and on who owns the feedback. Harvey's August tune was passed by a general model within three months. Shopify answers staleness by retraining daily, which needs the users' own signals. Cursor showed a five-hour cycle in March and has since shipped static checkpoints trained largely on synthetic tasks. The wins are on single jobs with their own data and grader; general coding moves fastest.",
+    "lean": "It depends on how narrow the job is, and on who owns the feedback. Harvey's August tune was passed by a general model within three months. Shopify answers staleness by retraining on its repaired failures, round after round, which needs the users' own signals. Cursor showed a five-hour cycle in March and has since shipped static checkpoints trained largely on synthetic tasks. The wins are on single jobs with their own data and grader; general coding moves fastest.",
     "claims": [
       "C10"
     ],
@@ -362,7 +362,7 @@
       }
     ],
     "settles_when": "A provider measures a drafter trained on its own traffic against the drafting a model ships with, on the same model, traffic and batch sizes.",
-    "lean": "Open. The traffic-trained gains are mostly vendor-reported; the one outside test used an 8B on one GPU and found that training nonstop on the serving GPU cost as much as it gained. Public heads trained on English ran at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, because their cut-down vocabulary lacks basic tokens of the served language; a head trained on the model's own answers in that language removed the cap, on paper. Built-in drafting removes per-model work for a provider serving many families; looped self-drafting held 1.65 to 3.2x at a full batch, on small models in its authors' own engine.",
+    "lean": "Open. The traffic-trained gains are mostly vendor-reported; the one outside test used an 8B on one GPU and found that training nonstop on the serving GPU cost as much as it gained. Public heads trained on English ran at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, because their cut-down vocabulary lacks basic tokens of the served language; a head trained on the model's own answers in that language removed the cap, on paper. A full-vocabulary head trained on English did little better, 0.97 to 1.14x on Chinese, Japanese and Korean at 16 clients, so the training data matters as well as the vocabulary. Built-in drafting removes per-model work for a provider serving many families; looped self-drafting held 1.65 to 3.2x at a full batch, on small models in its authors' own engine.",
     "claims": [
       "C12",
       "C2"

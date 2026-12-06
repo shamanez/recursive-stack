@@ -616,6 +616,17 @@
       "read": "opened"
     },
     {
+      "who": "Intent Lab",
+      "system": "Fleet",
+      "kind": "Startup",
+      "when": "2026-07-29",
+      "means": "agent",
+      "stage": "claimed",
+      "gist": "A team of agents told only to make GLM-5.2 faster in TensorRT-LLM on two Grace Blackwell nodes: 102 to 161 tok/s, then 647 with speculation. Concurrency unstated.",
+      "url": "https://eu.36kr.com/en/p/3916153959902595",
+      "read": "opened"
+    },
+    {
       "who": "OpenAI",
       "system": "A model tuning its own serving",
       "kind": "Model lab",

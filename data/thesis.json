@@ -5,7 +5,7 @@
   "picture": [
     {
       "head": "Training has become part of serving",
-      "text": "Drafters train on the traffic they serve, worth 1.2 to 1.45x. Shopify retrains a small model daily; Cursor showed a five-hour cycle, then shipped static checkpoints. One legal tune went stale in three months.",
+      "text": "Traffic-trained drafters gain 1.2 to 1.45x. Shopify's model passed a frontier one after six rounds of retraining on its failures; Cursor's later models are static. One legal tune went stale in three months.",
       "signals": [
         "2026-03-31-together-aurora",
         "2025-10-10-together-atlas",
@@ -318,6 +318,11 @@
           "cycle": "2026-11-30",
           "confidence": 0.65,
           "why": "Red-team correction. The five-hour retraining cycle was shown on Composer 1.5 in March. A month later Cursor staff wrote that the next model's checkpoint was static, and the May launch of its successor credits synthetic tasks and a new feedback method, with no mention of live use. That is one lowering condition in part: a product stepping back from continual training, by a support reply and not a formal notice. Shopify's daily retrain and the traffic-trained drafters stand, all self-measured. No outside test of a traffic-trained drafter was found."
+        },
+        {
+          "cycle": "2026-12-07",
+          "confidence": 0.65,
+          "why": "Held after its red-team, with one raise condition met in letter and one premise weakened. SGLang 1.0 documents in-place weight updates for the main model, the drafter or both as admin routes it will not remove without warning, though generation pauses for each update and the docs frame it for reinforcement learning. Against that, Shopify's October account of the same job counts six retraining rounds and states no cadence where August said daily, so no product is now confirmed to retrain its main model every day. No outside test of retraining against a frozen model appeared."
         }
       ],
       "raise_if": "An outside group measures a model or drafter retrained on a deployment's own traffic against the frozen one, or a serving engine ships live weight updates as a supported feature rather than a developer mode.",

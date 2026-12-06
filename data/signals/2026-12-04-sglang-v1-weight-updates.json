@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-04-sglang-v1-weight-updates",
+  "title": "SGLang v1.0.0",
+  "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+  "org": "SGLang project",
+  "published": "2026-12-04",
+  "added": "2026-12-07",
+  "kind": "repo",
+  "layers": [
+    "serving",
+    "model"
+  ],
+  "mechanism": "online",
+  "venue": "any",
+  "gist": "SGLang's first 1.x release puts its weight-update routes behind an admin key and under a rule that documented routes are not removed without a deprecation warning. Its reinforcement-learning guide documents updating weights inside a running server from disk, from tensors or over a distributed group, choosing the main model, the drafter or both. Generation must be paused for an update, and a request can continue across the change with each token labelled by weight version.",
+  "changes": "Swapping a model's or a drafter's weights inside a running open engine is now a documented, supported route, which meets C12's engine condition in letter. It was built for reinforcement-learning rollouts, not for a provider rolling new weights onto live traffic, and vLLM still keeps its equivalent behind developer mode.",
+  "caveats": "Release notes and documentation, not a measurement. Generation pauses during an update, so a swap costs a stall, and nothing says how long. The written policy on which interfaces are stable is still to come, and experimental features fall outside the deprecation rule. The weight-update routes predate 1.0; what is new is the admin key and the rule.",
+  "numbers": [],
+  "bears_on": [
+    {
+      "claim": "C12",
+      "direction": "supports",
+      "note": "An open engine now documents swapping the main model's or the drafter's weights in a running server as a supported route, though generation pauses for each swap."
+    }
+  ],
+  "also": [
+    {
+      "label": "SGLang for RL: weight updates, v1.0.0 docs",
+      "url": "https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/sglang_for_rl.mdx"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

@@ -1,6 +1,6 @@
 {
   "_about": "The steering note for the human reader. reader_framing is their own working view in close to their own words; only they change it (via inbox.md). Every sweep re-judges each verdict against the current evidence and rewrites the rest.",
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-07",
   "reader_framing": "Inference is becoming adaptive: not only load-aware but task-aware and system-aware, fitting itself to what is asked, to the traffic it sees and to what you have. Post-training is part of that: draft models trained for the workload, small models adapted to a codebase, models updated by online reinforcement learning and swapped in while serving. Agents tuning the stack, open and frontier models side by side, routing, speculative decoders and tuning for a domain are all parts of that one move, and I want to know how to build such a system.",
   "verdicts": [
     {
@@ -19,7 +19,7 @@
       "part": "Training is part of it",
       "verdict": "sharpen",
       "short": "Drafters train on live traffic. Retraining the main model live is rarer than recorded; Cursor's flagship is static.",
-      "note": "Partly, and less than this page said two weeks ago. Draft models are trained on live traffic and swapped in while serving, worth 1.2 to 1.45x by vendors' measures. The first outside test, an 8B on one GPU, found the traffic-trained drafter better under load, but training it nonstop on the serving GPU cost as much as it gained. One company's 1.34x drafter was trained on public prompts re-answered by its own model, not on its traffic. Online reinforcement learning on the main model is thinner. Cursor showed a five-hour retraining cycle in March on an earlier model; a month later its staff wrote that the next checkpoint was static. Shopify's daily retrain of a small model still stands, by its own account. Swapping weights inside a running engine is still a developer feature. So training is part of serving for drafters, and for a few products that own their users' feedback. It is not yet general practice."
+      "note": "Partly, and less than this page said two weeks ago. Draft models are trained on live traffic and swapped in while serving, worth 1.2 to 1.45x by vendors' measures. The first outside test, an 8B on one GPU, found the traffic-trained drafter better under load, but training it nonstop on the serving GPU cost as much as it gained. One company's 1.34x drafter was trained on public prompts re-answered by its own model, not on its traffic. Retraining the main model from live use is thinner. Cursor showed a five-hour retraining cycle in March on an earlier model; a month later its staff wrote that the next checkpoint was static. Shopify said in August that it retrained a small model daily; its October account counts six rounds and states no cadence. The engines are catching up: SGLang 1.0 documents swapping a model's or a drafter's weights in a running server, pausing generation for each swap. So training is part of serving for drafters, and for a few products that own their users' feedback. It is not yet general practice."
     },
     {
       "part": "The parts are one move",

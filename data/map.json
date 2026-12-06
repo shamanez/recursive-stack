@@ -210,7 +210,7 @@
       "hint": "under every step above: the weights themselves, tuned to a domain or retrained from live use",
       "question": "Could a smaller model, trained on this domain, do the job a bigger general one does now?",
       "then": "One general model for every customer, changed only at release.",
-      "now": "Tuned to a domain or retrained from live use, in some products daily.",
+      "now": "Tuned to a domain, or retrained from live use in repeated rounds.",
       "how": [
         "train"
       ],
@@ -218,7 +218,7 @@
       "listens": "The domain's tasks and tool-calling format, logged production outputs to learn from, and where the general model fails or is slower than it needs to be.",
       "clock": "release",
       "status": "working",
-      "bought": "A company-tuned model kept 17% more code; a daily-retrained small model replaced a frontier one at an estimated 96% less. A five-hour retraining cycle kept 2.3% more edits on one coding model, whose successors ship as static checkpoints. Tunes go stale within months.",
+      "bought": "A company-tuned model kept 17% more code. After six rounds of retraining on its failures, a small model beat a frontier one 74.5 to 73 on its maker's judge, seven times faster, for about 90% less. Tunes go stale within months.",
       "connects": "A tuned model lets lever 1 send more sessions down the cheap path. It needs its own drafter (lever 4) and compiled engine (lever 5), and it dies when its base model is withdrawn. General models passed one tune within three months. Adapters sharing one deployment keep it affordable.",
       "signals": [
         "2026-08-05-shopify-sidekick-continual-learning",
@@ -233,7 +233,7 @@
       "claims": [
         "C10"
       ],
-      "story": "Under all of it sits the model itself. If the product retrains it from live use, as one does daily, or the provider keeps training its drafter on this traffic, part of the fit happened before the request arrived.",
+      "story": "Under all of it sits the model itself. If the product retrains it from live use, as one does round after round, or the provider keeps training its drafter on this traffic, part of the fit happened before the request arrived.",
       "tags": [
         "task",
         "system"
@@ -938,7 +938,7 @@
         "head": "Retrain the model on the work it does",
         "stat": "Tuned on company code: 17% more kept",
         "text": "A product retrains its own model on what users do with it, or tunes a model on one company's code or one field's tasks, and ships new weights behind an A/B test. It must be redone as base models change.",
-        "number": "Google's model tuned on its own code kept 17% more code for 29,000 engineers. Shopify retrains a small model daily. Cursor's five-hour cycle kept 2.3% more edits in March; its later models are static checkpoints.",
+        "number": "Google's model tuned on its own code kept 17% more code. Shopify's small model passed a frontier one after six retraining rounds. Cursor's five-hour cycle kept 2.3% more edits; its later models are static.",
         "status": "working",
         "levers": [
           "weights",

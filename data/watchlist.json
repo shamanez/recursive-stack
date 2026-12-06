@@ -348,8 +348,9 @@
       "claims": [
         "C12"
       ],
-      "status": "open",
-      "lens": true
+      "status": "hit",
+      "lens": true,
+      "resolution": "Hit on its engine half on 4 Dec: SGLang 1.0 documents in-place weight updates for the main model, the drafter or both as admin routes it will not remove without warning, though generation pauses for each update and the docs frame it for reinforcement learning; vLLM still keeps its routes behind developer mode, and W36 carries the outside measurement."
     },
     {
       "id": "W29",
@@ -415,7 +416,7 @@
     {
       "id": "W34",
       "what": "A speculator that turns itself off when measured acceptance collapses merged into vLLM or SGLang, or a traffic-trained drafter measured beside a public one on non-English or schema-constrained traffic.",
-      "why": "Two vLLM users found public English-trained draft heads running at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, and per-step trimming did not bring them back to break-even. A provider serving many languages needs either a breaker that is safe to leave on or a drafter per traffic mix. It would also lean T12. On 6 Dec: issue 71515 proposes a warning at load time when a head's draft vocabulary cannot cover the served language. By calculation, a head trained on the model's own Indian-language answers reached 3.98 tokens per step against 1.45 to 1.66 for the public head; nothing was timed and neither the warning nor the breaker is merged.",
+      "why": "Two vLLM users found public English-trained draft heads running at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, and per-step trimming did not bring them back to break-even. A provider serving many languages needs either a breaker that is safe to leave on or a drafter per traffic mix. It would also lean T12. On 6 Dec: issue 71515 proposes a warning at load time when a head's draft vocabulary cannot cover the served language. By calculation, a head trained on the model's own Indian-language answers reached 3.98 tokens per step against 1.45 to 1.66 for the public head; nothing was timed and neither the warning nor the breaker is merged. On 7 Dec: an opt-in breaker for EAGLE-3 (pull request 72106, open) took Chinese JSON traffic at 64 concurrent from 2,055 to 4,704 tok/s against 5,314 without speculation, because a loaded head cost 7 to 9% even with drafting off. A full-vocabulary head trained on English ran at 0.97 to 1.14x on Chinese, Japanese and Korean at 16 clients.",
       "opened": "2026-12-05",
       "due": "2027-02-28",
       "claims": [
@@ -437,6 +438,31 @@
       ],
       "status": "open",
       "resolution": null,
+      "lens": true
+    },
+    {
+      "id": "W36",
+      "what": "An outside group measuring a model or drafter retrained on a deployment's own traffic against the frozen version, on the same traffic and load.",
+      "why": "This is C12's remaining raise condition now that SGLang 1.0 supports in-place weight updates. Every gain from retraining on live traffic is the vendor's own, except one academic test of a drafter on an 8B, where training on the serving GPU cost what it gained.",
+      "opened": "2026-12-07",
+      "due": "2027-02-28",
+      "claims": [
+        "C12"
+      ],
+      "status": "open",
+      "lens": true
+    },
+    {
+      "id": "W37",
+      "what": "Is Shopify's retrained query-writing model still ahead of the frontier model it replaced three months after 21 Oct, and does Shopify say how often it retrains?",
+      "why": "In August Shopify said it retrained daily. Its October account shows nightly repair runs, six retraining rounds and a lead of 74.5 to 73 on its own judge, with no cadence. A lead held for three months against a current frontier model would meet C10's raise condition.",
+      "opened": "2026-12-07",
+      "due": "2027-01-31",
+      "claims": [
+        "C10",
+        "C12"
+      ],
+      "status": "open",
       "lens": true
     }
   ],
