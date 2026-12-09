@@ -16,7 +16,7 @@
       "more": "map"
     },
     {
-      "head": "Thirty-six teams have described a loop since late October",
+      "head": "Forty-one teams have described a loop since late October",
       "text": "Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, academics and individuals, counting updates. Forty-six more described versions earlier.",
       "signals": [
         "2026-11-inferact-autonomous-inference-system",
@@ -139,6 +139,11 @@
           "cycle": "2026-11-19",
           "confidence": 0.8,
           "why": "Founding estimate. The vendors building the loops and the independent benchmarks criticising them say the same thing, with numbers. The one complication is that a public benchmark let outsiders compete without private traffic."
+        },
+        {
+          "cycle": "2026-12-10",
+          "confidence": 0.8,
+          "why": "Held after its red-team. Searches for a cheap oracle, for agent-written kernels reverted for correctness and for loops shipping without review found nothing in production. Today's sources cut the other way: after four months Meta says its fleet agents find savings faster than it can prove them safe, and a paper showed faulty kernels passing a public benchmark's tolerances. The same paper promoted changes with nobody approving, in a lab, and another group cut the time to test an engine edit from 228 s to 2.4 s. The constraint holds today and is being worked on, so 0.80 stays."
         }
       ],
       "raise_if": "More merged regressions traced to weak gates, or providers competing on evaluation infrastructure instead of on agents.",
@@ -162,6 +167,11 @@
           "cycle": "2026-12-09",
           "confidence": 0.3,
           "why": "Held. Half of the raise condition appeared in a paper from October: an 8B model trained on a compiler search's traces beat that search on isolated kernels, in the examples its authors show. The condition names a production task; this is kernels timed alone against TVM's default schedule, and kernel gains have mostly vanished inside a full engine. No second round was run, and the frontier models that power today's loops did far worse at the task than the small trained one."
+        },
+        {
+          "cycle": "2026-12-10",
+          "confidence": 0.3,
+          "why": "Held. The most literal loop so far appeared: a served model rewrote its own vLLM stack over eleven unattended versions. Its table gives the first published gain per version, and it falls: 1.35 to 1.83x for five versions, then 7% or less for six. That is one case of the lowering condition, on one model, from a start starved of memory, and the same paper shows the loop can close with nobody approving. A second flattening curve on another model would meet the condition."
         }
       ],
       "raise_if": "A published curve where gain per cycle rises, or a model trained on optimisation traces that out-optimises its teacher on a production task.",
@@ -265,6 +275,11 @@
           "cycle": "2026-12-04",
           "confidence": 0.6,
           "why": "A third outside test, eight shipped routers on 523 agent tasks, found every one matched or beaten by a single model and none better than a random mix of its own picks. Coexistence holds; picking per session by machine has not paid anywhere it was checked from outside."
+        },
+        {
+          "cycle": "2026-12-10",
+          "confidence": 0.6,
+          "why": "Held. A fourth outside test, the first to price cached tokens and vary the pool, found 28 research routers solving fewer tasks than the pool's best model at no lower cost in frontier and local pools. The drop of 4 Dec already priced in routers losing outside tests, and these were not vendors' routers. Picking in hindsight still solved 11 points more at under half the cost, so the prize is real and nobody has taken it."
         }
       ],
       "raise_if": "An independent agentic benchmark, with caching priced in, shows a shipped router beating the best fixed model on cost at equal quality.",

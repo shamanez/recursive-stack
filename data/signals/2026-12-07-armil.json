@@ -1,0 +1,73 @@
+{
+  "id": "2026-12-07-armil",
+  "title": "Armil: verifiable recursive self-improvement of AI infrastructure",
+  "url": "https://arxiv.org/abs/2612.11567",
+  "org": "INTOSYN AI Labs, University of British Columbia, Microsoft, University of Toronto",
+  "authors": "Xingyu Yi, Chen Zhao, Yunshen Zhou, Xin Guo",
+  "published": "2026-12-07",
+  "added": "2026-12-10",
+  "kind": "paper",
+  "layers": [
+    "loop",
+    "engine",
+    "kernels"
+  ],
+  "mechanism": "agent",
+  "venue": "any",
+  "gist": "DeepSeek V4.1 Flash, served by vLLM on eight A100s, edited its own serving stack and restarted on each of eleven versions that a separate checker and an automated controller passed, with nobody approving. The checker tests each kernel against a reference computed from the operator's specification, never against the kernel it replaces. Throughput rose tenfold from a memory-starved start, and replaying the model's own optimisation tasks got 8.7x faster, nearly all of it in the first five versions.",
+  "changes": "The most literal recursive loop yet, and the first to publish its gain per version: 1.35 to 1.83x for five versions, then 7% or less for six. The loop closes and does not compound. Its audit also found silent defects in runs a public agent benchmark had accepted.",
+  "caveats": "Authors' own, one model on one machine. A 1M-token context left the starting stack 128 tokens per step, and the first two versions only raised that limit. The gate was 200 scripted exact-answer questions, plus 98% token agreement once precision was cut. Replay times leave out tools, verification and restarts. No cost or run time is given. The per-version ratios are derived here from its table.",
+  "numbers": [
+    {
+      "metric": "Correct answers per minute at 128 clients, version 11",
+      "value": "766.5 (10.17x)",
+      "baseline": "75.4 on version 0, a vLLM stack limited to 128 tokens per step",
+      "verification": "self-reported",
+      "setup": "DeepSeek V4.1 Flash, vLLM, eight A100 capped at 250 W"
+    },
+    {
+      "metric": "Time to replay 128 of the optimiser's own tasks, version 11",
+      "value": "56.7 s (8.70x)",
+      "baseline": "493.3 s on version 0; inference time only",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Gain per version on that replay",
+      "value": "1.51x, 1.83x, 1.38x, 1.35x, 1.46x, then 1.00x to 1.07x for six versions",
+      "baseline": "each version against the one before; the first three were timed at lower concurrency and scaled",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Planted faulty kernels caught by the specification checker",
+      "value": "4 of 4",
+      "baseline": "all four passed replay or output-tolerance gates adapted from a public benchmark",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Validation loss after three generations screened by replay alone",
+      "value": "9.1 to 9.5% higher",
+      "baseline": "the same generations screened by the specification checker, which matched baseline loss",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C5",
+      "direction": "complicates",
+      "note": "A served model tuned its own stack unattended, yet gain per version fell from about 1.5x to a few percent after five versions, and nothing changed the agents' own process."
+    },
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "Faulty kernels passed the output tolerances a public benchmark uses; one was promoted and then blocked its own repair. Promotion ran with no person, in a research setting."
+    }
+  ],
+  "also": [
+    {
+      "label": "Checker code",
+      "url": "https://github.com/INTOSYN/aritheia"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

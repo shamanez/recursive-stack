@@ -14,6 +14,50 @@
       "read": "opened"
     },
     {
+      "who": "Meta",
+      "system": "Ads Serving Efficiency Agent",
+      "kind": "Hyperscaler",
+      "when": "2026-12-07",
+      "means": "agent",
+      "stage": "production",
+      "gist": "Sub-agents read fleet telemetry and propose autoscaling, balancing and retirement changes for ads models; an engineer approves each. Proving changes safe is now its bottleneck.",
+      "signal": "2026-12-07-meta-asea",
+      "read": "opened"
+    },
+    {
+      "who": "INTOSYN AI Labs and co-authors",
+      "system": "Armil",
+      "kind": "Academic and industry group",
+      "when": "2026-12-07",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A served model rewrites its own vLLM stack, restarting on each version an outside checker passes: 10x over a constrained start in eleven versions, mostly the first five.",
+      "signal": "2026-12-07-armil",
+      "read": "opened"
+    },
+    {
+      "who": "Liang Su and co-authors",
+      "system": "Anydev-Auto",
+      "kind": "Research group, affiliation not shown",
+      "when": "2026-12-07",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A coding agent tunes a robot-model engine on Jetson while a second agent rewrites the verifier's rules between runs: 3.37x alone, 10.1x with both, over BF16.",
+      "url": "https://arxiv.org/abs/2612.10445",
+      "read": "opened"
+    },
+    {
+      "who": "Huawei Code Model Team",
+      "system": "AscendLLM",
+      "kind": "Chip vendor",
+      "when": "2026-12-06",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A model post-trained on kernel-development traces for Huawei's NPUs passed all 320 test cases, against 55% for GLM-5.3, with a 1.30x average speed-up; the abstract names no baseline.",
+      "url": "https://arxiv.org/abs/2612.09625",
+      "read": "opened"
+    },
+    {
       "who": "HKUST and Alibaba Group",
       "system": "RSInfer",
       "kind": "Academic and industry group",
@@ -201,6 +245,17 @@
       "stage": "research",
       "gist": "A shared engine core in Rust; a coding agent writes each model's forward pass and kernels. Its DeepSeek engine came within 5 to 10% of the bespoke DeepInfer.",
       "url": "https://x.com/ekzhang1/status/2114516258188153215",
+      "read": "opened"
+    },
+    {
+      "who": "UC San Diego, Hao AI Lab",
+      "system": "RSIPod",
+      "kind": "Academic group",
+      "when": "2026-11-20",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A sandbox keeps GPU state warm so agents test a vLLM edit in 2.4 s against 228 s; they had spent 60 to 95% of their time waiting.",
+      "url": "https://haoailab.com/blogs/rsipod/",
       "read": "opened"
     },
     {

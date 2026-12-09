@@ -75,7 +75,8 @@
         "C1",
         "C5"
       ],
-      "status": "open"
+      "status": "miss",
+      "resolution": "Miss. On 10 Dec the board's data was last changed on 19 Nov and its repository on 26 Oct, so no search has been rerun beside the newest agents. The top two agents, at 12.08x and 12.06x, tie the two-hour search of May (11.53x, inside its error) and trail the best search per scenario at 14.30x. The gap is where it was; W38 carries the question on."
     },
     {
       "id": "W7",
@@ -92,7 +93,7 @@
     {
       "id": "W8",
       "what": "Any published evidence of compounding: gain per cycle rising, or a model trained on optimisation traces beating its teacher on a production task.",
-      "why": "This is the named condition for raising the RSI claim. InferenceForge said it would put its own models in the loop; Kernel-Smith and Meta already train on search traces. On 9 Dec: a paper of 14 October from UC San Diego and Amazon's chip group was added. An 8B model trained on a compiler search's traces, then by reinforcement learning on measured latency, reached faster kernels than that search in the three examples its authors show, in about a thirty-ninth of the time. The teacher was beaten on isolated kernels on one H100, with no engine, no production task and no second round, so the check stays open.",
+      "why": "This is the named condition for raising the RSI claim. InferenceForge said it would put its own models in the loop; Kernel-Smith and Meta already train on search traces. On 9 Dec: a paper of 14 October from UC San Diego and Amazon's chip group was added. An 8B model trained on a compiler search's traces, then by reinforcement learning on measured latency, reached faster kernels than that search in the three examples its authors show, in about a thirty-ninth of the time. The teacher was beaten on isolated kernels on one H100, with no engine, no production task and no second round, so the check stays open. On 10 Dec: the first published gain per cycle for a loop running on its own stack fell. A model tuning its own vLLM serving gained 1.35 to 1.83x a version for five versions, then 7% or less for six, by its authors' table. Falling, on one model, so not met.",
       "opened": "2026-11-19",
       "due": "2026-12-19",
       "claims": [
@@ -151,7 +152,7 @@
     {
       "id": "W13",
       "what": "A second workload owner, not a provider, describing its own loop on its own traffic.",
-      "why": "Decagon is the only one so far. If customers can do this themselves on rented GPUs, the provider's role shifts toward supplying the rig.",
+      "why": "Decagon is the only one so far. If customers can do this themselves on rented GPUs, the provider's role shifts toward supplying the rig. On 10 Dec: Meta described agents tuning its ads inference fleet (7 Dec). That is recommender models on its own machines, as with Unity's loop, not a customer who could have bought LLM serving, so it is judged not to settle this.",
       "opened": "2026-11-19",
       "due": "2026-12-19",
       "claims": [
@@ -268,7 +269,7 @@
     {
       "id": "W22",
       "what": "A router compared with the best single model in its pool on live agent sessions rather than benchmark tasks, with the pricing of cached tokens stated.",
-      "why": "On public tasks a vendor's own router lost to the best single models. Live sessions vary more, which is the case routing is meant to win. Whether a provider should build a router or simply pick its default well turns on this. On 26 Nov: an outside index compared six routers with the best model in each pool on benchmark tasks and all lost, but sessions were not live and cached tokens were not priced. One vendor reports a live test with its router just ahead of a model in its own pool. On 3 Dec: a second outside index ran eight routers on 523 agent tasks; none beat GPT-6.1 Sol alone or a random mix of its own picks, with cached tokens only partly recorded. An August test that did price cached tokens found routing 74% cheaper than a frontier model for 6 points, and no better than the cheap open model alone.",
+      "why": "On public tasks a vendor's own router lost to the best single models. Live sessions vary more, which is the case routing is meant to win. Whether a provider should build a router or simply pick its default well turns on this. On 26 Nov: an outside index compared six routers with the best model in each pool on benchmark tasks and all lost, but sessions were not live and cached tokens were not priced. One vendor reports a live test with its router just ahead of a model in its own pool. On 3 Dec: a second outside index ran eight routers on 523 agent tasks; none beat GPT-6.1 Sol alone or a random mix of its own picks, with cached tokens only partly recorded. An August test that did price cached tokens found routing 74% cheaper than a frontier model for 6 points, and no better than the cheap open model alone. On 10 Dec: Carnegie Mellon priced cached tokens at list and scored 28 research routers over 19 model pools on saved agent runs. Leaving the pool's best model lost 9 tasks in 100 and won back at most 4, at no lower cost. Benchmark tasks and no vendor's router, so this stays open.",
       "opened": "2026-11-21",
       "due": "2026-12-31",
       "claims": [
@@ -464,6 +465,17 @@
       ],
       "status": "open",
       "lens": true
+    },
+    {
+      "id": "W38",
+      "what": "A search rerun beside the agents now on InferenceBench, or any agent passing the 14.30x best-search composite.",
+      "why": "Successor to W6, which missed on 10 Dec with the board unchanged since 19 Nov. The top two agents tie the two-hour search of May and trail the best search per scenario. T3 names a rerun as one way it settles.",
+      "opened": "2026-12-10",
+      "due": "2027-01-31",
+      "claims": [
+        "C1"
+      ],
+      "status": "open"
     }
   ],
   "feeds": [

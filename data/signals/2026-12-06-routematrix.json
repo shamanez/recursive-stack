@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-06-routematrix",
+  "title": "RouteMatrix: do routers adapt to different model pools in agentic coding?",
+  "url": "https://arxiv.org/abs/2612.09311",
+  "org": "Carnegie Mellon University",
+  "authors": "Jiarui Yan, Gaokai Zhang, Shubham Gandhi, Carolyn Rosé, Daniel Fried, Yiqing Xie",
+  "published": "2026-12-06",
+  "added": "2026-12-10",
+  "kind": "benchmark",
+  "layers": [
+    "routing"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "Carnegie Mellon scored 28 released and research routers on 19 pools of models over SWE-bench Verified and Terminal-Bench 2, from saved real agent runs, one model per task, with cached tokens at each vendor's list price. In frontier and local pools routers solved fewer tasks than the pool's best model at no lower cost; inside one vendor's tiers they traded tasks for money along a line. Almost none beat its own picks shuffled across tasks.",
+  "changes": "A fourth outside test, the first to count cache prices and vary the pool, and routers lose again. It says why: they learn how often to use each model, never which task needs which. Picking in hindsight still wins by a wide margin, so the prize is real and untaken.",
+  "caveats": "Research and open-source routers; no vendor's shipped product was run. One model for a whole task, so it says nothing about switching mid-session. 120 and 69 tasks, a fifth of them used for fitting. Single routers did win single pools: one matched the best open model's score at half the cost. A preprint.",
+  "numbers": [
+    {
+      "metric": "Tasks lost and won back per 100 when routers leave the pool's best model",
+      "value": "9 lost, at most 4 won back, at higher cost",
+      "baseline": "the pool's best single model on the same tasks; the mean router moved about half the tasks",
+      "verification": "third-party",
+      "setup": "28 routers, 19 model pools, SWE-bench Verified and Terminal-Bench 2, cache at list price"
+    },
+    {
+      "metric": "Hindsight pick among four OpenAI models, SWE-bench Verified",
+      "value": "89% solved at $0.09 a task",
+      "baseline": "78% at $0.21 for the best single model",
+      "verification": "third-party"
+    },
+    {
+      "metric": "Agreement of router rankings across model pools",
+      "value": "rank correlation 0.1 to 0.2",
+      "baseline": "across task pools the order agrees almost as well as two random halves of the same tasks",
+      "verification": "third-party"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C9",
+      "direction": "challenges",
+      "note": "With caching priced in, per-task routers did not beat the best model in frontier or local pools, and their picks did no better than the same mix shuffled."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

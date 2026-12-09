@@ -1,6 +1,6 @@
 {
   "_about": "The steering note for the human reader. reader_framing is their own working view in close to their own words; only they change it (via inbox.md). Every sweep re-judges each verdict against the current evidence and rewrites the rest.",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "reader_framing": "Inference is becoming adaptive: not only load-aware but task-aware and system-aware, fitting itself to what is asked, to the traffic it sees and to what you have. Post-training is part of that: draft models trained for the workload, small models adapted to a codebase, models updated by online reinforcement learning and swapped in while serving. Agents tuning the stack, open and frontier models side by side, routing, speculative decoders and tuning for a domain are all parts of that one move, and I want to know how to build such a system.",
   "verdicts": [
     {
@@ -13,7 +13,7 @@
       "part": "Task-aware too",
       "verdict": "holding",
       "short": "Speculation, depth and tuning follow the task. Routers have not beaten one strong model; delegation did, once.",
-      "note": "Right. The same drafter has its guesses accepted 5.6 tokens at a time on maths, 5.1 on code and 3.5 on chat, so speculation follows the task by nature. Off its training language it fails: a public English-trained head on Chinese JSON traffic had 1.2 tokens accepted per step and ran slower than no speculation at every load. Looped models give hard tokens extra passes, and domain tuning is task-awareness in the weights. The weak spot is a separate router choosing the model by task: two outside indexes found every shipped router they ran matched or beaten by a single model. What paid, in one academic test, was the frontier model itself handing easy sub-tasks to an open one: the same tasks solved for 38 to 43% of the cost."
+      "note": "Right. The same drafter has its guesses accepted 5.6 tokens at a time on maths, 5.1 on code and 3.5 on chat, so speculation follows the task by nature. Off its training language it fails: a public English-trained head on Chinese JSON traffic had 1.2 tokens accepted per step and ran slower than no speculation at every load. Looped models give hard tokens extra passes, and domain tuning is task-awareness in the weights. The weak spot is a separate router choosing the model by task: two outside indexes found every shipped router they ran matched or beaten by a single model. What paid, in one academic test, was the frontier model itself handing easy sub-tasks to an open one: the same tasks solved for 38 to 43% of the cost. A third outside test, with cache prices counted, found research routers choosing a mix of models and failing to tell which task needs which."
     },
     {
       "part": "Training is part of it",
@@ -37,7 +37,7 @@
       "part": "Driven by RSI",
       "verdict": "sharpen",
       "short": "Driven by bounded agent hillclimbs. Nothing has been shown to compound.",
-      "note": "Driven by coding agents running bounded hillclimbs inside harnesses that people built, with people setting the goal and approving what ships. The recursive part is true only weakly: a model serves the agents that tune its serving, and OpenAI says its model tuned its own kernels and drafter in production, cutting serving cost 20%. Nobody has shown gains compounding from one cycle to the next, and the label already sits on systems with no self-improvement in them. One paper trained an 8B model on a compiler search's traces and beat that search on isolated kernels; nothing like it has been shown inside an engine."
+      "note": "Driven by coding agents running bounded hillclimbs inside harnesses that people built, with people setting the goal and approving what ships. The recursive part is true only weakly: a model serves the agents that tune its serving, and OpenAI says its model tuned its own kernels and drafter in production, cutting serving cost 20%. Nobody has shown gains compounding from one cycle to the next, and the label already sits on systems with no self-improvement in them. One paper trained an 8B model on a compiler search's traces and beat that search on isolated kernels; nothing like it has been shown inside an engine. The first loop to publish its gain per version, a served model rewriting its own stack unattended, gained about 1.5x a version for five versions and then a few percent."
     }
   ],
   "reframe": "Inference optimisation is turning from a one-off craft into continuous fitting: of settings while serving, of weights trained on real traffic, and of code that agents rewrite against replayed traffic. What is being optimised shrinks from a model to what you actually have: this task, this traffic, this model on this chip, this month. The scarce asset is not the agent or the trainer but the rig that tells you whether a change is real.",
@@ -87,7 +87,8 @@
         "2026-11-19-validation-driven-deployment",
         "2026-10-09-blis-simulate-before-you-scale",
         "2026-11-16-sarvam-token-factory",
-        "2026-11-30-kernel-tolerance-threshold"
+        "2026-11-30-kernel-tolerance-threshold",
+        "2026-12-07-meta-asea"
       ]
     },
     {
@@ -136,7 +137,8 @@
         "2026-11-26-aimultiple-router-benchmark",
         "2026-10-28-github-copilot-fusion",
         "2026-11-03-vals-router-index",
-        "2026-11-24-delegent"
+        "2026-11-24-delegent",
+        "2026-12-06-routematrix"
       ]
     }
   ],

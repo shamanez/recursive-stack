@@ -50,7 +50,7 @@
     "id": "agents-vs-search",
     "type": "bars",
     "title": "Agents against plain search at tuning a server",
-    "takeaway": "With the same two hours, a simple parameter search still wins.",
+    "takeaway": "The top two agents now tie the two-hour search, inside its error. The best search per scenario still leads.",
     "unit": "x",
     "groups": [
       {
@@ -443,11 +443,25 @@
         "signal": "2026-11-26-aimultiple-router-benchmark"
       },
       {
+        "label": "28 research routers, coding agents",
+        "value": 0,
+        "group": "outside",
+        "note": "Carnegie Mellon, cache priced in: leaving the pool's best model lost 9 tasks in 100, won back 4 and cost more. A few routers won single pools",
+        "signal": "2026-12-06-routematrix"
+      },
+      {
         "label": "Perfect choice of one model per task",
         "value": 71,
         "group": "ceiling",
         "note": "Fireworks on Deep SWE, against the best single model, and 23 points better",
         "signal": "2026-09-21-fireworks-frontier-is-a-router"
+      },
+      {
+        "label": "Perfect choice among four OpenAI models",
+        "value": 57,
+        "group": "ceiling",
+        "note": "Carnegie Mellon on SWE-bench Verified: $0.09 a task against $0.21 for the best model, and 11 points better",
+        "signal": "2026-12-06-routematrix"
       }
     ],
     "caption": "Cost reduction, each against its own baseline. Vendors claim equal quality; the outside index row gave up 3.9 points for its saving. The baselines differ, and the ceiling is scored in hindsight.",
@@ -958,6 +972,109 @@
     "claims": [
       "C1",
       "C6"
+    ],
+    "featured": false
+  },
+  {
+    "id": "gain-per-version",
+    "type": "bars",
+    "title": "Gain per version when a model tunes its own serving",
+    "takeaway": "Five versions each ran 1.35 to 1.83x faster than the last. The next six added 7% or less.",
+    "unit": "x",
+    "reference": 1,
+    "reference_label": "no faster than the version before",
+    "groups": [
+      {
+        "id": "early",
+        "name": "Versions 1 to 5"
+      },
+      {
+        "id": "late",
+        "name": "Versions 6 to 11"
+      }
+    ],
+    "rows": [
+      {
+        "label": "Version 1",
+        "value": 1.51,
+        "group": "early",
+        "note": "settings: a larger token budget per step; timed at 32 clients and scaled",
+        "signal": "2026-12-07-armil"
+      },
+      {
+        "label": "Version 2",
+        "value": 1.83,
+        "group": "early",
+        "note": "settings: step budget and concurrency; timed at 64 clients and scaled",
+        "signal": "2026-12-07-armil"
+      },
+      {
+        "label": "Version 3",
+        "value": 1.38,
+        "group": "early",
+        "note": "versions 3 and 4: a custom 8-bit projection kernel allowed 2,048 tokens per step; timed at 96 clients and scaled",
+        "signal": "2026-12-07-armil"
+      },
+      {
+        "label": "Version 4",
+        "value": 1.35,
+        "group": "early",
+        "note": "versions 3 and 4: a custom 8-bit projection kernel allowed 2,048 tokens per step",
+        "signal": "2026-12-07-armil"
+      },
+      {
+        "label": "Version 5",
+        "value": 1.46,
+        "group": "early",
+        "note": "versions 5 to 7: tables in pinned host memory, captured decode graphs, message-size tuning",
+        "signal": "2026-12-07-armil"
+      },
+      {
+        "label": "Version 6",
+        "value": 1.02,
+        "group": "late",
+        "note": "versions 5 to 7: tables in pinned host memory, captured decode graphs, message-size tuning",
+        "signal": "2026-12-07-armil"
+      },
+      {
+        "label": "Version 7",
+        "value": 1.03,
+        "group": "late",
+        "note": "versions 5 to 7: tables in pinned host memory, captured decode graphs, message-size tuning",
+        "signal": "2026-12-07-armil"
+      },
+      {
+        "label": "Version 8",
+        "value": 1.0,
+        "group": "late",
+        "note": "output head and router gates cut to 8-bit floats; 98.65% of tokens still matched",
+        "signal": "2026-12-07-armil"
+      },
+      {
+        "label": "Version 9",
+        "value": 1.01,
+        "group": "late",
+        "note": "versions 9 to 11: communication buffers and channels, a large-batch projection path",
+        "signal": "2026-12-07-armil"
+      },
+      {
+        "label": "Version 10",
+        "value": 1.07,
+        "group": "late",
+        "note": "versions 9 to 11: communication buffers and channels, a large-batch projection path",
+        "signal": "2026-12-07-armil"
+      },
+      {
+        "label": "Version 11",
+        "value": 1.02,
+        "group": "late",
+        "note": "versions 9 to 11: communication buffers and channels, a large-batch projection path",
+        "signal": "2026-12-07-armil"
+      }
+    ],
+    "caption": "Time to replay 128 of the optimiser's own tasks, each version against the one before, derived from the paper's table. DeepSeek V4.1 Flash on eight A100 in vLLM; the authors' own run.",
+    "claims": [
+      "C5"
     ],
     "featured": false
   }

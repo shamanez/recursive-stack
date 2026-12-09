@@ -1,0 +1,180 @@
+{
+  "id": "2026-12-10",
+  "n": 14,
+  "agent": "Claude Code (Fable 5.2)",
+  "deep": false,
+  "summary": "No confidence moved. Three sources were added from two days of listings, since no sweep ran on 8 Dec. A served model rewrote its own vLLM stack over eleven unattended versions and published its gain per version, the first such curve: about 1.5x for five versions, then a few percent; C5 holds at 0.30. An independent benchmark that prices cached tokens found 28 research routers losing to the best single model across 19 pools; C9 holds at 0.60 and T8 leans further. W6 missed: the InferenceBench board has not changed since 19 Nov, and W38 carries it on. The red-team of C4 found Meta naming validation as its bottleneck; C4 holds at 0.80. Warning accepted: 98 active signals, eight over the guide; the deep pass due on 11 Dec prunes.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-12-07-armil",
+      "text": "Read in full. DeepSeek V4.1 Flash, served by vLLM on eight A100s, edited its own stack and restarted on each of eleven versions passed by a separate checker and an automated controller. Replaying its own optimisation tasks got 8.7x faster: 1.35 to 1.83x a version for five versions, then 7% or less for six. Planted faulty kernels passed a public benchmark's tolerances and failed the checker. Complicates C5, supports C4."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-06-routematrix",
+      "text": "Read in full. Carnegie Mellon scored 28 research and open-source routers on 19 model pools over two agent benchmarks, from saved real runs, with cached tokens at list price. Routers moved about half the tasks off the pool's best model, lost 9 in 100, won back at most 4 and paid more. Almost none beat its own picks shuffled. Picking in hindsight solved 89% at $0.09 a task against 78% at $0.21. Challenges C9."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-07-meta-asea",
+      "text": "Found by the red-team of C4 and read in full. Meta's agents draft autoscaling, load-balancing and retirement changes across its ads inference fleet; an engineer approves each and watches its canary. After four months Meta says the agents find savings faster than it can prove them safe, and that offline tests cannot stand in for live traffic. Recommender models, settings only. Supports C4 and C2."
+    },
+    {
+      "type": "confidence",
+      "ref": "C5",
+      "text": "Held at 0.30. The first published gain per version falls after five versions, which is one case of the lowering condition; the same paper closes the loop on a live stack with nobody approving. One model, authors' own, from a start starved of memory. A second flattening curve on another model would meet the condition."
+    },
+    {
+      "type": "confidence",
+      "ref": "C9",
+      "text": "Held at 0.60. A fourth outside test went against routers, the first with cache prices counted. The drop of 4 Dec already priced in routers losing outside tests, and no vendor's router was run."
+    },
+    {
+      "type": "confidence",
+      "ref": "C4",
+      "text": "Held at 0.80 after its red-team. Nothing in production contradicts it: no validated cheap oracle, no reverted agent-written kernel, no loop shipping without review. Two lab results work on the constraint: unattended promotion behind a specification checker, and a sandbox that tests an engine edit in 2.4 s against 228 s."
+    },
+    {
+      "type": "watch",
+      "ref": "W6",
+      "text": "Settled as a miss, checked first-hand. The board's data file was last changed on 19 Nov and its repository on 26 Oct. The top two agents, 12.08x and 12.06x, tie the two-hour search of May at 11.53x and trail the best search per scenario at 14.30x."
+    },
+    {
+      "type": "watch",
+      "ref": "W38",
+      "text": "Opened as W6's successor, due 31 Jan: a search rerun beside the agents now on the board, or any agent passing 14.30x."
+    },
+    {
+      "type": "watch",
+      "ref": "W8",
+      "text": "Annotated: the first published gain per cycle for a loop on its own stack fell after five versions. Not met; due 19 Dec."
+    },
+    {
+      "type": "watch",
+      "ref": "W22",
+      "text": "Annotated with the Carnegie Mellon result. It prices cached tokens, but on benchmark tasks and without a vendor's router, so the check stays open."
+    },
+    {
+      "type": "watch",
+      "ref": "W13",
+      "text": "Annotated: Meta's fleet agents are a workload owner's loop, but on recommender models on its own machines, as with Unity's. Judged not to settle it; due 19 Dec."
+    },
+    {
+      "type": "tension",
+      "ref": "T8",
+      "text": "The lean toward a good default model now rests on three outside tests, one with cached tokens priced. It stays open: no live sessions, and the test that priced the cache ran no vendor's router."
+    },
+    {
+      "type": "added",
+      "ref": "gain-per-version",
+      "text": "New chart under C5: gain per version when a model tunes its own serving, eleven bars from the paper's table. Five versions at 1.35 to 1.83x, six at 1.07x or less."
+    },
+    {
+      "type": "revised",
+      "ref": "agents-vs-search",
+      "text": "The takeaway said plain search still wins with the same two hours. The board's own rows say otherwise: the top two agents tie the two-hour search inside its error, and the best search per scenario still leads. The InferenceBench signal's note on C1 says the same."
+    },
+    {
+      "type": "revised",
+      "ref": "routing-savings",
+      "text": "Two rows from the Carnegie Mellon benchmark: research routers at no saving, and a hindsight ceiling of 57% lower cost among four OpenAI models."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-11-18-rsibench-infra",
+      "text": "Caveat added: an outside audit found silent defects in six runs the benchmark had accepted, for example a kernel correct for one request and corrupt for two."
+    },
+    {
+      "type": "revised",
+      "text": "Open ground: the compounding item now carries the falling curve. Of the five points, the second counts forty-one recent teams. Build step 2 cites the new checker result."
+    },
+    {
+      "type": "added",
+      "text": "Roster, five rows: Meta's Ads Serving Efficiency Agent and Armil, both weighed; Anydev-Auto and AscendLLM, noted from their abstracts; and RSIPod from UC San Diego, a post of 20 Nov missed until today, read in part."
+    },
+    {
+      "type": "course",
+      "text": "As of 10 Dec. No verdict changed. 'Driven by RSI' adds the falling gain per version; 'Task-aware too' adds the third outside router test. The first and fourth implications cite the new sources."
+    }
+  ],
+  "swept": [
+    "Inbox empty. W6 fell due and was settled first-hand from the board's page, its data file and its repository. W11 falls due on 12 Dec.",
+    "Feeds since 9 Dec, all 27, scanned by a sub-agent, with the arXiv listings of 8 and 9 Dec that no sweep had covered. Reopened first-hand: the full text of Armil and RouteMatrix, the abstracts of Anydev-Auto, OAK-Forge and AscendLLM, and the first third of the RSIPod post.",
+    "The public board, through the sub-agent and not reopened: no change to the one-user rows on eight MI355X for either model, and no vLLM or SGLang run matching the closed runtime anywhere. A vLLM run on eight A100 of 9 Dec makes eleven chips for W11.",
+    "X searched through web search limited to x.com by the sub-agent, four searches; nothing datable to 8 Dec or later could be opened.",
+    "Red-team of C4, the rotation's next focus claim: searches for a serving simulator validated against production traffic, for agent-written kernels reverted for correctness in vLLM or SGLang, and for loops shipping without review. Opened first-hand: Meta's post, AMD's tuning-agent and simulator notes, and the SamePath abstract set aside on 9 Dec (bit-identical output keeps 60 to 81% of throughput within a GPU family). The simulators found report 4 to 6% error against test beds, none against production.",
+    "Three searches of my own: workload owners running their own loop (found Meta's post, missed on 9 Dec), what a loop costs per deployment (nothing new for W12) and routers on live sessions with cache pricing (nothing new for W22).",
+    "Roster check in passing: five rows added. AMD's simulator-scored tuning agent is undated and waits for the deep pass.",
+    "Page checked because a chart and five roster rows were added. The browser pane's server was declined in this unattended run, so the built page was opened in headless Chrome: all eleven tabs drew at 1280 and 375 pixels with no sideways scroll and no console errors, the theme switched both ways, the Who tab lists 41 recent and 87 in all and Meta's row opens its source sheet, the new chart shows eleven bars and a bar opens the Armil sheet, the routing chart shows its two new rows, W38 is on the Checks tab and the front page counts forty-one teams.",
+    "Pages addressing agents: none carried directives. The sub-agent reports that the board's API page invites coding agents to install a skill; ignored."
+  ],
+  "rejected": [
+    {
+      "title": "A second pass over 22 layers of a 700B model, added by fine-tuning",
+      "url": "https://arxiv.org/abs/2612.13385",
+      "reason": "relayed, abstract only. Xiaomi and SJTU report 0.74% more parameters matching a 38% larger unshared copy at equal compute. It would challenge C11's last clause, but gives no latency or throughput. Open it on the deep pass."
+    },
+    {
+      "title": "LoopSeer: a 26B looped model drafting with its own prediction head",
+      "url": "https://arxiv.org/abs/2612.10513",
+      "reason": "relayed. 2.22x at 4 concurrent and 1.55 to 1.74x at 8, on one H200 in the authors' harness. W32 asks for 32 concurrent in an open engine; not met."
+    },
+    {
+      "title": "CrossReplay: cache transfer between hybrid models",
+      "url": "https://arxiv.org/abs/2612.10955",
+      "reason": "relayed, abstract only. A 4B and a 9B of one family keep 94.5 to 99.8% of utility and start 68 to 98x sooner at 64,000 synthetic tokens, self-measured. Would support C13; open it on the deep pass."
+    },
+    {
+      "title": "Relay-Router: one priced handoff after the strong model starts",
+      "url": "https://arxiv.org/abs/2612.10269",
+      "reason": "relayed, abstract only. About 42% lower cost for 0.5% of pass rate on the authors' own benchmark and user simulator. Bears on T7; open it on the deep pass."
+    },
+    {
+      "title": "OAK-Forge: verdict errors in infrastructure agents",
+      "url": "https://arxiv.org/abs/2612.09760",
+      "reason": "Abstract opened. Timing a kernel in a separate job promoted 11 to 14% of no-gain kernels under load; pairing inside one job cut that to 2.1%. Supports C4, which took two sources today; weigh it on the deep pass."
+    },
+    {
+      "title": "vLLM RFC 73184: apply code and kernel changes to a running engine",
+      "url": "https://github.com/vllm-project/vllm/issues/73184",
+      "reason": "relayed. A proposal with a proof of concept, about 6 s for a forward-pass swap against two minutes for a restart, and no maintainer reply. Weigh with RSIPod for build step 6 on the deep pass."
+    },
+    {
+      "title": "vLLM issue 70525: an in-place adapter reload served stale cache blocks",
+      "url": "https://github.com/vllm-project/vllm/issues/70525",
+      "reason": "relayed. A comment of 8 Dec reports 8 of 20 greedy outputs differing after a reload. A hazard for swapping weights live under C12; open it on the deep pass."
+    },
+    {
+      "title": "An llm-d plugin that batches an agent's history rewrites",
+      "url": "https://arxiv.org/abs/2612.11419",
+      "reason": "relayed. IBM Research reports 40% less prefill per call on 100 live tasks. Cache plumbing under lever 2 that moves nothing yet."
+    },
+    {
+      "title": "3.7 months of traffic on a free inference endpoint",
+      "url": "https://arxiv.org/abs/2612.11778",
+      "reason": "relayed, abstract only. Says a 15-minute cache retention captures most reuse. Would add to the cache evidence under C2; open it on the deep pass."
+    },
+    {
+      "title": "AMD ROCm Infera: a tuning agent scored in a simulator",
+      "url": "https://rocm.docs.amd.com/projects/infera/en/main/simulation/tuning_agent.html",
+      "reason": "Opened. Undated documentation: a seeded sweep, then an LLM search over 36 serving settings scored by projection with no GPU. Its own notes say the event simulator has no prefix hits. No accuracy figures and no date, so it is not yet a roster row."
+    },
+    {
+      "title": "Fireworks changelog of 9 Dec, Databricks router docs of 8 Dec, Base Labs' NeurIPS roundup",
+      "url": "https://docs.fireworks.ai/updates/changelog",
+      "reason": "relayed. Adapters served on shared GPUs at the base model's price with no measurements, a router whose scope is unchanged, and summaries of October papers."
+    },
+    {
+      "title": "Smaller items from the arXiv listings of 8 and 9 Dec",
+      "url": "https://arxiv.org/abs/2612.10245",
+      "reason": "relayed, none opened: a single-turn code-routing benchmark, layer-skipping self-drafts outside an engine (2612.08211), looping on phones (2612.08874), theory on looped-model memory (2612.12433), a tenfold average claim for self-drafting on three looped models (2612.11533)."
+    },
+    {
+      "title": "Serving simulators with test-bed validation",
+      "url": "https://arxiv.org/abs/2606.09613",
+      "reason": "Search snippets only. AgentServeSim and one other report 4 to 6% error against real deployments, from May and June, none against production traffic. The open-ground item stands."
+    }
+  ],
+  "next_due": "2026-12-11"
+}

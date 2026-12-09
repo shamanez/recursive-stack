@@ -48,7 +48,7 @@
     {
       "claim": "C1",
       "direction": "challenges",
-      "note": "On configuration, plain search still wins, and giving agents four or eight hours did not reliably help."
+      "note": "On configuration, search beat every agent in May, and four or eight hours did not reliably help. By November the top two agents tied the two-hour search and trailed the best search per scenario."
     },
     {
       "claim": "C4",

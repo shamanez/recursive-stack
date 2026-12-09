@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-07-meta-asea",
+  "title": "From domain expertise to AI agents: scaling ads inference fleet optimization at Meta",
+  "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+  "org": "Meta",
+  "authors": "Bikash Sharma, Jinfu Leng, Michael Fulthorp, Aashik Gowda, Angineh Keshishian, Mia Gu, Patrick Tierney, Siyuan Xu, Eric Shan, Nathan Yan",
+  "published": "2026-12-07",
+  "added": "2026-12-10",
+  "kind": "blog",
+  "layers": [
+    "loop",
+    "serving",
+    "routing"
+  ],
+  "mechanism": "agent",
+  "venue": "onprem",
+  "gist": "Meta's Ads Serving Efficiency Agent is an orchestrator whose sub-agents read fleet telemetry and load tests, then draft changes to autoscaling, load balancing, routing, container sizing and unused deployments across its ads inference fleet. Engineers wrote its decision rules, including when to leave a setting alone, and one approves every change and watches its canary. After four months Meta says agents find savings faster than it can prove them safe.",
+  "changes": "A hyperscaler running the loop on its own fleet reaches C4's conclusion in its own words: finding a change is cheap, proving it safe is the limit, and people still approve what ships. It adds that offline tests cannot stand in for live traffic here. Recommender models and settings, no LLM engine.",
+  "caveats": "Self-reported, with no absolute figures: the two-thirds it credits to the agent is a share of an unstated internal target, and its charts are marked illustrative. The halved capacity is against a naive deployment nobody would ship. Ads ranking, and the agents change settings, never code. The staged validation system and feeding outcomes back into the agents' rules are planned.",
+  "numbers": [
+    {
+      "metric": "Serving capacity needed by a new ranking model with twice the compute per request",
+      "value": "about 50% lower",
+      "baseline": "a naive, unoptimised deployment of the same model",
+      "verification": "self-reported",
+      "setup": "Larger request batches inside an unused latency budget, plus an autoscaling policy fitted to the model; scale-down window cut from six hours to one"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "After four months in production, Meta names validation as the bottleneck: canaries are run by hand, an engineer approves every change, and the validator must stay independent of the proposing agent."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "It says the right serving settings differ by model and hardware and go stale as traffic and models change, so defaults strand capacity across the fleet."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

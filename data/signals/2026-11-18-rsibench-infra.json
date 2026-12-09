@@ -17,7 +17,7 @@
   "venue": "cluster",
   "gist": "A benchmark of 20 tasks, 16 of them serving, on up to 32 NVIDIA GPUs or Ascend NPUs. An agent gets eight hours to beat the official vLLM, SGLang or TensorRT-LLM recipe for a recent model; a separate job replays agent sessions against its changes and checks quality. Seven agent and model pairs were scored.",
   "changes": "The first outside test of agents across three production engines, two chip families and many new models, measured end to end. Two-thirds of 130 results beat the recipe by more than 10%. That backs C1, but against untuned recipes at one to four concurrent requests, not tuned engines.",
-  "caveats": "The baseline is the official recipe, which the authors say is not optimal, and serving runs at one to four requests at once, where switching on multi-token prediction or a bigger cache is easy. No matched-budget search runs beside the agents. ByteDance's own agent is among those scored; it came last. Half of one agent's tasks hit API errors.",
+  "caveats": "The baseline is the official recipe, which the authors say is not optimal, and serving runs at one to four requests at once, where switching on multi-token prediction or a bigger cache is easy. No matched-budget search runs beside the agents. ByteDance's own agent is among those scored; it came last. Half of one agent's tasks hit API errors. An outside audit later found silent defects in six accepted runs.",
   "numbers": [
     {
       "metric": "Results more than 1.10x faster end to end",
