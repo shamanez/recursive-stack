@@ -686,21 +686,17 @@
   {
     "id": "cache-translation-speed",
     "type": "bars",
-    "title": "How much sooner a switched model starts",
-    "takeaway": "A translated cache lets the new model answer 3 to 47x sooner than re-reading at long contexts, by the authors' own measures.",
+    "title": "How much sooner a switched model starts, by who measured it",
+    "takeaway": "Authors report a translated cache starting 3 to 47x sooner. The one outside rerun found 2x, and a loss on hybrid models.",
     "unit": "x",
     "groups": [
       {
-        "id": "one",
-        "name": "One network for seven models"
+        "id": "authors",
+        "name": "The authors' own timing"
       },
       {
-        "id": "hybrid",
-        "name": "Compressed and hybrid caches"
-      },
-      {
-        "id": "linear",
-        "name": "A linear map within a family"
+        "id": "outside",
+        "name": "An outside rerun"
       }
     ],
     "reference": 1,
@@ -709,47 +705,61 @@
       {
         "label": "Seven-model translator, 32,000 tokens",
         "value": 4,
-        "group": "one",
+        "group": "authors",
         "note": "Shallow translator, over 90% of accuracy kept; full depth was about 1.2x at 92%. One H200 with vLLM",
         "signal": "2026-11-baseten-speculative-encoding"
       },
       {
         "label": "Seven-model translator, 128,000 tokens",
         "value": 7.5,
-        "group": "one",
+        "group": "authors",
         "note": "Shallow translator, about 81% kept; full depth 2.5x at 83%",
         "signal": "2026-11-baseten-speculative-encoding"
       },
       {
+        "label": "Seven-model translator, outside rerun, 32,000 tokens",
+        "value": 2.0,
+        "group": "outside",
+        "note": "Released code after the maintainers' fix, medians on one H100. Timed as the paper did: 2.5x on an H100, 1.5x on a B200. The paper reported 4x",
+        "signal": "2026-11-27-speculative-encoding-outside-rerun"
+      },
+      {
+        "label": "Same rerun, hybrid model receiving, 32,000 tokens",
+        "value": 0.53,
+        "group": "outside",
+        "note": "Qwen3.5-9B receiving on one H100, code as first released; 0.38x on a B200. Slower than re-reading",
+        "signal": "2026-11-27-speculative-encoding-outside-rerun"
+      },
+      {
         "label": "Latent attention to hybrid, 32,000 tokens",
         "value": 3.3,
-        "group": "hybrid",
+        "group": "authors",
         "note": "The harder direction, adjusted for a one-off cost an engine would not pay; timed in Transformers",
         "signal": "2026-11-09-kv-translation-hybrid-attention"
       },
       {
         "label": "Hybrid to latent attention, 64,000 tokens",
         "value": 18.7,
-        "group": "hybrid",
+        "group": "authors",
         "note": "Kimi-Linear-48B handing to Kimi-VL-A3B, one GPU, within noise of native quality; timed in Transformers",
         "signal": "2026-11-09-kv-translation-hybrid-attention"
       },
       {
         "label": "Two 27B hybrids, 64,000 tokens",
         "value": 46.8,
-        "group": "hybrid",
+        "group": "authors",
         "note": "Qwen3.5-27B to Qwen3.8-27B on two GPUs, at native quality; timed in Transformers",
         "signal": "2026-11-09-kv-translation-hybrid-attention"
       },
       {
         "label": "Linear map, mapping step alone, 32,000 tokens",
         "value": 25,
-        "group": "linear",
+        "group": "authors",
         "note": "Qwen3 14B to 32B; 2.7x at the low end; no training",
         "signal": "2026-08-04-cross-model-kv-transfer-linear"
       }
     ],
-    "caption": "Time to the first token after a switch, against the receiving model re-reading the text, with the source's own reading already done. Each on its own models, lengths and hardware; three were timed outside a serving engine, which slows the re-read. What each keeps in accuracy is in the chart beside it.",
+    "caption": "Time to the first token after a switch, against the receiving model re-reading the text, with the source's own reading already done. Each on its own models, lengths and hardware; three of the authors' rows were timed outside a serving engine, which slows the re-read. The outside rows are one developer's rerun of the seven-model translator in vLLM, on three of its 42 directions. What each keeps in accuracy is in the chart beside it.",
     "claims": [
       "C13"
     ],
@@ -873,7 +883,7 @@
         "signal": "2026-08-26-harvey-tenet"
       }
     ],
-    "caption": "Share of tasks meeting every criterion on Harvey's legal agent benchmark. The provider and the customer ran it, and closed-model scores came from a slightly different harness. The August row is from an earlier write-up; an untuned general model passed it within three months.",
+    "caption": "Share of tasks meeting every criterion on Harvey's legal agent benchmark. The provider and the customer ran it, and closed-model scores came from a slightly different harness. The August row is from an earlier write-up; an untuned general model passed it within three months. On 8 December the outside board re-ran every model on a changed harness, where Muse Spark Open scores 25.0% and Inkling 2 Small 21.7% untuned; it carries no tuned model and is not comparable with these rows.",
     "claims": [
       "C10"
     ],

@@ -14,15 +14,22 @@
   "mechanism": "hand",
   "venue": "any",
   "gist": "A serving system built around moving a session's cache from one model to another, for routers, cascades and agent workflows. It pairs a compact mapper with serving-side optimisation so that a switch is faster end to end than re-reading, which the authors say earlier transfer methods were not. Tested on agent tasks under load on one pair, and on five pairs from three families for quality. Revised in November 2026.",
-  "changes": "The only result here on agent tasks under load. Switching from a 14B to a 32B model, first-token time fell 30 to 98% against re-reading at 1 to 24 requests a second, with task success about level. The authors say earlier transfer methods were slower than re-reading end to end, the test that matters.",
-  "caveats": "Read from the abstract. The load test covers one pair inside one family, and the five-pair quality figures name no context length. Task success is called comparable without a number. No engine, chip or code is named there, and it does not say whether each pair needs its own mapper.",
+  "changes": "The only result here on agent tasks under load. Switching from a 14B to a 32B model, first-token time fell 30 to 98% against re-reading, and 43 of 165 tasks were solved against 44. The authors found earlier transfer methods slower than re-reading end to end.",
+  "caveats": "Read in full on 9 Dec. The authors' own results. Each pair needs its own mapper, and only inside one family sharing a tokenizer. The agent test is one switch per session on one pair, where the switch and the re-read each solved about a quarter of tasks. Quality varies by pair. In a ten-turn conversation one pair kept 31% until its mapper was made ten times larger.",
   "numbers": [
     {
       "metric": "Mean time to first token after a model switch, agent tasks",
       "value": "30 to 98% lower",
       "baseline": "re-reading the history on the new model",
       "verification": "self-reported",
-      "setup": "Qwen3 14B to 32B on tau-bench, 1 to 24 requests a second"
+      "setup": "Qwen3 14B to 32B on tau-bench retail tasks in SGLang, four H800s per model, 1 to 24 requests a second"
+    },
+    {
+      "metric": "Agent tasks solved after one switch of model",
+      "value": "43 of 165 (26.1%)",
+      "baseline": "44 of 165 (26.7%) when the new model re-read the history",
+      "verification": "self-reported",
+      "setup": "tau-bench retail, Qwen3 14B handing to 32B after its first successful look-up or six calls"
     },
     {
       "metric": "Task quality kept after a switch",
@@ -30,6 +37,13 @@
       "baseline": "re-reading the history on the new model",
       "verification": "self-reported",
       "setup": "Five pairs from three families"
+    },
+    {
+      "metric": "Conversation quality kept over the turns after a switch, weakest pair",
+      "value": "31.1%; 89.1% with a mapper 10.2x larger",
+      "baseline": "re-reading the history on the new model",
+      "verification": "self-reported",
+      "setup": "CoQA, Qwen3 8B to 14B, averaged over switches at turns 1 to 10"
     }
   ],
   "bears_on": [
@@ -45,5 +59,11 @@
     }
   ],
   "read": "opened",
-  "status": "active"
+  "status": "active",
+  "also": [
+    {
+      "label": "Full text",
+      "url": "https://arxiv.org/html/2609.00891"
+    }
+  ]
 }

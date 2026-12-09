@@ -13,8 +13,8 @@
   "mechanism": "hand",
   "venue": "cluster",
   "gist": "A runtime built for speed per user, not throughput. A compiler splits model operators into small tile-level tasks, and the runtime overlaps compute, I/O and communication across GPUs. It ships as a pre-built binary and runs decode behind a vLLM prefill stage. Its README says it has topped single-user speed on the public agent benchmark since 24 September and serves one lab's high-speed tier.",
-  "changes": "A private lead that rolls from model to model. Its September lead on GLM-5.3 has shrunk to 1.2x in ten weeks. On DeepSeek-V4.1-Flash, where it first ran in November, it leads by 1.7 to 1.8x, and its methods are not upstream. The open engines lead by about two times at ordinary speeds.",
-  "caveats": "Computed by this tracker from the board's public data, with rows from different dates. Its runs on DeepSeek-V4.1-Flash date from 7 to 24 November, not September. On GB300 its one-user rows used three to seven times the open engines' GPUs; on MI355X, 12 against 16. The September claim is the project's own. The README says its compiler techniques will be shared gradually, with no date.",
+  "changes": "A private lead that rolls from model to model and decays. Its September lead on GLM-5.3 shrank to 1.2x in ten weeks. On DeepSeek-V4.1-Flash it leads vLLM and SGLang by 1.7 to 1.8x, but AMD's open engine passed it on MI355X a month after its first run there. Its methods are not upstream.",
+  "caveats": "Computed by this tracker from the board's public data, with rows from different dates. Its runs on DeepSeek-V4.1-Flash date from 7 November, not September. On GB300 its one-user rows used three to seven times the open engines' GPUs; on MI355X, 12 against 8, corrected on 9 Dec from 16. The September claim is the project's own. The README says its compiler techniques will be shared gradually, with no date.",
   "numbers": [
     {
       "metric": "Speed for one user, DeepSeek-V4.1-Flash on GB300",
@@ -26,9 +26,9 @@
     {
       "metric": "Speed for one user, DeepSeek-V4.1-Flash on MI355X",
       "value": "1,316 tok/s at the 90th percentile (1.67x)",
-      "baseline": "787 tok/s, vLLM on 8 prefill and 8 decode GPUs, 3 Dec",
+      "baseline": "787 tok/s, vLLM on 8 GPUs, 3 Dec; AMD's open ATOM engine reached 1,333 on 8 GPUs on 7 Dec",
       "verification": "public-run",
-      "setup": "run of 5 Dec with 4 prefill and 8 decode GPUs, fewer than the open engine used"
+      "setup": "run of 5 Dec with 4 prefill and 8 decode GPUs, four more than either open engine used"
     },
     {
       "metric": "Total tokens per GPU at 400 tok/s per user or faster",
@@ -63,7 +63,7 @@
     {
       "claim": "C7",
       "direction": "challenges",
-      "note": "A runtime shipped as a binary has led single-user speed on two successive models since September, and no upstream engine has been given its methods. Per model the gap decays: 1.2x on GLM-5.3 after ten weeks."
+      "note": "A runtime shipped as a binary has led vLLM and SGLang on single-user speed on two successive models since September, and no upstream engine has been given its methods. Per model the gap decays: 1.2x on GLM-5.3 after ten weeks, and an open vendor engine passed it on one chip within a month."
     },
     {
       "claim": "C2",

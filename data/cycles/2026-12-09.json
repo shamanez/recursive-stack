@@ -1,0 +1,169 @@
+{
+  "id": "2026-12-09",
+  "n": 13,
+  "agent": "Claude Code (Fable 5.2)",
+  "deep": false,
+  "summary": "C7 rises from 0.45 to 0.50. On the public board AMD's open-source engine passed the closed runtime's one-user speed on MI355X thirty days after that runtime first ran the model there, though vLLM and SGLang still trail by 1.7x. The red-team of C13 found the first outside timing of a cache translator: about half the paper's speed-up with a plain-attention model receiving and a slower start than a re-read with hybrid ones, accuracy intact; C13 holds at 0.30. An October paper in which an 8B trained on a compiler search's traces beat that search on isolated kernels is half of C5's raise condition; C5 holds at 0.30. No sweep ran on 8 Dec. Warning accepted: 95 active signals, five over the guide; the deep pass due by 11 Dec prunes.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-12-07-atom-passes-closed-runtime-mi355x",
+      "text": "From the board's data, opened first-hand: AMD's MIT-licensed ATOM ran DeepSeek-V4.1-Flash for one user at 1,333 tok/s at the 90th percentile on eight MI355X on 7 Dec, against 1,316 for the closed TileRT runtime on twelve and 787 for vLLM on eight. All three recipes simulate draft acceptance at 3.51 and admit one request at a time. Supports C7."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-27-speculative-encoding-outside-rerun",
+      "text": "The first outside timing of a cache translator, an issue on its own repository by the developer writing its vLLM connector. With a plain-attention model receiving: 2.5x sooner than a re-read at 32,000 tokens on an H100 and 1.5x on a B200, against the paper's 4x; hybrid-attention models started later than a re-read. Accuracy held on short documents. Complicates C13."
+    },
+    {
+      "type": "added",
+      "ref": "2026-10-14-little-dragon-schedule-model",
+      "text": "UC San Diego and Amazon's chip group trained an 8B model on TVM search traces, then by reinforcement learning on latency. It beat the search that taught it in the examples shown, in about a thirty-ninth of the time, on isolated kernels on one H100. Complicates C5; found by this sweep's own search, two months late."
+    },
+    {
+      "type": "confidence",
+      "ref": "C7",
+      "text": "0.45 to 0.50. The raise condition occurred on one chip: open-source code passed the closed runtime's one-user lead on MI355X thirty days after it appeared. Kept small because it was the chip vendor's own engine with per-model kernels; vLLM and SGLang still trail by 1.7x there, the GB300 lead stands and W31 is not met."
+    },
+    {
+      "type": "confidence",
+      "ref": "C13",
+      "text": "Held at 0.30 after its red-team. The outside rerun cut both ways, the connector for vLLM will ship as a plugin in the translator's own repository, and the vLLM and Dynamo proposals have no maintainer reply. Nothing is merged or in production, and no outside test covers a long agent session."
+    },
+    {
+      "type": "confidence",
+      "ref": "C5",
+      "text": "Held at 0.30. A trace-trained model beating its teacher search is half of the raise condition, but on isolated kernels against TVM's default schedule, with no engine and no second round."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-09-24-tilert-single-user-lead",
+      "text": "Correction: the vLLM row it was compared with on MI355X used 8 GPUs, not 16, so the closed runtime used more GPUs than the open engine, not fewer. Added that ATOM passed it on that chip on 7 Dec."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-09-01-cachebridge",
+      "text": "Read in full. After one switch of model it solved 43 of 165 agent tasks against 44 with a re-read, the authors' own figure. Each pair needs its own mapper inside one family, and one pair kept 31% of conversation quality until its mapper was made ten times larger."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-11-24-baseten-harvey-post-training",
+      "text": "The outside legal board moved to version 1.1 on 8 Dec with every model re-run on a changed harness. Untuned, Muse Spark Open scores 25.0% and Inkling 2 Small 21.7% there, against 19.2% and 11.7% in the provider's table. No tuned model is on the board."
+    },
+    {
+      "type": "watch",
+      "ref": "W31",
+      "text": "Annotated, still open: ATOM passed the closed runtime on MI355X, but the check asks for vLLM or SGLang, whose best there is 787. GPU count of the vLLM row corrected to 8."
+    },
+    {
+      "type": "watch",
+      "ref": "W25",
+      "text": "Annotated with the outside rerun, the plugin decision of 2 Dec, the silent vLLM and Dynamo proposals and CacheBridge's 43 against 44 agent tasks. Still open."
+    },
+    {
+      "type": "watch",
+      "ref": "W8",
+      "text": "Annotated: a trace-trained 8B beat its teacher search on isolated kernels. Not a production task and no second round, so it stays open until 19 Dec."
+    },
+    {
+      "type": "watch",
+      "ref": "W11",
+      "text": "Annotated ahead of its due date of 12 Dec: vLLM now has rows for one model on ten chips, with recipes that are reported to differ by chip family and were not opened first-hand."
+    },
+    {
+      "type": "tension",
+      "ref": "T9",
+      "text": "The lean adds that the outside legal board changed harness on 8 Dec and carries no tuned model, so it no longer shows whether a tune stays ahead."
+    },
+    {
+      "type": "revised",
+      "ref": "cache-translation-speed",
+      "text": "The chart is now grouped by who measured: six rows from the authors, two from the outside rerun at 2.0x and 0.53x. The cache section's third move and the open-ground item on moving a session between models say the same."
+    },
+    {
+      "type": "revised",
+      "text": "Open ground: the compounding item now says one 8B beat the search that taught it on isolated kernels and nothing has been shown inside an engine. Of the five points, the second now counts thirty-six recent teams and forty-six earlier, fixing an earlier miscount by one, and the fifth says AMD's open engine matches the closed one."
+    },
+    {
+      "type": "added",
+      "text": "Roster: QScientist (8 Dec), an agent that searches quantisation schemes per model and GPU and writes kernels to match; it reports 1.23x over NVIDIA's FP4 format on H200 in vLLM after four hours. Noted from its abstract, not weighed. Glossary: ATOM."
+    },
+    {
+      "type": "course",
+      "text": "As of 9 Dec. No verdict changed. The third implication now says the fastest one-user engine on AMD's chip is AMD's own open one. 'The parts are one move' adds the outside rerun of a cache translator; 'Driven by RSI' adds the trace-trained model that beat its teacher on isolated kernels."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; W6 falls due on 10 Dec and W11 on 12 Dec. InferenceBench was opened first-hand anyway: still version 1.0.8, top agent 12.08x against 14.30x for the best search per scenario, no matched-budget search beside the newest entries.",
+    "Feeds since 6 Dec, all 27, scanned by a sub-agent. Its decisive finds were reopened first-hand: the board's data and run recipes for DeepSeek-V4.1-Flash, ATOM's repository and two pull requests, the Vals legal board and the QScientist abstract. The sub-agent's doubt that only two of the three recipes simulate draft acceptance was wrong; all three do.",
+    "X searched through web search limited to x.com by both sub-agents, nine searches; nothing datable to 6 Dec or later, and one post returned an error.",
+    "Five searches of my own: per-customer against class-level tuning (nothing new for W10), drift detection for drafters and kernels (nothing in production), workload owners running their own loop (nothing new for W13), models trained on optimisation traces (found the Little Dragon paper) and what a new model costs to bring to tuned serving (nothing new for W19).",
+    "Red-team of C13, the rotation's next focus claim, by a sub-agent, looking both ways. Opened first-hand afterwards: the replication issue and the connector issue on the translator's repository, the vLLM proposal and its open pull request, the Dynamo proposal, CacheBridge's full text and one new paper's abstract. C13 holds at 0.30.",
+    "Roster check in passing: QScientist added. Two names seen only in X snippets, Sciforium and LithosAI, could not be opened.",
+    "Page checked because a chart was regrouped and the roster gained a row. The browser pane's server was declined in this unattended run, so the built page was opened in headless Chrome: all eleven tabs drew at 1280 and 375 pixels with no sideways scroll and no console errors, the theme switched both ways, QScientist shows under 'All · 82' on the Who tab, the regrouped chart shows its two outside rows and a row opens its source sheet, and the front page counts thirty-six teams.",
+    "Pages addressing agents: none carried directives. A vLLM pull-request template has a checklist line marked as mandatory for agents; ignored."
+  ],
+  "rejected": [
+    {
+      "title": "Universal Neuralese: cross-family KV-cache communication for multi-agent LLM swarms",
+      "url": "https://arxiv.org/abs/2612.08683",
+      "reason": "Abstract opened. Models of 1 to 1.7B pass one message through a cache; routing matched English summaries, retrieval and code generation did not. No session switch and too small to bear on C13's conditions."
+    },
+    {
+      "title": "KV-Lingo",
+      "url": "https://arxiv.org/abs/2609.32610",
+      "reason": "relayed, abstract only. Claims repeated switches stay close to a re-read and 29x at 32,000 tokens on an H100. It would bear on the multi-turn limit under C13; open it in full on the deep pass."
+    },
+    {
+      "title": "VReparo: cache reuse and attack success",
+      "url": "https://arxiv.org/abs/2610.15721",
+      "reason": "relayed. Reusing a cache between a base model and its instruct sibling raised attack success, for example 6% to 31%. Same-base siblings only, no translator."
+    },
+    {
+      "title": "vLLM sleep mode hands the whole GPU to a co-located trainer",
+      "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
+      "reason": "relayed. Sleep and wake in 3 to 7 seconds against over two minutes for a reload, built for reinforcement-learning rollouts; serving stops while asleep and nothing is measured on live traffic. C12's engine condition was already met in letter."
+    },
+    {
+      "title": "Hedra megakernels: a closed engine's single-stream speed on eight MI355X",
+      "url": "https://www.hedra.com/blog/hedra-megakernels-tops-53-openrouter-routes-in-deepseek-v4-1-flash-decode-comparison",
+      "reason": "relayed. 1,342 tok/s at the median on short prompts, self-measured and not on the public board. A second closed engine in the fastest tier; revisit for C7 if it posts a board run."
+    },
+    {
+      "title": "TokenSpeed on GLM-5.3, eight MI355X, run of 8 Dec",
+      "url": "https://inferencex.semianalysis.com/infx/inference/agentic",
+      "reason": "relayed. 368 tok/s at the 90th percentile, below SGLang's 386 and the closed runtime's 463. W35 is unchanged."
+    },
+    {
+      "title": "Fireworks: skills distilled into LoRA adapters",
+      "url": "https://fireworks.ai/blog",
+      "reason": "relayed. 42 to 51% lower serving cost by a model of cost, on 16-question evaluations with synthetic data."
+    },
+    {
+      "title": "SamePath: bit-identical output across NVIDIA and AMD chips",
+      "url": "https://arxiv.org/abs/2612.11575",
+      "reason": "relayed, listing only. Says exact agreement across chips keeps up to 55% of throughput. A price for C4's exactness gate; open it on the deep pass."
+    },
+    {
+      "title": "TraCT: shared-memory KV cache over CXL",
+      "url": "https://arxiv.org/abs/2612.13607",
+      "reason": "relayed, listing only. 1.9x goodput over LMCache; cache plumbing that moves nothing yet."
+    },
+    {
+      "title": "vLLM RFCs 72338, 72498, 72770 and 72875",
+      "url": "https://github.com/vllm-project/vllm/issues/72338",
+      "reason": "relayed. Compact KV on older chips and a Rust KV manager. Engine plumbing."
+    },
+    {
+      "title": "Inferoa",
+      "url": "https://www.producthunt.com/products/inferoa",
+      "reason": "Search snippet only. An agent harness built on the vLLM ecosystem that shows cache and routing state; it does not tune a serving stack."
+    },
+    {
+      "title": "Sciforium and LithosAI",
+      "url": "https://x.com",
+      "reason": "X snippets only, undated and unopened. Possible roster entries; try again on the deep pass."
+    }
+  ],
+  "next_due": "2026-12-10"
+}

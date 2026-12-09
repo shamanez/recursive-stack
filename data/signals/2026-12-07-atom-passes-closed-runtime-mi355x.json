@@ -1,0 +1,61 @@
+{
+  "id": "2026-12-07-atom-passes-closed-runtime-mi355x",
+  "title": "InferenceX agentic board: ATOM on DeepSeek-V4.1-Flash, eight MI355X, run of 7 December",
+  "url": "https://inferencex.semianalysis.com/infx/inference/agentic",
+  "org": "SemiAnalysis (InferenceX); the engine is AMD's ATOM",
+  "published": "2026-12-07",
+  "added": "2026-12-09",
+  "kind": "benchmark",
+  "layers": [
+    "engine",
+    "kernels"
+  ],
+  "mechanism": "hand",
+  "venue": "cluster",
+  "gist": "AMD's open-source engine, ATOM, ran DeepSeek-V4.1-Flash for one user at 1,333 tok/s at the 90th percentile on eight MI355X on the public agent board on 7 December. The closed TileRT runtime's best row there is 1,316 on twelve GPUs, two days older, and vLLM's is 787 on eight. All three rows fix draft acceptance at the same simulated length. ATOM's fused decode kernels for this model had merged three days before.",
+  "changes": "The closed runtime's one-user lead on this chip lasted thirty days before open-source code passed it, on fewer GPUs. That is C7's raise condition on one chip. The code is the chip vendor's own engine with kernels fused per model; vLLM and SGLang still trail by 1.7x, and the lead on NVIDIA's chip stands.",
+  "caveats": "Computed by this tracker from the board's public data. It is one model on one chip for one user, and each recipe admits a single request at a time on eight to twelve GPUs. Draft acceptance is simulated at 3.51 tokens in all three rows, so live speeds depend on the traffic. The margin over the closed runtime is 1%, from one run each. ATOM's pull requests credit no agent.",
+  "numbers": [
+    {
+      "metric": "Speed for one user, DeepSeek-V4.1-Flash on MI355X, 90th percentile",
+      "value": "1,333 tok/s on 8 GPUs (1.01x); 1,408 against 1,370 at the median",
+      "baseline": "1,316 tok/s, the closed TileRT runtime on 4 prefill and 8 decode GPUs, 5 Dec",
+      "verification": "public-run",
+      "setup": "ATOM nightly build, not disaggregated, one request at a time; draft acceptance simulated at 3.51 in both rows"
+    },
+    {
+      "metric": "The same against the best vLLM row",
+      "value": "1,333 tok/s (1.69x)",
+      "baseline": "787 tok/s, vLLM on 8 GPUs with its own fused decode path, 3 Dec",
+      "verification": "public-run",
+      "setup": "same GPU count, same simulated acceptance"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C7",
+      "direction": "supports",
+      "note": "Open-source code passed a closed runtime's one-user speed thirty days after that runtime first ran the model on this chip. It is the chip vendor's engine; vLLM and SGLang still trail by 1.7x."
+    }
+  ],
+  "also": [
+    {
+      "label": "Board data, latest (API)",
+      "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4.1-Flash"
+    },
+    {
+      "label": "ATOM, MIT-licensed",
+      "url": "https://github.com/ROCm/ATOM"
+    },
+    {
+      "label": "Fused decode kernels for this model, merged 4 Dec",
+      "url": "https://github.com/ROCm/ATOM/pull/4032"
+    },
+    {
+      "label": "The run's recipe",
+      "url": "https://inferencex.semianalysis.com/api/v1/reproduce?id=448968"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

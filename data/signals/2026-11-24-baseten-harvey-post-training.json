@@ -14,7 +14,7 @@
   "venue": "dedicated",
   "gist": "Harvey and a provider post-trained four recent open models on agentic legal work and scored them on Harvey's benchmark, where a task passes only if every criterion is met. All four rose by 11 to 21 points. One, at 30.3%, passed the best closed model at 27.1%; the other three stayed below it but above two other closed models. Coding scores held.",
   "changes": "Tuning turns out to be a treadmill that still pays. Harvey's August tune of an older model, at 19.7%, was passed by an untuned general model within three months. Re-tuning newer bases took the lead back. For a provider, post-training is work that repeats with every base model, like a drafter or an engine.",
-  "caveats": "Run by the provider and the customer on the customer's own benchmark. Closed-model scores came from a slightly different harness, reproduced within a point for one model. No cost per task, no training compute and no held-out split for the main benchmark are given. The headline says open models beat the closed frontier; one of four tuned models did.",
+  "caveats": "Run by the provider and the customer on the customer's own benchmark, with no cost per task and no training compute. One of four tuned models beat the closed frontier. On 8 Dec the outside board re-ran every model on a changed harness: untuned, Muse Spark Open scored 25.0% and Inkling 2 Small 21.7%, well above their untuned scores here. No tuned model is on that board.",
   "numbers": [
     {
       "metric": "All-pass rate on the legal agent benchmark, best tuned open model",
@@ -40,6 +40,13 @@
       "value": "68.6% against 70.6%, with about 35% fewer output tokens",
       "baseline": "the same model untuned at its highest reasoning setting",
       "verification": "self-reported"
+    },
+    {
+      "metric": "The same two open models untuned, on the outside board after its harness changed",
+      "value": "25.0% and 21.7%",
+      "baseline": "19.2% and 11.7% untuned in the provider's table; the board says its new version is not comparable with earlier results",
+      "verification": "third-party",
+      "setup": "Vals HLAB 1.1, updated 8 Dec 2026, held-out set; the best model there, a general one, scored 27.9%"
     }
   ],
   "bears_on": [
@@ -58,6 +65,10 @@
     {
       "label": "The August tune it follows",
       "url": "https://fireworks.ai/customers/harvey-tenet-kimi-k3-post-training"
+    },
+    {
+      "label": "The outside board, version 1.1",
+      "url": "https://www.vals.ai/benchmarks/hlab"
     }
   ],
   "read": "opened",

@@ -1,6 +1,6 @@
 {
   "_about": "The steering note for the human reader. reader_framing is their own working view in close to their own words; only they change it (via inbox.md). Every sweep re-judges each verdict against the current evidence and rewrites the rest.",
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-09",
   "reader_framing": "Inference is becoming adaptive: not only load-aware but task-aware and system-aware, fitting itself to what is asked, to the traffic it sees and to what you have. Post-training is part of that: draft models trained for the workload, small models adapted to a codebase, models updated by online reinforcement learning and swapped in while serving. Agents tuning the stack, open and frontier models side by side, routing, speculative decoders and tuning for a domain are all parts of that one move, and I want to know how to build such a system.",
   "verdicts": [
     {
@@ -25,7 +25,7 @@
       "part": "The parts are one move",
       "verdict": "holding",
       "short": "They connect through the prompt cache and the model: change one lever and others must be redone.",
-      "note": "Yes, and the connections are concrete. A cache belongs to one model on one machine, so it fixes how often a model can be chosen and where a request must go. In GitHub Copilot's traces a change of model left 6% of the prompt cached, against 52% at an ordinary turn boundary. In Microsoft 365's, a call that landed on another deployment reused 29% of its context, against 89%. A drafter belongs to one exact model, so tuning or swapping the model means a new drafter and a re-tuned engine. Splitting prefill from decode left one provider drafting tokens that decode never used. That coupling is why re-tuning is constant, and why agents doing it cheaply matters. One of those ties is under attack: research systems translate a cache from one open model to another, so a switch need not mean a full re-read. Nothing has shipped, each loses a few points of accuracy, and none crosses a closed model's API. Tuning them together has begun: agents building a model's engine searched its cluster split and draft length along with the kernels, and NVIDIA's planner tunes routing with autoscaling after a router setting tuned on a fixed fleet lost 14% once the fleet scaled."
+      "note": "Yes, and the connections are concrete. A cache belongs to one model on one machine, so it fixes how often a model can be chosen and where a request must go. In GitHub Copilot's traces a change of model left 6% of the prompt cached, against 52% at an ordinary turn boundary. In Microsoft 365's, a call that landed on another deployment reused 29% of its context, against 89%. A drafter belongs to one exact model, so tuning or swapping the model means a new drafter and a re-tuned engine. Splitting prefill from decode left one provider drafting tokens that decode never used. That coupling is why re-tuning is constant, and why agents doing it cheaply matters. One of those ties is under attack: research systems translate a cache from one open model to another, so a switch need not mean a full re-read. Nothing has shipped, each loses a few points of accuracy, and none crosses a closed model's API. The first outside rerun of one found about half the claimed speed-up, and a slower start than a re-read on models with hybrid attention. Tuning them together has begun: agents building a model's engine searched its cluster split and draft length along with the kernels, and NVIDIA's planner tunes routing with autoscaling after a router setting tuned on a fixed fleet lost 14% once the fleet scaled."
     },
     {
       "part": "Fits each user",
@@ -37,7 +37,7 @@
       "part": "Driven by RSI",
       "verdict": "sharpen",
       "short": "Driven by bounded agent hillclimbs. Nothing has been shown to compound.",
-      "note": "Driven by coding agents running bounded hillclimbs inside harnesses that people built, with people setting the goal and approving what ships. The recursive part is true only weakly: a model serves the agents that tune its serving, and OpenAI says its model tuned its own kernels and drafter in production, cutting serving cost 20%. Nobody has shown gains compounding from one cycle to the next, and the label already sits on systems with no self-improvement in them."
+      "note": "Driven by coding agents running bounded hillclimbs inside harnesses that people built, with people setting the goal and approving what ships. The recursive part is true only weakly: a model serves the agents that tune its serving, and OpenAI says its model tuned its own kernels and drafter in production, cutting serving cost 20%. Nobody has shown gains compounding from one cycle to the next, and the label already sits on systems with no self-improvement in them. One paper trained an 8B model on a compiler search's traces and beat that search on isolated kernels; nothing like it has been shown inside an engine."
     }
   ],
   "reframe": "Inference optimisation is turning from a one-off craft into continuous fitting: of settings while serving, of weights trained on real traffic, and of code that agents rewrite against replayed traffic. What is being optimised shrinks from a model to what you actually have: this task, this traffic, this model on this chip, this month. The scarce asset is not the agent or the trainer but the rig that tells you whether a change is real.",
@@ -111,7 +111,7 @@
     },
     {
       "head": "Upstream covers most, but not the fastest tier",
-      "text": "Upstream absorbs most fixes within weeks. For one user, a closed runtime and agent-built engines lead the newest model by about 1.7x; the runtime's September lead on an older model is down to 1.2x.",
+      "text": "Upstream absorbs most fixes within weeks. For one user, per-model engines lead vLLM and SGLang on the newest model by about 1.7x. On AMD's chip the fastest is now AMD's own open engine.",
       "claims": [
         "C7"
       ],
@@ -120,7 +120,8 @@
         "2026-07-02-sglang-agent-assisted-development",
         "2026-09-24-tilert-single-user-lead",
         "2026-12-01-musmith",
-        "2026-10-02-baseten-agentic-engine"
+        "2026-10-02-baseten-agentic-engine",
+        "2026-12-07-atom-passes-closed-runtime-mi355x"
       ]
     },
     {

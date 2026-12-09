@@ -378,5 +378,10 @@
       "pipeline split"
     ],
     "def": "Splitting a model across GPUs by layers: each GPU holds a block of consecutive layers and passes its output to the next, with chunks of the prompt flowing through like an assembly line. It only runs smoothly when every block takes the same time."
+  },
+  {
+    "term": "ATOM",
+    "aka": [],
+    "def": "AMD's open-source inference engine for its own GPUs, built on its AITER kernel library. It carries decode kernels fused for one model at a time."
   }
 ]

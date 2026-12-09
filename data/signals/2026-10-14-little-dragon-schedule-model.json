@@ -1,0 +1,72 @@
+{
+  "id": "2026-10-14-little-dragon-schedule-model",
+  "title": "How to Train Your Little Dragon: teaching a small language model to construct and refine GPU optimization scripts",
+  "url": "https://arxiv.org/abs/2610.20980",
+  "org": "University of California, San Diego and Amazon Annapurna Labs",
+  "authors": "Annabelle Sujun Tang and nine co-authors",
+  "published": "2026-10-14",
+  "added": "2026-12-09",
+  "kind": "paper",
+  "layers": [
+    "kernels",
+    "compiler",
+    "loop"
+  ],
+  "mechanism": "agent",
+  "venue": "any",
+  "gist": "An 8B model was fine-tuned on 108,594 examples taken from TVM's MetaSchedule search over 54,116 workloads, then trained further by reinforcement learning on measured latency. It writes a kernel's whole optimisation script in one attempt, or improves an existing one. On held-out tasks on one H100 its first attempt was correct 91% of the time, against 64% for the best of six general models, and it took about a thirty-ninth of the search's time.",
+  "changes": "The nearest thing yet to C5's raise condition: a model trained on a search's traces that out-does the search in the examples shown. It is on isolated kernels with no engine and no second generation, so the condition is not met. The general models that power today's loops did far worse.",
+  "caveats": "The authors' own measurement. Speed-ups are over TVM's untuned default schedule, and no kernel was timed inside an engine or against a vendor library. The win over the search is three named examples and a figure; the text gives no win rate. The checkpoint was chosen afterwards on validation latency. The general models had to write whole kernels, a harder format. One GPU type.",
+  "numbers": [
+    {
+      "metric": "First attempts that were correct, writing a script from scratch",
+      "value": "91.3%",
+      "baseline": "64.0% for Opus 5, the best of six general models",
+      "verification": "self-reported",
+      "setup": "116 held-out tasks, one NVIDIA H100"
+    },
+    {
+      "metric": "Median kernel speed-up of the first attempt",
+      "value": "71.8x",
+      "baseline": "TVM's default GPU schedule; GPT-6 Astra reached 24.0x and Opus 5 11.2x on the same measure",
+      "verification": "self-reported",
+      "setup": "Correct first outputs on the plotted subset, one NVIDIA H100"
+    },
+    {
+      "metric": "Time to an optimised kernel",
+      "value": "about 39x less (median)",
+      "baseline": "the archived TVM MetaSchedule search run for the same task",
+      "verification": "self-reported",
+      "setup": "Six workload families; family medians 24x to 79x"
+    },
+    {
+      "metric": "Dense MLA decode kernel",
+      "value": "44.5x in 1.6 minutes",
+      "baseline": "34.3x in 171 minutes for MetaSchedule search; both over TVM's default schedule",
+      "verification": "self-reported",
+      "setup": "One example chosen by the authors"
+    },
+    {
+      "metric": "FP8 matrix multiplication kernel",
+      "value": "585x in 1.2 minutes",
+      "baseline": "374x in 50 minutes for MetaSchedule search; both over TVM's default schedule",
+      "verification": "self-reported",
+      "setup": "One example chosen by the authors"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C5",
+      "direction": "complicates",
+      "note": "A model trained on search traces beat that search on isolated kernels, half of the raise condition. No production task, no second round, and the frontier models that power today's loops did far worse than the small trained one."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text",
+      "url": "https://arxiv.org/html/2610.20980"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

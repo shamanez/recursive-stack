@@ -3,6 +3,17 @@
   "recent_from": "2026-10-23",
   "entries": [
     {
+      "who": "Jeffrey T. H. Wong and co-authors",
+      "system": "QScientist",
+      "kind": "Research group, affiliation not shown",
+      "when": "2026-12-08",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An agent searches quantisation schemes per model and GPU and writes kernels to match. In four hours it reports 1.23x over NVIDIA's FP4 format on H200 in vLLM.",
+      "url": "https://arxiv.org/abs/2612.12957",
+      "read": "opened"
+    },
+    {
       "who": "HKUST and Alibaba Group",
       "system": "RSInfer",
       "kind": "Academic and industry group",

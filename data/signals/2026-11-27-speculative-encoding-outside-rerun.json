@@ -1,0 +1,75 @@
+{
+  "id": "2026-11-27-speculative-encoding-outside-rerun",
+  "title": "Replication with the released code: TTFT at 8k / 32k / 128k (H100, B200) and a retention subset",
+  "url": "https://github.com/b10-tv/speculative-encoding/issues/5",
+  "org": "A vLLM contributor, in an issue on the translator's own repository",
+  "authors": "devanshi-code18; affiliation not shown",
+  "published": "2026-11-27",
+  "added": "2026-12-09",
+  "kind": "benchmark",
+  "layers": [
+    "serving",
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "An outside developer reran Ramp Labs and Baseten's cache translator from its released code in vLLM, on H100, B200 and A100 GPUs. With a plain-attention model receiving, the first token came 2.5x sooner than a re-read at 32,000 tokens on an H100 and 1.5x on a B200, where the paper reported 4x. Models with hybrid attention started later than a plain re-read. The maintainers restored missing fast paths within three days. Accuracy on short documents matched the paper.",
+  "changes": "The first outside timing of a cache translator. The speed-up roughly halved, shrank further on a newer GPU where a re-read is already quick, and reversed on hybrid-attention models. Accuracy held. The connector for vLLM will live in the translator's repository as a plugin, outside vLLM's tree.",
+  "caveats": "One developer, who is also writing the vLLM connector, timed three directions where the paper took a median of 42 on an H200. The 2.5x reconstructs the paper's timing; the released code ran at 1.0x, then 2.0x on medians after the fix. Hybrid models were not rerun after it. Accuracy used 40 questions per task, mostly short documents. No agent sessions. The write-up is marked AI-assisted.",
+  "numbers": [
+    {
+      "metric": "Time to first token at 32,000 tokens, plain-attention model receiving, timed as the paper did",
+      "value": "2.5x sooner on one H100, 1.5x on one B200",
+      "baseline": "the receiving model re-reading the text in vLLM with a cold cache; the paper reported 4x on an H200",
+      "verification": "third-party",
+      "setup": "Ministral3-8B to Qwen3-14B, the source's side already computed, vLLM main"
+    },
+    {
+      "metric": "The same at 128,000 tokens",
+      "value": "3.3x sooner on one B200, 2.7x counting preparation on the CPU",
+      "baseline": "a re-read; the paper reported 6.1x for the same shallow translator",
+      "verification": "third-party",
+      "setup": "Ministral3-8B to Qwen3-14B"
+    },
+    {
+      "metric": "The released code end to end, 32,000 tokens on one H100",
+      "value": "1.0x as first released; 2.0x on medians after the maintainers' fix, 3.5x on the fastest of five runs",
+      "baseline": "a re-read",
+      "verification": "third-party",
+      "setup": "Ministral3-8B to Qwen3-14B"
+    },
+    {
+      "metric": "Hybrid-attention model receiving, 32,000 tokens",
+      "value": "0.38x and 0.43x on one B200; 0.53x and 0.64x on one H100",
+      "baseline": "a re-read; below 1x means the translated start was slower",
+      "verification": "third-party",
+      "setup": "Qwen3-14B to Qwen3.5-9B and Ministral3-8B to Gemma-3-12B, code as first released"
+    },
+    {
+      "metric": "Accuracy kept with a translated cache",
+      "value": "95.7%, 100.4% and 96.8% in three directions",
+      "baseline": "the receiving model reading the text itself; the paper reported 96.9% on average",
+      "verification": "third-party",
+      "setup": "160 questions per direction from four tasks, three of them short documents; the shallow translator"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C13",
+      "direction": "complicates",
+      "note": "Accuracy held in outside hands and the maintainers fixed the release in days, but the speed-up was about half the paper's on a plain model and negative on hybrid ones, and the connector stays outside vLLM."
+    }
+  ],
+  "also": [
+    {
+      "label": "Where the vLLM connector will live: the translator's repository",
+      "url": "https://github.com/b10-tv/speculative-encoding/issues/3"
+    },
+    {
+      "label": "The vLLM proposal, open with no maintainer reply",
+      "url": "https://github.com/vllm-project/vllm/issues/70410"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

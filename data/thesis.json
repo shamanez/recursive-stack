@@ -16,8 +16,8 @@
       "more": "map"
     },
     {
-      "head": "Thirty-five teams have described a loop since late October",
-      "text": "Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, academics and individuals, counting updates. Forty-five more described versions earlier.",
+      "head": "Thirty-six teams have described a loop since late October",
+      "text": "Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, academics and individuals, counting updates. Forty-six more described versions earlier.",
       "signals": [
         "2026-11-inferact-autonomous-inference-system",
         "2026-11-04-together-compiler",
@@ -51,13 +51,14 @@
     },
     {
       "head": "Not yet recursive; the commons lags at the edge",
-      "text": "The loops are bounded hillclimbs with goals set by people; nothing compounds yet. Open engines absorb most wins within weeks, but bespoke engines lead single-user speed by about 1.7x; their kernels do not port.",
+      "text": "The loops are bounded hillclimbs; nothing compounds yet. vLLM and SGLang absorb most wins within weeks, but per-model engines lead single-user speed by about 1.7x. AMD's open one now matches the closed one.",
       "signals": [
         "2026-09-17-zai-glm-built-its-inference",
         "2026-10-03-seis-self-evolving-inference",
         "2026-10-23-vllm-matches-deepinfer",
         "2026-09-24-tilert-single-user-lead",
-        "2026-12-01-musmith"
+        "2026-12-01-musmith",
+        "2026-12-07-atom-passes-closed-runtime-mi355x"
       ]
     }
   ],
@@ -156,6 +157,11 @@
           "cycle": "2026-11-19",
           "confidence": 0.3,
           "why": "Founding estimate. Models do serve their own optimisers, and two groups recycle search traces into training. Against that: curated knowledge made one production system worse, more time did not help agents in a benchmark, and the label is being attached to systems with no self-improvement in them."
+        },
+        {
+          "cycle": "2026-12-09",
+          "confidence": 0.3,
+          "why": "Held. Half of the raise condition appeared in a paper from October: an 8B model trained on a compiler search's traces beat that search on isolated kernels, in the examples its authors show. The condition names a production task; this is kernels timed alone against TVM's default schedule, and kernel gains have mostly vanished inside a full engine. No second round was run, and the frontier models that power today's loops did far worse at the task than the small trained one."
         }
       ],
       "raise_if": "A published curve where gain per cycle rises, or a model trained on optimisation traces that out-optimises its teacher on a production task.",
@@ -186,7 +192,7 @@
       "statement": "Open engines absorb specialised wins within weeks, so a private performance lead over upstream vLLM or SGLang is short-lived.",
       "plain": "If you can wait a month, you get most of it for free.",
       "why": "This is the question of who keeps the gains: providers as margin, or everyone as cheaper tokens.",
-      "confidence": 0.45,
+      "confidence": 0.5,
       "history": [
         {
           "cycle": "2026-11-19",
@@ -207,6 +213,11 @@
           "cycle": "2026-12-05",
           "confidence": 0.45,
           "why": "Held, with a correction to yesterday's reason. The board's run dates show the closed runtime first ran DeepSeek-V4.1-Flash on 7 and 11 November, so that lead is four weeks old, not ten, and its top GB300 row uses 28 GPUs against 4. The lead old enough to test the claim's quarter is on GLM-5.3, from 23 September: an open engine is at 386 against 463 tok/s at the 90th percentile and 457 against 481 at the median. So leads decay per model and are re-won on the next one. The cut stands on that rolling position and on agent-built engines whose kernels do not port. W35 tests the quarter on 24 December."
+        },
+        {
+          "cycle": "2026-12-09",
+          "confidence": 0.5,
+          "why": "The raise condition occurred on one chip. On the public board AMD's open-source engine ran DeepSeek-V4.1-Flash for one user at 1,333 tok/s on eight MI355X on 7 December, passing the closed runtime's 1,316 on twelve, thirty days after that runtime first ran the model there. Half of the reason for the cut on 4 December was this chip. The raise is small because the code is the chip vendor's own engine with kernels fused per model: vLLM and SGLang still trail by 1.7x there, the lead on GB300 stands, and W31, which asks for vLLM or SGLang, is not met."
         }
       ],
       "raise_if": "Announced private leads are matched by public runs within a quarter.",
@@ -341,6 +352,11 @@
           "cycle": "2026-12-02",
           "confidence": 0.3,
           "why": "Opened at the reader's request. Many translators in four months and one served through stock vLLM, against results that are all the authors' own, a multi-turn limit, and one outside test that found the receiver's safeguards weakened."
+        },
+        {
+          "cycle": "2026-12-09",
+          "confidence": 0.3,
+          "why": "Held after its red-team. The first outside timing of a translator cut both ways: accuracy held, but the speed-up was about half the paper's with a plain-attention model receiving, and a loss with hybrid ones as first released. The translator's maintainers chose to ship the vLLM connector as a plugin in their own repository, the vLLM proposal has no maintainer reply after twelve days, and a proposal in Dynamo has no implementation. Neither a raise nor a lowering condition occurred: nothing is merged or in production, and nobody outside has tested accuracy or safety across a long agent session."
         }
       ],
       "raise_if": "A translator merged into vLLM, SGLang or llm-d, or used in production by a router or provider; or an outside group showing that agent sessions with tool calls keep their success rate after a switch.",

@@ -261,7 +261,7 @@
       }
     ],
     "settles_when": "A tuned model is followed against each new general release on the same task for six months.",
-    "lean": "It depends on how narrow the job is, and on who owns the feedback. Harvey's August tune was passed by a general model within three months. Shopify answers staleness by retraining on its repaired failures, round after round, which needs the users' own signals. Cursor showed a five-hour cycle in March and has since shipped static checkpoints trained largely on synthetic tasks. The wins are on single jobs with their own data and grader; general coding moves fastest.",
+    "lean": "It depends on how narrow the job is, and on who owns the feedback. Harvey's August tune was passed by a general model within three months. Shopify answers staleness by retraining on its repaired failures, round after round, which needs the users' own signals. Cursor showed a five-hour cycle in March and has since shipped static checkpoints trained largely on synthetic tasks. The wins are on single jobs with their own data and grader; general coding moves fastest. On 8 December the outside legal board re-ran every model on a changed harness. Two open models that scored 19% and 12% untuned in the tuner's table score 25% and 22% there, and no tuned model is on it, so that board no longer shows whether a tune stays ahead.",
     "claims": [
       "C10"
     ],
