@@ -30,5 +30,6 @@
     }
   ],
   "read": "opened",
-  "status": "active"
+  "status": "retired",
+  "retired_why": "An incident report with no measurement. Build step 1 already says to strip content from recorded traffic, and a public trace of real sessions now carries the step."
 }

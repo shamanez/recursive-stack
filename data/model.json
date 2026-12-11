@@ -151,13 +151,14 @@
       "id": "evaluate",
       "name": "Evaluate",
       "does": "Measure each candidate on realistic inputs, end to end, and check outputs still match.",
-      "hard": "Synthetic inputs and isolated benchmarks give wrong answers. Nobody can yet simulate traffic they have not seen.",
+      "hard": "Synthetic inputs and isolated benchmarks give wrong answers. One provider checks a simulator against live traffic, for routing only. Nobody can yet simulate traffic they have not seen.",
       "status": "bottleneck",
       "signals": [
         "2026-05-22-fastkernels",
         "2026-11-16-together-deleted-megakernels",
         "2026-05-20-inferencebench",
-        "2026-10-09-blis-simulate-before-you-scale"
+        "2026-10-09-blis-simulate-before-you-scale",
+        "2026-12-09-shadowsched"
       ]
     },
     {

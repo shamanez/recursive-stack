@@ -11,9 +11,9 @@
   ],
   "mechanism": "frame",
   "venue": "cluster",
-  "gist": "OpenAI is closing self-serve fine-tuning in stages: to new organisations in May 2026, to inactive ones in July, and to everyone in January 2027. Tuned models keep serving only until their base model is retired.",
+  "gist": "OpenAI is closing self-serve fine-tuning in stages: to organisations that had never tuned in May 2026, to inactive ones in July, and to everyone on 15 December 2026, moved up from 6 January 2027. Past jobs can no longer be looked up after that. Tuned models keep serving only until their base model is retired.",
   "changes": "The largest counter-signal for the model lever. A frontier lab is withdrawing tuning, reportedly because prompting has become cheaper and faster, and every tune there dies with its base model.",
-  "caveats": "This concerns tuning closed models, not open weights. The stated reason is second-hand, from a company that sells alternatives. Two cloud providers moved the other way and added reinforcement fine-tuning this year, without customer numbers. The date is that of the notice; the page itself is undated.",
+  "caveats": "Read on 12 Dec from the deprecations page, which gives dates and no reasons; the motive reported earlier (prompting became cheaper and faster) is second-hand, from a company that sells alternatives. It concerns self-serve tuning of closed models, not open weights. Two cloud providers moved the other way and added reinforcement fine-tuning this year, without customer numbers.",
   "numbers": [],
   "bears_on": [
     {
@@ -22,6 +22,6 @@
       "note": "A frontier lab is ending self-serve tuning, and tuned models retire with their base."
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

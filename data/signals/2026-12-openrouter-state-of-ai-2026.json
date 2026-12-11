@@ -1,0 +1,74 @@
+{
+  "id": "2026-12-openrouter-state-of-ai-2026",
+  "title": "State of AI 2026",
+  "url": "https://openrouter.ai/state-of-ai-2026.md",
+  "org": "OpenRouter",
+  "authors": "Peter Walker",
+  "published": "2026-12",
+  "added": "2026-12-12",
+  "kind": "benchmark",
+  "layers": [
+    "routing",
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "A gateway's yearly account of who serves what, with data to 30 November. Open-weight models handled 78% of its tokens in late November, from 31% a year before, while closed models still took nearly three-quarters of spend. Most tokens go to models under three months old, yet people mostly switch when a successor in the same family arrives, and one lineage carried 65% of open-weight tokens.",
+  "changes": "It is the source of the churn figure behind C6, and it qualifies it: the turnover is mostly successive checkpoints of one lineage, not new architectures. For a provider that concentrates the per-model work. It replaces September's newsletter on open and closed shares.",
+  "caveats": "One gateway's traffic, developer-heavy, with no direct or enterprise contracts. It counts models and families, not architectures, so it cannot say how much engine work each successor needed. Read in part: the sections on model age, retention and open-weight share. The page opens with a line addressed to agents; it was not followed.",
+  "numbers": [
+    {
+      "metric": "Tokens going to models under three months old",
+      "value": "82% by October",
+      "baseline": "52% in November 2025; models over six months old fell from 19% to 6%",
+      "verification": "third-party",
+      "setup": "all OpenRouter traffic; 43% went to models under a month old"
+    },
+    {
+      "metric": "One lineage's share of open-weight tokens",
+      "value": "65% by November (DeepSeek)",
+      "baseline": "17% in March; one checkpoint alone carried nearly half in the week of 9 November",
+      "verification": "third-party",
+      "setup": "that checkpoint led tokens in 29 of 37 task types from 1 October to 30 November"
+    },
+    {
+      "metric": "A model losing share to its own successor",
+      "value": "28% of tokens to about 10% in two weeks",
+      "baseline": "its successor rose to about 20% over the same fortnight",
+      "verification": "third-party",
+      "setup": "DeepSeek V4.1 Flash and its 17 October checkpoint"
+    },
+    {
+      "metric": "Open-weight share of tokens",
+      "value": "78% in the week of 23 November",
+      "baseline": "31% in the week of 1 December 2025; closed models still take nearly three-quarters of spend",
+      "verification": "third-party"
+    },
+    {
+      "metric": "Organisations keeping most usage on one model",
+      "value": "about 60%",
+      "baseline": "all organisations on the gateway, while the number of models each uses rose from 14 to 18",
+      "verification": "third-party"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C6",
+      "direction": "complicates",
+      "note": "Turnover is real, 82% of tokens on models under three months old, but most of it is a successor replacing its own predecessor inside one lineage that carries 65% of open-weight tokens. That is less new engine work than the headline implies."
+    },
+    {
+      "claim": "C9",
+      "direction": "supports",
+      "note": "Coexistence at the gateway: open models take 78% of tokens and closed ones three-quarters of spend, with about 60% of organisations keeping one daily model and fanning out to others."
+    }
+  ],
+  "also": [
+    {
+      "label": "September newsletter it replaces",
+      "url": "https://openrouter.ai/data/newsletter/the-token-state-of-play"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

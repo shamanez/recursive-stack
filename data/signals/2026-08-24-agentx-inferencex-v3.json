@@ -16,25 +16,28 @@
   "venue": "cluster",
   "gist": "An open benchmark that replays 393 anonymised coding-agent sessions: many turns, contexts up to a million tokens, heavy prefix reuse, bursts of sub-agents. Every data point is a public CI run with its configuration committed. It replaced fixed-length request benchmarks as the number serving teams compete on.",
   "changes": "This is the hill everyone is climbing. Almost every result tracked here is stated against it. A shared, replayable workload is what made agent-driven optimisation possible outside the companies that own traffic. It is also a single target the whole field can overfit.",
-  "caveats": "One organisation's coding traces now define good serving. The post counts upstream fixes inconsistently (50+ and 70+) and many were still open. Part of the article is paywalled.",
+  "caveats": "The public part was read on 12 Dec; the rest is paywalled. One organisation's coding traces now define good serving. The post counts upstream fixes inconsistently (50+ and 70+) and many were still open. In August it said vLLM on AMD's chip trailed AMD's own engine and urged AMD to upstream.",
   "numbers": [
     {
       "metric": "Throughput from one scheduler change (decode interval after prefill)",
       "value": "+141%, with median TTFT rising from 36.5 s to 59 s",
       "baseline": "the same engine before the patch",
-      "verification": "public-run"
+      "verification": "public-run",
+      "setup": "DeepSeek-V4 Pro on the benchmark's traces; 99th-percentile gap between tokens fell 97%"
     },
     {
       "metric": "Keeping KV on CPU memory in vLLM",
       "value": "+81.7% throughput",
-      "baseline": "recomputing the context",
-      "verification": "public-run"
+      "baseline": "recomputing the prefix",
+      "verification": "public-run",
+      "setup": "DeepSeek-V4 hybrid attention, once the prefix no longer fits in GPU memory; mean latency 47% lower"
     },
     {
       "metric": "Prefix-cache hit rate after a checkpoint-retention fix on AMD",
       "value": "5.6% to 96.45%",
       "baseline": "before the fix",
-      "verification": "public-run"
+      "verification": "public-run",
+      "setup": "AMD's ATOM engine, the same trace at 48 concurrent"
     }
   ],
   "bears_on": [
@@ -60,6 +63,6 @@
       "url": "https://inferencex.semianalysis.com"
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

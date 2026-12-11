@@ -28,7 +28,7 @@
         "label": "SGLang kernel group",
         "from": 2.03,
         "to": 1.02,
-        "note": "Kernel group alone, then end to end",
+        "note": "Kernel group alone, then end to end, on a video model's decoder (one B200)",
         "signal": "2026-07-02-sglang-agent-assisted-development"
       },
       {
@@ -471,6 +471,71 @@
     "featured": false
   },
   {
+    "id": "session-cost",
+    "type": "bars",
+    "title": "What one coding-agent session costs, by model",
+    "takeaway": "The open model cost a twentieth of a frontier tier, and about what a closed cheap tier did until sessions ran long.",
+    "unit": "¢",
+    "groups": [
+      {
+        "id": "mid",
+        "name": "Sessions of 10 to 49 turns (median)"
+      },
+      {
+        "id": "long",
+        "name": "Sessions of 50 turns or more (median)"
+      }
+    ],
+    "rows": [
+      {
+        "label": "DeepSeek V4.1 Flash (open)",
+        "value": 2.7,
+        "group": "mid",
+        "note": "The gateway's pick for routine, well-specified agent work",
+        "signal": "2026-12-07-openrouter-session-cost-deepseek-claude"
+      },
+      {
+        "label": "Claude Haiku 5.5 (closed, cheap tier)",
+        "value": 4.3,
+        "group": "mid",
+        "note": "Lists below the open model per token and scores higher on a general reasoning index",
+        "signal": "2026-12-07-openrouter-session-cost-deepseek-claude"
+      },
+      {
+        "label": "Claude Sonnet 5.5",
+        "value": 53,
+        "group": "mid",
+        "note": "About 20 times the open model",
+        "signal": "2026-12-07-openrouter-session-cost-deepseek-claude"
+      },
+      {
+        "label": "Claude Opus 5.5",
+        "value": 133,
+        "group": "mid",
+        "note": "About 50 times the open model",
+        "signal": "2026-12-07-openrouter-session-cost-deepseek-claude"
+      },
+      {
+        "label": "DeepSeek V4.1 Flash, long sessions",
+        "value": 17,
+        "group": "long",
+        "note": "",
+        "signal": "2026-12-07-openrouter-session-cost-deepseek-claude"
+      },
+      {
+        "label": "Claude Haiku 5.5, long sessions",
+        "value": 73,
+        "group": "long",
+        "note": "Four times the open model once sessions run long",
+        "signal": "2026-12-07-openrouter-session-cost-deepseek-claude"
+      }
+    ],
+    "caption": "Median cost in US cents of one paid Claude Code session on OpenRouter, 30 days ending 1 November 2026, with cached tokens billed as they were. A cell needs at least 200 sessions from 50 users. Cost per session, not per solved task. Sonnet and Opus cost $3.99 and $8.49 at 50 turns or more, left off to keep the scale readable.",
+    "claims": [
+      "C9"
+    ]
+  },
+  {
     "id": "day-zero-gap",
     "type": "bars",
     "title": "How much faster a new model is served two weeks after release",
@@ -696,6 +761,71 @@
       "C13"
     ],
     "featured": false
+  },
+  {
+    "id": "cache-retention",
+    "type": "bars",
+    "title": "What a shorter cache retention leaves to re-read",
+    "takeaway": "Keeping caches 15 minutes left 61% more prompt reading than keeping everything. A benchmark replay needed only five minutes.",
+    "unit": "%",
+    "groups": [
+      {
+        "id": "people",
+        "name": "Coding-agent sessions driven by people"
+      },
+      {
+        "id": "bench",
+        "name": "A benchmark replayed on the same service"
+      }
+    ],
+    "rows": [
+      {
+        "label": "Kept 15 minutes",
+        "value": 60.9,
+        "group": "people",
+        "note": "The cheapest setting to run under the authors' prices: 0.42x the cost of one minute",
+        "signal": "2026-11-20-freeinference-agentic-traces"
+      },
+      {
+        "label": "Kept 30 minutes",
+        "value": 35,
+        "group": "people",
+        "note": "API cost is within 4% of its minimum here",
+        "signal": "2026-11-20-freeinference-agentic-traces"
+      },
+      {
+        "label": "Kept one hour",
+        "value": 21,
+        "group": "people",
+        "note": "",
+        "signal": "2026-11-20-freeinference-agentic-traces"
+      },
+      {
+        "label": "Kept six hours",
+        "value": 7,
+        "group": "people",
+        "note": "",
+        "signal": "2026-11-20-freeinference-agentic-traces"
+      },
+      {
+        "label": "Kept one day",
+        "value": 1,
+        "group": "people",
+        "note": "25.6x the storage of 15 minutes; most of it blocks that will never be read again",
+        "signal": "2026-11-20-freeinference-agentic-traces"
+      },
+      {
+        "label": "SWE-Bench replay, kept five minutes",
+        "value": 3,
+        "group": "bench",
+        "note": "Its sessions were 9.4x shorter with a fifth of the context",
+        "signal": "2026-11-20-freeinference-agentic-traces"
+      }
+    ],
+    "caption": "Prompt tokens read again, as a percentage above what unlimited retention would need. Replayed from 3.7 months of coding-agent traffic on FreeInference, a public service: 12,000 sessions across 13 harnesses. Storage is priced at $30 per million token-days against $1 per million tokens re-read, the authors' assumption. Even with unlimited retention, harnesses rewriting earlier context cause 62% of what is read again.",
+    "claims": [
+      "C2"
+    ]
   },
   {
     "id": "cache-translation-speed",

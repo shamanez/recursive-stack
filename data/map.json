@@ -23,13 +23,13 @@
       "listens": "How hard the first task of the session looks, live load and price on each model, and whether a cache would be lost by switching.",
       "clock": "request",
       "status": "working",
-      "bought": "Vendors report 35 to 74% lower cost. Two outside indexes found every shipped router matched or beaten by a single model. A frontier model handing sub-tasks to an open one solved the same tasks for 38 to 43% of the cost.",
+      "bought": "Vendors report 35 to 74% lower cost; outside indexes found every shipped router matched or beaten by one model. Delegating sub-tasks to an open model cost 38 to 43% as much. In real sessions the open model cost a twentieth of a frontier tier.",
       "connects": "Most agent tokens are cached re-reads and a cache belongs to one model, so routes change at session start, compaction or sub-agent launch. Translating the cache would loosen that; it is still research, and it weakened one receiver's defences. Each routed model needs its own drafter and engine.",
       "signals": [
         "2026-08-13-databricks-smart-routing",
         "2026-07-22-cursor-router",
         "2026-07-30-copilot-agent-traces",
-        "2026-09-22-openrouter-token-state-of-play",
+        "2026-12-openrouter-state-of-ai-2026",
         "2026-05-14-twinrouterbench",
         "2026-11-06-openrouter-auto-code-routers",
         "2026-11-baseten-speculative-encoding",
@@ -41,7 +41,8 @@
         "2026-11-09-kv-translation-hybrid-attention",
         "2026-11-09-bridgekv-big-prefill-small-decode",
         "2026-11-26-aimultiple-router-benchmark",
-        "2026-11-24-delegent"
+        "2026-11-24-delegent",
+        "2026-12-07-openrouter-session-cost-deepseek-claude"
       ],
       "claims": [
         "C9",
@@ -67,14 +68,15 @@
       "listens": "Where the session's cached context lives, and how many uncached tokens or active streams each server has in flight.",
       "clock": "request",
       "status": "working",
-      "bought": "2.9x input throughput on code generation against round-robin, and nothing on a decode-bound workload. Re-searching its cache weighting hourly bought 13% more goodput per GPU in one vendor test. A missed route cut reuse from 89% to 29% in one production trace.",
+      "bought": "2.9x input throughput on code generation against round-robin, nothing on decode-bound work. A policy searched per cluster in a simulator checked on live traffic cut P90 first-token time 27% at Alibaba. A missed route cut reuse from 89% to 29% in one production trace.",
       "connects": "Sticky routing is what makes the prompt cache pay, and the cache is most of an agent workload's cost. It needs the cache map kept by lever 3, and it can take hints from the agent harness about priority and expected length.",
       "signals": [
         "2026-08-17-llmd-sticky-until-saturated",
         "2026-09-08-vllm-agentx",
         "2026-07-30-copilot-agent-traces",
         "2026-10-16-m365-kv-residency",
-        "2026-11-dynamo-planner-retune"
+        "2026-11-dynamo-planner-retune",
+        "2026-12-09-shadowsched"
       ],
       "claims": [
         "C2"
@@ -226,9 +228,9 @@
         "2026-03-26-cursor-real-time-rl",
         "2026-08-26-harvey-tenet",
         "2026-11-24-baseten-harvey-post-training",
-        "2026-11-18-datadog-fine-tune-baseten",
         "2026-11-04-cognition-swe-2-flash",
-        "2026-05-07-openai-fine-tuning-wind-down"
+        "2026-05-07-openai-fine-tuning-wind-down",
+        "2026-12-04-sglang-v1-weight-updates"
       ],
       "claims": [
         "C10"
@@ -253,7 +255,7 @@
       "listens": "How sure the model already is of the next token, how full the batches are, the request's latency budget, and how much cache memory each extra pass would take.",
       "clock": "request",
       "status": "early",
-      "bought": "Trained in: a 26B its maker says leads open models under 100B, and an unscored 750B flagship at 1.32x prefill time. Re-running 7% of tokens adds 3 to 4 points. Retrofitted, a point or two; a plain 14B beat a looped 8B.",
+      "bought": "At 700B, a loop added by fine-tuning matched a 38% larger model for 0.74% more weights, at 1.5x the layer work; Z.ai's 750B loop costs 1.32x prefill. Re-running 7% of tokens adds 3 to 4 points. Retrofitted without training: a point or two.",
       "connects": "Depth meets speculation here: a looped model can draft with a shallow pass and check at full depth, 2 to 6x faster in one study, with no separate drafter (lever 4). A cache per pass fits fewer sequences per GPU; GLM-5.4 keeps one small window and pays in compute.",
       "signals": [
         "2026-11-20-inkling-2-mini",
@@ -263,7 +265,8 @@
         "2026-05-22-training-free-looped-transformers",
         "2026-10-06-hybrid-latent-attention-looped",
         "2026-11-25-floodgates-looped-self-drafting",
-        "2026-12-02-fireworks-looped-pipeline-glm54"
+        "2026-12-02-fireworks-looped-pipeline-glm54",
+        "2026-12-08-mimimo-looped-700b"
       ],
       "claims": [
         "C11"
@@ -309,10 +312,11 @@
         ],
         "what": "When sessions outgrow GPU memory, their context is kept in host memory or a shared store and fetched back, instead of being read again.",
         "status": "working",
-        "bought": "A host-memory tier gave 3.9x output throughput once sessions outgrew the GPU, against GPU memory alone. A shared cache store cut one provider's prefill machines from 58 to 34. Evicting by predicted idle time, not recency, cut return first-token time 20%.",
+        "bought": "A host-memory tier gave 3.9x output throughput once sessions outgrew the GPU. A shared store cut one provider's prefill machines from 58 to 34. In one public trace, keeping caches 15 minutes was cheapest but left 61% more prompt reading than keeping everything.",
         "signals": [
           "2026-11-23-llmd-sglang-tiered-kv-cache",
           "2026-11-16-sarvam-token-factory",
+          "2026-11-20-freeinference-agentic-traces",
           "2026-07-30-copilot-agent-traces"
         ]
       },
@@ -381,13 +385,13 @@
       ],
       "do": "Capture real sessions at your gateway with their timing, context lengths and cache behaviour, strip the content, and replay them against a candidate stack at real concurrency. Replayers exist, and Dynamo records content-free traces in its own stack; elsewhere you write the capture.",
       "bought": "Nothing by itself. It let an academic group with no customers top the public board, and drives one company's loop. Public agent traces overstated capacity by about 1.7x for four models and hid a routing bug.",
-      "watch": "Re-running agents instead of replaying their recordings drifted token load up to 5x, and traces from another model mislead. One provider's stored prompts leaked through an agent-committed credential; it now defaults to zero retention.",
+      "watch": "Re-running agents instead of replaying recordings drifted token load up to 5x, and another model's traces mislead. Benchmark replays ran 9.4x shorter than people's sessions and needed five minutes of cache retention, not a day.",
       "signals": [
         "2026-08-24-agentx-inferencex-v3",
         "2026-10-28-decagon-autoresearch",
         "2026-11-19-validation-driven-deployment",
-        "2026-11-21-together-prompt-leak",
-        "2026-11-dynamo-planner-retune"
+        "2026-11-dynamo-planner-retune",
+        "2026-11-20-freeinference-agentic-traces"
       ],
       "parts": [
         {
@@ -419,6 +423,11 @@
           "label": "Dynamo request recording",
           "url": "https://docs.nvidia.com/dynamo/dev/digest/planner-retune",
           "note": "Each frontend writes one record per request: timing, token counts and hashes of the prompt's cache blocks, never the text. Its planner replays them hourly."
+        },
+        {
+          "label": "FreeInference agent trace",
+          "url": "https://github.com/HarvardMadSys/freeinference_agentic_trace",
+          "note": "Harvard and Chicago. 12,000 coding-agent sessions driven by people on a public service, 3.7 months, with the analysis code."
         }
       ]
     },
@@ -467,7 +476,7 @@
         "worker",
         "split"
       ],
-      "do": "Search the settings you already have against the rig: cache-aware and sticky routing, the prefill and decode split, caps on long prefills, cache retention. Use plain search here, not agents. Screen candidates in a simulator first: one picked policies that held on hardware.",
+      "do": "Search the settings you already have against the rig: cache-aware and sticky routing, the prefill and decode split, caps on long prefills, cache retention. Use plain search here, not agents. Screen candidates in a simulator first; Alibaba checks its simulator against live traffic continuously.",
       "bought": "The largest reported gains for the least risk: 2.9x from cache-aware routing on code generation, 3.9x from a host-memory cache tier once sessions outgrew GPU memory, up to 93% from a prefill cap. One default flag explained 78% of a gap between two engines.",
       "watch": "Plain search beat every coding agent here in an independent test. Prefill-bound gains do not appear on decode-bound work. A shared-storage cache tier added 14 to 66% to first-token time and paid only on failover.",
       "signals": [
@@ -478,7 +487,8 @@
         "2026-11-23-llmd-sglang-tiered-kv-cache",
         "2026-10-09-blis-simulate-before-you-scale",
         "2026-07-30-copilot-agent-traces",
-        "2026-10-16-m365-kv-residency"
+        "2026-10-16-m365-kv-residency",
+        "2026-12-09-shadowsched"
       ],
       "parts": [
         {
@@ -566,14 +576,14 @@
         "decode"
       ],
       "do": "Have an agent port each new model into your engine against an exact oracle: its outputs must match the reference layer by layer. Then run steps 3 and 4 for it from a script, not by hand.",
-      "bought": "On the public board, a new model's throughput per GPU rose 1.2 to 2.9x per chip in its first fortnight. Published skills let a coding agent port a model by chasing layer-by-layer divergence. A typical start-up changes its top model within a month.",
+      "bought": "On the public board, a new model's throughput per GPU rose 1.2 to 2.9x per chip in its first fortnight. Published skills let a coding agent port a model by chasing layer-by-layer divergence. Most of a gateway's tokens go to models under three months old, mostly same-family successors.",
       "watch": "Bring-up times show on the public board; no provider has published its own time or cost. Porting has an exact oracle and optimisation does not, so the gate for one will not do for the other.",
       "signals": [
         "2026-11-20-agentx-kimi-k31-first-fortnight",
         "2026-06-18-modular-agent-skills",
         "2026-07-02-sglang-agent-assisted-development",
         "2026-11-inferact-autonomous-inference-system",
-        "2026-09-22-openrouter-token-state-of-play",
+        "2026-12-openrouter-state-of-ai-2026",
         "2026-11-25-vllm-singapore-meetup"
       ],
       "parts": [
@@ -647,7 +657,6 @@
         "2026-08-13-databricks-smart-routing",
         "2026-11-06-openrouter-auto-code-routers",
         "2026-08-26-harvey-tenet",
-        "2026-11-18-datadog-fine-tune-baseten",
         "2026-11-04-cognition-swe-2-flash",
         "2026-09-21-fireworks-frontier-is-a-router",
         "2026-10-28-github-copilot-fusion",
@@ -697,14 +706,15 @@
         "engine"
       ],
       "do": "Re-search cheap settings on a clock, re-run the expensive steps when traffic drifts, promote winners through shadow traffic, and send upstream whatever is not specific to you.",
-      "bought": "One provider shadowed all live traffic onto a new build before cutover. Another screens changes in a calibrated simulator, then live A/B tests, with an engineer approving each. NVIDIA's planner re-searches routing and scaling hourly in simulation: 13% more goodput per GPU in one test.",
-      "watch": "Retuning on a clock replaces drift detection only for cheap settings; nobody says when to redo drafters or kernels. Nothing public compares a shadow's outputs with the live side, or simulates unseen traffic.",
+      "bought": "One provider shadowed all live traffic onto a new build before cutover. Alibaba copies live requests into a CPU simulator to choose each cluster's routing policy: P90 first-token time fell 27% against hand tuning. NVIDIA's planner re-searches routing and scaling hourly: 13% more goodput per GPU.",
+      "watch": "Retuning on a clock replaces drift detection only for cheap settings; nobody says when to redo drafters or kernels. A simulator left alone through seven engine updates drifted to between 9 and 67% error.",
       "signals": [
         "2026-11-inferact-autonomous-inference-system",
         "2026-11-04-together-compiler",
         "2026-11-09-evolving-infra",
         "2026-11-16-sarvam-token-factory",
-        "2026-11-dynamo-planner-retune"
+        "2026-11-dynamo-planner-retune",
+        "2026-12-09-shadowsched"
       ],
       "parts": [
         {
@@ -729,7 +739,7 @@
   "open_ground": [
     {
       "head": "How to tell that traffic has drifted",
-      "text": "No provider says how it detects drift. Two vendors skip detection for cheap settings: Alibaba profiles deployments in 30-second windows; NVIDIA re-searches routing and scaling hourly in simulation. Drafters and kernels have no trigger.",
+      "text": "No provider says how it detects drift. Alibaba counted: a cluster's conditions changed every six days. Vendors re-search cheap settings on a clock or in a shadow simulator. Drafters and kernels have no trigger.",
       "claims": [
         "C2"
       ],
@@ -738,12 +748,13 @@
         "2026-11-04-together-compiler",
         "2026-11-inferact-autonomous-inference-system",
         "2026-09-30-alibaba-herschel",
-        "2026-11-dynamo-planner-retune"
+        "2026-11-dynamo-planner-retune",
+        "2026-12-09-shadowsched"
       ]
     },
     {
-      "head": "Judging a change on traffic you have not seen",
-      "text": "Replay covers only recorded traffic; another model's traces overstated capacity by 1.7x. Simulators screen settings, and kernel changes from measured timings, within 7%. None models host-side work or is checked against live traffic.",
+      "head": "Judging an engine change on traffic not yet seen",
+      "text": "Alibaba checks a simulator against live traffic, within 8%, for prefill routing. Nobody does it for kernels, drafters or decode. Replay covers only recorded traffic; a benchmark replay ran 9.4x shorter than real sessions.",
       "claims": [
         "C4"
       ],
@@ -754,7 +765,9 @@
         "2026-11-19-validation-driven-deployment",
         "2026-10-09-blis-simulate-before-you-scale",
         "2026-11-16-sarvam-token-factory",
-        "2026-11-27-a2optimizer"
+        "2026-11-27-a2optimizer",
+        "2026-11-20-freeinference-agentic-traces",
+        "2026-12-09-shadowsched"
       ]
     },
     {

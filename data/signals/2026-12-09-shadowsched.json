@@ -1,0 +1,80 @@
+{
+  "id": "2026-12-09-shadowsched",
+  "title": "ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation",
+  "url": "https://arxiv.org/abs/2612.14428",
+  "org": "Shanghai Jiao Tong University (IPADS) and Alibaba Group",
+  "authors": "Jiahao Wang, Kaixi Zhang, Shitong Chen, Xingda Wei, Sijie Shen, Jinyu Gu, Chenguang Fang, Wenyuan Yu, Rong Chen",
+  "published": "2026-12-09",
+  "added": "2026-12-12",
+  "kind": "paper",
+  "layers": [
+    "routing",
+    "serving",
+    "loop"
+  ],
+  "mechanism": "online",
+  "venue": "cluster",
+  "gist": "Alibaba's model service searches each cluster's request-scheduling policy offline in a fast CPU simulator, then copies live gateway requests to a full-scale simulated cluster beside production to check the simulator and compare the best candidates. Coding agents recalibrate the simulator after each model, chip or engine change. It has run for a month on several thousand-GPU prefill clusters serving models up to 2.4T parameters.",
+  "changes": "The first simulator checked continuously against live traffic, which was open ground until today. It is a cheap oracle for one lever, routing on prefill clusters, and part of what C4 said would lower it. It is also a provider investing in evaluation, and it goes stale in days without upkeep.",
+  "caveats": "The authors' own system and numbers. Prefill-only clusters and scheduling policy; no kernels, drafters or decode. Error reached 48% in one queuing burst, and 9 to 67% when simulator updates were skipped across seven engine updates. An agent told only to reach 5% error overfitted the trace. Read in part: the abstract and passages of the characterisation, calibration and evaluation.",
+  "numbers": [
+    {
+      "metric": "Mean first-token time, simulated against production",
+      "value": "within 8% over multi-day runs; under 5% on most clusters",
+      "baseline": "live production latency on the same requests",
+      "verification": "self-reported",
+      "setup": "thousand-GPU prefill clusters at Alibaba Bailian; a queuing burst reached 48%"
+    },
+    {
+      "metric": "First-token time after a searched policy shipped",
+      "value": "13% lower mean, 27% lower P90",
+      "baseline": "the policy engineers had tuned by hand, in a canary on production clusters",
+      "verification": "self-reported",
+      "setup": "one cluster; now rolled out to similar ones"
+    },
+    {
+      "metric": "Cost of the shadow simulation",
+      "value": "under 2% as many vCPUs as the cluster's GPU hosts",
+      "baseline": "the production cluster it mirrors",
+      "verification": "self-reported",
+      "setup": "one tuning run took 52 CPU-minutes offline and 6 hours of live shadowing"
+    },
+    {
+      "metric": "How often a cluster's policy needs changing",
+      "value": "443 hand changes on 276 clusters in 16 weeks; conditions changed every 6.1 days at the median",
+      "baseline": "27 engineers tuning by hand",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Recalibrating the simulator by coding agents",
+      "value": "10.2 hours after an engine update, 18.2 hours with a parallelism change",
+      "baseline": "skipping it left 8.9 to 66.9% error in mean first-token time, against under 5% recalibrated",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C4",
+      "direction": "complicates",
+      "note": "A named lowering condition, in part: simulated traffic predicted production within 8% for under 2% of the fleet's CPUs. Only for routing on prefill clusters, and only while agents keep recalibrating it. The paper also says small test beds and offline simulators mislead."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "Every cluster needs its own policy and conditions change about weekly: 443 hand changes across 276 clusters in 16 weeks."
+    },
+    {
+      "claim": "C6",
+      "direction": "supports",
+      "note": "Model, chip and engine changes outran 27 engineers tuning by hand; the simulator alone needs 10 to 18 hours of agent work after each change."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text",
+      "url": "https://arxiv.org/html/2612.14428"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

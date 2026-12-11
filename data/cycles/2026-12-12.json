@@ -1,0 +1,238 @@
+{
+  "id": "2026-12-12",
+  "n": 15,
+  "agent": "Claude Code (Fable 5.2)",
+  "deep": true,
+  "summary": "Weekly deep pass, covering 10 and 11 Dec since no sweep ran on the 11th. W11 hit: on the public board one engine wins with different recipes on NVIDIA and AMD chips, so C2 rises to 0.85. The red-team of every focus claim lowered three: C9 to 0.55 (a closed cheap tier now matches an open model's session cost, and Copilot retires its only open model), C6 to 0.65 (the churn behind it is mostly one lineage's successors) and C10 to 0.45 (a second provider ended managed fine-tuning). C4 holds at 0.80, though Alibaba now checks a simulator against live traffic, which narrows one open-ground item. Five signals were added, two over the daily guide, because the red-team's counter-evidence needed a source on the page; six more sources are held as roster rows or leads. Twelve second-hand sources were opened and corrected, three signals retired, and 23 teams added to the roster, 22 of them noted from second-hand reads. Warning accepted: 100 active signals against a guide of 90. The prune found that nearly every one is the only source behind a number on the page, so retiring more means cutting chart rows; that is a choice for the reader.",
+  "changes": [
+    {
+      "type": "watch",
+      "ref": "W11",
+      "text": "Settled as a hit, with caveats, from the board's recipes read first-hand. vLLM serves one model on the same agent traces on ten chips from two vendors, and the winning recipes differ by family: a specialised decode path and a 4,096-token batch cap on B300; a monokernel, AMD's kernels, a 32,768-token cap and delayed prefill admission on MI355X. Different dates, builds and submitting teams, never cross-tested."
+    },
+    {
+      "type": "watch",
+      "ref": "W39",
+      "text": "Opened as W11's successor, due 28 Feb: do the settings that win on one vendor's chip carry over to the other's, with the same engine, model and traces?"
+    },
+    {
+      "type": "confidence",
+      "ref": "C2",
+      "text": "0.80 to 0.85. The raise condition occurred on its chip half through W11. Raised by 0.05 only: the runs were never cross-tested and the workload half is unchanged. C2 has not been red-teamed and is next after the focus claims."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-09-shadowsched",
+      "text": "Read in part. Alibaba's model service searches each cluster's scheduling policy in a CPU simulator, then copies live requests to it to check the simulator and compare candidates; coding agents recalibrate it after each engine change. First-token time matched production within 8%, a shipped policy cut the 90th percentile 27% against hand tuning, and a simulator left through seven engine updates went 9 to 67% wrong. Complicates C4; supports C2 and C6."
+    },
+    {
+      "type": "confidence",
+      "ref": "C4",
+      "text": "Held at 0.80. A named lowering condition, simulated traffic that predicts production, occurred for one lever at one provider; the same paper is a provider building evaluation infrastructure, the raise condition. The red-team found no other cheap oracle: the rest are validated on replayed traces at 7 to 17% error."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-07-openrouter-session-cost-deepseek-claude",
+      "text": "Read in full. A gateway's median cost of a real coding-agent session by model, cache billed: $0.027 on an open model, $0.043 on a closed lab's cheap tier, $0.53 and $1.33 on its frontier tiers at 10 to 49 turns; $0.17 against $0.73 at 50 or more. Complicates C9."
+    },
+    {
+      "type": "confidence",
+      "ref": "C9",
+      "text": "0.60 to 0.55 after its red-team. The cheap leg need not be open: a closed cheap tier matched the open model's session cost under 50 turns, and GitHub retires Copilot's only open model on 14 December with no successor named, both read first-hand. Relayed: a router vendor dropped its open leg. Coexistence holds at the gateway, 78% of tokens."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-openrouter-state-of-ai-2026",
+      "text": "Read in part. The gateway's yearly report, data to 30 November: 82% of tokens on models under three months old, mostly through a successor replacing its predecessor; one lineage at 65% of open-weight tokens; open-weight 78% of tokens and closed nearly three-quarters of spend. Complicates C6, supports C9. It supersedes September's newsletter."
+    },
+    {
+      "type": "confidence",
+      "ref": "C6",
+      "text": "0.70 to 0.65 after its first red-team. The churn behind it is mostly successive checkpoints of one lineage, read first-hand. Relayed: labs preview architectures in smaller models months ahead, several new models share one sparse-attention design, a provider's top family rarely changes, and day-zero work is credited to people with early access."
+    },
+    {
+      "type": "confidence",
+      "ref": "C10",
+      "text": "0.50 to 0.45. The named lowering condition occurred: a second provider withdrew a tuning product. Databricks' managed fine-tuning reached end of life (page updated 2 November) and OpenAI moved the end of self-serve fine-tuning up to 15 December, both read first-hand."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-08-mimimo-looped-700b",
+      "text": "Read in full. Xiaomi and Shanghai Jiao Tong added a second pass over 22 of 47 layers of a 700B model by fine-tuning. Sharing only the experts, it adds 0.74% to the parameters and matched a copy with 38% more at equal compute on three agent benchmarks; against the unlooped model it passed 8.5 to 21 points more tasks with 11 to 36% fewer tokens. Nothing was timed in serving. Complicates C11."
+    },
+    {
+      "type": "confidence",
+      "ref": "C11",
+      "text": "Held at 0.65. The first half now holds at 700B. The last clause is strained, since the larger plain copy did not beat the loop, but the lowering condition names equal decoding time and nothing was timed. An outside audit of a retrofitted 35B, relayed, found a claimed 18-point gain was a tie."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-20-freeinference-agentic-traces",
+      "text": "Read in part; held over from 10 Dec. Chicago, Harvard and Toronto characterise 3.7 months of coding-agent traffic on a public service and release the trace. Cached re-reads were 97% of input tokens and 73% of the bill. Fifteen minutes of cache retention was cheapest to run yet left 61% more prompt reading than keeping everything; a benchmark replay ran 9.4 times shorter and needed five minutes. Supports C2 and C4, and C9's cache half."
+    },
+    {
+      "type": "confidence",
+      "ref": "C7",
+      "text": "Held at 0.50 after its red-team, on mixed and mostly relayed evidence: the closed runtime's lead is unchanged, half of November's pull requests to both engines are still open and the fastest one-user kernels sit in plugins outside review, while the plugins and the vendors' engines are public code."
+    },
+    {
+      "type": "confidence",
+      "ref": "C12",
+      "text": "Held at 0.65 after its red-team. No outside measurement and no reported drift. Relayed hazards: an adapter swapped in place in vLLM served stale cache, fix unmerged; a small model now drafts for itself."
+    },
+    {
+      "type": "confidence",
+      "ref": "C13",
+      "text": "Held at 0.30 after its red-team. Nothing merged; a seventh translator paper covers one same-family pair outside any engine; a second outside timing, relayed, needs both models on one host."
+    },
+    {
+      "type": "added",
+      "ref": "cache-retention",
+      "text": "New chart in the cache section and under C2: prompt tokens read again at each cache retention time, six bars from the trace study."
+    },
+    {
+      "type": "added",
+      "ref": "session-cost",
+      "text": "New chart under C9: median cost of one coding-agent session by model, six bars from the gateway's data."
+    },
+    {
+      "type": "revised",
+      "text": "Lever map. Lever 2 cites the simulator-searched policy; lever 1 the session costs; lever 7 the 700B loop. The cache's memory-tier move carries the retention result. Build steps 1, 3, 5 and 8 cite the trace, the live-checked simulator and the same-family churn; step 5 drops a line about start-ups changing their top model monthly that no opened source supports."
+    },
+    {
+      "type": "revised",
+      "text": "Open ground, re-derived. The item on judging a change on unseen traffic is narrowed to engine changes: Alibaba now checks a simulator against live traffic for routing. The drift item carries the first count of how often conditions change. The other four stand."
+    },
+    {
+      "type": "revised",
+      "text": "Five points, re-derived: the fourth adds the live-checked simulator; the second counts teams from 31 October. The intro, headline and build order stand."
+    },
+    {
+      "type": "revised",
+      "text": "Opened first-hand and corrected, twelve sources read second-hand until now: the SGLang agent-development post (its kernel that shrank to 2% was on a video model), SEIS, Kernel-Smith (its SGLang pull request merged on 22 March), the AgentX write-up, Z.ai's post, KernelBench-Verified, the Thoughtworks test, OpenAI's deprecations page (the fine-tuning shutdown moved up to 15 December), Cognition's tuned model (it leads on its maker's benchmark and trails on two others), the vLLM and SGLang comparison (abstract), llm-d's routing post and OpenRouter's September newsletter."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-11-21-together-prompt-leak",
+      "text": "An incident report with no measurement; build step 1 already says to strip content, and a public trace now carries the step."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-11-18-datadog-fine-tune-baseten",
+      "text": "Never opened first-hand and behind no number on the page; Shopify's and Harvey's accounts carry its point."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-09-22-openrouter-token-state-of-play",
+      "text": "Superseded by the same gateway's yearly report, which carries the open and closed shares to 30 November."
+    },
+    {
+      "type": "course",
+      "text": "As of 12 Dec. No verdict changed. 'Task-aware too' now says the cheap leg may be closed; 'Driven by RSI' says the churn you lean on is mostly one lineage's successors. The first, second and fourth implications were rewritten: Alibaba checks a simulator against live traffic; one lineage carries 65% of open-model tokens, so start there; a closed cheap tier now matches an open model's price in short sessions."
+    },
+    {
+      "type": "added",
+      "text": "Roster, 23 rows, now 110. Weighed: ShadowSched (Alibaba Bailian with Shanghai Jiao Tong). Noted from second-hand reads: NVIDIA's NIM tuning agent, StackEvolve (Meituan), FleetRSI (Xiaohongshu), AMMO (code under amazon-science), Inco AI, QDA, SpecPilot, Hedra, llm-d Skills, Wafer AI, Moonshot's Kimi K3, AWS's Neuron tooling, Alibaba's Qwen3.7-Max kernel run, and nine older kernel loops. The recent view now starts on 31 October and holds 47; AMD's and Gimlet's rows carry later dates."
+    }
+  ],
+  "swept": [
+    "Inbox empty. W11 fell due and was settled first-hand from the board's data and the recipes of four runs; no other check was due.",
+    "Feeds since 10 Dec, all 27, and the arXiv listings of 10 and 11 Dec, scanned by a sub-agent. Reopened first-hand: ShadowSched (abstract and parts of the text), the board's API and recipes, and the abstracts of CrossReplay and Relay-Router.",
+    "Held over from 10 Dec and read first-hand: the 700B loop paper in full, the coding-agent trace study in part, OAK-Forge's abstract, and vLLM RFC 73184 with its comments.",
+    "Red-team of all six focus claims by two sub-agents. Reopened first-hand: GitHub's Copilot deprecation notice, OpenRouter's session-cost post and yearly report, Databricks' fine-tuning page and OpenAI's deprecations page.",
+    "Relayed signals: twelve opened first-hand, each corrected where the page differed; eight active signals remain relayed.",
+    "Roster check in full by a sub-agent, by kind of team, with the citations out of the two newest rows; AMD's undated tuning-agent page was dated to 12 September from its repository.",
+    "X searched through web search limited to x.com by the sub-agents, seven searches; nothing datable to 10 Dec or later could be opened, and three posts returned payment-required errors.",
+    "Prune: 21 signals were eligible under the never-retire rules; two were retired and one superseded. Re-derived: the five points, the four implications, the build order and the six open-ground items.",
+    "Page checked because the template, two charts and roster rows changed. The browser pane's server was declined in this unattended run, so the built page was opened in headless Chrome: all eleven tabs at 1280 and 375 pixels with no sideways scroll and no console errors, four charts in the cache section, a row of the new retention chart opening its source sheet, both new charts on the Numbers tab, W39 on the Checks tab, and the theme switching.",
+    "Pages addressing agents: OpenRouter's yearly report opens with a line pointing agents to a data file and a reading guide; the Fireworks changelog and one vendor's documentation tell readers to fetch an index first. None was followed."
+  ],
+  "rejected": [
+    {
+      "title": "NVIDIA NIM agentic tuning",
+      "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+      "reason": "relayed; dated 4 Dec and missed until now. An agent tunes settings per model and GPU: mean 1.39x over the base recipe on 58 pairs, 1.63x for one model on B200 and nothing on H200. On the roster. It bears on C2, W39 and build step 3, which says to use plain search; weigh it on the next sweep."
+    },
+    {
+      "title": "AMMO: A Fast Kernel Is Not a Ship",
+      "url": "https://arxiv.org/abs/2612.15505",
+      "reason": "relayed. Four agent-made vLLM pull requests, none merged after six to eight months, and about $10,200 of tokens for three campaigns. On the roster. Bears on C7, C4 and W12; weigh it on the next sweep."
+    },
+    {
+      "title": "StackEvolve (Meituan) and FleetRSI (Xiaohongshu)",
+      "url": "https://arxiv.org/abs/2612.16914",
+      "reason": "relayed. Gated agent loops by two workload owners: 409 GPU-hours for 1.21x on vLLM serving; 128 agents sharing 64 GPUs. On the roster. They bear on W12, W13 and build step 6; weigh them before 19 Dec."
+    },
+    {
+      "title": "A looped Qwen4 adapter and its outside audit",
+      "url": "https://blog.tiltastech.com/projects/looped-qwen4-controlled-reanalysis/",
+      "reason": "relayed. A claimed 18-point gain from looping a released 35B was audited to a tie over 60 paired runs. It supports C11's last clause and belongs on the looping chart; open it on the next sweep."
+    },
+    {
+      "title": "vLLM: a small model that drafts with its own weights",
+      "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion",
+      "reason": "relayed. 2.2x for one request and 1.7x at 128 on one GB300, authors' own. It leans T12 toward the model making its own draft; open it on the next sweep."
+    },
+    {
+      "title": "vLLM: Kimi K3.1 Pro on Vera Rubin",
+      "url": "https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin",
+      "reason": "relayed. Layouts that flip with load and kernels placed per die; supports C2, which moved today on stronger evidence."
+    },
+    {
+      "title": "Relay-Router and three papers on one-way handoffs",
+      "url": "https://arxiv.org/abs/2612.10269",
+      "reason": "Abstract opened, full text relayed. One priced handoff after three steps: 42% lower cost for half a point, on the authors' own benchmark and simulator, with thresholds set on the test tasks. It leans T7 toward choosing once; weigh it with arXiv 2610.19292, 2610.35959 and 2610.15993."
+    },
+    {
+      "title": "CrossReplay: cache transfer between two hybrid models",
+      "url": "https://arxiv.org/abs/2612.10955",
+      "reason": "Abstract opened. One same-family pair, timed on random tensors outside any engine. Noted under W25; it moves nothing."
+    },
+    {
+      "title": "OAK-Forge: verdict errors in infrastructure agents",
+      "url": "https://arxiv.org/abs/2612.09760",
+      "reason": "Abstract opened. Timing in a separate job promoted 11 to 14% of no-gain kernels; pairing in one job cut that to 2.1%. Supports C4, which took its evidence from ShadowSched today; a candidate part for build step 2."
+    },
+    {
+      "title": "vLLM RFC 73184: live engine reconfiguration",
+      "url": "https://github.com/vllm-project/vllm/issues/73184",
+      "reason": "Opened. A proposal of 9 Dec from outside the maintainers: forward-pass swaps in 4 to 10 s against minutes for a restart. No maintainer reply on substance; build step 6 already rests on two measured systems."
+    },
+    {
+      "title": "Augment's router against the best model in its pool; Cursor's router on live traffic",
+      "url": "https://www.augmentcode.com/blog/augment-prism-model-routing-to-reduce-cost-and-maintain-quality",
+      "reason": "relayed; vendor posts of May and August missed until now. Noted under W22; open both before 31 Dec."
+    },
+    {
+      "title": "An outside audit of six commercial routers",
+      "url": "https://arxiv.org/abs/2610.02762",
+      "reason": "relayed. None beat a random choice between two well-chosen models; single-turn, so no cache cost. A fifth outside test against routers; T8 already leans firmly."
+    },
+    {
+      "title": "Microsoft: prefilling the unchosen model in idle capacity",
+      "url": "https://arxiv.org/abs/2611.13176",
+      "reason": "relayed. Cuts switch latency 8.5 to 21.4% with exact outputs, a rival to cache translation. Bears on C13 and T7; open it on the next sweep."
+    },
+    {
+      "title": "Simulators validated on replayed traces",
+      "url": "https://arxiv.org/abs/2611.35704",
+      "reason": "relayed. TokenSimV3, QuettaSim, ServeCast and ROSS report 6 to 17% error against test beds, none against live traffic."
+    },
+    {
+      "title": "LithosAI's self-improving kernel harness",
+      "url": "https://www.lithosai.com/blog/ultra-fast-inference-2100-tokens-per-second-amd-mi355x",
+      "reason": "relayed. The page never says what does the tuning, so it is not a roster row."
+    },
+    {
+      "title": "Looped-model serving papers and smaller arXiv items of 8 to 10 Dec",
+      "url": "https://arxiv.org/abs/2612.15467",
+      "reason": "relayed, abstracts only: per-request loop depth in a vLLM fork (MixLoop), early loop exit at prefill (2612.17080), faster restarts (2612.16000), cache placement and sharing (2612.16206, 2612.16196), and a dozen routing, drafting and kernel-verification papers. None moves a claim today."
+    },
+    {
+      "title": "Could not open",
+      "url": "https://x.com/jiayq/status/2115490096049004765",
+      "reason": "Three posts on X returned payment-required errors; one article on routing costs returned 403; the GitHub API's unauthenticated limit ran out for the sub-agents, who used web pages instead."
+    }
+  ],
+  "next_due": "2026-12-13"
+}

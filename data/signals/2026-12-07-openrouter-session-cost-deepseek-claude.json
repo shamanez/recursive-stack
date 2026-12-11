@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-07-openrouter-session-cost-deepseek-claude",
+  "title": "DeepSeek vs Claude: Price, Quality and Real Usage Compared",
+  "url": "https://openrouter.ai/blog/insights/deepseek-vs-claude/",
+  "org": "OpenRouter",
+  "published": "2026-12-07",
+  "added": "2026-12-12",
+  "kind": "benchmark",
+  "layers": [
+    "routing",
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "A gateway's own data on what one coding-agent session costs by model, from 30 days of paid Claude Code sessions ending 1 November, with cached tokens billed as they were. It recommends an open model for routine, well-specified work and a frontier model for hard reasoning. A closed lab's cheapest tier lists below the open model and costs about the same per session until sessions run long.",
+  "changes": "Real sessions, cache priced: the frontier tiers cost 20 to 50 times the open model, so sending routine work down pays. But the cheap leg no longer has to be open. A closed cheap tier matched it under 50 turns, and GitHub retires Copilot's only open model on 14 December.",
+  "caveats": "One gateway's paid traffic, medians only, and teams calling a lab directly are missing. Cost per session, not per solved task: the one quality check is a single small task that every model passed. The gateway sells access to all of these models.",
+  "numbers": [
+    {
+      "metric": "Median cost of a coding-agent session of 10 to 49 turns",
+      "value": "$0.027 on DeepSeek V4.1 Flash; $0.043 on Claude Haiku 5.5",
+      "baseline": "$0.53 on Claude Sonnet 5.5 and $1.33 on Claude Opus 5.5",
+      "verification": "third-party",
+      "setup": "paid Claude Code sessions on OpenRouter, 30 days ending 1 Nov 2026; a cell needs 200 sessions from 50 users"
+    },
+    {
+      "metric": "Median cost of a session of 50 turns or more",
+      "value": "$0.17 on DeepSeek V4.1 Flash",
+      "baseline": "$0.73 on Claude Haiku 5.5",
+      "verification": "third-party"
+    },
+    {
+      "metric": "A general reasoning index",
+      "value": "36.5 for Claude Haiku 5.5",
+      "baseline": "below that for both DeepSeek models; Sonnet 5.5 scores almost twice DeepSeek V4.1 Flash",
+      "verification": "third-party",
+      "setup": "an outside index quoted by the post"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C9",
+      "direction": "complicates",
+      "note": "Supports sending routine sessions down a tier, with cache billed: 20 to 50 times cheaper than the frontier tiers. Weakens the open half: a closed cheap tier costs about the same under 50 turns and scores higher, and one harness is dropping its only open model."
+    }
+  ],
+  "also": [
+    {
+      "label": "GitHub: Copilot deprecates Kimi K3 on 14 Dec, successor to be announced",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

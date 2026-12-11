@@ -15,20 +15,21 @@
   "venue": "any",
   "gist": "SGLang packaged benchmarking, profiling, CUDA debugging and incident triage as skills agents can run, and set up a loop in which one coding agent implements, another reviews, and a profile must explain a gap before any patch is written. A November recap says agents now produce most of the project's merged pull requests.",
   "changes": "The second open engine to say in public that agents do the bulk of its engineering. Its own example of a kernel win evaporating end to end is the cleanest small illustration of the evaluation problem.",
-  "caveats": "The recap's claims (most merged pull requests, decoding up to 2x faster from AI-written megakernels, a port to a new accelerator in under a week) come without percentages, hardware or model. The post itself warns about plausible-but-wrong changes and reward hacking through mismatched ABI or fast-math flags.",
+  "caveats": "Read in full on 12 Dec. The kernel win that shrank to 2% was on a video model's decoder, not an LLM. The recap's claims (most merged pull requests, decoding up to 2x faster from AI-written megakernels, a port to a new accelerator in under a week) come without percentages, hardware or model. The post warns about plausible-but-wrong changes and reward hacking through mismatched ABI or fast-math flags.",
   "numbers": [
     {
       "metric": "A kernel-group speed-up measured end to end",
       "value": "2.03x became 1.021x",
-      "baseline": "the same change measured in isolation",
-      "verification": "self-reported"
+      "baseline": "the same change measured as a kernel group alone: 10.6 ms to 5.2 ms",
+      "verification": "self-reported",
+      "setup": "One B200; the VAE decode of a video model (Cosmos3-Nano), compilation on. A diffusion pipeline, not an LLM"
     },
     {
       "metric": "Allreduce fusion",
       "value": "5.49 to 9.41 requests/s",
       "baseline": "before the pull request",
       "verification": "public-run",
-      "setup": "H100, 4-way tensor parallel"
+      "setup": "H100, 4-way tensor parallel, Qwen3-Next; first-token time fell from 456 ms to 168 ms"
     }
   ],
   "bears_on": [
@@ -54,6 +55,6 @@
       "url": "https://www.lmsys.org/blog/2026-11-17-sglang-summit-recap"
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

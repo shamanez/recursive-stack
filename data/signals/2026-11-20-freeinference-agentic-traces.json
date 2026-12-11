@@ -1,0 +1,94 @@
+{
+  "id": "2026-11-20-freeinference-agentic-traces",
+  "title": "A Large-Scale Characterization of Human-Driven Agentic Workloads",
+  "url": "https://arxiv.org/abs/2612.11778",
+  "org": "University of Chicago, Harvard University and University of Toronto",
+  "authors": "William Nixon, Muxin Tian, Yunjia Zheng, Haryadi S. Gunawi, Juncheng Yang",
+  "published": "2026-11-20",
+  "added": "2026-12-12",
+  "kind": "paper",
+  "layers": [
+    "serving",
+    "routing"
+  ],
+  "mechanism": "frame",
+  "venue": "cluster",
+  "gist": "A study of 3.7 months of coding-agent traffic on FreeInference, a public service with 12 models: 12,000 sessions driven by people, 1.2 million requests, 13 agent harnesses. The median request carried 129,000 input tokens, about 500 of them new. Sessions are bursts of model and tool calls split by long idle gaps, and harnesses rewrite earlier context in over half of them. The trace and its analysis code are public.",
+  "changes": "A second production trace, and the first public one of people at work, for anyone building a rig. It prices cache retention: 15 minutes was cheapest to run yet left 61% more prompt reading than keeping everything. A benchmark replay looked nothing like it.",
+  "caveats": "One free service, so its users and models may not match a paid provider's, and most requests ran on its own hosted models with little queueing. The cost curves rest on the authors' prices: $30 per million token-days stored against $1 per million tokens re-read. Read in part: the findings, the retention study and the benchmark comparison.",
+  "numbers": [
+    {
+      "metric": "Cached share of a session's input",
+      "value": "97% of tokens, 73% of API cost",
+      "baseline": "a frontier price list: $1 per million cached tokens, $10 uncached, $50 output",
+      "verification": "self-reported",
+      "setup": "requests that reported cache use; the median request had 129K input tokens, about 500 uncached, and about 200 output"
+    },
+    {
+      "metric": "Extra prompt reading at each cache retention time",
+      "value": "61% at 15 minutes, 35% at 30, 21% at one hour, 7% at six hours, about 1% at one day",
+      "baseline": "keeping every cache indefinitely",
+      "verification": "self-reported",
+      "setup": "replayed from the trace"
+    },
+    {
+      "metric": "Infrastructure cost by retention time",
+      "value": "lowest at 15 minutes, 0.42x",
+      "baseline": "one minute of retention, under the authors' storage and compute prices",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Storage for a day of retention",
+      "value": "25.6x",
+      "baseline": "15 minutes of retention; session-end and rewrite signals from the harness cut stored blocks by up to 36x at one day",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Sessions in which the harness rewrote earlier context",
+      "value": "56%, from 4.0% of requests",
+      "baseline": "with unlimited retention these rewrites still cause 62% of newly read tokens",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "A benchmark replay against sessions driven by people",
+      "value": "9.4x shorter, 5.1x less context",
+      "baseline": "SWE-Bench replayed on the same service; five minutes of retention put it within 3% of the floor, which production reached at one day",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Where a session's time goes",
+      "value": "idle 50%, tools 22%, decoding 18%, prompt reading 10%",
+      "baseline": "with idle time left out, doubling tool speed gave 1.38x, decoding 1.16x and prompt reading 1.09x",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "How long to keep a cache depends on the traffic: sessions driven by people needed a day of retention to stop re-reading, a benchmark replay five minutes."
+    },
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "A benchmark replay used as stand-in traffic would mis-size the cache: its sessions ran 9.4 times shorter with a fifth of the context."
+    },
+    {
+      "claim": "C9",
+      "direction": "supports",
+      "note": "On the cache half only: cached reads were 73% of a session's bill at frontier prices, so a model change that drops the cache reprices most of it."
+    }
+  ],
+  "also": [
+    {
+      "label": "Trace and analysis code",
+      "url": "https://github.com/HarvardMadSys/freeinference_agentic_trace"
+    },
+    {
+      "label": "Full text",
+      "url": "https://arxiv.org/html/2612.11778"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

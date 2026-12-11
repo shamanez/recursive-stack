@@ -14,7 +14,7 @@
   "venue": "cluster",
   "gist": "Gateway data on who serves what. Open-weight models have carried most tokens since April while closed models still take most of the money, and a new premium closed model pulls spend back within weeks. A second gateway reports the same pattern.",
   "changes": "Coexistence, measured: volume goes to open models and money to closed ones. For a provider of open models this is the market, most of the tokens and a quarter of the spend.",
-  "caveats": "One gateway's developer-heavy traffic, with token and spend figures from different weeks. The second gateway's index corroborates the direction, not the exact shares.",
+  "caveats": "One gateway's developer-heavy traffic, with token and spend figures from different weeks. The second gateway's index corroborates the direction, not the exact shares. Read on 12 Dec: the two OpenRouter figures are on the page; the second gateway's figure comes from elsewhere and was not reopened.",
   "numbers": [
     {
       "metric": "Open-weight share of tokens",
@@ -54,6 +54,7 @@
       "url": "https://vercel.com/blog/ai-gateway-production-index-october-2026"
     }
   ],
-  "read": "relayed",
-  "status": "active"
+  "read": "opened",
+  "status": "superseded",
+  "superseded_by": "2026-12-openrouter-state-of-ai-2026"
 }

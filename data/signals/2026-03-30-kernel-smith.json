@@ -14,13 +14,14 @@
   "venue": "any",
   "gist": "An evolutionary agent keeps a population of runnable kernel candidates with compile, correctness and speed feedback, and recycles its search trajectories into training data for a specialised model. Targets NVIDIA and a Chinese GPU vendor.",
   "changes": "Its kernels were merged into production engines, and its own numbers show the dilution: a kernel 4.78x faster alone was worth about 1% end to end.",
-  "caveats": "The merged pull requests have not been checked. Evaluated on the benchmark protocol later shown to be inflated. Data on request only.",
+  "caveats": "Read in full on 12 Dec; revised 23 April. The SGLang pull request (20778) merged on 22 March; the LMDeploy one was not checked. Evaluated on the benchmark protocol later shown to be inflated. Data on request only.",
   "numbers": [
     {
       "metric": "A kernel merged into SGLang",
       "value": "4.78x alone; -0.35% to +1.75% end to end",
       "baseline": "the existing kernel",
-      "verification": "self-reported"
+      "verification": "self-reported",
+      "setup": "H200, Llama-3.1-8B, SGLang's own serving benchmark; latency change as reported in the pull request"
     },
     {
       "metric": "A kernel merged into LMDeploy",
@@ -46,6 +47,12 @@
       "note": "The code landed in real engines. The effect was about one percent."
     }
   ],
-  "read": "relayed",
-  "status": "active"
+  "read": "opened",
+  "status": "active",
+  "also": [
+    {
+      "label": "The merged SGLang pull request",
+      "url": "https://github.com/sgl-project/sglang/pull/20778"
+    }
+  ]
 }

@@ -1,7 +1,51 @@
 {
   "_about": "Who has described an optimisation loop for inference, one line each. An entry needs either a signal (it has been weighed against the thesis) or a url (noted, not yet weighed). 'when' is when it was first described; 'updated' is a later post that matters. recent_from sets what the front page shows before 'show all'. Every sweep checks for teams missing from this list.",
-  "recent_from": "2026-10-23",
+  "recent_from": "2026-10-31",
   "entries": [
+    {
+      "who": "Alibaba Bailian with Shanghai Jiao Tong University",
+      "system": "ShadowSched",
+      "kind": "Inference provider, cloud model-as-a-service, with a university",
+      "when": "2026-12-09",
+      "means": "online",
+      "stage": "production",
+      "gist": "Searches each cluster's routing policy in a CPU simulator and checks it on copied live traffic; agents recalibrate it. One shipped policy cut P90 first-token time 27%.",
+      "signal": "2026-12-09-shadowsched",
+      "read": "opened"
+    },
+    {
+      "who": "NVIDIA",
+      "system": "NIM agentic tuning",
+      "kind": "Chip vendor",
+      "when": "2026-12-04",
+      "means": "agent",
+      "stage": "production",
+      "gist": "An agent writes hypotheses with refutation tests and patches settings per model and GPU; engineers review winners. Mean 1.39x over the base recipe across 58 pairs.",
+      "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+      "read": "relayed"
+    },
+    {
+      "who": "Meituan LongCat Team, Zhejiang University and Allen Institute for AI",
+      "system": "StackEvolve",
+      "kind": "Workload owner with academics",
+      "when": "2026-12-10",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Parallel agents behind four fixed gates tuned three 8-GPU stacks: 1.21x on vLLM serving for 409 GPU-hours of benchmarking, and 2.32x per step on the team's own training.",
+      "url": "https://arxiv.org/abs/2612.16914",
+      "read": "relayed"
+    },
+    {
+      "who": "Xiaohongshu, Shanghai Jiao Tong University and Peking University",
+      "system": "FleetRSI",
+      "kind": "Workload owner with academics",
+      "when": "2026-12-10",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents lease GPUs from a pool that keeps engines warm. On 64 GPUs, 128 agents raised one model's throughput 30% in an hour, on a synthetic load.",
+      "url": "https://arxiv.org/abs/2612.16214",
+      "read": "relayed"
+    },
     {
       "who": "Jeffrey T. H. Wong and co-authors",
       "system": "QScientist",
@@ -12,6 +56,61 @@
       "gist": "An agent searches quantisation schemes per model and GPU and writes kernels to match. In four hours it reports 1.23x over NVIDIA's FP4 format on H200 in vLLM.",
       "url": "https://arxiv.org/abs/2612.12957",
       "read": "opened"
+    },
+    {
+      "who": "Inco AI",
+      "system": "Self-improving inference stack",
+      "kind": "Inference provider",
+      "when": "2026-12-08",
+      "means": "agent",
+      "stage": "claimed",
+      "gist": "Says agents rebuild and retune its engine per model, chip and live traffic, shipping only changes verified correct and faster. No agent-attributed number.",
+      "url": "https://inco.ai/blog/introducing-inco-ai/",
+      "read": "relayed"
+    },
+    {
+      "who": "MIT and NVIDIA",
+      "system": "QDA",
+      "kind": "Academic and industry group",
+      "when": "2026-11-17",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An agent designs the quantisation recipe per model and precision: one model at 4-bit kept 98.3% of FP8 accuracy against 96.9% for the best vendor checkpoint.",
+      "url": "https://arxiv.org/abs/2611.23388",
+      "read": "relayed"
+    },
+    {
+      "who": "UC Berkeley, Princeton, Stanford and NVIDIA",
+      "system": "SpecPilot",
+      "kind": "Academic and industry group",
+      "when": "2026-11-02",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents search speculative-decoding algorithms and system changes per deployment, every token checked: speed-up over plain decoding rose from 4.46x to 10.87x for one request.",
+      "url": "https://arxiv.org/abs/2611.02501",
+      "read": "relayed"
+    },
+    {
+      "who": "Hedra",
+      "system": "AI Researchers",
+      "kind": "Startup",
+      "when": "2026-11-02",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents ran experiments on staff ideas for an image-editing model on MI355X; two transfer chunks helped, four hurt. The effort cut an edit from 22.9 to 3.3 s.",
+      "url": "https://www.hedra.com/blog/optimizing-krea-3-inference-on-amd-instinct-mi355x",
+      "read": "relayed"
+    },
+    {
+      "who": "llm-d project",
+      "system": "llm-d Skills",
+      "kind": "Open engine",
+      "when": "2026-11-01",
+      "means": "agent",
+      "stage": "upstream",
+      "gist": "Skills let code assistants deploy, benchmark and compare llm-d configurations: about 350 runs in three months, with people approving deployments. No speed-up reported.",
+      "url": "https://llm-d.ai/blog/skills-for-accelerated-llm-d-development-evaluation-and-configuration",
+      "read": "relayed"
     },
     {
       "who": "Meta",
@@ -154,6 +253,17 @@
       "stage": "upstream",
       "gist": "A skill pack merged into Dynamo has coding agents hill-climb a deployment overnight; NVIDIA's own tests found 15 to 77% more throughput than the same agents without it.",
       "url": "https://docs.nvidia.com/dynamo/dev/digest/agent-optimization-skills",
+      "read": "relayed"
+    },
+    {
+      "who": "Authors of arXiv 2612.15505, code under amazon-science",
+      "system": "AMMO",
+      "kind": "Research group, affiliation not shown",
+      "when": "2026-08-20",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A loop keeps a change only if four machine checks pass, the last an end-to-end gain. Four vLLM pull requests, none merged; a 5.4x kernel gave under 6%.",
+      "url": "https://arxiv.org/abs/2612.15505",
       "read": "relayed"
     },
     {
@@ -356,7 +466,7 @@
       "stage": "research",
       "gist": "Agents rewrite a whole small engine across chained sessions that inherit their own notes, including the wrong ones.",
       "signal": "2026-10-03-seis-self-evolving-inference",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "Baseten",
@@ -391,7 +501,7 @@
       "stage": "upstream",
       "gist": "One agent implements, another reviews, and a profile must explain a gap first. Agents now produce most merged pull requests.",
       "signal": "2026-07-02-sglang-agent-assisted-development",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "Alibaba Group",
@@ -411,9 +521,9 @@
       "when": "2026-09-17",
       "means": "agent",
       "stage": "production",
-      "gist": "A GLM-powered agent brought a GLM model to production on domestic accelerators. The authors say it is not yet RSI.",
+      "gist": "A GLM-powered agent brought GLM-5.3-Flash to production on over 100,000 domestic accelerators, tripling throughput over its first port. The authors say it is not yet RSI.",
       "signal": "2026-09-17-zai-glm-built-its-inference",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "Unity",
@@ -534,7 +644,7 @@
       "stage": "upstream",
       "gist": "An evolutionary kernel agent. Its kernels were merged into two engines and were worth about 1% end to end.",
       "signal": "2026-03-30-kernel-smith",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "Chen, Ye, Xu and others",
@@ -585,7 +695,7 @@
       "system": "GEAK and Hyperloom",
       "kind": "Chip vendor",
       "when": "2025-07-30",
-      "updated": "2026-09-21",
+      "updated": "2026-11-17",
       "means": "agent",
       "stage": "research",
       "gist": "Hyperloom profiles a vLLM or SGLang server, searches settings and agent-written kernels, keeps only end-to-end wins, and stores recipes; a median 1.73x over stock on AMD chips.",
@@ -767,7 +877,8 @@
       "stage": "research",
       "gist": "A generation agent and a profiling agent write kernels across chips. End to end it was worth about 2% over a vendor engine on one model.",
       "url": "https://arxiv.org/abs/2606.02963",
-      "read": "relayed"
+      "read": "relayed",
+      "updated": "2026-12-09"
     },
     {
       "who": "Red Hat",
@@ -958,6 +1069,151 @@
       "stage": "claimed",
       "gist": "Says agents ran a continuous optimisation loop on a speech and omni engine and had 14 pull requests merged by its maintainers. The write-up would not load.",
       "url": "https://x.com/OpenRSI/status/2119869682929066288",
+      "read": "relayed"
+    },
+    {
+      "who": "Wafer AI",
+      "system": "Wafer agent",
+      "kind": "Inference provider",
+      "when": "2026-01-29",
+      "updated": "2026-09-01",
+      "means": "agent",
+      "stage": "production",
+      "gist": "Its agent finds launch settings, spots bottleneck kernels and rewrites them: one 397B model on MI355X rose from 260 tok/s tuned to about 310.",
+      "url": "https://wafer.ai/blog/kernels-are-still-the-moat",
+      "read": "relayed"
+    },
+    {
+      "who": "Moonshot AI",
+      "system": "Kimi K3's own kernel work",
+      "kind": "Model lab",
+      "when": "2026-07",
+      "means": "agent",
+      "stage": "claimed",
+      "gist": "Says an early Kimi K3 did most of its team's kernel optimisation late in development. A 24-hour kernel benchmark is charted; the text gives no speed-up.",
+      "url": "https://www.kimi.com/blog/kimi-k3",
+      "read": "relayed"
+    },
+    {
+      "who": "AWS (Annapurna Labs)",
+      "system": "Neuron Agentic Development",
+      "kind": "Chip vendor and hyperscaler",
+      "when": "2026-06-10",
+      "means": "agent",
+      "stage": "claimed",
+      "gist": "Skills and agents for coding assistants write, debug and profile Trainium kernels; the developer still picks each next edit from the profile. No speed-up given.",
+      "url": "https://aws.amazon.com/blogs/machine-learning/stop-hand-tuning-kernels-how-neuron-agentic-development-accelerates-aws-trainium-optimizations/",
+      "read": "relayed"
+    },
+    {
+      "who": "Alibaba Qwen team",
+      "system": "Qwen3.7-Max kernel run",
+      "kind": "Model lab",
+      "when": "2026-05-21",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Qwen3.7-Max alone rewrote SGLang's attention kernel for Alibaba's own chip over 35 hours and 432 evaluations: 10.0x the Triton reference. Kernel level.",
+      "url": "https://www.alibabacloud.com/blog/qwen3-7-the-agent-frontier_603154",
+      "read": "relayed"
+    },
+    {
+      "who": "Haohui Mai and co-authors",
+      "system": "Ave",
+      "kind": "Research group, affiliation not shown",
+      "when": "2026-04-16",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents optimise kernels in a language whose compiler checks data-flow rules: 89 to 99% of hand-tuned libraries' throughput on MI300X for GEMM, attention and MoE.",
+      "url": "https://arxiv.org/abs/2604.18616",
+      "read": "relayed"
+    },
+    {
+      "who": "NVIDIA",
+      "system": "μCUTLASS with speed-of-light guidance",
+      "kind": "Chip vendor",
+      "when": "2026-03-30",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents write kernels in a compact language and stop near the hardware bound: on 59 benchmark problems a 0.40x regression became 1.56x over PyTorch.",
+      "url": "https://arxiv.org/abs/2603.29010",
+      "read": "relayed"
+    },
+    {
+      "who": "RightNow AI",
+      "system": "AutoKernel and AutoMegaKernel",
+      "kind": "Startup",
+      "when": "2026-03-22",
+      "updated": "2026-06-08",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An agent loop profiles a PyTorch model and rewrites its kernels: 5.29x over eager PyTorch on one kernel, H100. A later loop improved its megakernel 1.25 to 1.72x.",
+      "url": "https://arxiv.org/abs/2603.21331",
+      "read": "relayed"
+    },
+    {
+      "who": "Zhejiang University and Westlake University",
+      "system": "MoKA",
+      "kind": "Academic group",
+      "when": "2026-03-12",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A multi-agent system writes CPU kernels for a mobile inference engine: 93.7% compiled and 27.4% ran faster than the native library.",
+      "url": "https://arxiv.org/abs/2603.11935",
+      "read": "relayed"
+    },
+    {
+      "who": "Shanghai Jiao Tong University and Shanghai AI Laboratory",
+      "system": "EvoKernel",
+      "kind": "Academic group",
+      "when": "2026-03-11",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An agent with a value-ranked memory of past attempts writes kernels for an NPU: correctness rose from 11% to 83%; refinement gave a median 3.60x over first drafts.",
+      "url": "https://arxiv.org/abs/2603.10846",
+      "read": "relayed"
+    },
+    {
+      "who": "Weinan Dai and co-authors",
+      "system": "CUDA Agent",
+      "kind": "Research group, affiliation not shown",
+      "when": "2026-02-27",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A model trained by reinforcement learning in a kernel-development sandbox: its kernels beat PyTorch's compiler on 92 to 100% of a kernel benchmark's three levels.",
+      "url": "https://arxiv.org/abs/2602.24286",
+      "read": "relayed"
+    },
+    {
+      "who": "Huawei Technologies and Hunan University",
+      "system": "AKG kernel Agent",
+      "kind": "Chip vendor with academics",
+      "when": "2025-12-29",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Several agents generate, port and tune kernels across four kernel languages for GPU and NPU targets: 1.46x on average over eager PyTorch on a kernel benchmark.",
+      "url": "https://arxiv.org/abs/2512.23424",
+      "read": "relayed"
+    },
+    {
+      "who": "Northwestern University and Lawrence Berkeley National Laboratory",
+      "system": "Multi-agent GPU code rewriting",
+      "kind": "Academic group",
+      "when": "2025-11-21",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Compares multi-agent designs for rewriting PyTorch models into faster GPU code; the best averaged 2.88x over eager PyTorch and 1.85x over its compiler on H100.",
+      "url": "https://arxiv.org/abs/2511.16964",
+      "read": "relayed"
+    },
+    {
+      "who": "Martin Andrews and Sam Witteveen",
+      "system": "GPU Kernel Scientist",
+      "kind": "Research group, affiliation not shown",
+      "when": "2025-06-25",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An LLM picks earlier kernel versions, proposes experiments and submits rewrites for AMD's MI300, steered only by returned timings. The abstract gives no speed-up.",
+      "url": "https://arxiv.org/abs/2506.20807",
       "read": "relayed"
     },
     {

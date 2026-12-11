@@ -1,0 +1,69 @@
+{
+  "id": "2026-12-08-mimimo-looped-700b",
+  "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+  "url": "https://arxiv.org/abs/2612.13385",
+  "org": "Xiaomi LLM-Core and Shanghai Jiao Tong University",
+  "authors": "Boyi Zeng, Jianyu Wei, Bo Yang, Zekang Li, Shijie Cao, Zhouhan Lin, Fuli Luo",
+  "published": "2026-12-08",
+  "added": "2026-12-12",
+  "kind": "paper",
+  "layers": [
+    "model"
+  ],
+  "mechanism": "hand",
+  "venue": "cluster",
+  "gist": "A second pass over 22 of 47 layers was added to a 700B mixture-of-experts model by fine-tuning on agent trajectories, in three variants. The best shares only the expert weights between passes and adds 0.74% to the parameters. On three agent benchmarks it matched a copy whose second pass has its own weights, 38% more parameters at the same compute, and beat the unlooped model by 8.5 to 21 points while writing 11 to 36% fewer tokens per task.",
+  "changes": "The first controlled test of a loop at the size providers serve. The loop bought the quality of 271B extra parameters for 5B, so weight memory binds in a datacentre too. It costs about 1.5 times the layer work per token, partly repaid by shorter runs.",
+  "caveats": "The authors' own model, data and one internal benchmark; no weights released. Nothing was timed in serving: no latency, throughput or cache figures, and compute is counted in layer visits. The loop came from 87B tokens of fine-tuning, so it is not a training-free retrofit. The only equal-compute comparison is the larger copy, which tied.",
+  "numbers": [
+    {
+      "metric": "Parameters added for a second pass over 22 layers",
+      "value": "5.3B (0.74%)",
+      "baseline": "271B (38%) when the second pass gets its own weights, at the same compute",
+      "verification": "self-reported",
+      "setup": "a 700B mixture-of-experts model, 47 layers, about 24B parameters active per token"
+    },
+    {
+      "metric": "DeepSWE tasks passed",
+      "value": "44.0%",
+      "baseline": "23.0% for the unlooped model; the 38% larger copy matched the loop",
+      "verification": "self-reported",
+      "setup": "113 tasks, three rollouts each, models served in FP8"
+    },
+    {
+      "metric": "Tokens generated per DeepSWE rollout",
+      "value": "83K (32% fewer)",
+      "baseline": "122K for the unlooped model; 123 model requests against 185",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Pass rates on two further agent benchmarks",
+      "value": "44.3% and 49.7%",
+      "baseline": "35.8% and 40.5% unlooped, with 11% and 36% fewer tokens generated",
+      "verification": "self-reported",
+      "setup": "a public business-workflow set of 600 tasks and an internal set of 200"
+    },
+    {
+      "metric": "Time per training step",
+      "value": "about 1.7x",
+      "baseline": "the unlooped model; counting layer visits predicts 1.5x (69 against 47)",
+      "verification": "self-reported",
+      "setup": "the variant that shares every weight between passes"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C11",
+      "direction": "complicates",
+      "note": "Its first half now holds at 700B: the loop matched a 38% larger model for under 1% more weights. Against its last clause, the larger plain copy did not beat the loop at equal compute. Nothing was timed, so the lowering condition is not met."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text",
+      "url": "https://arxiv.org/html/2612.13385"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

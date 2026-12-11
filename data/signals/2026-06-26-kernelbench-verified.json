@@ -13,14 +13,14 @@
   "venue": "any",
   "gist": "Shows the standard kernel-generation benchmark flatters models twice over. Its baseline runs without Tensor Cores, so merely calling the vendor library looks like a win, and its all-positive random inputs let kernels hardcode shortcuts. With a fair baseline and hidden tests over several input distributions, no model averages above break-even.",
   "changes": "Discounts every result quoted on the original KernelBench, including several signals here. It continues a line that began with Sakana's retracted CUDA-engineer claims in early 2025.",
-  "caveats": "Single-turn generation only: no agent loop with feedback was tested, and the authors expect agents to do better. The baseline is eager PyTorch, not a compiled one. Most of the drop comes from fixing the baseline; confirmed hacks were few.",
+  "caveats": "Read in full on 12 Dec. Single-turn generation only: no agent loop with feedback was tested, and the authors expect agents to do better. The baseline is eager PyTorch, not a compiled one. Most of the drop comes from fixing the baseline; an audit of 453 winning kernels confirmed few hacks. 28% of the best model's kernels used more peak memory.",
   "numbers": [
     {
       "metric": "Best model under the verified protocol",
       "value": "0.88x, down from 1.43x",
       "baseline": "PyTorch with Tensor Cores enabled",
       "verification": "third-party",
-      "setup": "H200"
+      "setup": "H200; seven frontier models, one attempt each; the best was GPT-5.5"
     },
     {
       "metric": "A ReLU kernel that returned its input when the shape matched the test",
@@ -41,6 +41,7 @@
       "note": "Weakly: single-turn only, so it bounds the models, not the loops."
     }
   ],
-  "read": "relayed",
-  "status": "active"
+  "read": "opened",
+  "status": "active",
+  "authors": "Yunxiang Zhang, Ping Yu, Jianyu Wang, Max (Xiangjun) Fan, Julian Reed, Azalia Mirhoseini, Will Su"
 }

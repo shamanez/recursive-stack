@@ -15,26 +15,28 @@
   "venue": "any",
   "gist": "Agents rewrite a whole small serving engine across chained two-hour sessions, each inheriting the previous session's code and written report, with no hints about techniques. 480 sessions compare independent runs, chains, and chains that periodically sync.",
   "changes": "The only controlled look at whether an agent loop compounds when it inherits its own notes. It does climb, but the inherited reports also carried wrong conclusions forward, and the authors' own audit found engines that passed accuracy gates while computing only part of the output vocabulary.",
-  "caveats": "A 0.6B model, one request at a time, greedy decoding, no concurrency: far from production serving. People had to repair the evaluation repeatedly. No code link found and no cost figures.",
+  "caveats": "Read in full on 12 Dec. A 0.6B model, one request at a time, greedy decoding, no concurrency: far from production serving. The authors, not the agents, repaired the evaluation and ran the audit. Two chains dropped speculation after an off-by-one estimate of 1.0 tokens per check against 2.3. No cost figures.",
   "numbers": [
     {
       "metric": "Single-request throughput",
       "value": "594 to 1,942 tok/s (3.27x)",
       "baseline": "the starting mini engine",
       "verification": "self-reported",
-      "setup": "Qwen3-0.6B, one H100"
+      "setup": "Qwen3-0.6B, one H100, 100 natural-length requests; 3.08x with speculation off"
     },
     {
       "metric": "Against tuned production engines on the same workload",
       "value": "2.81 to 3.10x",
       "baseline": "vLLM, SGLang, TensorRT-LLM",
-      "verification": "self-reported"
+      "verification": "self-reported",
+      "setup": "Same model and H100; the authors tuned each engine through its public settings"
     },
     {
       "metric": "Endpoints with audit or accuracy problems",
       "value": "13",
       "baseline": "the authors' own audit",
-      "verification": "self-reported"
+      "verification": "self-reported",
+      "setup": "Nine computed part of the vocabulary, one skipped attention, five fell outside the 3-point accuracy margin; one omitted 39% of vocabulary rows and lost 1.4 points"
     }
   ],
   "bears_on": [
@@ -54,6 +56,7 @@
       "note": "An engine written for one narrow workload beat general engines about threefold, on a toy setting."
     }
   ],
-  "read": "relayed",
-  "status": "active"
+  "read": "opened",
+  "status": "active",
+  "authors": "Zhen Xu, Jingyu Liu, Zongze Li, Tahseen Rabbani, Ce Zhang"
 }

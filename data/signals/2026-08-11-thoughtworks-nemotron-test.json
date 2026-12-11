@@ -13,20 +13,21 @@
   "venue": "onprem",
   "gist": "A consultancy with early access tested a small open model on its own hardware across two engines, two chips and three workloads. It trained a purpose-built draft head and legal and healthcare adapters, and compared them with what ships in the box.",
   "changes": "Measured by someone other than the vendor. The custom-trained drafter only matched the one built into the model, while a domain adapter more than doubled accuracy on a legal task.",
-  "caveats": "No numeric head-to-head for the two draft heads, no test of whether the adapters hurt speculation, and no frontier comparison. An early-access partner, so not fully independent.",
+  "caveats": "Read on 12 Dec; the summary post, not its linked technical reports. It says a purpose-trained EAGLE-3 head only matched the built-in one overall, with no table for the two. No test of whether the adapters hurt speculation, and no frontier comparison. An early-access partner of the model's maker, so not fully independent.",
   "numbers": [
     {
       "metric": "Legal task accuracy with a domain adapter",
       "value": "35% to 77%",
       "baseline": "the same model without the adapter",
-      "verification": "third-party"
+      "verification": "third-party",
+      "setup": "CaseHOLD; adapters trained in a few hours on eight H100s; preferred in 112 of 163 blind comparisons"
     },
     {
       "metric": "Built-in draft head",
       "value": "1.46 to 1.96x",
       "baseline": "decoding without speculation",
       "verification": "third-party",
-      "setup": "2,091 measurements, concurrency 1 to 128"
+      "setup": "2,091 measurements: two engines, H200 and B200, three workloads, 1 to 128 concurrent; a 30B mixture-of-experts model with 3B active"
     }
   ],
   "bears_on": [
@@ -46,6 +47,6 @@
       "note": "Measured outside the vendor, a drafter trained specially for the deployment did no better than the draft head shipped with the model."
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

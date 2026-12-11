@@ -15,20 +15,21 @@
   ],
   "mechanism": "agent",
   "venue": "cluster",
-  "gist": "An agent powered by GLM-5.3 did much of the work of bringing a GLM-5.3 variant from first run to production on a large cluster of Chinese-made accelerators. The stated key is dense feedback: correctness comparisons, microbenchmarks, traces and end-to-end metrics packaged as repeatable workflows the agent can call.",
+  "gist": "An agent powered by GLM-5.3 did much of the work of bringing GLM-5.3-Flash from first run to production on a cluster of more than 100,000 Chinese-made accelerators. The stated key is dense feedback: correctness comparisons, microbenchmarks, traces and end-to-end metrics packaged as repeatable workflows the agent can call.",
   "changes": "The most literal instance of the recursive framing: a model optimising the serving of its own family, on chips where no mature kernel library exists. It also says outright that this is not yet RSI.",
-  "caveats": "Self-reported and mostly unverifiable. The 3x is against the team's own first port. Engineers set objectives, built the feedback environment and reviewed anything touching architecture, concurrency or production risk; the human share is not quantified.",
+  "caveats": "Read on 12 Dec from the page's own script; it does not render without one. Self-reported and mostly unverifiable. The 3x is against the team's own first port. Engineers set objectives, built the feedback environment and reviewed anything touching architecture, concurrency or production risk; the human share is not quantified.",
   "numbers": [
     {
       "metric": "End-to-end throughput",
       "value": "about 3x in under two weeks",
       "baseline": "the team's own initial port",
-      "verification": "self-reported"
+      "verification": "self-reported",
+      "setup": "GLM-5.3-Flash, from first successful run to production launch"
     },
     {
       "metric": "One decode kernel",
       "value": "1.71x",
-      "baseline": "before removing redundant per-tile computation",
+      "baseline": "the agent's second version of the kernel, before removing redundant per-tile computation",
       "verification": "self-reported"
     }
   ],
@@ -49,6 +50,6 @@
       "note": "The enabler was dense feedback, and people built it."
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

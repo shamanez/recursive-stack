@@ -13,13 +13,21 @@
   "venue": "any",
   "gist": "A coding-agent company took an open-weight model, added a large mid-training stage and then reinforcement learning in its own harness, and ships the result as a fast cheap tier. Most of the gain is credited to better training tasks.",
   "changes": "Counter-evidence from the tuner's own table: an off-the-shelf open model released around the same time scores about twice as high on the same benchmark as the tuned one.",
-  "caveats": "Self-reported; compute, task counts and prices are not disclosed and the weights are not public. The comparison models were run in different harnesses.",
+  "caveats": "Read on 12 Dec. The table cuts both ways: the tuned model trails two untuned open models on terminal and repository tasks and leads them on the maker's preferred benchmark. All scores are the company's own runs, with comparison models in different harnesses. Compute, task counts and prices are not disclosed and the weights are not public.",
   "numbers": [
     {
       "metric": "Terminal task benchmark",
       "value": "20.0 for the tuned model, 42.3 for an untuned general open model",
       "baseline": "the tuned model's own base scored 0.9",
-      "verification": "self-reported"
+      "verification": "self-reported",
+      "setup": "Terminal-Bench 4.0; the general model is DeepSeek V4.1 Flash, and GLM 5.3 Flash scored 41.8"
+    },
+    {
+      "metric": "The maker's preferred coding benchmark",
+      "value": "24.0 for the tuned model",
+      "baseline": "20.2 and 14.9 for the same two untuned open models; 4.0 for its own base",
+      "verification": "self-reported",
+      "setup": "FrontierCode 2.0; on DeepSWE 1.1 the tuned model scored 60.1 against 77.0 and 63.4"
     }
   ],
   "bears_on": [
@@ -29,6 +37,6 @@
       "note": "In the tuner's own table, a newer general open model beats the tuned one by a wide margin."
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

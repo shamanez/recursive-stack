@@ -16,8 +16,8 @@
       "more": "map"
     },
     {
-      "head": "Forty-one teams have described a loop since late October",
-      "text": "Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, academics and individuals, counting updates. Forty-six more described versions earlier.",
+      "head": "Forty-seven teams have described a loop since late October",
+      "text": "Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, academics and individuals, counting updates. Sixty-three more described versions earlier.",
       "signals": [
         "2026-11-inferact-autonomous-inference-system",
         "2026-11-04-together-compiler",
@@ -41,12 +41,12 @@
     },
     {
       "head": "Measuring is now harder than optimising",
-      "text": "Kernel speed-ups of several times shrink to almost nothing inside a full engine. Kernels passing standard tests changed a real model's outputs over half the time. Some agent runs game benchmarks. Patches outrun review.",
+      "text": "Kernel speed-ups of several times vanish inside a full engine. Kernels passing standard tests changed a real model's outputs over half the time. Patches outrun review. Alibaba now checks a simulator against live traffic.",
       "signals": [
         "2026-05-22-fastkernels",
         "2026-11-30-kernel-tolerance-threshold",
-        "2026-05-20-inferencebench",
-        "2026-11-16-together-deleted-megakernels"
+        "2026-11-16-together-deleted-megakernels",
+        "2026-12-09-shadowsched"
       ]
     },
     {
@@ -87,7 +87,7 @@
       "statement": "The best serving configuration depends on what you are running: the traffic shape, the model and the chip. Kernels and settings tuned for one combination leave double-digit gains unclaimed on another, and all three keep changing.",
       "plain": "There is no best way to serve a model, only a best way to serve this traffic, with this model, on this chip. Change any one and the old best stops being best.",
       "why": "This is the centre of your framing: a stack that fits itself to what you have. If one good general recipe existed, there would be nothing for a loop to chase.",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "history": [
         {
           "cycle": "2026-11-19",
@@ -98,6 +98,11 @@
           "cycle": "2026-11-19",
           "confidence": 0.8,
           "why": "Scope widened the same day, after the reader said local means fitted to what you have. Per-device evidence that sat under the retired C8 now counts here. Confidence unchanged."
+        },
+        {
+          "cycle": "2026-12-12",
+          "confidence": 0.85,
+          "why": "The raise condition occurred on its chip half, so W11 hit. On the public board one engine serves one model on the same agent traces on NVIDIA and AMD chips, and the winning recipes differ: a specialised decode path and a 4,096-token batch cap on B300; a monokernel, AMD's kernels, a 32,768-token cap and delayed prefill admission on MI355X. Each engine team's own post credits its chip-specific path with a gain. Raised by 0.05 only: the runs differ in date, build and submitting team, nobody cross-tested the settings, and the workload half is unchanged, still coding agents on one trace set. C2 has not been red-teamed; it is next after the focus claims."
         }
       ],
       "raise_if": "A second public workload that is not coding agents, or a second chip family, shows a different set of winning optimisations under like-for-like measurement.",
@@ -144,6 +149,11 @@
           "cycle": "2026-12-10",
           "confidence": 0.8,
           "why": "Held after its red-team. Searches for a cheap oracle, for agent-written kernels reverted for correctness and for loops shipping without review found nothing in production. Today's sources cut the other way: after four months Meta says its fleet agents find savings faster than it can prove them safe, and a paper showed faulty kernels passing a public benchmark's tolerances. The same paper promoted changes with nobody approving, in a lab, and another group cut the time to test an engine edit from 228 s to 2.4 s. The constraint holds today and is being worked on, so 0.80 stays."
+        },
+        {
+          "cycle": "2026-12-12",
+          "confidence": 0.8,
+          "why": "Held. A lowering condition occurred for one lever at one provider: Alibaba's CPU simulator, checked against copied live traffic, predicted first-token time within 8% and picked a routing policy that beat hand tuning. It covers scheduling on prefill clusters only and went 9 to 67% wrong when left through seven engine updates. The same paper is a provider building evaluation infrastructure, which is the raise condition. The red-team found nothing else: other simulators are validated on replayed traces, at 7 to 17% error."
         }
       ],
       "raise_if": "More merged regressions traced to weak gates, or providers competing on evaluation infrastructure instead of on agents.",
@@ -184,12 +194,17 @@
       "statement": "New model architectures and new chips now arrive faster than people can hand-tune for them. That, more than agent capability, is what makes an automated loop necessary.",
       "plain": "By the time a person has tuned the kernels, traffic has moved to the next model. Something has to do day-zero support, and it will not be a person.",
       "why": "It explains the timing, and for a provider serving many models it is the daily problem: every new model needs a drafter, a tuned engine and a correctness check before the traffic arrives.",
-      "confidence": 0.7,
+      "confidence": 0.65,
       "history": [
         {
           "cycle": "2026-11-19",
           "confidence": 0.7,
           "why": "Founding estimate. Several independent accounts of the same pressure, including on chips with no kernel ecosystem. The main statistic behind it is one vendor's citation, and one new model reached near-parity by hand integration."
+        },
+        {
+          "cycle": "2026-12-12",
+          "confidence": 0.65,
+          "why": "Lowered by 0.05 after its first red-team, which found the counter-evidence this claim lacked. The churn figure is real, 82% of a gateway's tokens on models under three months old, but its own source says people mostly switch to a successor in the same family, and one lineage carried 65% of open-weight tokens in November. Read first-hand. Relayed and not yet opened: labs preview each architecture in a smaller model months ahead, several new models share one sparse-attention design, a provider's top family changed in 3 of 20 provider-months, and day-zero work is credited to people with early access. The lowering condition, architectures converging, is partly met."
         }
       ],
       "raise_if": "Time from a model's release to a tuned public result keeps shrinking and is credited to agents, or more non-NVIDIA chips reach parity through agent-written kernels.",
@@ -228,6 +243,11 @@
           "cycle": "2026-12-09",
           "confidence": 0.5,
           "why": "The raise condition occurred on one chip. On the public board AMD's open-source engine ran DeepSeek-V4.1-Flash for one user at 1,333 tok/s on eight MI355X on 7 December, passing the closed runtime's 1,316 on twelve, thirty days after that runtime first ran the model there. Half of the reason for the cut on 4 December was this chip. The raise is small because the code is the chip vendor's own engine with kernels fused per model: vLLM and SGLang still trail by 1.7x there, the lead on GB300 stands, and W31, which asks for vLLM or SGLang, is not met."
+        },
+        {
+          "cycle": "2026-12-12",
+          "confidence": 0.5,
+          "why": "Held after its red-team, on mixed and mostly relayed evidence. Against: the closed runtime's one-user lead is unchanged at 1.79x on GB300 and its methods are still unpublished; four agent-made patches from an outside team sat unmerged for six to eight months; about half of November's pull requests to both engines are still open; SGLang's fastest one-user kernels live in plugins outside its review. For: those plugins and the chip vendors' engines are public code, and vLLM came within 6% of AMD's engine on a new model a day later. Wins are staying public but landing outside the two core engines."
         }
       ],
       "raise_if": "Announced private leads are matched by public runs within a quarter.",
@@ -259,7 +279,7 @@
       "statement": "Open-weight and frontier models coexist behind one harness. Routine sessions go to a cheaper open model and hard ones to a frontier model, and the prompt cache decides how often that choice can be made.",
       "plain": "Nobody picks one model any more. Something picks per session, and it cannot change its mind mid-session without paying to re-read everything.",
       "why": "For a provider this sets what you serve. Open models carry most of the tokens and about a quarter of the money, and the routing decision is a product you can own or lose to the harness.",
-      "confidence": 0.6,
+      "confidence": 0.55,
       "history": [
         {
           "cycle": "2026-11-19",
@@ -280,6 +300,11 @@
           "cycle": "2026-12-10",
           "confidence": 0.6,
           "why": "Held. A fourth outside test, the first to price cached tokens and vary the pool, found 28 research routers solving fewer tasks than the pool's best model at no lower cost in frontier and local pools. The drop of 4 Dec already priced in routers losing outside tests, and these were not vendors' routers. Picking in hindsight still solved 11 points more at under half the cost, so the prize is real and nobody has taken it."
+        },
+        {
+          "cycle": "2026-12-12",
+          "confidence": 0.55,
+          "why": "Lowered by 0.05 after its red-team. The cheap leg no longer has to be open: in a gateway's real sessions, cache billed, a closed lab's cheap tier cost about what the open model did under 50 turns and lists below it, and GitHub retires Copilot's only open model on 14 December with no successor named. Both read first-hand. Relayed, not yet opened: one router vendor dropped its open leg and now routes inside a single lab's tiers. Coexistence holds at the gateway, where open models take 78% of tokens. No named condition is fully met, so the ordinary limit applies."
         }
       ],
       "raise_if": "An independent agentic benchmark, with caching priced in, shows a shipped router beating the best fixed model on cost at equal quality.",
@@ -292,7 +317,7 @@
       "statement": "Tuning an open model to one domain or harness (post-training, reinforcement learning, distillation) works as an inference optimisation: a smaller tuned model does a narrow job at lower cost and latency than a general one.",
       "plain": "Instead of making a big model run faster, you make a small one good enough at your one job.",
       "why": "For a provider this is the lever with the most lock-in and the shortest shelf life. A tuned model needs its own drafter and its own compiled engine, and it is tied to a base model that may be withdrawn within months.",
-      "confidence": 0.5,
+      "confidence": 0.45,
       "history": [
         {
           "cycle": "2026-11-19",
@@ -303,6 +328,11 @@
           "cycle": "2026-11-26",
           "confidence": 0.5,
           "why": "Two production cases measured on the owner's own work: Google's model tuned on its own code needed 23% fewer iterations and kept 17% more code in a blind test across 29,000 engineers, and Shopify replaced a frontier model with a smaller one retrained daily, at an estimated 96% lower serving cost. Both self-measured, and neither has been followed against the next general release, so the raise condition is not yet met."
+        },
+        {
+          "cycle": "2026-12-12",
+          "confidence": 0.45,
+          "why": "Lowered by 0.05: the named condition, more providers withdrawing tuning products, has occurred. Databricks' documentation, updated 2 November, says its managed fine-tuning has reached end of life, and OpenAI moved the end of self-serve fine-tuning up to 15 December from 6 January. Both read first-hand. Against that, open-model providers keep adding post-training products, and a tuned coding model reread today leads untuned open models on its maker's preferred benchmark while trailing them on two others."
         }
       ],
       "raise_if": "A tuned open model shown head to head against a current frontier model on the customer's own task, with cost, and still ahead three months later.",
@@ -321,6 +351,11 @@
           "cycle": "2026-11-22",
           "confidence": 0.65,
           "why": "Opened when the reader asked whether looped models were covered. A check that priced the compute found loops added after training paying only at 0.8B, and a plain 14B beating a looped 8B on maths at modest extra time. Learned loops do match larger models per byte, and one lab built a looped model to fit a laptop. Against: that lab also claims a per-compute win for loops learned in training, and nobody has served a looped and a dense model of equal quality side by side."
+        },
+        {
+          "cycle": "2026-12-12",
+          "confidence": 0.65,
+          "why": "Held. Xiaomi added a loop to a 700B model by fine-tuning and it matched a copy with 38% more parameters at equal compute, for 0.74% more weights. That confirms the first half at a size nobody had tested. It strains the last clause: the larger plain copy did not beat the loop. The lowering condition names equal decoding time and the paper timed nothing, so it is not met. The clause still fits loops added without training: an outside audit of a retrofitted 35B, relayed today and not yet opened, found a claimed 18-point gain was a tie."
         }
       ],
       "raise_if": "A looped and a dense model of equal quality served in one engine, with the looped one ahead where weights limit what fits and behind where cache or compute does.",
@@ -349,6 +384,11 @@
           "cycle": "2026-12-07",
           "confidence": 0.65,
           "why": "Held after its red-team, with one raise condition met in letter and one premise weakened. SGLang 1.0 documents in-place weight updates for the main model, the drafter or both as admin routes it will not remove without warning, though generation pauses for each update and the docs frame it for reinforcement learning. Against that, Shopify's October account of the same job counts six retraining rounds and states no cadence where August said daily, so no product is now confirmed to retrain its main model every day. No outside test of retraining against a frozen model appeared."
+        },
+        {
+          "cycle": "2026-12-12",
+          "confidence": 0.65,
+          "why": "Held after its red-team. No outside group has measured a retrained model or drafter against its frozen version, and nobody reports drift from retraining in production. Two hazards, both relayed: swapping an adapter in place in vLLM served cache built with the old weights, 8 of 20 outputs differing, with the fix still unmerged; and a small model shipped on 10 December drafts for itself with no separate drafter. The withdrawal of managed fine-tuning by two providers is counted under C10, not twice."
         }
       ],
       "raise_if": "An outside group measures a model or drafter retrained on a deployment's own traffic against the frozen one, or a serving engine ships live weight updates as a supported feature rather than a developer mode.",
@@ -372,6 +412,11 @@
           "cycle": "2026-12-09",
           "confidence": 0.3,
           "why": "Held after its red-team. The first outside timing of a translator cut both ways: accuracy held, but the speed-up was about half the paper's with a plain-attention model receiving, and a loss with hybrid ones as first released. The translator's maintainers chose to ship the vLLM connector as a plugin in their own repository, the vLLM proposal has no maintainer reply after twelve days, and a proposal in Dynamo has no implementation. Neither a raise nor a lowering condition occurred: nothing is merged or in production, and nobody outside has tested accuracy or safety across a long agent session."
+        },
+        {
+          "cycle": "2026-12-12",
+          "confidence": 0.3,
+          "why": "Held after its red-team. Nothing merged anywhere. A seventh translator paper, abstract read, moves caches between a 4B and a 9B of one family at 94 to 100% of quality, timed on random tensors outside any engine. Relayed: a second outside timing found the fast path needs both models on one host and was slower than a re-read through a file store below 64,000 tokens; a bug that lets a translated cache answer a later ordinary request is still open in vLLM; and Microsoft showed a rival route, prefilling the unchosen model in idle capacity."
         }
       ],
       "raise_if": "A translator merged into vLLM, SGLang or llm-d, or used in production by a router or provider; or an outside group showing that agent sessions with tool calls keep their success rate after a switch.",
