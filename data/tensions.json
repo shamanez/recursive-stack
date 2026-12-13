@@ -179,18 +179,19 @@
         ]
       },
       {
-        "held_by": "Baseten's lab with Ramp Labs, CacheBridge, Heo and co-authors, Kvedaras and Rasymas",
-        "position": "Make the switch cheap instead. Translate the old model's cache for the new one, up to 47x faster than a re-read at long contexts, for 0 to 8% of accuracy where it works. Research only, open models only.",
+        "held_by": "Baseten's lab with Ramp Labs, CacheBridge, Heo and co-authors, Kvedaras and Rasymas, Microsoft Azure Research",
+        "position": "Make the switch cheap instead. Translate the old model's cache for the new one, up to 47x faster than a re-read at long contexts, for 0 to 8% of accuracy where it works. Or keep the unchosen model's cache warm in idle capacity, with exact outputs, which took 8.5 to 21% off a switched call's latency in simulation. Research only, open models only.",
         "signals": [
           "2026-11-baseten-speculative-encoding",
           "2026-09-01-cachebridge",
           "2026-08-04-cross-model-kv-transfer-linear",
-          "2026-11-09-kv-translation-hybrid-attention"
+          "2026-11-09-kv-translation-hybrid-attention",
+          "2026-11-09-shadowprefill"
         ]
       }
     ],
     "settles_when": "An independent agentic benchmark with caching priced in compares the two on the same tasks. One early result has a trained per-step router halving cost.",
-    "lean": "Split. A router that prices the cache still kept the same model nine turns in ten, and Fireworks moved from every turn to once per task. GitHub went the other way in October. In GitHub Copilot's June and July traces, 6.4% of sessions changed model, mostly after errors or rate limits, and a change left 6% of the prompt cached. The one mix shown to pay changed model at sub-agent launch, chosen by the frontier model, in an academic test. Translating the cache would loosen all this inside a pool of open models; no engine or product does it yet, and an outside test found injected instructions slipping through.",
+    "lean": "Split. A router that prices the cache still kept the same model nine turns in ten, and Fireworks moved from every turn to once per task. GitHub went the other way in October. In GitHub Copilot's June and July traces, 6.4% of sessions changed model, mostly after errors or rate limits, and a change left 6% of the prompt cached. The one mix shown to pay changed model at sub-agent launch, chosen by the frontier model, in an academic test. Translating the cache would loosen all this inside a pool of open models; no engine or product does it yet, and an outside test found injected instructions slipping through. Microsoft's alternative keeps the unchosen model warm in spare capacity. It is exact, mostly simulated, and paid for in reading that may go unused.",
     "claims": [
       "C9",
       "C2",
@@ -204,12 +205,13 @@
     "sides": [
       {
         "held_by": "Router vendors",
-        "position": "Routing cuts cost by a third to three-quarters at equal quality, by their own measurements, and a perfect choice per task would beat the best single model by 23 points. In November one shipped router was reported ahead of the leading single models on a public agentic board, at lower cost.",
+        "position": "Routing cuts cost by a third to three-quarters at equal quality, by their own measurements. On live traffic with cache misses counted, Cursor reports its router 41 to 68% cheaper than single frontier models at equal or better inferred satisfaction. A perfect choice per task would beat the best single model by 23 points. In November one shipped router was reported ahead of the leading single models on a public agentic board, at lower cost.",
         "signals": [
           "2026-07-22-cursor-router",
           "2026-08-13-databricks-smart-routing",
           "2026-09-21-fireworks-frontier-is-a-router",
-          "2026-10-28-github-copilot-fusion"
+          "2026-10-28-github-copilot-fusion",
+          "2026-05-02-augment-prism-router"
         ]
       },
       {
@@ -223,12 +225,12 @@
         ]
       }
     ],
-    "settles_when": "A vendor publishes its router against the best fixed model in its own pool, on tasks someone else chose.",
+    "settles_when": "An outside party checks a shipped router against the best fixed model in its pool on live sessions, with cached tokens priced. The earlier condition, a vendor's router against its pool's best model on tasks someone else chose, occurred in May: 7 to 17% cheaper for up to 2.3 points.",
     "claims": [
       "C9"
     ],
     "status": "leaning",
-    "lean": "Toward a good default model, firmly. Two outside indexes ran six and eight shipped routers through tasks they chose, and every router was matched or beaten on score and cost by a single model, often a cheap one. A third test priced cached tokens and varied the pool: 28 research routers moved half the tasks off the best model, lost nine in a hundred and won back four. It stays open because no test used live sessions, the one that priced the cache ran no vendor's router, and the one router reported ahead on a public board is untested."
+    "lean": "Toward a good default model on tasks others choose; open on live traffic. The original settling condition occurred in May, in a vendor post found on 12 December: Augment ran its routers beside the best model in each pool on two public benchmarks, cache billed, and came within 0.3 to 2.3 points for 7 to 17% less in three cells and 5% more in the fourth. Outside tests found less. Two indexes saw every shipped router matched or beaten on score and cost by a single model, and 28 research routers lost nine tasks in a hundred with cached tokens priced. On live traffic only vendors measure. Cursor reports 41 to 68% lower cost with satisfaction inferred from what users do next, in a closed pool whose cheap leg is its own house model. Both vendors say benchmark tasks are uniformly hard and leave a router little to win. Nobody outside has checked a live result."
   },
   {
     "id": "T9",
@@ -353,16 +355,17 @@
         ]
       },
       {
-        "held_by": "Model labs, the Floodgates authors",
-        "position": "The model. A lab can ship a trained drafter on release day, and a looped model drafts from its own shallow pass with no separate network. Nothing to build or keep per model.",
+        "held_by": "Model labs, the Floodgates authors, Zyphra with vLLM's maintainers",
+        "position": "The model. A lab can ship a trained drafter on release day, a looped model drafts from its own shallow pass, and one small sparse model now drafts and checks in a single pass in vLLM. Nothing to build or keep per model.",
         "signals": [
           "2026-12-01-vllm-amazon-ergo-day0",
-          "2026-11-25-floodgates-looped-self-drafting"
+          "2026-11-25-floodgates-looped-self-drafting",
+          "2026-12-10-vllm-zaya-self-speculative"
         ]
       }
     ],
     "settles_when": "A provider measures a drafter trained on its own traffic against the drafting a model ships with, on the same model, traffic and batch sizes.",
-    "lean": "Open. The traffic-trained gains are mostly vendor-reported; the one outside test used an 8B on one GPU and found that training nonstop on the serving GPU cost as much as it gained. Public heads trained on English ran at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, because their cut-down vocabulary lacks basic tokens of the served language; a head trained on the model's own answers in that language removed the cap, on paper. A full-vocabulary head trained on English did little better, 0.97 to 1.14x on Chinese, Japanese and Korean at 16 clients, so the training data matters as well as the vocabulary. Built-in drafting removes per-model work for a provider serving many families; looped self-drafting held 1.65 to 3.2x at a full batch, on small models in its authors' own engine.",
+    "lean": "Open. The traffic-trained gains are mostly vendor-reported; the one outside test used an 8B on one GPU and found that training nonstop on the serving GPU cost as much as it gained. Public heads trained on English ran at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, because their cut-down vocabulary lacks basic tokens of the served language; a head trained on the model's own answers in that language removed the cap, on paper. A full-vocabulary head trained on English did little better, 0.97 to 1.14x on Chinese, Japanese and Korean at 16 clients, so the training data matters as well as the vocabulary. Built-in drafting removes per-model work for a provider serving many families; looped self-drafting held 1.65 to 3.2x at a full batch, on small models in its authors' own engine. On 12 December vLLM merged support for a small sparse model trained to draft with its own weights. By its makers' count it ran 2.2x for one request and 1.7x at 128 on one GB300, with no drafter to train. Neither kind of self-drafting has been run beside a traffic-trained drafter.",
     "claims": [
       "C12",
       "C2"

@@ -1,0 +1,76 @@
+{
+  "id": "2026-12-10-vllm-zaya-self-speculative",
+  "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass",
+  "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion",
+  "org": "Zyphra and Inferact, on the vLLM blog",
+  "published": "2026-12-10",
+  "added": "2026-12-13",
+  "kind": "blog",
+  "layers": [
+    "model",
+    "serving",
+    "engine"
+  ],
+  "mechanism": "hand",
+  "venue": "any",
+  "gist": "Zyphra trained an 8.8B mixture-of-experts model, 1.3B active per token, to draft a block of tokens by masked diffusion and check it with the same weights. vLLM does both in one forward pass: eight rows verify the last seven-token draft while sixteen masked rows propose the next. On one GB300 it served 2.2x plain decoding for one request and 1.7x at 128, with outputs that follow the model's own distribution. The code merged into vLLM on 12 December.",
+  "changes": "The first model that drafts for itself in an open engine at provider batch sizes. There is no drafter to train, store or rebuild when the model changes, and the gain held at 128 concurrent. It leans T12 toward the model making its own draft, for one small sparse model so far.",
+  "caveats": "Measured by the model's lab and the engine's maintainers on prompts they selected, one GPU at a time. On MI355X the gain fell from 1.8x at 8 concurrent to 1.25x at 128. No traffic-trained drafter ran beside it, so it does not test C12's lowering condition. With 1.3B active parameters a decode step is mostly memory reads, which leaves compute spare for drafts; a large dense model has less.",
+  "numbers": [
+    {
+      "metric": "Throughput for one request, drafting and checking in one pass",
+      "value": "2.2x",
+      "baseline": "the same model decoding one token per pass",
+      "verification": "self-reported",
+      "setup": "one GB300, selected agentic and reasoning prompts, temperature 1; 2.1x on one GB200"
+    },
+    {
+      "metric": "Throughput at 128 concurrent requests",
+      "value": "1.7x",
+      "baseline": "the same model decoding one token per pass",
+      "verification": "self-reported",
+      "setup": "one GB300; 1.6x on one GB200"
+    },
+    {
+      "metric": "Throughput on one MI355X",
+      "value": "1.8x at 8 concurrent, 1.25x at 128",
+      "baseline": "the same model decoding one token per pass",
+      "verification": "self-reported",
+      "setup": "requests capped at 256 on this chip"
+    },
+    {
+      "metric": "Tokens accepted per forward pass",
+      "value": "3.2",
+      "baseline": "1 for plain decoding; 2.7 for a mode that drafts in a second pass",
+      "verification": "self-reported",
+      "setup": "seven-token drafts, selected agentic and reasoning prompts"
+    },
+    {
+      "metric": "Time to finish a 649-task enterprise agent benchmark",
+      "value": "3.1x faster, at the same score",
+      "baseline": "plain decoding on the same GB200 GPUs",
+      "verification": "self-reported",
+      "setup": "EnterpriseOps-Gym"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C12",
+      "direction": "complicates",
+      "note": "A model that drafts with its own weights needs no drafter trained on the deployment's traffic. Nobody has yet run the two side by side."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "The gain moves with chip and load, 2.2x to 1.7x on GB300 and 1.8x to 1.25x on MI355X, and the engine switches attention kernels by chip and batch size."
+    }
+  ],
+  "also": [
+    {
+      "label": "Merged pull request",
+      "url": "https://github.com/vllm-project/vllm/pull/73426"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

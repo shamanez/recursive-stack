@@ -281,9 +281,16 @@
         "to": 0.43,
         "note": "Qwen3-8B-FP8 with a public EAGLE-3 head in vLLM on one L4, 1 then 64 concurrent. Each step accepted 1.2 tokens. A vLLM user's run, reproduced by a second on another GPU",
         "signal": "2026-12-02-vllm-eagle3-domain-collapse"
+      },
+      {
+        "label": "Small sparse model drafting with its own weights",
+        "from": 2.2,
+        "to": 1.7,
+        "note": "ZAYA1.5-8B-Diffusion in vLLM on one GB300, 1 then 128 concurrent; on one MI355X, 1.8x at 8 and 1.25x at 128. Measured by the model's lab and the engine's maintainers",
+        "signal": "2026-12-10-vllm-zaya-self-speculative"
       }
     ],
-    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the first two mixture-of-experts rows, the fixed recipe fell below break-even and the trimmed draft did not, the opposite of a cost model's prediction for both. A lab-trained fixed draft on a third held 1.66x at 256. The two lookup rows are one model on one chip: trimming turned a 35% loss at 64 concurrent into a 22% gain. A small looped model that drafts for itself kept 2.1x at 80. The two stock-drafter rows share an engine and a chip: the dense model lost under load and the small mixture-of-experts model gained, as the cost model predicted for it. The last row is that dense model's public head on traffic it was not trained for: below break-even even for one request.",
+    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the first two mixture-of-experts rows, the fixed recipe fell below break-even and the trimmed draft did not, the opposite of a cost model's prediction for both. A lab-trained fixed draft on a third held 1.66x at 256. The two lookup rows are one model on one chip: trimming turned a 35% loss at 64 concurrent into a 22% gain. A small looped model that drafts for itself kept 2.1x at 80, and a small sparse one that drafts and checks in one pass kept 1.7x at 128. The two stock-drafter rows share an engine and a chip: the dense model lost under load and the small mixture-of-experts model gained, as the cost model predicted for it. The last row is that dense model's public head on traffic it was not trained for: below break-even even for one request.",
     "claims": [
       "C2"
     ],
@@ -383,7 +390,7 @@
     "id": "routing-savings",
     "type": "bars",
     "title": "What choosing the model saves, by who measured it",
-    "takeaway": "Vendors claim a third to three-quarters off. Two outside indexes found no shipped router beating a single model on score and cost.",
+    "takeaway": "Vendors claim a third to three-quarters off on their own work. On others' tasks one saved 8%; outside indexes found nothing.",
     "unit": "%",
     "groups": [
       {
@@ -411,7 +418,7 @@
         "label": "Cursor Router",
         "value": 60,
         "group": "vendor",
-        "note": "at near-frontier user satisfaction",
+        "note": "at near-frontier inferred satisfaction on live traffic, cache misses counted; 68% by August",
         "signal": "2026-07-22-cursor-router"
       },
       {
@@ -420,6 +427,13 @@
         "group": "vendor",
         "note": "internal workloads, against the best single model",
         "signal": "2026-08-13-databricks-smart-routing"
+      },
+      {
+        "label": "Augment Prism, public benchmarks",
+        "value": 8,
+        "group": "vendor",
+        "note": "mean of four cells on tasks others chose, cache billed: 17%, 12% and 7% cheaper for 0.3 to 2.3 points less, and 5% dearer at a tied score",
+        "signal": "2026-05-02-augment-prism-router"
       },
       {
         "label": "Fireworks Nexus, on an outside index",
@@ -464,7 +478,7 @@
         "signal": "2026-12-06-routematrix"
       }
     ],
-    "caption": "Cost reduction, each against its own baseline. Vendors claim equal quality; the outside index row gave up 3.9 points for its saving. The baselines differ, and the ceiling is scored in hindsight.",
+    "caption": "Cost reduction, each against its own baseline. Vendors claim equal quality; the outside index row gave up 3.9 points for its saving. One vendor also ran its router on two public benchmarks and saved far less there than on its own tasks. The baselines differ, and the ceiling is scored in hindsight.",
     "claims": [
       "C9"
     ],

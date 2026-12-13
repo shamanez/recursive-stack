@@ -1,6 +1,6 @@
 {
   "id": "2026-07-22-cursor-router",
-  "title": "Cursor Router",
+  "title": "Introducing Cursor Router",
   "url": "https://cursor.com/blog/router",
   "org": "Cursor",
   "published": "2026-07-22",
@@ -11,21 +11,41 @@
   ],
   "mechanism": "online",
   "venue": "cluster",
-  "gist": "A classifier runs before each agent request and picks a model from the query, context, task complexity and domain. It was trained on more than 600,000 live requests with a user-satisfaction reward, and the cost of cache misses was included in training. Three modes set the trade-off between cost and capability.",
-  "changes": "The opposite bet on granularity: route every request and price the cache miss into the decision. It is also the largest disclosed training set for a router, built from the harness owner's own traffic.",
-  "caveats": "Satisfaction is an inferred proxy and nothing is independently checked. Staff confirmed that switching mid-conversation is intended and that it resets the prefix cache. The named pool has no open-weight models.",
+  "gist": "A classifier runs before each agent request and picks a model from the query, context, task complexity and domain. It was trained on more than 600,000 live requests with a user-satisfaction reward, and cache misses caused by switching are counted in training and in the reported savings. It was judged by online A/B tests over millions of requests beside single models from its pool. A follow-up of 6 August reports larger savings.",
+  "changes": "The opposite bet on granularity: route every request and price the cache miss into the decision. It is the one router compared with its pool's single models on live traffic, by its maker's own count, which is what W22 asked for.",
+  "caveats": "Every number is Cursor's own, and satisfaction is inferred from what the user does next. The cheap leg is Grok, now Cursor's house model, and the named pool has no open-weight model. The August savings are against two different baselines. Staff said elsewhere that switching mid-conversation is intended and resets the cache; that was read second-hand.",
   "numbers": [
     {
-      "metric": "Cost at near-frontier satisfaction",
+      "metric": "Cost at near-frontier satisfaction, at launch",
       "value": "about 60% lower",
-      "baseline": "always using the strongest model",
+      "baseline": "Fable, the strongest model in its pool",
       "verification": "self-reported",
-      "setup": "online A/B test"
+      "setup": "online A/B test on live traffic, cache misses counted"
+    },
+    {
+      "metric": "Cost at higher satisfaction, balanced mode, at launch",
+      "value": "about 36% lower",
+      "baseline": "Opus 4.8 alone",
+      "verification": "self-reported",
+      "setup": "online A/B test on live traffic"
     },
     {
       "metric": "Cost per commit",
-      "value": "$4.63 routed, against $7.34 and $12.69",
-      "baseline": "two fixed frontier models",
+      "value": "$4.63 balanced and $6.76 in the strongest mode",
+      "baseline": "$7.34 on Opus 4.8 and $12.69 on Fable 5",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Cost two weeks on, by the 6 August follow-up",
+      "value": "68% lower than Fable and 41% lower than Opus 4.8",
+      "baseline": "each single model on live traffic, at equal or better inferred satisfaction",
+      "verification": "self-reported",
+      "setup": "live traffic, cache misses counted"
+    },
+    {
+      "metric": "What three early-access accounts paid",
+      "value": "30 to 50% less",
+      "baseline": "the same traffic priced at Opus 4.8 rates",
       "verification": "self-reported"
     }
   ],
@@ -33,9 +53,15 @@
     {
       "claim": "C9",
       "direction": "complicates",
-      "note": "Routing between models is in production at scale, but here the pool is all closed models and the route changes per request."
+      "note": "Routing between models pays on live traffic by its maker's count, but the pool is all closed models and the cheap leg is the router owner's house model."
     }
   ],
-  "read": "relayed",
-  "status": "active"
+  "read": "opened",
+  "status": "active",
+  "also": [
+    {
+      "label": "Follow-up of 6 August: how the router chooses",
+      "url": "https://cursor.com/blog/how-cursor-router-works"
+    }
+  ]
 }

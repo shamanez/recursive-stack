@@ -103,6 +103,11 @@
           "cycle": "2026-12-12",
           "confidence": 0.85,
           "why": "The raise condition occurred on its chip half, so W11 hit. On the public board one engine serves one model on the same agent traces on NVIDIA and AMD chips, and the winning recipes differ: a specialised decode path and a 4,096-token batch cap on B300; a monokernel, AMD's kernels, a 32,768-token cap and delayed prefill admission on MI355X. Each engine team's own post credits its chip-specific path with a gain. Raised by 0.05 only: the runs differ in date, build and submitting team, nobody cross-tested the settings, and the workload half is unchanged, still coding agents on one trace set. C2 has not been red-teamed; it is next after the focus claims."
+        },
+        {
+          "cycle": "2026-12-13",
+          "confidence": 0.85,
+          "why": "Held at 0.85 after its first red-team, a day after the raise. Searches for one recipe that carries across workloads or chips found none. Read first-hand: vLLM's newest post picks a different prefill layout at each load on one chip. Relayed from search results and not opened: a serving study in which one workload's best batch setting gave poor goodput on another, and AMD's result matching an NVIDIA chip through an AMD-only offload path. The weak spot is unchanged and is W39. Nobody has run one recipe across two chips or two workloads like for like."
         }
       ],
       "raise_if": "A second public workload that is not coding agents, or a second chip family, shows a different set of winning optimisations under like-for-like measurement.",
@@ -305,6 +310,11 @@
           "cycle": "2026-12-12",
           "confidence": 0.55,
           "why": "Lowered by 0.05 after its red-team. The cheap leg no longer has to be open: in a gateway's real sessions, cache billed, a closed lab's cheap tier cost about what the open model did under 50 turns and lists below it, and GitHub retires Copilot's only open model on 14 December with no successor named. Both read first-hand. Relayed, not yet opened: one router vendor dropped its open leg and now routes inside a single lab's tiers. Coexistence holds at the gateway, where open models take 78% of tokens. No named condition is fully met, so the ordinary limit applies."
+        },
+        {
+          "cycle": "2026-12-13",
+          "confidence": 0.55,
+          "why": "Held at 0.55. W22 hit on a vendor's own count: on live traffic with cache misses priced, Cursor's router cost 41 to 68% less than single frontier models at similar inferred satisfaction. Its pool is closed and its cheap leg is its own house model, so it shows routing paying without an open model in it. A second vendor's router with an open cheap leg saved 12 to 17% on public benchmarks. Neither is independent, which the raise condition requires. Both read first-hand."
         }
       ],
       "raise_if": "An independent agentic benchmark, with caching priced in, shows a shipped router beating the best fixed model on cost at equal quality.",
@@ -389,6 +399,11 @@
           "cycle": "2026-12-12",
           "confidence": 0.65,
           "why": "Held after its red-team. No outside group has measured a retrained model or drafter against its frozen version, and nobody reports drift from retraining in production. Two hazards, both relayed: swapping an adapter in place in vLLM served cache built with the old weights, 8 of 20 outputs differing, with the fix still unmerged; and a small model shipped on 10 December drafts for itself with no separate drafter. The withdrawal of managed fine-tuning by two providers is counted under C10, not twice."
+        },
+        {
+          "cycle": "2026-12-13",
+          "confidence": 0.65,
+          "why": "Held at 0.65. A model trained to draft with its own weights merged into vLLM on 12 December, 2.2x for one request and 1.7x at 128 by its makers' count, with no drafter to train on anyone's traffic. That is built-in drafting gaining ground, but the lowering condition asks for outside tests where a shipped drafter matches a traffic-trained one, and nobody has run the two together."
         }
       ],
       "raise_if": "An outside group measures a model or drafter retrained on a deployment's own traffic against the frozen one, or a serving engine ships live weight updates as a supported feature rather than a developer mode.",
@@ -417,6 +432,11 @@
           "cycle": "2026-12-12",
           "confidence": 0.3,
           "why": "Held after its red-team. Nothing merged anywhere. A seventh translator paper, abstract read, moves caches between a 4B and a 9B of one family at 94 to 100% of quality, timed on random tensors outside any engine. Relayed: a second outside timing found the fast path needs both models on one host and was slower than a re-read through a file store below 64,000 tokens; a bug that lets a translated cache answer a later ordinary request is still open in vLLM; and Microsoft showed a rival route, prefilling the unchosen model in idle capacity."
+        },
+        {
+          "cycle": "2026-12-13",
+          "confidence": 0.3,
+          "why": "Held at 0.30. A rival route, read first-hand: Microsoft keeps the unchosen model's cache warm in idle capacity, exact and with no translator, cutting a switched call's latency 8.5 to 21% in simulation. It weakens the need for translation where the second model is already deployed with capacity to spare. It does not test whether translation works, and neither lowering condition has occurred."
         }
       ],
       "raise_if": "A translator merged into vLLM, SGLang or llm-d, or used in production by a router or provider; or an outside group showing that agent sessions with tool calls keep their success rate after a switch.",

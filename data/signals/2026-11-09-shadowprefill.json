@@ -1,0 +1,76 @@
+{
+  "id": "2026-11-09-shadowprefill",
+  "title": "SHADOWPREFILL: Keeping Your Next Model Warm for Per-Step Model Routing in Agentic LLM Serving",
+  "url": "https://arxiv.org/abs/2611.13176",
+  "org": "Microsoft Azure Research and Microsoft Azure",
+  "authors": "Haoran Qiu, Rohan Mahapatra, Rodrigo Fonseca, Mark Russinovich",
+  "published": "2026-11-09",
+  "added": "2026-12-13",
+  "kind": "paper",
+  "layers": [
+    "routing",
+    "serving"
+  ],
+  "mechanism": "online",
+  "venue": "cluster",
+  "gist": "When a router changes model mid-session, the new model must read context it never saw. This system reads the session on the model the router did not pick, in the slack that busy instances leave inside their latency targets, and parks that cache in host memory. Across 24 model pairs, 22 simulated, it cut the latency of a switched call 8.5 to 21.4% and routed token cost 22.5 to 46.1%. On a 16-GPU vLLM test bed a switched call's first token came 62% sooner.",
+  "changes": "A rival to translating the cache. Both models keep their own cache warm, outputs stay exact and no translator is trained. It weakens the case that translation is how sessions will change model, and makes per-step routing cheaper where the second model is already deployed with capacity to spare.",
+  "caveats": "Mostly the authors' simulation. The test bed ran small open pairs on 16 H100s with background load at 30% of capacity. Routed sessions come from router benchmarks; the production trace rarely changes model, so its switches are synthetic. Gains shrink as the target grows, to 3% of latency above 50B. The provider pays for reading that may never be used. Text read in part.",
+  "numbers": [
+    {
+      "metric": "Share of a call's prompt found cached",
+      "value": "44 to 65% after a change of model",
+      "baseline": "80 to 89% on calls that stay on the same model",
+      "verification": "self-reported",
+      "setup": "routed agent sessions, including a production coding-agent trace averaging 63,000 tokens of context"
+    },
+    {
+      "metric": "Time taken by a call that changes model",
+      "value": "1.5 to 3.2x",
+      "baseline": "a call that stays on the same model",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Latency of a switched call with the other model kept warm",
+      "value": "8.5 to 21.4% lower",
+      "baseline": "the same router with no warm copy",
+      "verification": "self-reported",
+      "setup": "trace-driven simulation, five agent benchmark suites"
+    },
+    {
+      "metric": "Token cost of routed sessions",
+      "value": "22.5 to 46.1% lower",
+      "baseline": "the same router with no warm copy",
+      "verification": "self-reported",
+      "setup": "trace-driven simulation"
+    },
+    {
+      "metric": "First-token time of a switched call on GPUs",
+      "value": "61.9% lower on average",
+      "baseline": "the same router with no warm copy",
+      "verification": "self-reported",
+      "setup": "vLLM prototype on 16 H100s, 7B to 72B open models"
+    },
+    {
+      "metric": "Energy per request",
+      "value": "0.4% higher",
+      "baseline": "no warm copy; a dedicated second deployment cost 11.7% more",
+      "verification": "self-reported",
+      "setup": "simulation"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C13",
+      "direction": "complicates",
+      "note": "A session can change model without a full re-read by keeping the other model's cache warm, which needs no translator and loses no accuracy. That removes part of the reason to translate."
+    },
+    {
+      "claim": "C9",
+      "direction": "supports",
+      "note": "It measures the tax the claim rests on: a call that changed model found 44 to 65% of its prompt cached, against 80 to 89%, and took 1.5 to 3.2x as long."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

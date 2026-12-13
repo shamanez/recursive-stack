@@ -42,7 +42,9 @@
         "2026-11-09-bridgekv-big-prefill-small-decode",
         "2026-11-26-aimultiple-router-benchmark",
         "2026-11-24-delegent",
-        "2026-12-07-openrouter-session-cost-deepseek-claude"
+        "2026-12-07-openrouter-session-cost-deepseek-claude",
+        "2026-05-02-augment-prism-router",
+        "2026-11-09-shadowprefill"
       ],
       "claims": [
         "C9",
@@ -136,7 +138,7 @@
       "clock": "request",
       "status": "working",
       "bought": "About 3x for one request, 1 to 1.5x at 32 concurrent. Under full load an unmanaged draft can lose; trimming it each step, or capping each request's delay, kept 1.3 to 1.5x. A load-aware scheduler raised throughput by half. A self-training drafter adds 1.25x.",
-      "connects": "A drafter fits one model and quantisation: tune or swap the model (levers 1 and 6) and it is rebuilt, unless the model drafts for itself, as looped models can (lever 7). Checking competes with real requests for batch room, so tune with lever 3.",
+      "connects": "A drafter fits one model and quantisation: tune or swap the model (levers 1 and 6) and it is rebuilt, unless the model drafts for itself, as looped models (lever 7) and one small sparse model do. Checking competes with real requests for batch room, so tune with lever 3.",
       "signals": [
         "2026-07-06-dspark",
         "2026-08-18-dflash-2",
@@ -153,7 +155,8 @@
         "2026-11-25-floodgates-looped-self-drafting",
         "2026-11-30-speculate-or-learn",
         "2026-12-02-cadence-speculation-externality",
-        "2026-12-02-vllm-eagle3-domain-collapse"
+        "2026-12-02-vllm-eagle3-domain-collapse",
+        "2026-12-10-vllm-zaya-self-speculative"
       ],
       "claims": [
         "C2",
@@ -651,8 +654,8 @@
         "weights"
       ],
       "do": "Start from the best single model for the job and route only where the work is varied, deciding at session start or where no cache is lost. Post-train an open model only for single jobs where you have the data and a grader.",
-      "bought": "Routing: 35 to 74% lower cost by vendors' accounts. Two outside indexes found every shipped router they ran matched or beaten by a single model; one vendor reports its router ahead on another board. Tuning: 11 to 21 points on a legal benchmark.",
-      "watch": "Nobody has tested a router on live sessions with the cache priced. A tune needs its own drafter and engine, has been passed by general models within three months, and dies with its base model.",
+      "bought": "Routing: 35 to 74% lower cost by vendors' accounts on their own work, 7 to 17% on public benchmarks. Two outside indexes found every shipped router matched or beaten by a single model. Tuning: 11 to 21 points on a legal benchmark.",
+      "watch": "Live-session router tests with the cache priced are all the vendor's own. A tune needs its own drafter and engine, has been passed by general models within three months, and dies with its base model.",
       "signals": [
         "2026-08-13-databricks-smart-routing",
         "2026-11-06-openrouter-auto-code-routers",
@@ -662,7 +665,9 @@
         "2026-10-28-github-copilot-fusion",
         "2026-11-24-baseten-harvey-post-training",
         "2026-11-03-vals-router-index",
-        "2026-11-26-aimultiple-router-benchmark"
+        "2026-11-26-aimultiple-router-benchmark",
+        "2026-05-02-augment-prism-router",
+        "2026-07-22-cursor-router"
       ],
       "parts": [
         {

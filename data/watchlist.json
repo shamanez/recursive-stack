@@ -276,8 +276,9 @@
       "claims": [
         "C9"
       ],
-      "status": "open",
-      "lens": true
+      "status": "hit",
+      "lens": true,
+      "resolution": "Hit on 13 Dec, by a vendor's own count. Cursor's posts of 22 July and 6 August, read first-hand, set its router beside single models from its pool on live traffic with cache misses in the cost: about 60% and then 68% cheaper than the strongest model at similar satisfaction, 36% and then 41% cheaper than the next. Satisfaction is inferred from what users do next, the pool has no open-weight model and its cheap leg is Cursor's house model. The first post was already a signal here, read second-hand, when this check opened. Augment's May post, also opened, is benchmark tasks and does not count. W40 asks for an outside check or an open cheap leg."
     },
     {
       "id": "W23",
@@ -306,7 +307,7 @@
     {
       "id": "W25",
       "what": "Cross-model cache transfer merged into vLLM, SGLang or llm-d, shipped by a provider or a router, or tested by an outside group on multi-turn agent sessions with tool calls.",
-      "why": "Three research systems move a cache between open models faster than a re-read. If one reaches an engine, a router can change model mid-session inside an open pool, which loosens the tie that lever 1 and C9 rest on. Until then it is a lab result on small models. On 26 Nov the first translator's code and weights were public as a separate package that injects a translated cache into stock vLLM. A newer paper extends translation to compressed and linear attention and warns that re-translating across turns collapses. Still no merge and no outside test. On 30 Nov the first outside test appeared, and it was of safety: a model that followed 0.4% of injected instructions followed up to 44% when its context came through a cache mapper. Abstract only, and still no accuracy test on agent sessions. On 2 Dec the paper on compressed and hybrid caches was read in full: two 27B hybrids switched at native quality, timed outside a serving engine. A second paper used translation inside each request, reading with an 8B and writing with a 1B, 3x faster than the 8B alone on one GPU. This check now also tests C13. On 1 Dec the author of a vLLM proposal for serving translated caches moved the connector outside the engine, with the translator itself out of scope, and noted that translated entries stored under plain token hashes are reused by later ordinary requests with the same prefix. A merge into vLLM in that form now looks unlikely. On 9 Dec: the first outside timing of a translator was found, in an issue opened on 27 Nov by the developer writing its vLLM connector. With a plain-attention model receiving, the released translator started 2.5x sooner than a re-read at 32,000 tokens on an H100 and 1.5x on a B200, against the paper's 4x, and hybrid-attention models started later than a re-read. Accuracy held on short documents. On 2 Dec the translator's maintainers chose to host the vLLM connector in their own repository as a plugin; the vLLM proposal has had no maintainer reply since it opened on 27 Nov, and a proposal in NVIDIA's Dynamo for reading with a large model and writing with a small one has sat as an untested scaffold since 18 Nov. CacheBridge's full text gives the only agent-task figure, the authors' own: 43 of 165 tasks solved after one switch, against 44 with a re-read. On 12 Dec: a seventh translator paper, abstract read, covers a 4B and a 9B of one hybrid family outside any engine. Relayed: a second outside timing in the vLLM proposal found 3.7 to 7.6x only when both models share a host, and slower than a re-read through a file store below 64,000 tokens; a bug that lets a later ordinary request reuse a translated cache is still open; nothing has merged.",
+      "why": "Three research systems move a cache between open models faster than a re-read. If one reaches an engine, a router can change model mid-session inside an open pool, which loosens the tie that lever 1 and C9 rest on. Until then it is a lab result on small models. On 26 Nov the first translator's code and weights were public as a separate package that injects a translated cache into stock vLLM. A newer paper extends translation to compressed and linear attention and warns that re-translating across turns collapses. Still no merge and no outside test. On 30 Nov the first outside test appeared, and it was of safety: a model that followed 0.4% of injected instructions followed up to 44% when its context came through a cache mapper. Abstract only, and still no accuracy test on agent sessions. On 2 Dec the paper on compressed and hybrid caches was read in full: two 27B hybrids switched at native quality, timed outside a serving engine. A second paper used translation inside each request, reading with an 8B and writing with a 1B, 3x faster than the 8B alone on one GPU. This check now also tests C13. On 1 Dec the author of a vLLM proposal for serving translated caches moved the connector outside the engine, with the translator itself out of scope, and noted that translated entries stored under plain token hashes are reused by later ordinary requests with the same prefix. A merge into vLLM in that form now looks unlikely. On 9 Dec: the first outside timing of a translator was found, in an issue opened on 27 Nov by the developer writing its vLLM connector. With a plain-attention model receiving, the released translator started 2.5x sooner than a re-read at 32,000 tokens on an H100 and 1.5x on a B200, against the paper's 4x, and hybrid-attention models started later than a re-read. Accuracy held on short documents. On 2 Dec the translator's maintainers chose to host the vLLM connector in their own repository as a plugin; the vLLM proposal has had no maintainer reply since it opened on 27 Nov, and a proposal in NVIDIA's Dynamo for reading with a large model and writing with a small one has sat as an untested scaffold since 18 Nov. CacheBridge's full text gives the only agent-task figure, the authors' own: 43 of 165 tasks solved after one switch, against 44 with a re-read. On 12 Dec: a seventh translator paper, abstract read, covers a 4B and a 9B of one hybrid family outside any engine. Relayed: a second outside timing in the vLLM proposal found 3.7 to 7.6x only when both models share a host, and slower than a re-read through a file store below 64,000 tokens; a bug that lets a later ordinary request reuse a translated cache is still open; nothing has merged. On 13 Dec: Microsoft's ShadowPrefill, read in part, reaches the same end without a translator by reading the session on the unchosen model in idle capacity. Exact outputs, mostly simulated. A rival route, so a merge of either would bear on C13.",
       "opened": "2026-11-26",
       "due": "2027-02-28",
       "claims": [
@@ -393,7 +394,7 @@
     {
       "id": "W32",
       "what": "A looped model of 7B parameters or more decoded with its own shallow passes as the drafter in vLLM, SGLang or at a provider, with throughput at 32 or more concurrent against plain decoding.",
-      "why": "Floodgates showed a looped model drafting for itself at 5.6x for one request and 2.1x at a full batch, on models of 1.4 to 3.5B in its own engine on one A100. It matters to a provider only at the sizes and loads it serves, and only if looped models ship at those sizes. It would also lean T12. On 12 Dec, relayed: a small mixture-of-experts model shipped on 10 December drafts with its own weights in vLLM, 2.2x for one request and 1.7x at 128 on one GB300. It is not looped, so this check stays open; it leans T12.",
+      "why": "Floodgates showed a looped model drafting for itself at 5.6x for one request and 2.1x at a full batch, on models of 1.4 to 3.5B in its own engine on one A100. It matters to a provider only at the sizes and loads it serves, and only if looped models ship at those sizes. It would also lean T12. On 13 Dec, read first-hand: a small mixture-of-experts model shipped on 10 December drafts with its own weights in vLLM, 2.2x for one request and 1.7x at 128 on one GB300 by its makers' count, merged on 12 December. It is not looped, so this check stays open; it leans T12.",
       "opened": "2026-12-02",
       "due": "2027-03-31",
       "claims": [
@@ -488,6 +489,18 @@
         "C2"
       ],
       "status": "open"
+    },
+    {
+      "id": "W40",
+      "what": "An outside party checking a shipped router against the best single model in its pool on live agent sessions, cached tokens priced; or a vendor reporting the same for a router whose cheap leg is an open-weight model.",
+      "why": "Successor to W22, which hit on 13 Dec on a vendor's own count: Cursor reports 41 to 68% lower cost on live traffic, with quality inferred and a closed pool. On tasks others chose, a vendor's own router saved 7 to 17% and outside indexes found nothing. The gap between benchmark tasks and live sessions is now the whole of T8, and a provider's place in a router depends on whether the cheap leg can be an open model.",
+      "opened": "2026-12-13",
+      "due": "2027-03-31",
+      "claims": [
+        "C9"
+      ],
+      "status": "open",
+      "lens": true
     }
   ],
   "feeds": [

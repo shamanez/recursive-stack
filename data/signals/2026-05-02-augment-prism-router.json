@@ -1,0 +1,70 @@
+{
+  "id": "2026-05-02-augment-prism-router",
+  "title": "Introducing Augment Prism: model routing to reduce cost and maintain quality",
+  "url": "https://www.augmentcode.com/blog/augment-prism-model-routing-to-reduce-cost-and-maintain-quality",
+  "org": "Augment Code",
+  "authors": "John Mu",
+  "published": "2026-05-02",
+  "added": "2026-12-13",
+  "kind": "product",
+  "layers": [
+    "routing"
+  ],
+  "mechanism": "online",
+  "venue": "cluster",
+  "gist": "A coding-agent vendor's router picks a model for each user turn and changes model only when the expected gain exceeds the cost of losing the prompt cache. The post sets the router beside every model in its pools on two public benchmarks, with cache reads and writes billed. Three of four cells came within 0.3 to 2.3 points of the pool's best model for 7 to 17% less cost. The fourth tied it and cost 5% more.",
+  "changes": "T8's settling condition, met by a vendor in May and missed here until now. On tasks others chose, its router traded a little score for 7 to 17% of cost, far from the 35 to 74% vendors quote on their own work. The variant whose cheap leg is an open-weight model, Kimi K2.6, did best.",
+  "caveats": "The vendor's own runs, from May, on models since replaced. The public-benchmark tables carry no error bars, so 0.3 points is noise. Its headline saving of 20 to 30% comes from an internal benchmark built from one Go repository and scored by a model. Nothing here is live traffic. The planner added 2.6 seconds on turns where it ran. The page was last updated on 18 June.",
+  "numbers": [
+    {
+      "metric": "Terminal Bench 2.0, router with an open-weight cheap leg",
+      "value": "75.7% at $0.68 a task (17% cheaper)",
+      "baseline": "GPT 5.5 alone, the pool's best: 76.0% at $0.82",
+      "verification": "self-reported",
+      "setup": "routes between GPT 5.5, GPT 5.4 and Kimi K2.6; cache reads and writes billed"
+    },
+    {
+      "metric": "Terminal Bench 2.0, closed-only router",
+      "value": "64.0% at $0.89 a task (5% dearer)",
+      "baseline": "Opus 4.7 alone, the pool's best: 64.0% at $0.85",
+      "verification": "self-reported",
+      "setup": "routes between Opus 4.7, Sonnet 4.6 and Gemini Flash 3.0"
+    },
+    {
+      "metric": "SWE-Bench Pro, closed-only router",
+      "value": "59.5% at $1.85 an instance (7% cheaper)",
+      "baseline": "Opus 4.7 alone: 61.8% at $1.98",
+      "verification": "self-reported",
+      "setup": "731 instances"
+    },
+    {
+      "metric": "SWE-Bench Pro, router with an open-weight cheap leg",
+      "value": "52.9% at $1.88 an instance (12% cheaper)",
+      "baseline": "GPT 5.5 alone: 53.6% at $2.15",
+      "verification": "self-reported",
+      "setup": "731 instances"
+    },
+    {
+      "metric": "Internal multi-turn benchmark, router with an open-weight cheap leg",
+      "value": "$5.25 a task (28% cheaper), judged +0.30",
+      "baseline": "GPT 5.5 alone: $7.31, judged +0.21",
+      "verification": "self-reported",
+      "setup": "tasks built from one Go repository's pull requests, scored by a model; the 80% intervals overlap"
+    },
+    {
+      "metric": "Share of agent-loop model calls made by the busiest tenth of user turns",
+      "value": "about 57%",
+      "baseline": "all user turns in the vendor's recent IDE agent traffic",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C9",
+      "direction": "complicates",
+      "note": "A shipped router with an open-weight cheap leg held its score on tasks others chose, but saved 12 to 17%, a fraction of what a split between cheap and frontier models is said to save."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}
