@@ -383,5 +383,20 @@
     "term": "ATOM",
     "aka": [],
     "def": "AMD's open-source inference engine for its own GPUs, built on its AITER kernel library. It carries decode kernels fused for one model at a time."
+  },
+  {
+    "term": "generative retrieval",
+    "aka": [
+      "generative recommendation"
+    ],
+    "def": "Search or recommendation done by a language model that writes the ID of a catalogue item, a few tokens long, instead of scoring items one by one. To return a shortlist it keeps hundreds or thousands of candidate IDs alive at once, so it stresses a serving engine very differently from chat."
+  },
+  {
+    "term": "beam search",
+    "aka": [
+      "beams",
+      "beam width"
+    ],
+    "def": "Decoding that keeps the best several partial outputs (the beams) at every step instead of one. Chat uses one; generative retrieval uses up to a few thousand, all sharing the same prompt."
   }
 ]

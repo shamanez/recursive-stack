@@ -75,6 +75,11 @@
           "cycle": "2026-11-19",
           "confidence": 0.7,
           "why": "Founding estimate. Merged public pull requests in vLLM and SGLang carry it; independent benchmarks showing parity at best on isolated kernels, and search beating agents on configuration, hold it down."
+        },
+        {
+          "cycle": "2026-12-14",
+          "confidence": 0.7,
+          "why": "Held at 0.70 after its first red-team. Neither lowering condition has occurred. Of the four reverts merged in vLLM and SGLang since 20 November, read first-hand, none undid an agent-written optimisation for correctness; one AI-assisted cache-layout change was reverted because nothing needed it any more. No matched-budget search has been rerun, which is W38. The raise condition has not occurred either: nobody outside has reproduced a vendor's agent-found gain. NVIDIA's tuning agent, read first-hand, changes settings only and ships after engineering review, which is the half of T3 that plain search can also reach."
         }
       ],
       "raise_if": "An independent group reproduces a vendor's agent-found gain, or a benchmark with end-to-end scoring shows agents beating shipped kernels in LLM serving by a clear margin.",
@@ -108,6 +113,11 @@
           "cycle": "2026-12-13",
           "confidence": 0.85,
           "why": "Held at 0.85 after its first red-team, a day after the raise. Searches for one recipe that carries across workloads or chips found none. Read first-hand: vLLM's newest post picks a different prefill layout at each load on one chip. Relayed from search results and not opened: a serving study in which one workload's best batch setting gave poor goodput on another, and AMD's result matching an NVIDIA chip through an AMD-only offload path. The weak spot is unchanged and is W39. Nobody has run one recipe across two chips or two workloads like for like."
+        },
+        {
+          "cycle": "2026-12-14",
+          "confidence": 0.85,
+          "why": "Held at 0.85. The first evidence from a workload that is neither chat nor coding agents: on LinkedIn's retrieval replays SGLang served a ninth to a quarter of the load until it got an output head and an attention path of its own. Not counted as the workload half of the raise condition: the replays are private, the owner measured them, and the baseline was a slow Python callback, not a tuned recipe carried across. A Meta and Cambridge paper adds that the best draft length flips with concurrency and context length. There is still no evidence against. W41 now asks for the workload test like for like, beside W39 for chips."
         }
       ],
       "raise_if": "A second public workload that is not coding agents, or a second chip family, shows a different set of winning optimisations under like-for-like measurement.",
@@ -253,6 +263,11 @@
           "cycle": "2026-12-12",
           "confidence": 0.5,
           "why": "Held after its red-team, on mixed and mostly relayed evidence. Against: the closed runtime's one-user lead is unchanged at 1.79x on GB300 and its methods are still unpublished; four agent-made patches from an outside team sat unmerged for six to eight months; about half of November's pull requests to both engines are still open; SGLang's fastest one-user kernels live in plugins outside its review. For: those plugins and the chip vendors' engines are public code, and vLLM came within 6% of AMD's engine on a new model a day later. Wins are staying public but landing outside the two core engines."
+        },
+        {
+          "cycle": "2026-12-14",
+          "confidence": 0.5,
+          "why": "Held at 0.50. One more case of a specialised path going upstream within weeks, a workload owner's retrieval paths in SGLang 1.0.0, and SGLang answering vLLM's rival numbers in 17 days. It is a new workload, not the latency-bound lead that W31 and W35 test, so it does not move the claim."
         }
       ],
       "raise_if": "Announced private leads are matched by public runs within a quarter.",

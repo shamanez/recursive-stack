@@ -283,7 +283,8 @@
           "2026-07-openzeka-kimi-k3-speculation-under-load",
           "2026-08-14-vllm-dspark-adaptive-verification",
           "2026-04-16-redhat-speculation-gpt-oss",
-          "2026-12-02-cadence-speculation-externality"
+          "2026-12-02-cadence-speculation-externality",
+          "2026-11-26-pipelilt"
         ]
       },
       {
@@ -296,7 +297,7 @@
       }
     ],
     "settles_when": "Someone measures several mixture-of-experts models of different sizes in one real engine, with and without speculation, from 1 to 128 concurrent, and explains which way each goes.",
-    "lean": "Less, for most models, but not all. Large mixture-of-experts models in vLLM kept 2.7x for one user and 1.5x at 256, or about a fifth throughout, and a dense 8B fell from 1.59x to 0.86x. A small mixture-of-experts model gained with load, as the cost model said. At full load in SGLang three large ones kept 1.5 to 2.2x while dense models broke even. It turns on what a speculative step costs against a plain one.",
+    "lean": "Less, for most models, but not all. Large mixture-of-experts models in vLLM kept 2.7x for one user and 1.5x at 256, or about a fifth throughout, and a dense 8B fell from 1.59x to 0.86x. A small mixture-of-experts model gained with load, as the cost model said. At full load in SGLang three large ones kept 1.5 to 2.2x while dense models broke even. It turns on what a speculative step costs against a plain one and, on long contexts, on the memory a draft holds: one model's best draft fell from five tokens to three between 48 and 64 sessions.",
     "claims": [
       "C2"
     ],

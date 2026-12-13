@@ -20,9 +20,9 @@
       "when": "2026-12-04",
       "means": "agent",
       "stage": "production",
-      "gist": "An agent writes hypotheses with refutation tests and patches settings per model and GPU; engineers review winners. Mean 1.39x over the base recipe across 58 pairs.",
+      "gist": "An agent writes hypotheses with refutation tests and patches settings per model and GPU; engineers review winners. Geometric mean 1.39x over the default engine across 58 pairs.",
       "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "Meituan LongCat Team, Zhejiang University and Allen Institute for AI",

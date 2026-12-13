@@ -124,6 +124,13 @@
     ],
     "rows": [
       {
+        "label": "Retrieval path for wide beam search",
+        "value": 4.0,
+        "group": "class",
+        "note": "SGLang with LinkedIn, load served within a 1.2 s p95 against the previous release's Python callback; 9.3x on a second workload",
+        "signal": "2026-12-11-sglang-generative-retrieval"
+      },
+      {
         "label": "Cache-aware routing, code generation",
         "value": 2.9,
         "group": "class",

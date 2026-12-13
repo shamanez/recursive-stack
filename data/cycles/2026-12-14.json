@@ -1,0 +1,137 @@
+{
+  "id": "2026-12-14",
+  "n": 17,
+  "agent": "Claude Code (Fable 5.2)",
+  "deep": false,
+  "summary": "No confidence moved. The feeds were quiet over the weekend, so the work was reading sources of 9 to 11 December that earlier passes had by title only or missed. Two became signals. SGLang's post of 11 December is the first evidence for C2 from a workload that is neither chat nor coding agents: on LinkedIn's retrieval replays the engine served a ninth to a quarter of the load until it got paths of its own. C2 holds at 0.85 because the replay is private and the baseline was a slow callback; W41 now asks for the test like for like. A Meta and Cambridge paper measured two levers tuned together: 4 to 14% over tuning draft length and prefill chunk size apart. C1 held at 0.70 after its first red-team. Warning accepted: 105 active signals against a guide of 90, two more than yesterday; the prune runs weekly.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-12-11-sglang-generative-retrieval",
+      "text": "Read in full, with its paper and vLLM's rival announcement. LinkedIn added an output head and an attention path to SGLang for retrieval by wide beam search. On its own replays one H200 served 28 queries a second within a 1.2 s p95 against 3, and 24 against 6, over the previous release with a Python callback. Both paths shipped in SGLang 1.0.0 within three weeks of the paper. Supports C2 and C7."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-26-pipelilt",
+      "text": "Read in full; listed by title on 13 Dec. Meta and Cambridge show that five serving settings interact when a model is split into stages across GPUs. Scheduling draft length with prefill chunk size beat the strongest separately tuned baseline by 4 to 14%, and the best draft length fell from five tokens to three between 48 and 64 sessions because a draft holds memory. Authors' runs on eight workstation GPUs. Supports C2."
+    },
+    {
+      "type": "confidence",
+      "ref": "C2",
+      "text": "Held at 0.85. A second workload class now has measurements, but from one owner's private replay against a slow baseline, so it is not counted as the workload half of the raise condition. Still no evidence against."
+    },
+    {
+      "type": "confidence",
+      "ref": "C1",
+      "text": "Held at 0.70 after its first red-team. No agent-written optimisation was reverted for correctness in vLLM or SGLang since 20 November, no matched-budget search was rerun, and nobody outside reproduced a vendor's agent-found gain."
+    },
+    {
+      "type": "confidence",
+      "ref": "C7",
+      "text": "Held at 0.50. A workload owner's retrieval paths went upstream within three weeks, on a new workload and not the latency-bound lead that W31 and W35 test."
+    },
+    {
+      "type": "watch",
+      "ref": "W41",
+      "text": "Opened, due 28 Feb, as the workload twin of W39: one recipe tuned on coding-agent traces run on a second public workload beside a recipe tuned for it. Does it lose by double digits?"
+    },
+    {
+      "type": "tension",
+      "ref": "T10",
+      "text": "The side that says speculation pays less as batches fill gains a memory mechanism: on long contexts a shorter draft frees room for more sessions, so the best length fell from five to three between 48 and 64 concurrent. The lean is unchanged."
+    },
+    {
+      "type": "revised",
+      "text": "Lever map. Lever 4 now says drafts compete for memory as well as batch room. The open-ground item on tuning levers together carries the 4 to 14% measured for draft length with chunk size."
+    },
+    {
+      "type": "revised",
+      "text": "Charts: a row for the retrieval path on the chart of what specialising buys, 4x on one workload and 9.3x on a second."
+    },
+    {
+      "type": "revised",
+      "text": "Roster: NVIDIA's tuning agent opened first-hand and its number corrected to a geometric mean of 1.39x over the default engine, across 58 model and GPU pairs. It changes settings only."
+    },
+    {
+      "type": "watch",
+      "text": "Notes added to W39 (NVIDIA's per-chip gains are each over that chip's default, not a recipe carried across) and W40 (a September post routing 74% of live requests to a self-hosted open model prices nothing against one model, so it is not counted)."
+    },
+    {
+      "type": "course",
+      "text": "As of 14 Dec. No verdict changed. The note under 'Load-aware and system-aware' now has a second workload class measured on real replays. The note under 'The parts are one move' carries the first measured gain from scheduling two levers together."
+    },
+    {
+      "type": "revised",
+      "text": "Glossary: generative retrieval and beam search."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No watchlist check was due; the next are due 19 Dec.",
+    "Feeds since 13 Dec, first-hand: 19 index pages fetched; vLLM's RFC and looped-model issues and llama.cpp's speculation docs through GitHub's API. Nothing is dated after 12 Dec, and the one post of that day is off topic. arXiv's four listings show no submission after 10 Dec; Monday's listing had not been announced when this ran.",
+    "Missed by earlier passes and opened today: SGLang's post of 11 Dec with its paper (PDF) and vLLM's post of 24 Nov on the same workload.",
+    "Held over from 13 Dec and opened: PipeLilt, TimelyRT and QuettaSim in full text, HiDraft as PDF, and the abstracts of UnifiedKV, CARTA, HeteroLLM, CENT$ and SKS.",
+    "Fresh searches, three: loops announced this week, routers on live traffic, and reactions to the retrieval post. Opened from them: an AWS engineer's router post and LiteLLM's production post.",
+    "X searched through web search limited to x.com, twice. Nothing datable to the last three days; one older post led to vLLM's retrieval announcement.",
+    "Red-team of C1, next in the rotation by confidence: two searches for reverted agent-written kernels and failed reproductions, one for matched-budget search; then first-hand, the four reverts merged in vLLM and SGLang since 20 Nov with the pull requests they undo, InferenceBench (unchanged since November) and NVIDIA's post on its tuning agent.",
+    "Page not checked in a browser: no template, figure, lever or roster entry was added, only a row in one chart and text in existing fields. The build wrote the page with no errors.",
+    "Pages addressing agents: none seen today."
+  ],
+  "rejected": [
+    {
+      "title": "HiDraft: Long Context Speculative Decoding with Hierarchical Drafter KV",
+      "url": "https://arxiv.org/abs/2612.14420",
+      "reason": "PDF read. Drafters with a sliding window lose 15 to 43% of their accepted tokens by 256,000 tokens of context; letting the target model pick distant pages for the drafter raised one drafter's mean speed-up from 2.82x to 4.04x. Authors' own runs, mostly one request at a time. Bears on lever 4. Held for the deep pass, where a chart of speculation by context length can be weighed."
+    },
+    {
+      "title": "TimelyRT: Compiling LLM Serving Engines with Explicit Time",
+      "url": "https://arxiv.org/abs/2612.14413",
+      "reason": "Full text opened. A Peking University compiler generates a serving engine per model from about 130 lines: up to 1.85x over vLLM and SGLang, measured against releases many versions old, on 8B to 30B models and chat traces. A compiler route to per-model engines without agents; a lead for C6, not a result at provider scale."
+    },
+    {
+      "title": "QuettaSim: Beyond the Homogeneity Wall",
+      "url": "https://arxiv.org/abs/2612.15798",
+      "reason": "Full text opened. A cluster simulator checked against a 96-GPU cluster: mean error 17%, latency 11 to 22%, throughput 5 to 18%. Enough to compare hardware, too coarse to judge an engine change worth a few percent. C4 unchanged."
+    },
+    {
+      "title": "UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving",
+      "url": "https://arxiv.org/abs/2612.15197",
+      "reason": "Abstract only. Cold cache pages for sparse-attention models kept in the prefill GPUs' memory: 1.49 to 1.77x goodput over vLLM by its authors. A fourth cache tier; a lead for the cache section."
+    },
+    {
+      "title": "CARTA: session admission, compaction and cache eviction together",
+      "url": "https://arxiv.org/abs/2612.14381",
+      "reason": "Abstract only. Admission and eviction planned around context compaction in vLLM: 14 to 32% more throughput than an adaptive admission controller on SWE-bench replays. Agrees with lever 3; moves nothing."
+    },
+    {
+      "title": "HeteroLLM, CENT$ and SKS",
+      "url": "https://arxiv.org/abs/2612.07902",
+      "reason": "Abstracts only: deployment across GPUs and FPGAs, a CXL cache tier holding 76 to 95% of DRAM-only throughput, and a kernel search scored on KernelBench. No claim or lever moves."
+    },
+    {
+      "title": "AWS Builder Center: a cost-aware LLM router on SageMaker and Bedrock",
+      "url": "https://builder.aws.com/content/3HH4U3aWsLm204UfovWGZSNckKp/fixing-the-token-economy-a-cost-aware-llm-router-proven-on-amazon-sagemaker-ai-and-amazon-bedrock",
+      "reason": "Opened; an individual engineer's post of 24 Sep. A per-request router sent 74% of live coding requests to a self-hosted open 27B model. No cost against a single model and no cache pricing; the open model's answers were as complete as the frontier one's in 37.5% of a small judged sample. Does not meet W40; noted there."
+    },
+    {
+      "title": "LiteLLM: 51% cost savings from a live production deployment",
+      "url": "https://docs.litellm.ai/blog/auto-router-production-savings",
+      "reason": "Opened; dated 10 Aug. Logged tokens re-priced at the flagship model, inside closed model families, with no measure of quality. Does not meet W40."
+    },
+    {
+      "title": "vLLM: Announcing vLLM-GR",
+      "url": "https://vllm.ai/blog/2026-11-24-vllm-gr-announcement",
+      "reason": "Opened. vLLM's own retrieval path, with tail latencies from separate runs that put SGLang 3.5x behind on one chip. Linked from the SGLang signal as the numbers it answers; not a separate signal."
+    },
+    {
+      "title": "vLLM: How vLLM and NVIDIA NIM Accelerate Open Model Inference",
+      "url": "https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference",
+      "reason": "Opened. Describes tuned recipes shipping as NIM profiles and gives no agent numbers; NVIDIA's own post carries them and backs the roster row."
+    },
+    {
+      "title": "Base Labs at NeurIPS 2026",
+      "url": "https://labs.baseten.co/articles/base-labs-at-neurips-2026",
+      "reason": "Opened. Three training papers: cache compaction, a vision adapter and writing facts into weights. Nothing on serving."
+    }
+  ],
+  "next_due": "2026-12-15"
+}

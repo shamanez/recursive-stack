@@ -482,7 +482,7 @@
     {
       "id": "W39",
       "what": "The settings that win on one vendor's chip (batch caps, prefill admission, graph capture sizes, cache offload) run on the other vendor's chip with the same engine, model and traces: do they carry over, or lose?",
-      "why": "Successor to W11, which hit on 12 Dec: one engine's winning recipes differ between NVIDIA and AMD chips on the public board. Kernel libraries differ by construction; the settings around them were never cross-tested. If they carry over, a provider with mixed hardware re-tunes kernels only; if not, it re-searches everything per chip. It also tests C2's lowering condition, that one good general recipe exists. NVIDIA's own tuning agent reports 1.63x for one model on B200 and nothing on H200, relayed on 12 Dec and not yet weighed.",
+      "why": "Successor to W11, which hit on 12 Dec: one engine's winning recipes differ between NVIDIA and AMD chips on the public board. Kernel libraries differ by construction; the settings around them were never cross-tested. If they carry over, a provider with mixed hardware re-tunes kernels only; if not, it re-searches everything per chip. It also tests C2's lowering condition, that one good general recipe exists. NVIDIA's own tuning agent, read first-hand on 14 Dec, gained 1.63x for one model on B200 and nothing on H200, and more on H200 than B200 for another. Each gain is over that chip's default, not a recipe carried across, so the check stays open.",
       "opened": "2026-12-12",
       "due": "2027-02-28",
       "claims": [
@@ -493,7 +493,7 @@
     {
       "id": "W40",
       "what": "An outside party checking a shipped router against the best single model in its pool on live agent sessions, cached tokens priced; or a vendor reporting the same for a router whose cheap leg is an open-weight model.",
-      "why": "Successor to W22, which hit on 13 Dec on a vendor's own count: Cursor reports 41 to 68% lower cost on live traffic, with quality inferred and a closed pool. On tasks others chose, a vendor's own router saved 7 to 17% and outside indexes found nothing. The gap between benchmark tasks and live sessions is now the whole of T8, and a provider's place in a router depends on whether the cheap leg can be an open model.",
+      "why": "Successor to W22, which hit on 13 Dec on a vendor's own count: Cursor reports 41 to 68% lower cost on live traffic, with quality inferred and a closed pool. On tasks others chose, a vendor's own router saved 7 to 17% and outside indexes found nothing. The gap between benchmark tasks and live sessions is now the whole of T8, and a provider's place in a router depends on whether the cheap leg can be an open model. On 14 Dec: an AWS engineer's post of September sends 74% of live coding requests to a self-hosted open 27B model, but prices nothing against a single model and found the open model's answers as complete as the frontier one's in 37.5% of a small judged sample. Not counted.",
       "opened": "2026-12-13",
       "due": "2027-03-31",
       "claims": [
@@ -501,6 +501,17 @@
       ],
       "status": "open",
       "lens": true
+    },
+    {
+      "id": "W41",
+      "what": "One engine and recipe tuned on coding-agent traces run on a second public workload (retrieval, chat or batch) beside a recipe tuned for that workload: does the agent-tuned one lose by double digits?",
+      "why": "The workload twin of W39. C2 says the best configuration depends on the traffic, yet nearly all its evidence is coding agents on one trace set. On 14 Dec the first other workload arrived: on LinkedIn's retrieval replays SGLang served a ninth to a quarter of the load until it got its own output and attention paths. That is one owner's private replay against a slow callback, not a tuned recipe carried across. SGLang and vLLM both now publish retrieval numbers on a public recommendation model, each on its own build.",
+      "opened": "2026-12-14",
+      "due": "2027-02-28",
+      "claims": [
+        "C2"
+      ],
+      "status": "open"
     }
   ],
   "feeds": [

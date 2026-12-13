@@ -1,0 +1,87 @@
+{
+  "id": "2026-12-11-sglang-generative-retrieval",
+  "title": "Generative Retrieval in SGLang: Production-Scale Constrained Beam Search",
+  "url": "https://www.lmsys.org/blog/2026-12-11-sglang-generative-retrieval/",
+  "org": "NVIDIA and the SGLang team, with LinkedIn",
+  "authors": "NVIDIA and the SGLang team; the paper is by Vedant Jhaveri and six co-authors at LinkedIn",
+  "published": "2026-12-11",
+  "added": "2026-12-14",
+  "kind": "blog",
+  "layers": [
+    "engine",
+    "kernels",
+    "serving"
+  ],
+  "mechanism": "hand",
+  "venue": "onprem",
+  "gist": "Generative retrieval has a language model write the IDs of catalogue items: three tokens deep and up to 2,000 beams wide. LinkedIn added two paths to SGLang for it, an output head that scores only valid catalogue codes and attention that reads the shared prompt once per 128 beams. Both shipped in SGLang 1.0.0, and NVIDIA's launch and graph work followed within two weeks.",
+  "changes": "The first evidence for C2 from a workload that is neither chat nor coding agents. The engine that leads on agent traffic served a quarter to a ninth of this load until it got its own output and attention paths. Both went upstream within three weeks of the paper. C2 held: one owner's private replay.",
+  "caveats": "LinkedIn measured its own changes on its own replays, which are not public, and does not say the path serves live traffic. The baseline is the previous release with a Python constraint callback. Ranked results agree 93.6 to 97.5% with it, not exactly, and relevance was not re-tested. Savings cover GPU inference only. The public-model comparison mixes builds; NVIDIA's graph work is not yet released.",
+  "numbers": [
+    {
+      "metric": "Load served within a 1.2 s p95, catalogue labelling",
+      "value": "28 queries/s",
+      "baseline": "3, SGLang 0.5.19 beam search with a Python constraint callback",
+      "verification": "self-reported",
+      "setup": "0.6B model, 1,800 beams, 1,653-token prompts, one H200, LinkedIn's replay"
+    },
+    {
+      "metric": "Load served within a 1.2 s p95, candidate sourcing",
+      "value": "24 queries/s",
+      "baseline": "6, the same baseline",
+      "verification": "self-reported",
+      "setup": "1.7B model, 2,000 beams, 252-token prompts, one H200, LinkedIn's replay"
+    },
+    {
+      "metric": "Closed-loop throughput with both paths",
+      "value": "3.63 to 5.57x on labelling, 1.98 to 2.69x on sourcing",
+      "baseline": "the same callback baseline at matched concurrency",
+      "verification": "self-reported",
+      "setup": "one H200, BF16"
+    },
+    {
+      "metric": "Throughput against a single-purpose retrieval engine",
+      "value": "up to 2.63x",
+      "baseline": "FlashRec in BF16 at 200 beams, the widest both support",
+      "verification": "self-reported",
+      "setup": "labelling replay, one H200; two FlashRec runs against five"
+    },
+    {
+      "metric": "Ranked results shared with the baseline",
+      "value": "97.5% on labelling, 93.6% on sourcing",
+      "baseline": "Python-callback decoding, full beam, 1,000 prompts per workload",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Whole-batch P99 on a public recommendation model, build in review",
+      "value": "1.9 to 4.7x faster on H20, 1.7 to 5.7x on L20",
+      "baseline": "earlier published SGLang results read from charts; builds and settings differ",
+      "verification": "self-reported",
+      "setup": "OneRec-1.7B, 128 or 256 beams, 1,024 input tokens, no catalogue constraint"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "A second workload in the same engine needed its own output head and attention path; without them the engine served a ninth to a quarter of the load."
+    },
+    {
+      "claim": "C7",
+      "direction": "supports",
+      "note": "A workload owner's specialised path went into mainline within three weeks of its paper, and beat a single-purpose engine at the one beam width both support."
+    }
+  ],
+  "also": [
+    {
+      "label": "The paper (arXiv 2611.22309, 17 Nov)",
+      "url": "https://arxiv.org/abs/2611.22309"
+    },
+    {
+      "label": "vLLM's rival path, announced 24 Nov",
+      "url": "https://vllm.ai/blog/2026-11-24-vllm-gr-announcement"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}
