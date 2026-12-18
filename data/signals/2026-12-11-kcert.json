@@ -1,0 +1,73 @@
+{
+  "id": "2026-12-11-kcert",
+  "title": "KCert: A Verified Optimizing Compiler for GPU Kernels",
+  "url": "https://arxiv.org/abs/2612.18795",
+  "org": "University of Texas at Austin",
+  "authors": "Aananth Venkatesh, Saurabh Agarwal, Yoga Sri Varshan Varadharajan, Aditya Akella",
+  "published": "2026-12-11",
+  "added": "2026-12-18",
+  "kind": "paper",
+  "layers": [
+    "kernels",
+    "compiler",
+    "loop"
+  ],
+  "mechanism": "agent",
+  "venue": "any",
+  "gist": "A compiler whose 96 kernel rewrites are each proved correct once, by machine-checked proof. Agents then search by choosing which rewrites to apply and where, and a checker accepts or refuses each choice in milliseconds without running the kernel. Every kernel that comes out matches its reference exactly or within a proved error bound.",
+  "changes": "The first cheap correctness check for agent-written kernels that does not rest on sampled tests, which half of C4 says is missing. It complicates C4 and leaves the other half alone: nothing here says whether a kernel's gain survives inside an engine. Search also got cheaper, which fits C1.",
+  "caveats": "Authors' own runs on kernel benchmarks on two NVIDIA chips, with no serving engine and no end-to-end number. Some hardware rounding bounds are tested, not proved. An agent can only reach what the proved rewrites allow; one task needed a new rewrite written and proved. Not peer reviewed.",
+  "numbers": [
+    {
+      "metric": "Speed of verified kernels on KernelBench",
+      "value": "1.31 to 2.10x",
+      "baseline": "PyTorch run eagerly; 1.22 to 1.42x over PyTorch's compiler",
+      "verification": "self-reported",
+      "setup": "250 tasks, A100 and GH200"
+    },
+    {
+      "metric": "Speed on five quantised LLM kernel formats",
+      "value": "1.05 to 1.30x",
+      "baseline": "hand-tuned implementations, including one from vLLM",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Token cost of two agent frameworks searching over proved rewrites",
+      "value": "30 to 41% lower",
+      "baseline": "the same frameworks writing CUDA directly, 25 tasks; search ran 1.8 to 2.4x faster",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Candidates that failed",
+      "value": "3.2%",
+      "baseline": "20% when the agent wrote CUDA directly, in one framework",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Time to check one candidate",
+      "value": "1.58 s",
+      "baseline": "9.44 s to time it on the GPU",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C4",
+      "direction": "complicates",
+      "note": "Correctness of a kernel can be established without sampled tests, cheaply, in research; whether the kernel helps end to end still needs the rig."
+    },
+    {
+      "claim": "C1",
+      "direction": "supports",
+      "note": "Agents searching over proved rewrites reached about the speed of agents writing CUDA, with fewer broken candidates and lower cost."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text",
+      "url": "https://arxiv.org/html/2612.18795"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

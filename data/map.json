@@ -78,7 +78,8 @@
         "2026-07-30-copilot-agent-traces",
         "2026-10-16-m365-kv-residency",
         "2026-11-dynamo-planner-retune",
-        "2026-12-09-shadowsched"
+        "2026-12-09-shadowsched",
+        "2026-12-16-vllm-gr-tiktok-onetrans"
       ],
       "claims": [
         "C2"
@@ -195,7 +196,8 @@
         "2026-11-18-vllm-flydsl-monokernels",
         "2026-09-30-alibaba-herschel",
         "2026-11-18-rsibench-infra",
-        "2026-12-01-musmith"
+        "2026-12-01-musmith",
+        "2026-12-15-vllm-trace-blamed-all-reduce"
       ],
       "claims": [
         "C1",
@@ -321,7 +323,8 @@
           "2026-11-23-llmd-sglang-tiered-kv-cache",
           "2026-11-16-sarvam-token-factory",
           "2026-11-20-freeinference-agentic-traces",
-          "2026-07-30-copilot-agent-traces"
+          "2026-07-30-copilot-agent-traces",
+          "2026-12-16-vllm-gr-tiktok-onetrans"
         ]
       },
       {
@@ -449,7 +452,9 @@
         "2026-10-03-seis-self-evolving-inference",
         "2026-11-16-sarvam-token-factory",
         "2026-11-30-kernel-tolerance-threshold",
-        "2026-12-07-armil"
+        "2026-12-07-armil",
+        "2026-12-15-vllm-trace-blamed-all-reduce",
+        "2026-12-11-kcert"
       ],
       "parts": [
         {
@@ -471,6 +476,11 @@
           "label": "klgate",
           "url": "https://github.com/sansblues/klgate",
           "note": "A prototype of the probability check with a permutation test in place of a fixed threshold."
+        },
+        {
+          "label": "KCert",
+          "url": "https://arxiv.org/abs/2612.18795",
+          "note": "Research. Agents choose among kernel rewrites proved correct once, so correctness needs no sampled test. Kernel benchmarks only so far."
         }
       ]
     },

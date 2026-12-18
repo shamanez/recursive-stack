@@ -398,5 +398,28 @@
       "beam width"
     ],
     "def": "Decoding that keeps the best several partial outputs (the beams) at every step instead of one. Chat uses one; generative retrieval uses up to a few thousand, all sharing the same prompt."
+  },
+  {
+    "term": "all-reduce",
+    "aka": [
+      "collective"
+    ],
+    "def": "The step where GPUs sharing one copy of a model add up their partial results and each gets the total. Every GPU waits until the slowest arrives, so a delay anywhere shows up here in a profile."
+  },
+  {
+    "term": "roofline",
+    "aka": [
+      "roofline analysis",
+      "physical bound"
+    ],
+    "def": "A back-of-envelope ceiling on how fast a kernel or a transfer can run, from the chip's arithmetic speed and memory bandwidth. Comparing a measurement with it shows whether the time went on work or on waiting."
+  },
+  {
+    "term": "verified compiler",
+    "aka": [
+      "verified pass",
+      "proved rewrite"
+    ],
+    "def": "A compiler whose code transformations come with a machine-checked proof that they do not change the result, or change it by no more than a stated bound. The proof is done once per transformation, not once per kernel."
   }
 ]

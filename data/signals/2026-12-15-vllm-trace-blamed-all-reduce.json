@@ -1,0 +1,83 @@
+{
+  "id": "2026-12-15-vllm-trace-blamed-all-reduce",
+  "title": "When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM",
+  "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce",
+  "org": "AMD, on the vLLM blog",
+  "authors": "AMD Team",
+  "published": "2026-12-15",
+  "added": "2026-12-18",
+  "kind": "blog",
+  "layers": [
+    "engine",
+    "kernels",
+    "hardware"
+  ],
+  "mechanism": "hand",
+  "venue": "any",
+  "gist": "A profile of vLLM on eight AMD GPUs put half of prompt reading in the step that sums results across GPUs, and the team nearly rewrote it. Working out how long the bytes could take showed that step was waiting: a busy host and kernels left outside the captured graph stalled one GPU. With that fixed, the real cost was the expert layers, tuned differently for one GPU and for eight.",
+  "changes": "C4 from inside an open engine: a correct profile pointed skilled engineers at the wrong component, and a physical bound caught it, not a benchmark. For C2, the faster weight layout flips with how many GPUs share the model. A rig needs bounds checks beside its profiler.",
+  "caveats": "AMD measured its own chips, in May and July, and published in December. The 1.63x and 1.48x are over the public board's earlier runs for that chip, on the 32 of 56 settings the board had, so they include catching up. One model, synthetic prompts of two lengths. The post says the fixes interact and should not be added up.",
+  "numbers": [
+    {
+      "metric": "Wait at the cross-GPU sum, against the time the bytes need",
+      "value": "7.81 ms waited; 0.16 to 0.26 ms needed",
+      "baseline": "an upper bound for 39 MB at 150 to 240 GB/s, the rate a clean run sustained",
+      "verification": "self-reported",
+      "setup": "gpt-oss-120b, 4-bit weights, eight MI355X sharing one model, 4,096-token prefill chunk"
+    },
+    {
+      "metric": "Spread between GPUs arriving at that step, after moving the affected kernels",
+      "value": "0.017 ms",
+      "baseline": "7.81 ms; host stalls of 130 to 160 ms disappeared on a machine with no other workload",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Throughput on decode-heavy traffic, whole stack",
+      "value": "1.63x, geometric mean of 16 settings",
+      "baseline": "the board's earlier published vLLM runs on MI355X; 1.48x on prefill-heavy traffic",
+      "verification": "self-reported",
+      "setup": "one node of eight MI355X, 1K-in/1K-out and 8K-in/1K-out, 4 to 256 concurrent"
+    },
+    {
+      "metric": "Which weight layout wins, by setting",
+      "value": "plain layout in 23 of 28, the chip's packed layout in 3, 2 ties",
+      "baseline": "both layouts retuned first; the packed one was up to 19% slower on decode-heavy runs with 4 or 8 GPUs per model",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Throughput per GPU, eight GPUs on one copy against four",
+      "value": "0.56x to 0.64x",
+      "baseline": "four GPUs per copy at 256 concurrent; the eight-GPU copy gave 1.12 to 1.28x in total",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "A profile that was accurate about where time went sent the team towards rewriting the wrong component; only a calculation of what the hardware could do showed the cause was elsewhere."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "The best weight layout and the best number of GPUs per copy both change with load and request shape, on one model and one chip."
+    },
+    {
+      "claim": "C7",
+      "direction": "supports",
+      "note": "The kernel and engine changes merged into vLLM and AMD's kernel library before the post appeared."
+    }
+  ],
+  "also": [
+    {
+      "label": "vLLM pull request 44804, the layout switch",
+      "url": "https://github.com/vllm-project/vllm/pull/44804"
+    },
+    {
+      "label": "PyTorch, 16 Dec: naming the model layer behind each kernel in a replayed graph",
+      "url": "https://pytorch.org/blog/performant-profiling-mapping-cuda-graph-kernels-to-fully-qualified-pytorch-layer-names/"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

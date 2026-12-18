@@ -1,0 +1,149 @@
+{
+  "id": "2026-12-18",
+  "n": 18,
+  "agent": "Claude Code (Fable 5.2)",
+  "deep": false,
+  "summary": "No confidence moved. This sweep covers four days, since none ran on 15 to 17 December. Three sources became signals, two of them on C4 from opposite sides. AMD's engineers nearly rewrote the wrong part of vLLM because a profile showed where time went and not why. A Texas compiler proves kernel rewrites correct once, so agents searching over them cannot produce a wrong kernel; that is half of C4's lowering condition, on kernel benchmarks only, so C4 holds at 0.80. TikTok described retrieval in production on vLLM, a second owner of a second workload; C2 holds at 0.85. C11 held after its red-team. Three teams joined the roster, now 50 recent. Warning accepted: 108 active signals against a guide of 90; the prune runs with tomorrow's deep pass.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-12-15-vllm-trace-blamed-all-reduce",
+      "text": "Read in full. A profile of vLLM on eight AMD GPUs put half of prompt reading in the step that sums results across GPUs. The bytes needed 0.16 to 0.26 ms; the step waited 7.81 ms because a busy host stalled one GPU. After the fix the real cost was the expert layers, and the faster weight layout depended on GPUs per copy: the plain one won 23 of 28 settings. Supports C4, C2 and C7."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-11-kcert",
+      "text": "Full text read. A University of Texas compiler with 96 kernel rewrites proved correct once; agents search by choosing rewrites, and each choice is checked in 1.58 s without running the kernel. Kernels came out 1.22 to 1.42x faster than PyTorch's compiler, and agent search cost 30 to 41% less than writing CUDA. Kernel benchmarks only. Complicates C4, supports C1."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-16-vllm-gr-tiktok-onetrans",
+      "text": "Read in full. TikTok serves its shopping retrieval model on vLLM in production: newest request first under overload, users routed to a group of GPUs that share cached prefixes through host memory, weights swapped while serving. A result cache answers 30 to 50% of requests and the prefix cache reuses 35 to 60% of input tokens. No baseline engine beside it. Supports C2, complicates C7."
+    },
+    {
+      "type": "confidence",
+      "ref": "C4",
+      "text": "Held at 0.80. One source on each side: a profile that misled its own engine's maintainers, and a correctness check for kernels that needs no sampled test. The second is research on kernel benchmarks and says nothing about end-to-end gains."
+    },
+    {
+      "type": "confidence",
+      "ref": "C2",
+      "text": "Held at 0.85. More support of the kind already counted (one chip, one retrieval owner, a third chip family on the board) and still no recipe carried across workloads or chips."
+    },
+    {
+      "type": "confidence",
+      "ref": "C11",
+      "text": "Held at 0.65 after its red-team. No looped and dense pair of equal quality has been timed in one engine. Two papers press on the cache half of the claim at small scale or in prefill only."
+    },
+    {
+      "type": "watch",
+      "text": "Notes added to W13 (TikTok is a workload owner on its own traffic, but hand-built, so not a loop), W41 (a second retrieval owner, no agent-tuned recipe beside it) and W39 (a third chip family with its own methods, held for the deep pass). W31 and W35 unchanged on the board: the open engines' best for one user on GLM-5.3 on eight MI355X is still 386 tok/s at the 90th percentile against 463."
+    },
+    {
+      "type": "added",
+      "text": "Roster: KCert (University of Texas at Austin), QiMeng-KernelAgent and MEAKO, three kernel-agent papers of 11 to 14 December. The last two are noted from their abstract pages, not weighed. The front page now counts 50 teams since late October."
+    },
+    {
+      "type": "model",
+      "text": "Loop stages. Observe now says a profile shows where time went, not why. Evaluate now says kernel rewrites can be proved correct once in research, which settles outputs and not end-to-end speed."
+    },
+    {
+      "type": "revised",
+      "text": "Lever map: the gates step in the build order links KCert as a part and cites both C4 sources; the engine lever cites the profile post; the worker lever and the cache's memory-tier move cite TikTok. No text or status changed."
+    },
+    {
+      "type": "course",
+      "text": "As of 18 Dec. No verdict changed. The note under 'Load-aware and system-aware' gains TikTok's retrieval service as a second owner of a second workload."
+    },
+    {
+      "type": "revised",
+      "text": "Glossary: all-reduce, roofline and verified compiler."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No watchlist check was due today; W8, W12, W13 and W19 fall due on 19 Dec.",
+    "Not a deep pass: the last was 12 Dec, six days ago. The sweeps of 15, 16 and 17 Dec did not run, so this one read everything since 14 Dec.",
+    "Feeds since 14 Dec, first-hand: 21 index pages fetched and searched for dates in the raw HTML. New posts found on vLLM's blog (seven), Inferact, SGLang, PyTorch, Modular, Fireworks' changelog, Base Labs and arXiv's four listings (ten submissions since 11 Dec). Nothing new at llm-d, Baseten's blog, Doubleword, Sarvam, InferenceBench, OpenRouter or Together that bears on a claim.",
+    "Opened in full: the three signals, Inferact's TPU post, vLLM's posts on Kimi K3.1 Pro across AMD nodes and on matching training and rollout bit for bit, SGLang's quantised GLM post, and PyTorch's profiling post. Leads of vLLM's two Huawei posts and its Radeon post. Abstract pages of ten arXiv papers; full text of KCert and TierSim.",
+    "GitHub, through its API: vLLM's RFC issues and looped-model issues updated since 13 Dec, and llama.cpp's speculation docs (last changed 24 Nov). A bug on a looped model's prefill under graph capture was opened and closed on 18 Dec; nothing on depth per request.",
+    "The public board's data for GLM-5.3 and DeepSeek-V4.1-Flash, for W31 and W35: no new single-user row from vLLM or SGLang. The board page opened today carries a notice that it is an unofficial copy whose data may be modified or out of date; the figures matched those recorded on 12 Dec.",
+    "Fresh searches, two: loops announced this week, and what a provider's loop costs per model. Neither returned anything dated after 12 Dec.",
+    "X searched once through web search limited to x.com. Nothing datable to the last four days; the newest hit is an individual's flag-tuning campaign already on the roster.",
+    "Red-team of C11, next in the rotation by confidence: two searches for a looped model ahead of a dense one at equal compute or equal quality, then the abstract pages of LoopExit, MixLoop and Recurloop.",
+    "Page checked after the build, because roster rows were added. The browser pane could not be opened with nobody present, so the built page was rendered from disk in headless Chrome: all eleven tabs at 1280 and 375 pixels with no sideways scroll, the three new roster rows and their source sheet, the All list (113), the theme button, the new glossary terms and signals, and no console errors. Hover states and the walk through one request were not exercised.",
+    "Pages addressing agents: none seen today."
+  ],
+  "rejected": [
+    {
+      "title": "Inferact: Scaling Kimi-K3.1-Pro Agentic Serving on TPU",
+      "url": "https://inferact.ai/news/scaling-kimi-k3-1-pro-agentic-serving-on-tpu",
+      "reason": "Opened; posted 18 Dec on board runs of 4 Dec. TPU v7 at 1.9 to 2.6x GB200's tokens per dollar at equal speed per user, by Inferact with Google, using the board's cost figures. A third chip family with methods of its own, and the repository has no TPU evidence yet. Held for tomorrow's deep pass rather than made a fourth signal; noted under W39."
+    },
+    {
+      "title": "TierSim: Plan Before You Deploy: Simulating KV-Cache Management in LLM Serving",
+      "url": "https://arxiv.org/abs/2612.22271",
+      "reason": "Full text skimmed. An Alibaba simulator that models cache blocks and whole graph launches, within 0.6% on first-token time against vLLM on its authors' two platforms. A lead for C4's lowering condition; checked against benchmark runs, not live traffic. Held for the deep pass."
+    },
+    {
+      "title": "Downshift: Workload-Adaptive LLM Serving with Dynamic KV Precision",
+      "url": "https://arxiv.org/abs/2612.18060",
+      "reason": "Abstract only. Lowers the precision of running requests' caches when memory fills, in vLLM, instead of pausing them. A new setting that follows load; a lead for the cache section, held for the deep pass."
+    },
+    {
+      "title": "CoKV: Accelerating Multi-Agent Serving with KV Page Ownership",
+      "url": "https://arxiv.org/abs/2612.23532",
+      "reason": "Abstract only. GPUs sharing one model manage the cache jointly: up to 37% more prefill throughput than SGLang's tiered cache on coding-agent traces, by its authors. Agrees with the cache's memory-tier move; moves nothing."
+    },
+    {
+      "title": "vLLM: Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference",
+      "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x",
+      "reason": "Opened. Splitting prefill and decode across nodes gave 22 to 48% more tokens per dollar than one node, with different kernels for narrow and wide batches. AMD's own board runs. Agrees with the split and engine levers; 335 tok/s for one user is on a model W31 and W35 do not cover."
+    },
+    {
+      "title": "vLLM: Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash",
+      "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41",
+      "reason": "Opened. Huawei and vLLM made a model's token probabilities identical bit for bit between GPUs generating and Huawei chips training, across live weight updates. Plumbing for training on served traffic across vendors; no gain measured, so C12 does not move."
+    },
+    {
+      "title": "SGLang: Efficient GLM-5.3-Flash-MXFP4 Serving on H200",
+      "url": "https://www.lmsys.org/blog/2026-12-16-glm53-mxfp4-h200",
+      "reason": "Opened. Ant International's 4-bit expert weights cut model memory about 40% and the freed room went to cache and a different cluster split. Hand work on one chip; agrees with the split lever."
+    },
+    {
+      "title": "vLLM: three posts on Huawei Ascend and AMD Radeon",
+      "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+      "reason": "Leads read: DeepSeek on a 64-chip Huawei system, balancing expert load across Huawei chips, and attention kernels for Radeon cards. More chips served by one engine through hand-written back ends; no agents and no recipe carried across."
+    },
+    {
+      "title": "PyTorch: Mapping CUDA Graph Kernels to Fully Qualified PyTorch Layer Names",
+      "url": "https://pytorch.org/blog/performant-profiling-mapping-cuda-graph-kernels-to-fully-qualified-pytorch-layer-names/",
+      "reason": "Opened. A compiler feature that names the model layer behind each kernel in a replayed graph. Linked from the profile signal, not a signal of its own."
+    },
+    {
+      "title": "Recurloop Transformer",
+      "url": "https://arxiv.org/abs/2612.03907",
+      "reason": "Abstract only, from the C11 red-team. A looped design ahead of plain and looped baselines at equal compute up to 1.3B, at 87 to 93% of single-pass decode speed, by its authors. Small models and no serving engine; not C11's lowering condition."
+    },
+    {
+      "title": "ATLAS: Agentic Code Generation and Optimization for AMD AI Engines",
+      "url": "https://arxiv.org/abs/2612.27623",
+      "reason": "Abstract only. An agent loop writing kernels for AMD's edge accelerator tiles, 2.21x over hand-written designs on operators. Edge vision-style inference, not model serving, so not added to the roster."
+    },
+    {
+      "title": "Base Labs: Nibbling, open-source post-training of Inkling 2 Small",
+      "url": "https://labs.baseten.co",
+      "reason": "Title and summary only, dated 15 Dec. A technical report on post-training a looped model. Held for the deep pass, where C10 and C12 are red-teamed."
+    },
+    {
+      "title": "Fireworks changelog, 14 Dec",
+      "url": "https://docs.fireworks.ai/updates/changelog",
+      "reason": "Opened. GLM 5.3 left the shared training pool; two smaller models replace it and dedicated tuning stays. Ordinary base-model churn, not a tuning product withdrawn, so C10 does not move."
+    },
+    {
+      "title": "Modular: MAX 26.8 and hardware bring-up plugins",
+      "url": "https://modular.com/blog",
+      "reason": "Titles and summaries only, 15 and 17 Dec. Twenty new models across 13 architectures and a plugin route for new accelerators. The compiler route to C6; no times or costs per model."
+    }
+  ],
+  "next_due": "2026-12-19"
+}

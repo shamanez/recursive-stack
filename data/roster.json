@@ -3,6 +3,39 @@
   "recent_from": "2026-10-31",
   "entries": [
     {
+      "who": "University of Texas at Austin",
+      "system": "KCert",
+      "kind": "Academic group",
+      "when": "2026-12-11",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents search over 96 kernel rewrites, each proved correct once, so no candidate can be wrong. About as fast as agent-written CUDA, at 30 to 41% lower cost.",
+      "signal": "2026-12-11-kcert",
+      "read": "opened"
+    },
+    {
+      "who": "Wenyi Li and eight co-authors",
+      "system": "QiMeng-KernelAgent",
+      "kind": "Research group, affiliation not shown",
+      "when": "2026-12-11",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents edit an execution plan that a formal model scores, then lower it to CUDA. Up to 5.24x over expert libraries on kernel benchmarks, by its authors' abstract.",
+      "url": "https://arxiv.org/abs/2612.18369",
+      "read": "opened"
+    },
+    {
+      "who": "Lin Gao, Ziqi Liu and Zhe Xiao",
+      "system": "MEAKO",
+      "kind": "Research group, affiliation not shown",
+      "when": "2026-12-14",
+      "means": "agent",
+      "stage": "research",
+      "gist": "One expert agent per kind of kernel change, with a router handing kernels between them by measured bottleneck. 3.23x over PyTorch on KernelBench, by its authors' abstract.",
+      "url": "https://arxiv.org/abs/2612.23217",
+      "read": "opened"
+    },
+    {
       "who": "Alibaba Bailian with Shanghai Jiao Tong University",
       "system": "ShadowSched",
       "kind": "Inference provider, cloud model-as-a-service, with a university",

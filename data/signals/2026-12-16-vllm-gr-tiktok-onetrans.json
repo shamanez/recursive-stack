@@ -1,0 +1,75 @@
+{
+  "id": "2026-12-16-vllm-gr-tiktok-onetrans",
+  "title": "vLLM-GR in Production: Serving OneTrans at TikTok",
+  "url": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
+  "org": "TikTok and the vLLM team",
+  "authors": "TikTok-Global E-commerce + vLLM-GR Team",
+  "published": "2026-12-16",
+  "added": "2026-12-18",
+  "kind": "blog",
+  "layers": [
+    "serving",
+    "routing",
+    "engine"
+  ],
+  "mechanism": "hand",
+  "venue": "onprem",
+  "gist": "TikTok describes serving its shopping retrieval model in production on vLLM. Requests carry a few thousand tokens of history and return about 1,000 candidates. The service answers the newest request first under overload, drops requests that will miss their deadline, routes each user to a group of GPUs that share cached prefixes through host memory, and swaps weights and the catalogue while serving.",
+  "changes": "A second owner of a second workload, on the other open engine, in production. Its choices differ from agent serving: newest first, a cache lookup that blocks, the engine inside the front end's process. Supports C2. Hand-built, so W13 stays open.",
+  "caveats": "TikTok's own figures, with no baseline engine beside them and no throughput per GPU. The latency tests use one H20, and one uses a model with random weights. The shared host cache and the batcher run on TikTok's branch and are not yet in vLLM's main line. Nothing here compares a recipe tuned for agent traffic.",
+  "numbers": [
+    {
+      "metric": "Requests answered from a result cache without running the model",
+      "value": "30 to 50%",
+      "baseline": "none given; across regions and surfaces in production",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Input tokens reused from the prefix cache, for requests that reach the engine",
+      "value": "35 to 60%",
+      "baseline": "none given; with the result cache, an estimated 55 to 80% of input tokens skip prefill",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Batch latency with the whole prefix cached in host memory",
+      "value": "37.75 ms",
+      "baseline": "103.83 ms cold; 33.91 ms when the prefix is still on the GPU",
+      "verification": "self-reported",
+      "setup": "one H20, 4K-token history, batch of four, beams of 256 to 1,024"
+    },
+    {
+      "metric": "Round trip with packed binary inputs and outputs",
+      "value": "114 ms",
+      "baseline": "152 ms over HTTP and JSON",
+      "verification": "self-reported",
+      "setup": "one H20, randomly initialised model, batch of four, 1,000 candidates each"
+    },
+    {
+      "metric": "GPU activity replaying production requests within the latency budget",
+      "value": "56.2%",
+      "baseline": "none given",
+      "verification": "self-reported",
+      "setup": "H20"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "A retrieval service in production schedules, caches and calls the engine differently from agent serving, on the same open engine."
+    },
+    {
+      "claim": "C7",
+      "direction": "complicates",
+      "note": "The engine path is upstream, but the shared host cache and the batcher that carry the production gains sit on the owner's branch for now."
+    }
+  ],
+  "also": [
+    {
+      "label": "vLLM's announcement of the retrieval engine, 24 Nov",
+      "url": "https://vllm.ai/blog/2026-11-24-vllm-gr-announcement"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

@@ -16,7 +16,7 @@
       "more": "map"
     },
     {
-      "head": "Forty-seven teams have described a loop since late October",
+      "head": "Fifty teams have described a loop since late October",
       "text": "Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, academics and individuals, counting updates. Sixty-three more described versions earlier.",
       "signals": [
         "2026-11-inferact-autonomous-inference-system",
@@ -118,6 +118,11 @@
           "cycle": "2026-12-14",
           "confidence": 0.85,
           "why": "Held at 0.85. The first evidence from a workload that is neither chat nor coding agents: on LinkedIn's retrieval replays SGLang served a ninth to a quarter of the load until it got an output head and an attention path of its own. Not counted as the workload half of the raise condition: the replays are private, the owner measured them, and the baseline was a slow Python callback, not a tuned recipe carried across. A Meta and Cambridge paper adds that the best draft length flips with concurrency and context length. There is still no evidence against. W41 now asks for the workload test like for like, beside W39 for chips."
+        },
+        {
+          "cycle": "2026-12-18",
+          "confidence": 0.85,
+          "why": "Held. More of the same kind of support: on one AMD chip the faster weight layout flips with the number of GPUs per copy, TikTok's retrieval service schedules and caches unlike agent serving, and a third chip family reached the public board with its own methods. None carries a recipe across workloads or chips, which W39 and W41 wait for."
         }
       ],
       "raise_if": "A second public workload that is not coding agents, or a second chip family, shows a different set of winning optimisations under like-for-like measurement.",
@@ -169,6 +174,11 @@
           "cycle": "2026-12-12",
           "confidence": 0.8,
           "why": "Held. A lowering condition occurred for one lever at one provider: Alibaba's CPU simulator, checked against copied live traffic, predicted first-token time within 8% and picked a routing policy that beat hand tuning. It covers scheduling on prefill clusters only and went 9 to 67% wrong when left through seven engine updates. The same paper is a provider building evaluation infrastructure, which is the raise condition. The red-team found nothing else: other simulators are validated on replayed traces, at 7 to 17% error."
+        },
+        {
+          "cycle": "2026-12-18",
+          "confidence": 0.8,
+          "why": "Held, with one source on each side. AMD's engineers nearly rewrote the wrong part of vLLM because a profile showed where time went and not why; a calculation of what the hardware could do caught it. A Texas compiler proves kernel rewrites correct once, so agents searching over them cannot produce a wrong kernel: half of the lowering condition, on kernel benchmarks, with nothing end to end."
         }
       ],
       "raise_if": "More merged regressions traced to weak gates, or providers competing on evaluation infrastructure instead of on agents.",
@@ -381,6 +391,11 @@
           "cycle": "2026-12-12",
           "confidence": 0.65,
           "why": "Held. Xiaomi added a loop to a 700B model by fine-tuning and it matched a copy with 38% more parameters at equal compute, for 0.74% more weights. That confirms the first half at a size nobody had tested. It strains the last clause: the larger plain copy did not beat the loop. The lowering condition names equal decoding time and the paper timed nothing, so it is not met. The clause still fits loops added without training: an outside audit of a retrofitted 35B, relayed today and not yet opened, found a claimed 18-point gain was a tie."
+        },
+        {
+          "cycle": "2026-12-18",
+          "confidence": 0.65,
+          "why": "Held after its red-team. Three searches found no looped and dense pair of equal quality timed in one engine. The nearest are a looped design ahead of plain models at equal compute up to 1.3B, keeping 87 to 93% of decode speed by its authors' count, and a prefill method that halves a looped model's cache at 51B and 69B. Both press on the cache half of the claim; neither is the lowering condition."
         }
       ],
       "raise_if": "A looped and a dense model of equal quality served in one engine, with the looped one ahead where weights limit what fits and behind where cache or compute does.",

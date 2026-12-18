@@ -127,12 +127,13 @@
       "id": "observe",
       "name": "Observe",
       "does": "Record what real traffic looks like: context lengths, cache hits, time per kernel.",
-      "hard": "Only whoever serves the traffic sees it, unless a public trace set stands in.",
+      "hard": "Only whoever serves the traffic sees it, unless a public trace set stands in. A profile shows where time went, not why: one sent AMD's engineers towards the wrong component until they checked it against what the hardware could do.",
       "status": "working",
       "signals": [
         "2026-08-24-agentx-inferencex-v3",
         "2026-10-28-decagon-autoresearch",
-        "2026-11-04-together-compiler"
+        "2026-11-04-together-compiler",
+        "2026-12-15-vllm-trace-blamed-all-reduce"
       ]
     },
     {
@@ -151,14 +152,15 @@
       "id": "evaluate",
       "name": "Evaluate",
       "does": "Measure each candidate on realistic inputs, end to end, and check outputs still match.",
-      "hard": "Synthetic inputs and isolated benchmarks give wrong answers. One provider checks a simulator against live traffic, for routing only. Nobody can yet simulate traffic they have not seen.",
+      "hard": "Synthetic inputs and isolated benchmarks give wrong answers. One provider checks a simulator against live traffic, for routing only. Nobody can yet simulate traffic they have not seen. In research, kernel rewrites can be proved correct once and reused; that settles outputs, not end-to-end speed.",
       "status": "bottleneck",
       "signals": [
         "2026-05-22-fastkernels",
         "2026-11-16-together-deleted-megakernels",
         "2026-05-20-inferencebench",
         "2026-10-09-blis-simulate-before-you-scale",
-        "2026-12-09-shadowsched"
+        "2026-12-09-shadowsched",
+        "2026-12-11-kcert"
       ]
     },
     {
