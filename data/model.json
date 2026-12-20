@@ -140,12 +140,13 @@
       "id": "propose",
       "name": "Propose",
       "does": "Agents write candidate kernels, engine patches or settings.",
-      "hard": "Cheap, and getting cheaper. A plain instruction has beaten expert-written playbooks.",
+      "hard": "Cheap to generate, poor in yield: on benchmark tasks seven in ten agent changes gained under 1%, and judges barely predicted which would pay. A plain instruction has beaten expert-written playbooks.",
       "status": "working",
       "signals": [
         "2026-11-16-together-deleted-megakernels",
         "2026-10-02-baseten-agentic-engine",
-        "2026-11-09-inferenceforge"
+        "2026-11-09-inferenceforge",
+        "2026-12-13-premortem"
       ]
     },
     {
@@ -167,11 +168,12 @@
       "id": "promote",
       "name": "Promote",
       "does": "Ship winners to production and, often, upstream to the open engine.",
-      "hard": "People still review what ships, and patches now arrive faster than they can read them.",
+      "hard": "People still review what ships, and patches now arrive faster than they can read them. vLLM plans a separate tier for agent-written code per deployment, checked against the general model's outputs instead.",
       "status": "working",
       "signals": [
         "2026-10-16-vllm-kimi-k3-megakernel",
-        "2026-11-inferact-autonomous-inference-system"
+        "2026-11-inferact-autonomous-inference-system",
+        "2026-12-18-vllm-isolated-specialized-models"
       ]
     },
     {

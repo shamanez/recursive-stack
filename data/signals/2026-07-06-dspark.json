@@ -2,7 +2,7 @@
   "id": "2026-07-06-dspark",
   "title": "DSpark: confidence-scheduled speculative decoding with semi-autoregressive generation",
   "url": "https://arxiv.org/abs/2607.05147",
-  "org": "DSpark authors (deployed at DeepSeek)",
+  "org": "DeepSeek (DSpark authors)",
   "published": "2026-07-06",
   "added": "2026-11-19",
   "kind": "paper",
@@ -20,7 +20,8 @@
       "metric": "Aggregate throughput at moderate latency targets, live traffic",
       "value": "about 51 to 52% higher",
       "baseline": "the previous production drafter (one-token MTP)",
-      "verification": "self-reported"
+      "verification": "self-reported",
+      "setup": "DeepSeek-V4-Flash preview at 80 tok/s per user (51%) and V4-Pro preview at 35 (52%); a nominal 661% at 120 tok/s per user, where the old drafter barely ran"
     },
     {
       "metric": "Accepted length by domain",
@@ -48,6 +49,6 @@
       "url": "https://www.lmsys.org/blog/2026-07-06-dspark-sglang/"
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

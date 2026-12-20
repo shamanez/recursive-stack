@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-13-premortem",
+  "title": "PreMortem: Predicting the Payoff of Agentic Code Changes",
+  "url": "https://arxiv.org/abs/2612.21234",
+  "org": "Salesforce AI Research",
+  "authors": "Shrey Pandit, Yang Li, Yiran Zhao, Jiayu Wang, Shafiq Joty",
+  "published": "2026-12-13",
+  "added": "2026-12-20",
+  "kind": "paper",
+  "layers": [
+    "loop"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "An agent proposed, planned, implemented and measured 448 code changes across 62 tasks in performance engineering, machine-learning research and GPU kernels. Twelve language-model judges then tried to predict, before measurement, which changes would pay. The authors also timed each stage from the agent's logs.",
+  "changes": "For C4, both halves move. Proposals are not cheap in yield: seven in ten failed to gain 1%, and planning took as long as measuring. Yet judges could barely tell winners in advance, so measurement cannot be skipped. On these tasks the work is generating good candidates as much as verifying them.",
+  "caveats": "Benchmark tasks with quick, local measurements, not end-to-end serving gates; three-quarters of the changes are machine-learning research tasks. One agent from one model family proposed everything. Re-measuring on another machine kept 79% of outcome classes, so labels are themselves noisy.",
+  "numbers": [
+    {
+      "metric": "Measured changes that improved their metric by more than 1%",
+      "value": "29% of 427",
+      "baseline": "all measured agent changes",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Median agent minutes per change: plan, implement, measure",
+      "value": "16.7, 3.8 and 18.2 on open-source performance tasks; 8.8, 0.9 and 7.4 on GPU kernels",
+      "baseline": "the same agent's logs",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Best judge predicting a gain from the plan, within-task AUROC",
+      "value": "0.728",
+      "baseline": "0.5 for chance; 0.609 for the agent's own reviewer, which saw only the idea",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Agent time per gain when a judge ranks five plans or diffs",
+      "value": "no lower",
+      "baseline": "picking one of the five at random",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C4",
+      "direction": "complicates",
+      "note": "Most proposals fail and cost as much time as measuring them, so proposing is not cheap in yield; but no judge replaces measurement."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text",
+      "url": "https://arxiv.org/html/2612.21234"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

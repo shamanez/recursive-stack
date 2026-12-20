@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-19-sglang-ties-tilert-glm53-mi355x",
+  "title": "InferenceX agentic board: SGLang on GLM-5.3, eight MI355X, run of 19 December",
+  "url": "https://inferencex.semianalysis.com/infx/inference/agentic",
+  "org": "SemiAnalysis (InferenceX); the engine is upstream SGLang",
+  "published": "2026-12-19",
+  "added": "2026-12-20",
+  "kind": "benchmark",
+  "layers": [
+    "engine",
+    "kernels"
+  ],
+  "mechanism": "hand",
+  "venue": "cluster",
+  "gist": "Upstream SGLang, in LMSYS's own ROCm image built on 20 November, ran GLM-5.3 for one user on eight MI355X at 463 tok/s at the 90th percentile on the public agent board on 19 December. The closed TileRT runtime's row of 7 October is also 463, on eight prefill and eight decode GPUs. SGLang used AMD's 4-bit weights where TileRT used 8-bit, and both rows fix draft acceptance near three tokens.",
+  "changes": "The one private lead old enough to test C7's quarter was matched by an open engine 73 days after the comparable row, on half the GPUs. It took 4-bit weights against the runtime's 8-bit, and SGLang still trails at the 95th percentile, so this is C7's raise condition met with a caveat.",
+  "caveats": "Computed by this tracker from the board's public data, one run each, and the SGLang row is the run's fifth attempt. The precisions differ and the board shows no accuracy check for the 4-bit row. Draft acceptance is simulated, 2.94 against 2.99 tokens. On DeepSeek-V4.1-Flash on GB300 the runtime still leads 1.79x, on 28 GPUs against 4.",
+  "numbers": [
+    {
+      "metric": "Speed for one user, GLM-5.3 on MI355X, 90th percentile",
+      "value": "463 tok/s on 8 GPUs (1.00x); 505 against 481 at the median",
+      "baseline": "463 tok/s, the closed TileRT runtime on 8 prefill and 8 decode GPUs, 7 Oct",
+      "verification": "public-run",
+      "setup": "SGLang 0.5.23 ROCm image, MXFP4 weights with FP8 attention, not disaggregated, one request at a time; TileRT at FP8"
+    },
+    {
+      "metric": "The same at the 95th percentile",
+      "value": "376 tok/s",
+      "baseline": "459 tok/s, TileRT",
+      "verification": "public-run"
+    },
+    {
+      "metric": "SGLang's previous best, same chip and model",
+      "value": "386 tok/s at the 90th percentile",
+      "baseline": "the same 463 tok/s TileRT row",
+      "verification": "public-run",
+      "setup": "FP8 weights, 1 Dec"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C7",
+      "direction": "supports",
+      "note": "An upstream open engine matched a closed runtime's one-user speed inside a quarter, though only by dropping to 4-bit weights."
+    }
+  ],
+  "also": [
+    {
+      "label": "Board data, latest (API)",
+      "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=GLM-5.3"
+    },
+    {
+      "label": "The SGLang run's recipe",
+      "url": "https://inferencex.semianalysis.com/api/v1/reproduce?id=449957"
+    },
+    {
+      "label": "The TileRT run's recipe",
+      "url": "https://inferencex.semianalysis.com/api/v1/reproduce?id=444205"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

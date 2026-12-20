@@ -15,10 +15,10 @@
   "venue": "local",
   "gist": "An agent whose policy is a persistent knowledge base, updated from textual feedback as it works instead of by retraining. Knowledge learned optimising single kernels is reused for whole-model decisions, across a datacenter GPU, a phone GPU and a RISC-V vector chip.",
   "changes": "The only result so far of agent-written kernels on edge-class chips, where it beats the vendor's own SDK. It also bets the opposite way from Together on whether accumulated knowledge helps.",
-  "caveats": "Two weeks old. The abstract does not name the edge devices or the benchmark suite. Its datacenter results are on the benchmark shown to overstate.",
+  "caveats": "Its datacenter results are on the benchmark shown to overstate (geometric means of 1.85 to 5.58x over PyTorch on KernelBench). The memory ablation ran on an earlier version and kernel benchmarks, not a production task, so it does not settle T2.",
   "numbers": [
     {
-      "metric": "Phone GPU (Qualcomm Adreno, OpenCL)",
+      "metric": "Phone GPU (Qualcomm Adreno 650, OpenCL)",
       "value": "5.8x over the vendor SDK; 1.7x over Apache TVM",
       "baseline": "vendor SDK and TVM",
       "verification": "self-reported"
@@ -28,6 +28,13 @@
       "value": "2.7x",
       "baseline": "ExecuTorch with XNNPACK",
       "verification": "self-reported"
+    },
+    {
+      "metric": "Time to reach the full system's results with an empty knowledge base",
+      "value": "1.67x slower",
+      "baseline": "the same agent starting from its accumulated knowledge base, profiling kept",
+      "verification": "self-reported",
+      "setup": "an earlier version of the flow, KernelBench levels 1 and 2"
     }
   ],
   "bears_on": [
@@ -47,6 +54,6 @@
       "note": "The same agent produced different winning kernels for a datacenter GPU, a phone GPU and a RISC-V chip."
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

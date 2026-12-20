@@ -16,7 +16,7 @@
   "venue": "any",
   "gist": "A planner with long-term memory and an issue tracker drives an inner loop of implementer, accuracy judge and performance evaluator to build a whole serving stack for one model, one chip and one workload.",
   "changes": "A direct test of bespoke-per-workload: parity with general engines in the standard case, large wins only where the scenario is unusual. That is about where the value of specialisation should be expected to sit.",
-  "caveats": "In the standard setting the result is a tie after 25 hours. The biggest win is against a baseline the authors had to patch to run. Single node, and it relies on a correctness checker the user supplies.",
+  "caveats": "In the standard setting the result is a tie. Against SGLang on AMD the gain falls from 2.33x to 1.37x when both get the same time. Single node, and it relies on a correctness checker the user supplies. Numbers from version 3 of 25 November.",
   "numbers": [
     {
       "metric": "Standard setting",
@@ -27,14 +27,14 @@
     },
     {
       "metric": "A 397B MoE on AMD accelerators",
-      "value": "2.33x goodput",
-      "baseline": "SGLang, patched by the authors to run",
+      "value": "2.33x goodput, 1.37x at an equal time budget",
+      "baseline": "a tuned SGLang",
       "verification": "self-reported",
       "setup": "4x MI300A"
     },
     {
       "metric": "Non-standard scenarios",
-      "value": "1.69 to 6.27x",
+      "value": "1.69 to 5.95x",
       "baseline": "general engines",
       "verification": "self-reported"
     }
@@ -56,6 +56,6 @@
       "note": "Removing the skills library lowered the ceiling. Here accumulated knowledge helped, the opposite of Together's finding."
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

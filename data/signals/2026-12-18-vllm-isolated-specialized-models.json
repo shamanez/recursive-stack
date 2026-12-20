@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-18-vllm-isolated-specialized-models",
+  "title": "Tracker: Isolated specialized models",
+  "url": "https://github.com/vllm-project/vllm/issues/75694",
+  "org": "vLLM project (issue by a contributor, labelled RFC)",
+  "published": "2026-12-18",
+  "added": "2026-12-20",
+  "kind": "repo",
+  "layers": [
+    "engine",
+    "kernels",
+    "loop"
+  ],
+  "mechanism": "agent",
+  "venue": "any",
+  "gist": "A plan to give each model family in vLLM two tiers. General model code is reviewed by people as usual and is the reference. Specialised code for one deployment, usually written by agents, lives in its own directory, is reviewed on its contract, tests and results, and must match the general model's outputs in CI. At startup the engine picks the first specialised version that fits the hardware.",
+  "changes": "For C7, upstream is building a home for deployment-specific fast paths, which today wait for full review or stay out. For C4, review of agent code moves from reading it to checking outputs against a reference. For C6, it lists fast paths for eleven model families across two chip vendors.",
+  "caveats": "A plan, not shipped: the first two pull requests are drafts and routing is not built. The output comparison for AMD is not calibrated, and per-family compiled kernels can still break the whole build. No speed numbers. Who wrote the design and who will review directories is not stated in the issue.",
+  "numbers": [],
+  "bears_on": [
+    {
+      "claim": "C7",
+      "direction": "supports",
+      "note": "A path for agent-written, per-deployment code to land upstream without full review of the reference model."
+    },
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "The plan exists because human review of fast paths is the bottleneck; it replaces reading with an output check against the general model."
+    },
+    {
+      "claim": "C6",
+      "direction": "supports",
+      "note": "Fast paths already exist per model and per chip for eleven families, enough that they need their own structure."
+    }
+  ],
+  "also": [
+    {
+      "label": "First pull request (draft)",
+      "url": "https://github.com/vllm-project/vllm/pull/75712"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

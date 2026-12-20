@@ -16,7 +16,7 @@
   "venue": "onprem",
   "gist": "Kernel generation as tree search over candidates in six kernel languages across NVIDIA, AMD and Meta's own chips, fed by retrieval over hardware documentation and profiler diagnostics. Search trajectories are reused to train smaller specialist models, with measured kernel speed as the reward.",
   "changes": "Evidence that the loop works at scale on an operator's own mixed fleet, and a concrete flywheel: the search trains the next searcher. It is ads ranking, not LLM serving.",
-  "caveats": "Unverifiable from outside. No search budget, cost or failures given. Its perfect KernelBench score uses the protocol shown to be inflated. Engineers still choose the operator, the chip and the goal.",
+  "caveats": "Unverifiable from outside. No search budget, cost or failures given. Its perfect KernelBench score uses the protocol shown to be inflated. Engineers still choose the operator, the chip and the goal. Meta says the 60% took hours of search against weeks by hand, with no budget given.",
   "numbers": [
     {
       "metric": "Inference throughput, an ads model on NVIDIA GPUs",
@@ -54,6 +54,6 @@
       "url": "https://arxiv.org/abs/2512.23236"
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

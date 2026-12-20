@@ -30,16 +30,9 @@
         "to": 1.02,
         "note": "Kernel group alone, then end to end, on a video model's decoder (one B200)",
         "signal": "2026-07-02-sglang-agent-assisted-development"
-      },
-      {
-        "label": "Best model on KernelBench",
-        "from": 1.43,
-        "to": 0.88,
-        "note": "Against an easy baseline, then a fair one",
-        "signal": "2026-06-26-kernelbench-verified"
       }
     ],
-    "caption": "Speed-up over the existing kernel. Four separate sources.",
+    "caption": "Speed-up over the existing kernel. Three separate sources.",
     "claims": [
       "C4",
       "C1"
@@ -446,14 +439,14 @@
         "label": "Fireworks Nexus, on an outside index",
         "value": 65,
         "group": "outside",
-        "note": "Vals: a third of the cost of the best model in its pool, for 3.9 points less. A cheap open model beat it on both",
+        "note": "Vals, 9 Dec: a third of the cost of the best model in its pool, for 3.7 points less. A cheap open model beat it on both",
         "signal": "2026-11-03-vals-router-index"
       },
       {
         "label": "Trained step-level router",
         "value": 53,
         "group": "outside",
-        "note": "TwinRouterBench, caching priced in, 100 live cases",
+        "note": "TwinRouterBench, caching priced in, 100 live cases; the benchmark's authors fitted this router's policy to their own labels",
         "signal": "2026-05-14-twinrouterbench"
       },
       {

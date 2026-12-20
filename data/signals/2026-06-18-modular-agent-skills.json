@@ -29,6 +29,6 @@
       "note": "This is porting against an exact oracle, not optimisation. The kernels are still written by people."
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

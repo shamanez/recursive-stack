@@ -421,5 +421,17 @@
       "proved rewrite"
     ],
     "def": "A compiler whose code transformations come with a machine-checked proof that they do not change the result, or change it by no more than a stated bound. The proof is done once per transformation, not once per kernel."
+  },
+  {
+    "term": "AUROC",
+    "aka": [],
+    "def": "Area under the ROC curve: how well a predictor ranks true cases above false ones. 0.5 is chance and 1.0 is perfect; 0.6 to 0.7 means it ranks right somewhat more often than a coin."
+  },
+  {
+    "term": "MXFP4",
+    "aka": [
+      "4-bit weights"
+    ],
+    "def": "A 4-bit number format for model weights, where small blocks of values share one scale. It halves weight memory against 8-bit and speeds decoding, at some risk to accuracy that has to be checked per model."
   }
 ]

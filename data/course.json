@@ -1,6 +1,6 @@
 {
   "_about": "The steering note for the human reader. reader_framing is their own working view in close to their own words; only they change it (via inbox.md). Every sweep re-judges each verdict against the current evidence and rewrites the rest.",
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-20",
   "reader_framing": "Inference is becoming adaptive: not only load-aware but task-aware and system-aware, fitting itself to what is asked, to the traffic it sees and to what you have. Post-training is part of that: draft models trained for the workload, small models adapted to a codebase, models updated by online reinforcement learning and swapped in while serving. Agents tuning the stack, open and frontier models side by side, routing, speculative decoders and tuning for a domain are all parts of that one move, and I want to know how to build such a system.",
   "verdicts": [
     {
@@ -116,7 +116,7 @@
     },
     {
       "head": "Upstream covers most, but not the fastest tier",
-      "text": "Upstream absorbs most fixes within weeks. For one user, per-model engines lead vLLM and SGLang on the newest model by about 1.7x. On AMD's chip the fastest is now AMD's own open engine.",
+      "text": "Upstream absorbs most fixes within weeks, and vLLM plans a tier for agent-written code per deployment. For one user, per-model engines lead by about 1.7x on NVIDIA's chip; on AMD's, open engines caught up.",
       "claims": [
         "C7"
       ],
@@ -126,7 +126,9 @@
         "2026-09-24-tilert-single-user-lead",
         "2026-12-01-musmith",
         "2026-10-02-baseten-agentic-engine",
-        "2026-12-07-atom-passes-closed-runtime-mi355x"
+        "2026-12-07-atom-passes-closed-runtime-mi355x",
+        "2026-12-19-sglang-ties-tilert-glm53-mi355x",
+        "2026-12-18-vllm-isolated-specialized-models"
       ]
     },
     {

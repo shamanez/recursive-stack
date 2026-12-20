@@ -1,7 +1,52 @@
 {
   "_about": "Who has described an optimisation loop for inference, one line each. An entry needs either a signal (it has been weighed against the thesis) or a url (noted, not yet weighed). 'when' is when it was first described; 'updated' is a later post that matters. recent_from sets what the front page shows before 'show all'. Every sweep checks for teams missing from this list.",
-  "recent_from": "2026-10-31",
+  "recent_from": "2026-11-08",
   "entries": [
+    {
+      "who": "OpenAI with Etched",
+      "system": "Kernels for an unseen chip",
+      "kind": "Model lab with a chip start-up",
+      "when": "2026-12-18",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Given only Etched's documentation, OpenAI's models wrote a Kimi-K3 attention kernel reaching 97% of roofline in 28 hours, and lifted engineer-tuned DeepSeek-V3.1 decode 27 to 116%.",
+      "signal": "2026-12-18-openai-etched-kernels",
+      "read": "opened"
+    },
+    {
+      "who": "Adaption Labs with Cloudflare",
+      "system": "AutoScientist",
+      "kind": "Startup",
+      "when": "2026-12-16",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An agent tunes SGLang settings on one 8-GPU B200 server: 33 to 73% faster per user than defaults on four open models, 5 to 9% over expert settings.",
+      "url": "https://huggingface.co/blog/adaptionlabs/cloudflare-adaption-self-improving-intelligence",
+      "read": "opened"
+    },
+    {
+      "who": "Kuaishou Technology and Peking University",
+      "system": "EvoServe",
+      "kind": "Workload owner with academics",
+      "when": "2026-12-16",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A researcher-guided coding agent retunes SGLang from engineers' best settings: 1.14 to 2.14 queries a second on RTX PRO 5000 and 28.8 to 34.3 on H20; synthetic load.",
+      "url": "https://arxiv.org/abs/2612.27311",
+      "read": "opened"
+    },
+    {
+      "who": "Google",
+      "system": "MaxKernel",
+      "kind": "Hyperscaler and chip vendor",
+      "when": "2026-09-03",
+      "updated": "2026-12-15",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A multi-agent system writes and tunes Pallas kernels for TPUs, with a person or fully automated; on 50 JAX kernel tasks its authors report matching expert hand-tuned baselines.",
+      "url": "https://arxiv.org/abs/2609.04523",
+      "read": "opened"
+    },
     {
       "who": "University of Texas at Austin",
       "system": "KCert",
@@ -36,6 +81,28 @@
       "read": "opened"
     },
     {
+      "who": "Xiaohongshu, Peking University and Shanghai Jiao Tong University",
+      "system": "RedRSI-Serve",
+      "kind": "Workload owner with academics",
+      "when": "2026-12-11",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Specialist agents edit SGLang, vLLM and vLLM-Ascend inside a lossless gate, swapping code without restarts; on 16 Ascend chips a multimodal model rose 19x, 3x an expert's result.",
+      "url": "https://arxiv.org/abs/2612.18163",
+      "read": "opened"
+    },
+    {
+      "who": "Nankai University and co-authors",
+      "system": "Agent4FastVLM",
+      "kind": "Academic group",
+      "when": "2026-12-10",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An agent composes token pruning, structured pruning, quantisation and cache settings per vision-language model, checking quality: up to 7.82x end to end at 95% mean quality retained.",
+      "url": "https://arxiv.org/abs/2612.16326",
+      "read": "opened"
+    },
+    {
       "who": "Alibaba Bailian with Shanghai Jiao Tong University",
       "system": "ShadowSched",
       "kind": "Inference provider, cloud model-as-a-service, with a university",
@@ -66,7 +133,7 @@
       "stage": "research",
       "gist": "Parallel agents behind four fixed gates tuned three 8-GPU stacks: 1.21x on vLLM serving for 409 GPU-hours of benchmarking, and 2.32x per step on the team's own training.",
       "url": "https://arxiv.org/abs/2612.16914",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "Xiaohongshu, Shanghai Jiao Tong University and Peking University",
@@ -100,6 +167,17 @@
       "gist": "Says agents rebuild and retune its engine per model, chip and live traffic, shipping only changes verified correct and faster. No agent-attributed number.",
       "url": "https://inco.ai/blog/introducing-inco-ai/",
       "read": "relayed"
+    },
+    {
+      "who": "Tobias Lütke (GitHub: tobi)",
+      "system": "dgx-station-autoresearch",
+      "kind": "Individual",
+      "when": "2026-12-01",
+      "means": "agent",
+      "stage": "research",
+      "gist": "An autoresearch loop built a Rust and CUDA engine for one DGX Station GB300: DeepSeek-V4.1-Flash decodes 1.51 to 1.71x faster than vLLM, with MMLU-Pro at parity.",
+      "url": "https://github.com/tobi/dgx-station-autoresearch",
+      "read": "opened"
     },
     {
       "who": "MIT and NVIDIA",
@@ -297,7 +375,18 @@
       "stage": "research",
       "gist": "A loop keeps a change only if four machine checks pass, the last an end-to-end gain. Four vLLM pull requests, none merged; a 5.4x kernel gave under 6%.",
       "url": "https://arxiv.org/abs/2612.15505",
-      "read": "relayed"
+      "read": "opened"
+    },
+    {
+      "who": "IMEC AILabs",
+      "system": "KernelArc",
+      "kind": "Academic group",
+      "when": "2026-08-17",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Strategy-specialised agents search GPU kernels in parallel through shared conclusions and a benchmark guard; on 20 August it ranked first on every representative SOL-ExecBench task it entered.",
+      "url": "https://arxiv.org/abs/2608.17071",
+      "read": "opened"
     },
     {
       "who": "Modal",
@@ -323,6 +412,17 @@
       "read": "relayed"
     },
     {
+      "who": "Amazon Web Services",
+      "system": "KernelPro",
+      "kind": "Inference provider (hyperscaler)",
+      "when": "2026-06-24",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Profiler-guided tree search writes CUDA kernels, with tools turning hardware counters into advice: geometric means of 2.42 to 5.30x over PyTorch on KernelBench's three levels.",
+      "url": "https://arxiv.org/abs/2606.26453",
+      "read": "opened"
+    },
+    {
       "who": "Youhe Jiang and co-authors",
       "system": "Autopoiesis",
       "kind": "Academic group",
@@ -332,6 +432,17 @@
       "gist": "An LLM rewrites the serving system's scheduling policy as code while it runs, as traffic shifts. Reports a 34% average gain over unnamed leading systems.",
       "url": "https://arxiv.org/abs/2604.07144",
       "read": "relayed"
+    },
+    {
+      "who": "UT Austin",
+      "system": "CUCo",
+      "kind": "Academic group",
+      "when": "2026-03-02",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents co-design computation and communication in multi-GPU CUDA kernels: up to 1.57x on four workloads, including overlapping a DeepSeek-V3 expert layer's dispatch, for under $10 per workload.",
+      "url": "https://arxiv.org/abs/2603.02376",
+      "read": "opened"
     },
     {
       "who": "Hamadanian and co-authors",

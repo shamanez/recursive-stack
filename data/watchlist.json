@@ -99,7 +99,8 @@
       "claims": [
         "C5"
       ],
-      "status": "open"
+      "status": "miss",
+      "resolution": "Miss. No loop published a rising gain per cycle in the month to 19 December. The one curve for a loop on its own stack fell, from 1.35 to 1.83x a version to 7% or less after five, and the one trace-trained 8B beat its teacher only on isolated kernels. Meituan's StackEvolve, read in full on 20 Dec, calls agents reusing each other's verified notes compounding, but reports gains per campaign, not per cycle; Kuaishou's and Xiaohongshu's December loops use the recursive label for bounded searches."
     },
     {
       "id": "W9",
@@ -147,8 +148,9 @@
       "claims": [
         "C3"
       ],
-      "status": "open",
-      "lens": true
+      "status": "miss",
+      "lens": true,
+      "resolution": "Miss: no provider published what its loop costs per deployment beside the gain. Two others did, both read in full on 20 Dec. A team whose code is published under amazon-science priced three vLLM campaigns at $2,930 to $4,330 of tokens each, at list prices, for 1.7 to 35% end to end on deployments it chose; none of its four pull requests has merged since June and one closed for inactivity. Meituan spent 409 GPU-hours of paired benchmarking for 1.21x on one vLLM stack, paid back in ten days on one 8-GPU node, though the same recipe gave 1.03 to 1.07x on five public workloads. Agent tokens look cheap per deployment; a provider's GPU time and upkeep per model stay unpublished, as the open ground says."
     },
     {
       "id": "W13",
@@ -160,8 +162,9 @@
         "C3",
         "C4"
       ],
-      "status": "open",
-      "lens": true
+      "status": "miss",
+      "lens": true,
+      "resolution": "Miss on its wording, though the direction arrived. In the month four companies that are not providers described agent loops on their own stacks: Meta on its ads fleet, Meituan on its training stack and on vLLM with public loads, Xiaohongshu on SGLang, vLLM and Ascend chips with unnamed agent workloads, and Kuaishou on SGLang with a synthetic load. None reported a gain measured on its own LLM serving traffic. W42 carries that narrower test."
     },
     {
       "id": "W14",
@@ -237,8 +240,9 @@
       "claims": [
         "C6"
       ],
-      "status": "open",
-      "lens": true
+      "status": "miss",
+      "lens": true,
+      "resolution": "Miss. No provider gave both the time and the cost from a model's release to tuned serving. NVIDIA, read first-hand on 20 Dec, says tuning a model by hand takes weeks and that its agent loop now tunes dozens of models each release, for a geometric mean of 1.39x over the default engine across 58 model and GPU pairs, but it gives no hours or price. OpenAI said on 18 Dec that its models wrote kernels for a new chip in about a day, with no cost. The nearest figures stay the board's two weeks for open engines and one provider's 13 to 24 server-hours per model."
     },
     {
       "id": "W20",
@@ -382,7 +386,7 @@
     {
       "id": "W31",
       "what": "A vLLM or SGLang run on the public board matching TileRT at 400 tok/s per user or faster, or TileRT's compiler techniques released as source.",
-      "why": "C7 says a private lead is short-lived. This one has lasted two months in the fastest corner of the board. If an open engine closes it, the claim recovers; if it widens or spreads to slower speed floors, the claim is wrong for latency-bound serving. Corrected on 5 Dec from the board's run dates: on DeepSeek-V4.1-Flash the runtime first ran on 7 November (MI355X) and 11 November (GB300), so that lead is four weeks old, and its top GB300 row uses 28 GPUs against the open engines' 4. Its September lead was on GLM-5.3 and has shrunk to 1.2x. An open eight-GPU path for DeepSeek on GB300 merged into SGLang's NVIDIA plugin on 30 Nov; its authors' own run gave 1,235 tok/s per user, with draft acceptance simulated, against the runtime's 1,515 on twelve GPUs. Its board submission was still open on 4 Dec. On 5 Dec the runtime posted DeepSeek-V4.1-Flash on MI355X at 1,316 tok/s for one user on 12 GPUs, against 787 for vLLM's best on 16 (3 Dec): 1.67x, with fewer GPUs. On 9 Dec, from the board's data: on 7 Dec AMD's open-source engine, ATOM, ran this model for one user at 1,333 tok/s at the 90th percentile on 8 MI355X, passing the runtime's 1,316 on 12, with draft acceptance simulated at the same length in both rows. That is open code passing the lead thirty days after the runtime first ran the model there, but it is neither vLLM nor SGLang, whose best on this chip is still 787, so the check stays open. Correction: that vLLM row used 8 GPUs, not 16. On 12 Dec, from the board's data: no change on DeepSeek-V4.1-Flash. The best vLLM or SGLang row for one user is still 962 tok/s on GB300 against 1,724, and 787 on MI355X against 1,316.",
+      "why": "C7 says a private lead is short-lived. This one has lasted two months in the fastest corner of the board. If an open engine closes it, the claim recovers; if it widens or spreads to slower speed floors, the claim is wrong for latency-bound serving. Corrected on 5 Dec from the board's run dates: on DeepSeek-V4.1-Flash the runtime first ran on 7 November (MI355X) and 11 November (GB300), so that lead is four weeks old, and its top GB300 row uses 28 GPUs against the open engines' 4. Its September lead was on GLM-5.3 and has shrunk to 1.2x. An open eight-GPU path for DeepSeek on GB300 merged into SGLang's NVIDIA plugin on 30 Nov; its authors' own run gave 1,235 tok/s per user, with draft acceptance simulated, against the runtime's 1,515 on twelve GPUs. Its board submission was still open on 4 Dec. On 5 Dec the runtime posted DeepSeek-V4.1-Flash on MI355X at 1,316 tok/s for one user on 12 GPUs, against 787 for vLLM's best on 16 (3 Dec): 1.67x, with fewer GPUs. On 9 Dec, from the board's data: on 7 Dec AMD's open-source engine, ATOM, ran this model for one user at 1,333 tok/s at the 90th percentile on 8 MI355X, passing the runtime's 1,316 on 12, with draft acceptance simulated at the same length in both rows. That is open code passing the lead thirty days after the runtime first ran the model there, but it is neither vLLM nor SGLang, whose best on this chip is still 787, so the check stays open. Correction: that vLLM row used 8 GPUs, not 16. On 12 Dec, from the board's data: no change on DeepSeek-V4.1-Flash. The best vLLM or SGLang row for one user is still 962 tok/s on GB300 against 1,724, and 787 on MI355X against 1,316. On 20 Dec, from the board's data: on DeepSeek-V4.1-Flash on GB300 the runtime still leads 1,724 to 962 tok/s for one user, on 28 GPUs against 4, and no open engine has run that model on that chip since 1 Dec. On GLM-5.3 on MI355X, SGLang matched it on 19 Dec (W35).",
       "opened": "2026-11-30",
       "due": "2027-01-31",
       "claims": [
@@ -439,8 +443,8 @@
       "claims": [
         "C7"
       ],
-      "status": "open",
-      "resolution": null,
+      "status": "hit",
+      "resolution": "Hit on 19 Dec, with a caveat. Upstream SGLang, in LMSYS's ROCm image of 20 Nov, ran GLM-5.3 for one user on eight MI355X at 463 tok/s at the 90th percentile, equal to TileRT's 463 of 7 Oct on eight prefill and eight decode GPUs, and 505 against 481 at the median: 73 days later, inside the quarter. It used AMD's 4-bit weights against the runtime's 8-bit, with no accuracy check shown, and trails 376 to 459 at the 95th percentile. C7 rises half a step.",
       "lens": true
     },
     {
@@ -512,6 +516,20 @@
         "C2"
       ],
       "status": "open"
+    },
+    {
+      "id": "W42",
+      "what": "A workload owner that is not a provider reporting an agent loop's gain measured on its own LLM serving traffic.",
+      "why": "Successor to W13, missed on 20 Dec. In one month Meta, Meituan, Xiaohongshu and Kuaishou described loops on their own stacks, but on recommender models, training, or unnamed and synthetic loads. A gain on their own LLM traffic would show customers running the loop without a provider, which moves the provider's role toward supplying the rig.",
+      "opened": "2026-12-20",
+      "due": "2027-03-31",
+      "claims": [
+        "C3",
+        "C4"
+      ],
+      "status": "open",
+      "resolution": null,
+      "lens": true
     }
   ],
   "feeds": [

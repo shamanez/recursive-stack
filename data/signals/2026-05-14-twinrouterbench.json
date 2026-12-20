@@ -12,21 +12,21 @@
   "mechanism": "frame",
   "venue": "any",
   "gist": "A router benchmark that scores routing at each step of an agent's work against an always-top-tier baseline, with prompt caching priced in, and then validates live with real spend. The pool mixes closed and open models.",
-  "changes": "The one independent result where routing pays with caching counted, and it shows what kind: a trained step-level router halves cost at equal quality, while a rule-based one costs three times as much as not routing.",
-  "caveats": "The 100 live cases are not a random sample, and the models are a generation old. The result depends on a fixed pool and one price snapshot.",
+  "changes": "The one benchmark result where routing pays with caching counted, and it shows what kind: a trained step-level router halves cost at equal quality, while a rule-based one costs three times as much as not routing.",
+  "caveats": "The 100 live cases are not a random sample, and the models are a generation old. The result depends on a fixed pool and one price snapshot. The trained router is a public router whose policy the benchmark authors fitted to their own labels, so the 53% is their own result, not an outside check.",
   "numbers": [
     {
       "metric": "API cost for a trained step-level router at equal tasks resolved",
       "value": "$25.66 against $54.73 (53% lower)",
       "baseline": "the top-tier model unrouted",
-      "verification": "third-party",
-      "setup": "100 live cases"
+      "verification": "self-reported",
+      "setup": "100 live SWE-bench cases (18 Astropy, 82 Django), 75 against 74 resolved; the benchmark authors trained this policy on their own labels"
     },
     {
       "metric": "API cost for a rule-based router",
       "value": "$172.56, about three times higher",
       "baseline": "the top-tier model unrouted",
-      "verification": "third-party"
+      "verification": "self-reported"
     }
   ],
   "bears_on": [
@@ -41,6 +41,6 @@
       "note": "A naive router was three times worse than no router. The gain is in the training, not the idea."
     }
   ],
-  "read": "relayed",
+  "read": "opened",
   "status": "active"
 }

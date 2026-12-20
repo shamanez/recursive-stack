@@ -42,6 +42,7 @@
     }
   ],
   "read": "opened",
-  "status": "active",
-  "authors": "Yunxiang Zhang, Ping Yu, Jianyu Wang, Max (Xiangjun) Fan, Julian Reed, Azalia Mirhoseini, Will Su"
+  "status": "superseded",
+  "authors": "Yunxiang Zhang, Ping Yu, Jianyu Wang, Max (Xiangjun) Fan, Julian Reed, Azalia Mirhoseini, Will Su",
+  "superseded_by": "2026-05-22-fastkernels"
 }

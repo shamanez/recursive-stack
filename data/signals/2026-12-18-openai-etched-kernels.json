@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-18-openai-etched-kernels",
+  "title": "From better models to faster inference with Etched",
+  "url": "https://openai.com/index/faster-inference-with-etched/",
+  "org": "OpenAI, with Etched",
+  "published": "2026-12-18",
+  "added": "2026-12-20",
+  "kind": "blog",
+  "layers": [
+    "kernels",
+    "hardware",
+    "loop"
+  ],
+  "mechanism": "agent",
+  "venue": "any",
+  "gist": "Given only documentation for Etched's chip and programming model, which were absent from their training data, OpenAI's models wrote a numerically accurate attention kernel for Kimi-K3 and tuned it to 97% of the chip's roofline in 28 hours. Starting from code already tuned by engineers and agents, they raised Kimi-K3 prefill per chip 14% in 30 hours and DeepSeek-V3.1 decode 27 to 116% across concurrencies.",
+  "changes": "For C6, a new chip's kernels written from its documentation in about a day, the non-NVIDIA bring-up its raising condition names, though parity with other chips is not shown. For C1, gains over code engineers and agents had already tuned, measured on whole prefill and decode phases.",
+  "caveats": "Early results from the model's maker on a partner's chip, with no outside check and no comparison with another chip. Numbers are per kernel or per phase, not serving cost. Outputs were checked by cosine similarity and divergence, not task evals. Neither the harness nor how much people helped is described.",
+  "numbers": [
+    {
+      "metric": "Kimi-K3 gated MLA attention kernel, written from scratch",
+      "value": "97% of roofline in 28 hours",
+      "baseline": "the chip's compute and memory-bandwidth ceiling",
+      "verification": "self-reported",
+      "setup": "Etched's first-generation system; cosine similarity above 0.999"
+    },
+    {
+      "metric": "Prefill throughput per chip, Kimi-K3 2.8T",
+      "value": "14.2% higher, in 30 hours",
+      "baseline": "an implementation already tuned by engineers and agents",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Decode speed, DeepSeek-V3.1 671B",
+      "value": "27% higher at 1 request, 49% at 16, 116% at 256",
+      "baseline": "the engineer-tuned implementation",
+      "verification": "self-reported",
+      "setup": "KL divergence 0.015 or less"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C6",
+      "direction": "supports",
+      "note": "Kernels for a chip the models had never seen, from its documentation, in about a day."
+    },
+    {
+      "claim": "C1",
+      "direction": "supports",
+      "note": "Gains over engineer-tuned code on whole prefill and decode, though measured by the vendor on its partner's chip."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

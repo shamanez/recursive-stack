@@ -1,0 +1,202 @@
+{
+  "id": "2026-12-20",
+  "n": 19,
+  "agent": "Claude Code (Opus 5.5)",
+  "deep": true,
+  "summary": "Deep pass, covering 19 and 20 December. C7 rose from 0.50 to 0.55 because its raising condition occurred with a caveat: on 19 December upstream SGLang matched the closed TileRT runtime's one-user speed on GLM-5.3 on AMD's chip, inside the quarter W35 set, though with 4-bit weights against 8-bit. Every focus claim was red-teamed and held. Four checks missed, W8, W12, W13 and W19, and W35 hit. Four signals were added, ten roster rows, and two signals retired. Warning accepted: 110 active signals against a guide of 90; every remaining one carries a number on the page, a roster row or a claim's only counter-evidence, and the model and decoding levers hold 19 and 18.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-12-19-sglang-ties-tilert-glm53-mi355x",
+      "text": "Computed from the board's data. Upstream SGLang ran GLM-5.3 for one user on eight MI355X at 463 tok/s at the 90th percentile, equal to TileRT's row of 7 October on sixteen GPUs, and 505 against 481 at the median. 4-bit weights against 8-bit, no accuracy check shown, behind at the 95th percentile. Supports C7."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-18-vllm-isolated-specialized-models",
+      "text": "Read in full. vLLM plans two tiers per model family: reviewed general code as the reference, and per-deployment specialised code, usually agent-written, in its own directory and checked against the general model's outputs in CI. A plan with two draft pull requests. Supports C7, C4 and C6."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-13-premortem",
+      "text": "Read in full. Of 427 measured agent changes across 62 benchmark tasks, 29% gained more than 1%, planning took about as long as measuring, and twelve judges predicted winners only a little above chance. Complicates C4: proposals are not cheap in yield, yet measurement cannot be skipped. Found by the red-team."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-18-openai-etched-kernels",
+      "text": "Read in full. Given only Etched's documentation, OpenAI's models wrote a Kimi-K3 attention kernel at 97% of roofline in 28 hours and raised engineer-tuned DeepSeek-V3.1 decode 27 to 116%. Vendor's early results. Supports C6 and C1."
+    },
+    {
+      "type": "confidence",
+      "ref": "C7",
+      "text": "0.50 to 0.55. Its raising condition, a private lead matched by a public run within a quarter, occurred on GLM-5.3 on MI355X, but only at lower precision, and TileRT's 1.8x lead on DeepSeek-V4.1-Flash on GB300 stands."
+    },
+    {
+      "type": "confidence",
+      "ref": "C4",
+      "text": "Held at 0.80 after its red-team. PreMortem cuts against the claim's first half on benchmark tasks; vLLM's plan to check agent code by outputs supports the second. AMD's InferaSim simulator, relayed, ranks settings within 8% on test-bed runs, part of the lowering condition for settings only."
+    },
+    {
+      "type": "confidence",
+      "ref": "C6",
+      "text": "Held at 0.65 after its red-team. OpenAI's kernels for an unseen chip lean toward the raising condition but show no parity; the board's December news shows people delivering 1.8 to 2.8x within days of release, with no agent credited."
+    },
+    {
+      "type": "confidence",
+      "ref": "C9",
+      "text": "Held at 0.55 after its red-team. The outside index of 9 December ran seven routers; on the full index a single model still beat each on both score and cost, and in coding one router was not beaten on both but scored 6.5 points under the best model. Copilot's open replacement for Kimi K3 costs what a frontier tier does."
+    },
+    {
+      "type": "confidence",
+      "ref": "C12",
+      "text": "Held at 0.65 after its red-team. Relayed: a second self-drafting method in a week, a leak between customers in drafting that learns from shared traffic, and Cursor's newest model trained offline. No outside comparison of shipped against traffic-trained drafters, and no reported regression."
+    },
+    {
+      "type": "confidence",
+      "ref": "C13",
+      "text": "Held at 0.30 after its red-team. Relayed: an outside test found existing cache translators on small models barely use the transferred cache, and vLLM's translator fix and a Dynamo scaffold sit unreviewed. Neither covers long agent sessions."
+    },
+    {
+      "type": "watch",
+      "ref": "W35",
+      "text": "Hit on 19 Dec, with the precision caveat. C7 rose."
+    },
+    {
+      "type": "watch",
+      "ref": "W8",
+      "text": "Missed. No rising gain per cycle; the December systems that call themselves compounding or recursive report bounded searches."
+    },
+    {
+      "type": "watch",
+      "ref": "W12",
+      "text": "Missed for providers. A team whose code is under amazon-science priced vLLM campaigns at $2,930 to $4,330 of tokens each for 1.7 to 35%, all four pull requests unmerged; Meituan spent 409 GPU-hours for 1.21x on vLLM, and the recipe kept 3 to 7% on other workloads."
+    },
+    {
+      "type": "watch",
+      "ref": "W13",
+      "text": "Missed on its wording: four non-providers described loops this month, none with a gain on its own LLM traffic. W42 opened for that narrower test, due 31 Mar."
+    },
+    {
+      "type": "watch",
+      "ref": "W19",
+      "text": "Missed. NVIDIA's agent tuning, read first-hand, gives 1.39x over 58 model and GPU pairs but no time or cost per model."
+    },
+    {
+      "type": "watch",
+      "text": "W31 noted: TileRT's DeepSeek lead on GB300 unchanged at 1,724 against 962 tok/s."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-11-25-vllm-singapore-meetup",
+      "text": "A recap of talks with no number on the page; the bring-up step's case now rests on measured sources and OpenAI's chip result."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-06-26-kernelbench-verified",
+      "text": "Superseded by the FastKernels source, which makes the same point that kernel benchmarks overstate, with a larger gap. Its figure row was dropped and the caption fixed."
+    },
+    {
+      "type": "revised",
+      "text": "Relayed signals opened first-hand: DSpark (confirmed, 51 and 52% on live DeepSeek traffic), TwinRouterBench (the 53% is the authors' own trained policy, so marked self-reported and noted on the chart), VibeServe (version 3: the AMD win falls to 1.37x at equal time), ModelBlaster (an empty knowledge base made it 1.67x slower), Meta KernelEvolve and Modular's skills. The Vals router signal was brought up to its 9 December version."
+    },
+    {
+      "type": "added",
+      "text": "Roster: OpenAI with Etched, Adaption Labs with Cloudflare, Kuaishou's EvoServe, Xiaohongshu's RedRSI-Serve, Agent4FastVLM, Tobias Lütke's DGX Station engine, Google's MaxKernel, IMEC's KernelArc, UT Austin's CUCo and AWS's KernelPro. AMMO and StackEvolve read in full. recent_from moved to 8 November; the front page counts 46 teams since then and 77 earlier."
+    },
+    {
+      "type": "model",
+      "text": "Loop stages: Propose now says proposals are cheap to generate but poor in yield. Promote mentions vLLM's planned output-checked tier for agent code."
+    },
+    {
+      "type": "revised",
+      "text": "Front page: point 2 recounted; point 5 says per-model engines lead on NVIDIA's chip and open engines caught up on AMD's. Implication 3 likewise. Build step 6's watch line, tensions T1 and T8, and two figure notes updated. Five points, implications, build order and open ground re-derived; nothing else had drifted."
+    },
+    {
+      "type": "course",
+      "text": "As of 20 Dec. No verdict changed; the evidence for each held."
+    },
+    {
+      "type": "revised",
+      "text": "Glossary: AUROC and MXFP4."
+    }
+  ],
+  "swept": [
+    "Inbox empty. Due: W8, W12, W13 and W19 (19 Dec), resolved first; W35 resolved early when the board showed a match.",
+    "Deep pass: the last was 12 Dec. No sweep ran on 19 Dec, so this one covers 18 to 20 Dec.",
+    "Opened first-hand: AMMO and StackEvolve (full text), NVIDIA's NIM tuning post, DSpark, TwinRouterBench, VibeServe and ModelBlaster (full text), Meta's KernelEvolve and Modular's posts, PreMortem, vLLM issue 75694, OpenAI's Etched post, RedRSI-Serve, the Vals router index, the board's GLM-5.3 rows and both recipes, AMMO's four vLLM pull requests through GitHub's API, and abstract pages and affiliations of six roster papers.",
+    "Through four sub-agents, relayed: every feed in the watchlist since 18 Dec, fresh web searches and two x.com searches (no x.com posts returned), a red-team of each focus claim, and a roster search by kind of team.",
+    "Page checked with headless Chrome after the build."
+  ],
+  "rejected": [
+    {
+      "title": "StackEvolve (Meituan)",
+      "url": "https://arxiv.org/abs/2612.16914",
+      "reason": "Read in full; its costs and its weak transfer across workloads are recorded in W12 and W13. It stays a roster entry rather than a signal: C2 already rests on stronger cross-workload evidence, and the day had four sources that moved more."
+    },
+    {
+      "title": "A Fast Kernel Is Not a Ship (AMMO)",
+      "url": "https://arxiv.org/abs/2612.15505",
+      "reason": "Read in full; its campaign costs and unmerged pull requests are recorded in W12. C4 already has 25 supporting sources, so it stays a roster entry."
+    },
+    {
+      "title": "How NVIDIA NIM tuning delivers 2x throughput for open models",
+      "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+      "reason": "Read first-hand for W19; no time or cost per model. Its per-chip differences were already noted under W39."
+    },
+    {
+      "title": "TinkerBench and TinkerBench-AA",
+      "url": "https://thinkingmachines.ai/news/tinkerbench",
+      "reason": "Relayed. Agents fine-tune small open models on the maker's own platform; no comparison with a current frontier model on a customer's task, which C10 needs. Revisit if an outside party checks the tuned models."
+    },
+    {
+      "title": "Toward zero-mismatch RL on any mix of NVIDIA GPUs",
+      "url": "https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41",
+      "reason": "Relayed. Bit-identical outputs across two GPU generations at 36 to 72% lower throughput, for reinforcement learning; moves no claim."
+    },
+    {
+      "title": "llm-d multi-turn multimodal benchmark",
+      "url": "https://llm-d.ai/blog/agentic-multimodal-benchmark-llm-d",
+      "reason": "Relayed. Cache-aware routing gave 54% more throughput at high concurrency with hand-set thresholds; more of what lever 2 already shows."
+    },
+    {
+      "title": "ROCm InferaSim",
+      "url": "https://arxiv.org/abs/2611.04032",
+      "reason": "Relayed by the red-team. A simulator that ranks settings within 8% on test-bed runs, not live traffic, and cannot judge kernel or precision changes. Noted under C4; open it if a provider reports using it."
+    },
+    {
+      "title": "FaithKV",
+      "url": "https://arxiv.org/abs/2612.28330",
+      "reason": "Relayed. Small-model cache translators largely ignore the transferred cache on noisy histories; it does not test session switches or agent sessions, which C13's lowering condition needs."
+    },
+    {
+      "title": "Why LLM Routing Is Hard",
+      "url": "https://arxiv.org/abs/2612.26120",
+      "reason": "Relayed. One author's own trained routers lost to the best single model; cache not priced. More of what the router figure shows."
+    },
+    {
+      "title": "SoloSpec, and Beyond KV Isolation",
+      "url": "https://arxiv.org/abs/2612.23239",
+      "reason": "Relayed. A self-drafting method and a leak in shared n-gram drafting; neither compares shipped with traffic-trained drafters (C12)."
+    },
+    {
+      "title": "SinkLoop, RouteSizer, Prefix-Cache Thrashing, KernelRank, CuVerFlo and VeriTile",
+      "url": "https://arxiv.org/list/cs.DC/new",
+      "reason": "Abstracts only, relayed. Each adds to a claim already carried by stronger sources; SinkLoop bears on T11 and is worth opening if a looped model is served at scale."
+    },
+    {
+      "title": "IBM BLIS policy search for llm-d",
+      "url": "https://llm-d.ai/blog/blis-evolving-llm-d-at-simulation-speed",
+      "reason": "Relayed. The post does not say an agent wrote the winning policy, so it is not added to the roster; BLIS is already a signal."
+    },
+    {
+      "title": "Meta KernelFuser; Gimlet Auto-KForge",
+      "url": "https://arxiv.org/abs/2612.21258",
+      "reason": "Relayed. KernelFuser's headline is training throughput; Auto-KForge is abstract-only. Re-check both on the next roster pass."
+    },
+    {
+      "title": "Could not open",
+      "url": "https://x.com/gao_wenyao/status/2132020084352663977",
+      "reason": "X served an empty page; Idealo's Medium post returned 403. Retry next pass."
+    }
+  ],
+  "next_due": "2026-12-21"
+}
