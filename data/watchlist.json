@@ -481,7 +481,8 @@
       "claims": [
         "C1"
       ],
-      "status": "open"
+      "status": "hit",
+      "resolution": "Hit on 20 Dec, with a caveat: GPT-6.3 Astra in the Codex CLI scored 17.89x against the 14.30x search composite, using a prompt that names which files carry over and the startup limit; search was not rerun and still wins throughput."
     },
     {
       "id": "W39",
@@ -529,6 +530,18 @@
       ],
       "status": "open",
       "resolution": null,
+      "lens": true
+    },
+    {
+      "id": "W43",
+      "what": "InferenceBench, or another end-to-end board, running a matched-budget search that includes quantisation and speculative decoding beside the newest agents, or rerunning December's leader with the standard prompt.",
+      "why": "W38 hit on 20 Dec only with a fuller prompt and against a search from earlier in the year. T3 settles when a matched search runs beside the newest agents.",
+      "opened": "2026-12-21",
+      "due": "2027-03-31",
+      "claims": [
+        "C1"
+      ],
+      "status": "open",
       "lens": true
     }
   ],

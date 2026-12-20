@@ -3,7 +3,7 @@
 
 Live dashboard: <https://shamanez.github.io/recursive-stack/>
 
-Cycle 19 · as of 2026-12-20 · next sweep due 2026-12-21 · 110 active signals
+Cycle 20 · as of 2026-12-21 · next sweep due 2026-12-22 · 111 active signals
 
 > **Inference now fits itself to the task, the load and the system it runs on.** It adapts three ways: by choosing while it serves, by training the weights, and by rewriting the code. Coding agents make the re-tuning affordable; knowing whether a change is real is the hard part.
 
@@ -222,14 +222,14 @@ Inference is becoming adaptive. Seven parts of the stack that were set once now 
 **Read next:**
 
 - [Last year we built megakernels. This year we deleted them](https://www.together.ai/blog/road-to-together-compiler): The best single explanation of why measuring is harder than optimising. Read the sections on benchmarks lying and on their own ablations.
-- [InferenceBench: open-ended LLM inference optimization by AI agents](https://arxiv.org/abs/2607.20468): The strongest counter-argument, from people with nothing to sell. Read it before taking any vendor number at face value.
+- [InferenceBench: open-ended LLM inference optimization by AI agents](https://arxiv.org/abs/2607.20468): The strongest independent test, from people with nothing to sell. In May search beat every agent; by December one agent passed it with its own decode engine. Read it before taking any vendor number at face value.
 - [Building an autonomous inference system](https://inferact.ai/news/building-autonomous-inference-system): The whole loop laid out by the people who maintain vLLM, including the parts they say they cannot do yet.
 
 ## Claims
 
 | | Claim | Confidence | For / mixed / against |
 |---|---|---|---|
-| C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 70% | 17 / 5 / 2 |
+| C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 75% | 17 / 6 / 1 |
 | C2 | The best serving configuration depends on what you are running: the traffic shape, the model and the chip. Kernels and settings tuned for one combination leave double-digit gains unclaimed on another, and all three keep changing. | 85% | 42 / 5 / 0 |
 | C3 | Tuning the stack to one customer's own traffic is worth enough over a well-tuned class-level stack to justify doing it per customer, continuously. | 40% | 3 / 8 / 5 |
 | C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 80% | 25 / 8 / 1 |
@@ -237,7 +237,7 @@ Inference is becoming adaptive. Seven parts of the stack that were set once now 
 | C6 | New model architectures and new chips now arrive faster than people can hand-tune for them. That, more than agent capability, is what makes an automated loop necessary. | 65% | 17 / 5 / 0 |
 | C7 | Open engines absorb specialised wins within weeks, so a private performance lead over upstream vLLM or SGLang is short-lived. | 55% | 14 / 1 / 5 |
 | C9 | Open-weight and frontier models coexist behind one harness. Routine sessions go to a cheaper open model and hard ones to a frontier model, and the prompt cache decides how often that choice can be made. | 55% | 5 / 15 / 3 |
-| C10 | Tuning an open model to one domain or harness (post-training, reinforcement learning, distillation) works as an inference optimisation: a smaller tuned model does a narrow job at lower cost and latency than a general one. | 45% | 6 / 2 / 2 |
+| C10 | Tuning an open model to one domain or harness (post-training, reinforcement learning, distillation) works as an inference optimisation: a smaller tuned model does a narrow job at lower cost and latency than a general one. | 45% | 7 / 3 / 2 |
 | C11 | Looping pays where weight memory binds. Running part of a model more than once per token buys quality per byte of weights at extra compute per token, so it suits a laptop or many models on one GPU; where compute or latency binds, a larger plain model beats a loop added after training. | 65% | 3 / 6 / 0 |
 | C12 | Post-training has become a serving lever. Draft models are trained on the deployment's own traffic and swapped in while it serves, and some products retrain the model itself from live use every few hours or every day, so part of fitting the stack to its task and load now happens in the weights. | 65% | 7 / 6 / 1 |
 | C13 | Translating a session's cache from one model to another will become a serving feature inside pools of open models, so a session can change model without re-reading its history, for a few points of accuracy. | 30% | 4 / 4 / 1 |
@@ -250,13 +250,14 @@ Inference is becoming adaptive. Seven parts of the stack that were set once now 
 - Kernel-Smith kernel in SGLang: 4.78x → 1.02x ([Shanghai AI Laboratory](https://arxiv.org/abs/2603.28342))
 - SGLang kernel group: 2.03x → 1.02x ([SGLang team](https://www.lmsys.org/blog/2026-07-02-agent-assisted-sglang-development/))
 
-**Agents against plain search at tuning a server.** The top two agents now tie the two-hour search, inside its error. The best search per scenario still leads.
+**Agents against plain search at tuning a server.** In December an agent passed the best search, 17.9 to 14.3, with a fuller prompt. Search still wins throughput.
 
 - Default vLLM: 4.05x ([ELLIS Institute Tübingen](https://arxiv.org/abs/2607.20468))
 - Best agent, May paper: 8.08x ([ELLIS Institute Tübingen](https://arxiv.org/abs/2607.20468))
 - Matched search, May paper: 11.53x ([ELLIS Institute Tübingen](https://arxiv.org/abs/2607.20468))
 - Best agent, November board: 12.08x ([ELLIS Institute Tübingen](https://arxiv.org/abs/2607.20468))
 - Best search composite, November: 14.3x ([ELLIS Institute Tübingen](https://arxiv.org/abs/2607.20468))
+- Best agent, December board: 17.89x ([ELLIS Institute Tübingen](https://arxiv.org/abs/2607.20468))
 
 **What specialising buys, by how narrow it is.** Tuning to a workload class buys multiples. Tuning to one customer has bought tens of percent.
 
@@ -410,34 +411,18 @@ Inference is becoming adaptive. Seven parts of the stack that were set once now 
 - Version 10: 1.07x ([INTOSYN AI Labs](https://arxiv.org/abs/2612.11567))
 - Version 11: 1.02x ([INTOSYN AI Labs](https://arxiv.org/abs/2612.11567))
 
-## What changed in cycle 19
+## What changed in cycle 20
 
-Deep pass, covering 19 and 20 December. C7 rose from 0.50 to 0.55 because its raising condition occurred with a caveat: on 19 December upstream SGLang matched the closed TileRT runtime's one-user speed on GLM-5.3 on AMD's chip, inside the quarter W35 set, though with 4-bit weights against 8-bit. Every focus claim was red-teamed and held. Four checks missed, W8, W12, W13 and W19, and W35 hit. Four signals were added, ten roster rows, and two signals retired. Warning accepted: 110 active signals against a guide of 90; every remaining one carries a number on the page, a roster row or a claim's only counter-evidence, and the model and decoding levers hold 19 and 18.
+C1 rose from 0.70 to 0.75. On InferenceBench, an outside board read first-hand, a coding agent passed the best search composite for the first time, 17.89x against 14.30x, so W38 hit early. It had a fuller prompt, won decode by writing its own engine and lost throughput to search; W43 asks for a matched rerun. C10 was red-teamed and held at 0.45. Warning accepted: 111 active signals against a guide of 90, a day after a prune; the next deep pass should cut.
 
-- **added** `2026-12-19-sglang-ties-tilert-glm53-mi355x`: Computed from the board's data. Upstream SGLang ran GLM-5.3 for one user on eight MI355X at 463 tok/s at the 90th percentile, equal to TileRT's row of 7 October on sixteen GPUs, and 505 against 481 at the median. 4-bit weights against 8-bit, no accuracy check shown, behind at the 95th percentile. Supports C7.
-- **added** `2026-12-18-vllm-isolated-specialized-models`: Read in full. vLLM plans two tiers per model family: reviewed general code as the reference, and per-deployment specialised code, usually agent-written, in its own directory and checked against the general model's outputs in CI. A plan with two draft pull requests. Supports C7, C4 and C6.
-- **added** `2026-12-13-premortem`: Read in full. Of 427 measured agent changes across 62 benchmark tasks, 29% gained more than 1%, planning took about as long as measuring, and twelve judges predicted winners only a little above chance. Complicates C4: proposals are not cheap in yield, yet measurement cannot be skipped. Found by the red-team.
-- **added** `2026-12-18-openai-etched-kernels`: Read in full. Given only Etched's documentation, OpenAI's models wrote a Kimi-K3 attention kernel at 97% of roofline in 28 hours and raised engineer-tuned DeepSeek-V3.1 decode 27 to 116%. Vendor's early results. Supports C6 and C1.
-- **confidence** `C7`: 0.50 to 0.55. Its raising condition, a private lead matched by a public run within a quarter, occurred on GLM-5.3 on MI355X, but only at lower precision, and TileRT's 1.8x lead on DeepSeek-V4.1-Flash on GB300 stands.
-- **confidence** `C4`: Held at 0.80 after its red-team. PreMortem cuts against the claim's first half on benchmark tasks; vLLM's plan to check agent code by outputs supports the second. AMD's InferaSim simulator, relayed, ranks settings within 8% on test-bed runs, part of the lowering condition for settings only.
-- **confidence** `C6`: Held at 0.65 after its red-team. OpenAI's kernels for an unseen chip lean toward the raising condition but show no parity; the board's December news shows people delivering 1.8 to 2.8x within days of release, with no agent credited.
-- **confidence** `C9`: Held at 0.55 after its red-team. The outside index of 9 December ran seven routers; on the full index a single model still beat each on both score and cost, and in coding one router was not beaten on both but scored 6.5 points under the best model. Copilot's open replacement for Kimi K3 costs what a frontier tier does.
-- **confidence** `C12`: Held at 0.65 after its red-team. Relayed: a second self-drafting method in a week, a leak between customers in drafting that learns from shared traffic, and Cursor's newest model trained offline. No outside comparison of shipped against traffic-trained drafters, and no reported regression.
-- **confidence** `C13`: Held at 0.30 after its red-team. Relayed: an outside test found existing cache translators on small models barely use the transferred cache, and vLLM's translator fix and a Dynamo scaffold sit unreviewed. Neither covers long agent sessions.
-- **watch** `W35`: Hit on 19 Dec, with the precision caveat. C7 rose.
-- **watch** `W8`: Missed. No rising gain per cycle; the December systems that call themselves compounding or recursive report bounded searches.
-- **watch** `W12`: Missed for providers. A team whose code is under amazon-science priced vLLM campaigns at $2,930 to $4,330 of tokens each for 1.7 to 35%, all four pull requests unmerged; Meituan spent 409 GPU-hours for 1.21x on vLLM, and the recipe kept 3 to 7% on other workloads.
-- **watch** `W13`: Missed on its wording: four non-providers described loops this month, none with a gain on its own LLM traffic. W42 opened for that narrower test, due 31 Mar.
-- **watch** `W19`: Missed. NVIDIA's agent tuning, read first-hand, gives 1.39x over 58 model and GPU pairs but no time or cost per model.
-- **watch**: W31 noted: TileRT's DeepSeek lead on GB300 unchanged at 1,724 against 962 tok/s.
-- **retired** `2026-11-25-vllm-singapore-meetup`: A recap of talks with no number on the page; the bring-up step's case now rests on measured sources and OpenAI's chip result.
-- **retired** `2026-06-26-kernelbench-verified`: Superseded by the FastKernels source, which makes the same point that kernel benchmarks overstate, with a larger gap. Its figure row was dropped and the caption fixed.
-- **revised**: Relayed signals opened first-hand: DSpark (confirmed, 51 and 52% on live DeepSeek traffic), TwinRouterBench (the 53% is the authors' own trained policy, so marked self-reported and noted on the chart), VibeServe (version 3: the AMD win falls to 1.37x at equal time), ModelBlaster (an empty knowledge base made it 1.67x slower), Meta KernelEvolve and Modular's skills. The Vals router signal was brought up to its 9 December version.
-- **added**: Roster: OpenAI with Etched, Adaption Labs with Cloudflare, Kuaishou's EvoServe, Xiaohongshu's RedRSI-Serve, Agent4FastVLM, Tobias Lütke's DGX Station engine, Google's MaxKernel, IMEC's KernelArc, UT Austin's CUCo and AWS's KernelPro. AMMO and StackEvolve read in full. recent_from moved to 8 November; the front page counts 46 teams since then and 77 earlier.
-- **model**: Loop stages: Propose now says proposals are cheap to generate but poor in yield. Promote mentions vLLM's planned output-checked tier for agent code.
-- **revised**: Front page: point 2 recounted; point 5 says per-model engines lead on NVIDIA's chip and open engines caught up on AMD's. Implication 3 likewise. Build step 6's watch line, tensions T1 and T8, and two figure notes updated. Five points, implications, build order and open ground re-derived; nothing else had drifted.
-- **course**: As of 20 Dec. No verdict changed; the evidence for each held.
-- **revised**: Glossary: AUROC and MXFP4.
+- **confidence** `C1`: 0.70 to 0.75. An agent passed the search composite on an independent end-to-end board, reversing the search half of the lowering condition in aggregate. Not the full raising condition: one 7B model on one H100, a prompt naming the agents' known failure, and a search not rerun.
+- **watch** `W38`: Hit on 20 Dec, ahead of its January due date, with the prompt caveat. GPT-6.3 Astra in the Codex CLI scored 17.89x ±0.55 over 12 runs for about $413 of tokens; the second agent, on the same fuller prompt, 15.38x; the best on the standard prompt, 12.35x.
+- **watch** `W43`: Opened: a matched-budget search, with quantisation and speculative decoding in its space, run beside the newest agents, or December's leader rerun on the standard prompt. Due 31 Mar.
+- **revised** `2026-05-20-inferencebench`: December's board added. Per scenario, agent against best search: prefill 6.10x to 5.06x, decode 57.93x to 15.23x, throughput 56.76x to 89.00x, all-in-one 5.11x to 6.10x. Its bearing on C1 is now 'complicates', no longer 'challenges'.
+- **revised**: The featured agents-against-search chart gains a December row and a new takeaway. Build step 3's watch line, T3's lean and the reading note for InferenceBench now say an agent passed search by writing its own decode engine and search still wins throughput.
+- **added** `2026-12-02-tuning-crossover`: Read in full. A laptop-tuned 8B adapter tied Claude Sonnet 5.5 with a cached manual on 949 public classification records, 814 to 805 correct, with first tokens in 0.38 s against 1.44 s. Self-hosting paid back after 4,255 queries at full use, never on a server below 1.4% use, and the adapter kept old labels on 83 to 88% of changed records. Supports and complicates C10.
+- **confidence** `C10`: Held at 0.45 after its red-team. Mistral's self-serve fine-tuning is marked deprecated, read first-hand, with its tooling archived in June: the lowering condition in letter, but the trend was counted on 12 Dec and an enterprise service took its place. Two July accounts matched or beat current frontier models with cost; neither has been followed for three months.
+- **course**: As of 21 Dec. No verdict changed. Implication 1, that the rig is the asset, holds: the agent that passed search did so with a fuller harness prompt.
 
 ## Open tensions
 
@@ -462,7 +447,6 @@ Deep pass, covering 19 and 20 December. C7 rose from 0.50 to 0.55 because its ra
 | 2027-01-31 | Per-step trimming of the draft measured on a model outside the DeepSeek-V4 family by someone other than the engine's maintainers, or the Kimi K3 loss from 16 concurrent rerun on a current engine. |
 | 2027-01-31 | A vLLM or SGLang run on the public board matching TileRT at 400 tok/s per user or faster, or TileRT's compiler techniques released as source. |
 | 2027-01-31 | Is Shopify's retrained query-writing model still ahead of the frontier model it replaced three months after 21 Oct, and does Shopify say how often it retrains? |
-| 2027-01-31 | A search rerun beside the agents now on InferenceBench, or any agent passing the 14.30x best-search composite. |
 | 2027-02-28 | vLLM, SGLang, llama.cpp or MLX supporting a looped model upstream with depth chosen per token or per request, rather than a fixed number of passes. |
 | 2027-02-28 | Cross-model cache transfer merged into vLLM, SGLang or llm-d, shipped by a provider or a router, or tested by an outside group on multi-turn agent sessions with tool calls. |
 | 2027-02-28 | A speculator that turns itself off when measured acceptance collapses merged into vLLM or SGLang, or a traffic-trained drafter measured beside a public one on non-English or schema-constrained traffic. |
@@ -473,5 +457,6 @@ Deep pass, covering 19 and 20 December. C7 rose from 0.50 to 0.55 because its ra
 | 2027-03-31 | A looped model of 7B parameters or more decoded with its own shallow passes as the drafter in vLLM, SGLang or at a provider, with throughput at 32 or more concurrent against plain decoding. |
 | 2027-03-31 | An outside party checking a shipped router against the best single model in its pool on live agent sessions, cached tokens priced; or a vendor reporting the same for a router whose cheap leg is an open-weight model. |
 | 2027-03-31 | A workload owner that is not a provider reporting an agent loop's gain measured on its own LLM serving traffic. |
+| 2027-03-31 | InferenceBench, or another end-to-end board, running a matched-budget search that includes quantisation and speculative decoding beside the newest agents, or rerunning December's leader with the standard prompt. |
 
 Open `index.html` for the interactive version: the path of one request before and now, the cache, the evidence ledger, every signal.

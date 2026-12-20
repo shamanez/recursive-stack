@@ -70,7 +70,7 @@
       "statement": "Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines.",
       "plain": "This is not autocomplete for CUDA. Agents are finding bottlenecks a senior engineer would be pleased to find, and the patches are being merged.",
       "why": "If true, the supply of performance engineering stops being limited by the few hundred people who can do it. If false, everything else here is marketing.",
-      "confidence": 0.7,
+      "confidence": 0.75,
       "history": [
         {
           "cycle": "2026-11-19",
@@ -81,6 +81,11 @@
           "cycle": "2026-12-14",
           "confidence": 0.7,
           "why": "Held at 0.70 after its first red-team. Neither lowering condition has occurred. Of the four reverts merged in vLLM and SGLang since 20 November, read first-hand, none undid an agent-written optimisation for correctness; one AI-assisted cache-layout change was reverted because nothing needed it any more. No matched-budget search has been rerun, which is W38. The raise condition has not occurred either: nobody outside has reproduced a vendor's agent-found gain. NVIDIA's tuning agent, read first-hand, changes settings only and ships after engineering review, which is the half of T3 that plain search can also reach."
+        },
+        {
+          "cycle": "2026-12-21",
+          "confidence": 0.75,
+          "why": "Raised by 0.05. On InferenceBench, an independent end-to-end board read first-hand, GPT-6.3 Astra passed the best search composite, 17.89x against 14.30x, so the lowering condition's search half has reversed in aggregate. It won decode 57.9x to 15.2x by writing its own engine with speculative decoding and lost throughput to search, 56.8x to 89.0x. Not the full raising condition: one 7B model on one H100, a prompt that names the agents' known failure, and a search not rerun (W43)."
         }
       ],
       "raise_if": "An independent group reproduces a vendor's agent-found gain, or a benchmark with end-to-end scoring shows agents beating shipped kernels in LLM serving by a clear margin.",
@@ -374,6 +379,11 @@
           "cycle": "2026-12-12",
           "confidence": 0.45,
           "why": "Lowered by 0.05: the named condition, more providers withdrawing tuning products, has occurred. Databricks' documentation, updated 2 November, says its managed fine-tuning has reached end of life, and OpenAI moved the end of self-serve fine-tuning up to 15 December from 6 January. Both read first-hand. Against that, open-model providers keep adding post-training products, and a tuned coding model reread today leads untuned open models on its maker's preferred benchmark while trailing them on two others."
+        },
+        {
+          "cycle": "2026-12-21",
+          "confidence": 0.45,
+          "why": "Held at 0.45 after its first red-team since the cut. Read first-hand: a December paper found a laptop-tuned 8B adapter tied Claude Sonnet 5.5 on a public classification task with first tokens four times sooner, but it pays back only on a busy machine and kept stale labels after they changed. Mistral's self-serve fine-tuning is marked deprecated, with its tooling archived in June; a third provider in the letter of the lowering condition, but the trend was already counted on 12 December and an enterprise service replaced it. Two July accounts, Pallet's production model and Fermisense's simulated catalogue review, matched or beat current frontier models with cost; neither has been followed for three months."
         }
       ],
       "raise_if": "A tuned open model shown head to head against a current frontier model on the customer's own task, with cost, and still ahead three months later.",

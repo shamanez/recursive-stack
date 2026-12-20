@@ -1,6 +1,6 @@
 {
   "_about": "The steering note for the human reader. reader_framing is their own working view in close to their own words; only they change it (via inbox.md). Every sweep re-judges each verdict against the current evidence and rewrites the rest.",
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-21",
   "reader_framing": "Inference is becoming adaptive: not only load-aware but task-aware and system-aware, fitting itself to what is asked, to the traffic it sees and to what you have. Post-training is part of that: draft models trained for the workload, small models adapted to a codebase, models updated by online reinforcement learning and swapped in while serving. Agents tuning the stack, open and frontier models side by side, routing, speculative decoders and tuning for a domain are all parts of that one move, and I want to know how to build such a system.",
   "verdicts": [
     {
@@ -55,7 +55,7 @@
     },
     {
       "signal": "2026-05-20-inferencebench",
-      "why": "The strongest counter-argument, from people with nothing to sell. Read it before taking any vendor number at face value."
+      "why": "The strongest independent test, from people with nothing to sell. In May search beat every agent; by December one agent passed it with its own decode engine. Read it before taking any vendor number at face value."
     },
     {
       "signal": "2026-11-inferact-autonomous-inference-system",

@@ -88,7 +88,7 @@
       }
     ],
     "settles_when": "A benchmark separates gains from configuration and gains from new code on the same task, or InferenceBench runs a matched-budget search next to the newest agents.",
-    "lean": "Both, at different layers. Knobs belong to search; kernels and engine paths belong to agents. The strongest systems already combine them: Together prunes parallelism layouts with a cost model before any agent runs.",
+    "lean": "Both, at different layers. Knobs belong to search and new code to agents. On InferenceBench in December the top agent beat search on decode by writing its own engine with speculation, and lost on throughput, where knobs decide. Together prunes parallelism layouts with a cost model before any agent runs.",
     "claims": [
       "C1"
     ],

@@ -43,7 +43,7 @@
     "id": "agents-vs-search",
     "type": "bars",
     "title": "Agents against plain search at tuning a server",
-    "takeaway": "The top two agents now tie the two-hour search, inside its error. The best search per scenario still leads.",
+    "takeaway": "In December an agent passed the best search, 17.9 to 14.3, with a fuller prompt. Search still wins throughput.",
     "unit": "x",
     "groups": [
       {
@@ -89,9 +89,15 @@
         "value": 14.3,
         "group": "search",
         "signal": "2026-05-20-inferencebench"
+      },
+      {
+        "label": "Best agent, December board",
+        "value": 17.89,
+        "group": "agent",
+        "signal": "2026-05-20-inferencebench"
       }
     ],
-    "caption": "Speed-up over naive PyTorch. One H100, a 7B model, two hours. InferenceBench.",
+    "caption": "Speed-up over naive PyTorch. One H100, a 7B model, two hours. The search composite was not rerun in December. InferenceBench.",
     "claims": [
       "C1"
     ],

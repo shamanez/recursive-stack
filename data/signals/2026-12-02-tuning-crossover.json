@@ -1,0 +1,69 @@
+{
+  "id": "2026-12-02-tuning-crossover",
+  "title": "Where Self-Hosted Fine-Tuning Overtakes Frontier In-Context Learning: A Measured Crossover on a Bounded Classification Task",
+  "url": "https://arxiv.org/abs/2612.03778",
+  "org": "Universidad Torcuato Di Tella",
+  "authors": "Gaston Besanson",
+  "published": "2026-12-02",
+  "added": "2026-12-21",
+  "kind": "paper",
+  "layers": [
+    "model",
+    "serving"
+  ],
+  "mechanism": "hand",
+  "venue": "local",
+  "gist": "One author tuned an 8B open model with a LoRA adapter on a laptop for 6.1 hours and set it against Claude Sonnet 5.5 reading a 4k-token manual, on 949 public classification records. Accuracy tied and first tokens came four times sooner. The paper prices training, serving and the provider's prompt cache, solves where self-hosting becomes cheaper, and tests what happens when labels change after deployment.",
+  "changes": "Supports C10's cost and latency case, with the terms that decide it. The tuned model pays back after about 4,255 queries at full use, but a dedicated server idling below 1.4% never does, and the adapter kept old labels after they changed. For a provider, pooled adapters are what keep the box busy.",
+  "caveats": "A public dataset, not a customer's own task, and one author. A second base model, Qwen2.5-7B, did not reproduce the result under the same recipe. The laptop served about 2 requests per second without batching; server throughput and prices are assumed. No three-month follow-up. Code, per-record predictions and cost scripts are released.",
+  "numbers": [
+    {
+      "metric": "Classification answers correct",
+      "value": "814 of 949 (+0.9 points, interval -1.4 to +3.3)",
+      "baseline": "805 for Claude Sonnet 5.5 with a cached 4k manual; 746 with no manual",
+      "verification": "self-reported",
+      "setup": "Llama-3.1-8B LoRA adapter, 6.1 h of training on one laptop"
+    },
+    {
+      "metric": "Median time to first token",
+      "value": "0.38 s",
+      "baseline": "1.44 s for the frontier model",
+      "verification": "self-reported",
+      "setup": "Adapter served on the laptop, frontier model through its API"
+    },
+    {
+      "metric": "Queries until self-hosting is cheaper",
+      "value": "4,255 at full use; never below 1.4% use",
+      "baseline": "the frontier model with a warm cached 4k manual",
+      "verification": "self-reported",
+      "setup": "Laptop at full use; dedicated server at 1% use"
+    },
+    {
+      "metric": "Changed records still given the old label",
+      "value": "83 to 88%",
+      "baseline": "the frontier model followed an updated manual on 79 to 83% in two of three draws",
+      "verification": "self-reported",
+      "setup": "Two labels swapped in 7 of 35 recurring tasks"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C10",
+      "direction": "supports",
+      "note": "A tuned 8B model matched a current frontier model on a narrow task at a hundredth of a cent per query and four times faster first token."
+    },
+    {
+      "claim": "C10",
+      "direction": "complicates",
+      "note": "The win needs volume and stable labels: an idle dedicated server never pays back, and the adapter kept stale answers when labels changed."
+    }
+  ],
+  "also": [
+    {
+      "label": "Code and data",
+      "url": "https://github.com/besanson/icl-vs-ft"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

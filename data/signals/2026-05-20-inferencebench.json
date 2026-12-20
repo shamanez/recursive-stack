@@ -15,8 +15,8 @@
   "mechanism": "frame",
   "venue": "any",
   "gist": "An independent benchmark: an agent gets one H100, a target model and two hours to stand up the fastest server it can. Agents beat naive PyTorch easily and often beat default vLLM, but a plain hyperparameter search with the same budget beat every agent. Nearly all runs shipped vLLM, and the median run tried a single non-default configuration.",
-  "changes": "The strongest counterweight to the autumn announcements. It locates the agents' weakness in systematic experimentation, not knowledge, which is exactly the part the vendors' harnesses supply.",
-  "caveats": "A small model, one GPU, two hours and ordinary requests. It measures configuration search, not kernel or engine rewriting, and it predates the systems it gets used to argue against. The newest leaderboard entries narrow the gap but have no matched-budget search beside them.",
+  "changes": "Was the strongest counterweight to the autumn announcements. By December the top agent passed the search composite, mostly by writing its own decode engine with speculation, while search still won throughput. That fits knobs to search and new code to agents.",
+  "caveats": "A small model, one GPU, two hours and ordinary requests. The May paper measures configuration search, not kernel or engine rewriting. December's two leaders ran with a fuller prompt naming which files carry over and the startup limit, and the search composite was not rerun beside them.",
   "numbers": [
     {
       "metric": "Best agent",
@@ -42,13 +42,20 @@
       "value": "12.08x",
       "baseline": "14.30x for the best non-agent search composite",
       "verification": "third-party"
+    },
+    {
+      "metric": "Leaderboard top agent, December 2026",
+      "value": "17.89x (±0.55)",
+      "baseline": "14.30x for the best non-agent search composite, not rerun; search leads throughput 89.0x to 56.8x",
+      "verification": "third-party",
+      "setup": "GPT-6.3 Astra in the Codex CLI, fuller prompt, 12 runs, about $413 of tokens"
     }
   ],
   "bears_on": [
     {
       "claim": "C1",
-      "direction": "challenges",
-      "note": "On configuration, search beat every agent in May, and four or eight hours did not reliably help. By November the top two agents tied the two-hour search and trailed the best search per scenario."
+      "direction": "complicates",
+      "note": "In May search beat every agent. In December one agent passed the search composite, winning decode with its own engine and losing throughput to search."
     },
     {
       "claim": "C4",
