@@ -16,7 +16,7 @@
   "venue": "cluster",
   "gist": "Alibaba's model service searches each cluster's request-scheduling policy offline in a fast CPU simulator, then copies live gateway requests to a full-scale simulated cluster beside production to check the simulator and compare the best candidates. Coding agents recalibrate the simulator after each model, chip or engine change. It has run for a month on several thousand-GPU prefill clusters serving models up to 2.4T parameters.",
   "changes": "The first simulator checked continuously against live traffic, which was open ground until today. It is a cheap oracle for one lever, routing on prefill clusters, and part of what C4 said would lower it. It is also a provider investing in evaluation, and it goes stale in days without upkeep.",
-  "caveats": "The authors' own system and numbers. Prefill-only clusters and scheduling policy; no kernels, drafters or decode. Error reached 48% in one queuing burst, and 9 to 67% when simulator updates were skipped across seven engine updates. An agent told only to reach 5% error overfitted the trace. Read in part: the abstract and passages of the characterisation, calibration and evaluation.",
+  "caveats": "The authors' own system and numbers. Prefill-only clusters and scheduling policy; no kernels, drafters or decode. Error reached 48% in one queuing burst, and 9 to 67% when simulator updates were skipped across seven engine updates. An agent told only to reach 5% error overfitted the trace. Read in part; the four evaluation cases were reread on 22 Dec.",
   "numbers": [
     {
       "metric": "Mean first-token time, simulated against production",
@@ -50,6 +50,19 @@
       "value": "10.2 hours after an engine update, 18.2 hours with a parallelism change",
       "baseline": "skipping it left 8.9 to 66.9% error in mean first-token time, against under 5% recalibrated",
       "verification": "self-reported"
+    },
+    {
+      "metric": "What retuning for a changed cluster adds over its last tuned policy",
+      "value": "2 to 4% lower mean first-token time and about 5% lower P90; at most 3% across an engine upgrade",
+      "baseline": "the policy tuned for the cluster's previous condition, itself 7 to 11% and 11 to 16% under the hand-set one",
+      "verification": "self-reported",
+      "setup": "simulated on three-hour production traces of one cluster through a chip migration and a scale-down; the engine upgrade on a second cluster"
+    },
+    {
+      "metric": "Distinct routing configurations in use",
+      "value": "44 across 454 clusters; the commonest covers 20.1% of instances",
+      "baseline": "one serving day across seven applications",
+      "verification": "self-reported"
     }
   ],
   "bears_on": [
@@ -67,6 +80,11 @@
       "claim": "C6",
       "direction": "supports",
       "note": "Model, chip and engine changes outran 27 engineers tuning by hand; the simulator alone needs 10 to 18 hours of agent work after each change."
+    },
+    {
+      "claim": "C3",
+      "direction": "complicates",
+      "note": "Each cluster has its own policy, yet the winning one was rolled out to every similar cluster, and retuning for a changed condition added 2 to 5% over the last tuned policy."
     }
   ],
   "also": [

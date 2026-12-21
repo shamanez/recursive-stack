@@ -117,7 +117,7 @@
     {
       "id": "W10",
       "what": "A provider publishing per-customer against class-level tuning on the same endpoints.",
-      "why": "The only numbers so far are 20 to 45%. One clean result above about 1.5x would change who is expected to capture the value. On 1 Dec AutoInference, a start-up, launched selling exactly this, a separate serving setup per customer kept tuned by agents and a calibrated simulator. It claims up to 10x over dedicated endpoints for one unnamed pilot, with no hardware or baseline given.",
+      "why": "The only numbers so far are 20 to 45%. One clean result above about 1.5x would change who is expected to capture the value. On 1 Dec AutoInference, a start-up, launched selling exactly this, a separate serving setup per customer kept tuned by agents and a calibrated simulator. Read first-hand on 22 Dec: it claims up to 10x over dedicated endpoints for one pilot and twice the users on the same GPUs for a voice company. Neither baseline is described as a tuned class-level stack. Blackbox AI sells the same and measures against stock settings.",
       "opened": "2026-11-19",
       "due": "2026-12-31",
       "claims": [
@@ -386,7 +386,7 @@
     {
       "id": "W31",
       "what": "A vLLM or SGLang run on the public board matching TileRT at 400 tok/s per user or faster, or TileRT's compiler techniques released as source.",
-      "why": "C7 says a private lead is short-lived. This one has lasted two months in the fastest corner of the board. If an open engine closes it, the claim recovers; if it widens or spreads to slower speed floors, the claim is wrong for latency-bound serving. Corrected on 5 Dec from the board's run dates: on DeepSeek-V4.1-Flash the runtime first ran on 7 November (MI355X) and 11 November (GB300), so that lead is four weeks old, and its top GB300 row uses 28 GPUs against the open engines' 4. Its September lead was on GLM-5.3 and has shrunk to 1.2x. An open eight-GPU path for DeepSeek on GB300 merged into SGLang's NVIDIA plugin on 30 Nov; its authors' own run gave 1,235 tok/s per user, with draft acceptance simulated, against the runtime's 1,515 on twelve GPUs. Its board submission was still open on 4 Dec. On 5 Dec the runtime posted DeepSeek-V4.1-Flash on MI355X at 1,316 tok/s for one user on 12 GPUs, against 787 for vLLM's best on 16 (3 Dec): 1.67x, with fewer GPUs. On 9 Dec, from the board's data: on 7 Dec AMD's open-source engine, ATOM, ran this model for one user at 1,333 tok/s at the 90th percentile on 8 MI355X, passing the runtime's 1,316 on 12, with draft acceptance simulated at the same length in both rows. That is open code passing the lead thirty days after the runtime first ran the model there, but it is neither vLLM nor SGLang, whose best on this chip is still 787, so the check stays open. Correction: that vLLM row used 8 GPUs, not 16. On 12 Dec, from the board's data: no change on DeepSeek-V4.1-Flash. The best vLLM or SGLang row for one user is still 962 tok/s on GB300 against 1,724, and 787 on MI355X against 1,316. On 20 Dec, from the board's data: on DeepSeek-V4.1-Flash on GB300 the runtime still leads 1,724 to 962 tok/s for one user, on 28 GPUs against 4, and no open engine has run that model on that chip since 1 Dec. On GLM-5.3 on MI355X, SGLang matched it on 19 Dec (W35).",
+      "why": "C7 says a private lead is short-lived. If an open engine closes this one, the claim recovers; if it widens or spreads to slower speed floors, the claim is wrong for latency-bound serving. State on 22 Dec, from the board's data. GLM-5.3 on MI355X: SGLang matched the runtime on 19 Dec, at 4-bit weights against 8-bit (W35). DeepSeek-V4.1-Flash on MI355X: AMD's open engine, ATOM, matched and passed the runtime on 7 Dec, thirty days after it first ran there; both now stand at 1,333 tok/s for one user, and vLLM's best rose from 787 to 943 on 21 Dec. DeepSeek-V4.1-Flash on GB300: the runtime first ran on 11 Nov and still leads, but on 20 Dec NVIDIA's run of an SGLang nightly built from main reached 1,370 tok/s on 8 GPUs, up from 962, against the runtime's 1,724 on 28 GPUs and 1,515 on 12. The lead there fell from 1.79x to 1.26x in nineteen days. Its methods are still unpublished.",
       "opened": "2026-11-30",
       "due": "2027-01-31",
       "claims": [
@@ -539,6 +539,19 @@
       "opened": "2026-12-21",
       "due": "2027-03-31",
       "claims": [
+        "C1"
+      ],
+      "status": "open",
+      "lens": true
+    },
+    {
+      "id": "W44",
+      "what": "The board's preview runs with kernels credited to OpenAI's model gain a run link or a write-up, and a vLLM or SGLang row on Kimi K3.1 Pro matches them: 571 tok/s for one user on MI355X.",
+      "why": "Posted on 21 Dec as previews nobody can rerun. If confirmed, they are a private lead of about 1.8x for one user on two vendors' chips, and C7 says open engines close such leads inside a quarter. If the rows never gain a recipe, they were not evidence for C1.",
+      "opened": "2026-12-22",
+      "due": "2027-03-21",
+      "claims": [
+        "C7",
         "C1"
       ],
       "status": "open",

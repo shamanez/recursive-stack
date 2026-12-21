@@ -3,6 +3,17 @@
   "recent_from": "2026-11-08",
   "entries": [
     {
+      "who": "OpenAI",
+      "system": "GPT-Ada kernels on the public board",
+      "kind": "Model lab",
+      "when": "2026-12-21",
+      "means": "agent",
+      "stage": "claimed",
+      "gist": "The public board posted previews of Kimi K3.1 Pro with kernels credited to OpenAI's model: 571 tok/s for one user on MI355X against 316 public. No run link.",
+      "signal": "2026-12-21-inferencex-gpt-ada-kernels-preview",
+      "read": "opened"
+    },
+    {
       "who": "OpenAI with Etched",
       "system": "Kernels for an unseen chip",
       "kind": "Model lab with a chip start-up",
@@ -318,9 +329,9 @@
       "when": "2026-12-01",
       "means": "agent",
       "stage": "claimed",
-      "gist": "Builds a serving setup per customer: a calibrated simulator ranks options, agents test the best, and the winner ships and keeps being tuned. Claims 10x for one pilot.",
+      "gist": "Builds a serving setup per customer: a simulator ranks options, agents test the best. Claims 10x on one pilot's endpoints, 24 to 46% over its own board reruns.",
       "url": "https://autoinference.ai/blog/autoinference-emerges-from-stealth",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "Weiliang Liu",
@@ -645,6 +656,29 @@
       "stage": "upstream",
       "gist": "One agent implements, another reviews, and a profile must explain a gap first. Agents now produce most merged pull requests.",
       "signal": "2026-07-02-sglang-agent-assisted-development",
+      "read": "opened"
+    },
+    {
+      "who": "Blackbox AI",
+      "system": "Self-improving inference",
+      "kind": "Inference provider",
+      "when": "2026-09-29",
+      "updated": "2026-10-16",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Four agents sharing a log tuned an engine against a fixed harness: gpt-oss-120b on one B200 rose from about 480 to 723 tok/s, one request, in 20 hours.",
+      "url": "https://www.blackbox.ai/self-improving-inference",
+      "read": "opened"
+    },
+    {
+      "who": "NVIDIA Research",
+      "system": "Sol-H3",
+      "kind": "Chip vendor",
+      "when": "2026-09-28",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Skill agents search kernel fusions, memory layouts and number formats for a 33B video model under a fixed output contract. With hand-designed scheduling, 22x over SGLang on GB200.",
+      "url": "https://arxiv.org/abs/2609.35110",
       "read": "opened"
     },
     {

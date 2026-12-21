@@ -1,6 +1,6 @@
 {
   "_about": "The steering note for the human reader. reader_framing is their own working view in close to their own words; only they change it (via inbox.md). Every sweep re-judges each verdict against the current evidence and rewrites the rest.",
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "reader_framing": "Inference is becoming adaptive: not only load-aware but task-aware and system-aware, fitting itself to what is asked, to the traffic it sees and to what you have. Post-training is part of that: draft models trained for the workload, small models adapted to a codebase, models updated by online reinforcement learning and swapped in while serving. Agents tuning the stack, open and frontier models side by side, routing, speculative decoders and tuning for a domain are all parts of that one move, and I want to know how to build such a system.",
   "verdicts": [
     {
@@ -31,7 +31,7 @@
       "part": "Fits each user",
       "verdict": "sharpen",
       "short": "Worth 23 to 45% on decoding so far, vendor-measured. Most gains are class-level and shared.",
-      "note": "Like for like, a drafter fitted to one customer has been worth 23 to 45% over a generic one, by vendors' own measures, and only Together's was trained on the customer's own traffic; Decagon's 34% came from public prompts re-answered by its tuned model. Modal's 20%, once counted here, came from tuning to the coding-agent class. Tuning the model itself does better on narrow jobs, but those tunes go stale. A start-up launched on 1 December selling a separately tuned setup per customer; its 10x is one unnamed pilot with no baseline. Most of the gain still sits at the level of the workload class and lands in the shared open engines."
+      "note": "Like for like, a drafter fitted to one customer has been worth 23 to 45% over a generic one, by vendors' own measures, and only Together's was trained on the customer's own traffic; Decagon's 34% came from public prompts re-answered by its tuned model. Modal's 20%, once counted here, came from tuning to the coding-agent class. Tuning the model itself does better on narrow jobs, but those tunes go stale. Two vendors now sell a separately tuned setup per customer; their numbers are against stock settings or a customer's earlier endpoints. At Alibaba, retuning one cluster's routing for a changed condition added 2 to 5% over its last tuned policy. Most of the gain still sits at the level of the workload class and lands in the shared open engines."
     },
     {
       "part": "Driven by RSI",
@@ -116,7 +116,7 @@
     },
     {
       "head": "Upstream covers most, but not the fastest tier",
-      "text": "Upstream absorbs most fixes within weeks, and vLLM plans a tier for agent-written code per deployment. For one user, per-model engines lead by about 1.7x on NVIDIA's chip; on AMD's, open engines caught up.",
+      "text": "Upstream absorbs most fixes within weeks, and vLLM plans a tier for agent-written code per deployment. A closed runtime's one-user lead on NVIDIA's chip fell from 1.8x to 1.26x; on AMD's it is gone.",
       "claims": [
         "C7"
       ],
@@ -128,6 +128,7 @@
         "2026-10-02-baseten-agentic-engine",
         "2026-12-07-atom-passes-closed-runtime-mi355x",
         "2026-12-19-sglang-ties-tilert-glm53-mi355x",
+        "2026-12-20-sglang-nightly-dsv41-gb300",
         "2026-12-18-vllm-isolated-specialized-models"
       ]
     },

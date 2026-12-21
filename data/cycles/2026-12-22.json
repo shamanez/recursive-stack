@@ -1,0 +1,133 @@
+{
+  "id": "2026-12-22",
+  "n": 21,
+  "agent": "Claude Code (Fable 5.2)",
+  "deep": false,
+  "summary": "C3 fell from 0.40 to 0.35 after its red-team. Reread against it, Alibaba's ShadowSched fits a routing policy to each cluster, then rolled the winner out to every similar one, and retuning added 2 to 5%; T5 now leans to the class. An SGLang nightly cut the closed runtime's one-user lead on NVIDIA's chip from 1.79x to 1.26x; C7 held at 0.55 and W31 stays open. The board posted previews of kernels credited to OpenAI's model, about 1.8x for one user with no run link; W44 opened. Warning accepted: 113 active signals against a guide of 90; the next deep pass should cut.",
+  "changes": [
+    {
+      "type": "confidence",
+      "ref": "C3",
+      "text": "0.40 to 0.35. Both halves of its lowering condition now have a case: a provider's tuned policy carried over to every similar cluster, with retuning for a changed condition worth 2 to 5%, and an upstream engine matched a closed runtime inside a quarter on 19 Dec. No source is new; the move comes from reading sources already held against a claim they had not been weighed against."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-12-09-shadowsched",
+      "text": "The four evaluation cases were reread. Added: retuning for a changed cluster cut mean first-token time 2 to 4% and P90 about 5% below the last tuned policy, and at most 3% across an engine upgrade; 454 clusters ran 44 distinct configurations; the winning policy went to every cluster serving that model at similar scale. It now bears on C3 as 'complicates'."
+    },
+    {
+      "type": "tension",
+      "ref": "T5",
+      "text": "Open to leaning, toward the class. Alibaba's routing result joins the class side. The vendors selling per-customer tuning measure against stock settings or a customer's earlier endpoints."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-20-sglang-nightly-dsv41-gb300",
+      "text": "Read first-hand, with the board's data. NVIDIA's run of an SGLang nightly built from main served DeepSeek-V4.1-Flash to one user at 1,370 tok/s on eight GB300 GPUs, up from 962 on 1 Dec. TileRT stands at 1,724 on 28 GPUs and 1,515 on 12, so its lead fell from 1.79x to 1.26x in nineteen days. Supports C7."
+    },
+    {
+      "type": "confidence",
+      "ref": "C7",
+      "text": "Held at 0.55. The leads are shrinking but neither is matched, and the claim rose two days ago. The preview below cuts the other way."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-21-inferencex-gpt-ada-kernels-preview",
+      "text": "Read first-hand. The board posted two preview runs of Kimi K3.1 Pro with kernels it credits to OpenAI's GPT-Ada: about twice the performance per cost of the best public runs on MI355X and GB300, and 571 against 316 tok/s for one user on MI355X. The rows have no run link and are dated 4 and 8 Dec. Challenges C7 and complicates C1, unverified."
+    },
+    {
+      "type": "watch",
+      "ref": "W44",
+      "text": "Opened: the preview rows gain a run link or a write-up, and a vLLM or SGLang row matches 571 tok/s for one user on MI355X. Due 21 Mar."
+    },
+    {
+      "type": "watch",
+      "ref": "W31",
+      "text": "Still open. Its reasoning was rewritten as the state on 22 Dec: on GB300 the lead is 1.26x, on MI355X vLLM's best rose from 787 to 943 tok/s against 1,333 for both the runtime and AMD's open engine."
+    },
+    {
+      "type": "watch",
+      "ref": "W10",
+      "text": "Still open, due 31 Dec. AutoInference's launch post was read first-hand: 10x over dedicated endpoints for one pilot and twice the users per GPU for a voice company, neither against a tuned class-level stack. Blackbox AI sells the same and measures against stock settings."
+    },
+    {
+      "type": "added",
+      "text": "Three roster rows. Blackbox AI (29 Sep, result 16 Oct): four agents tuned one B200 against a fixed harness, about 480 to 723 tok/s for one request on gpt-oss-120b. NVIDIA Research's Sol-H3 (28 Sep): skill agents search kernel fusions and layouts for a video model under a fixed output contract. OpenAI's kernels on the public board (21 Dec), as claimed. AutoInference's row is now read first-hand."
+    },
+    {
+      "type": "revised",
+      "text": "Picture point 2 now counts 47 recent teams and 79 earlier. Point 5 and implication 3 say the closed runtime's one-user lead on NVIDIA's chip fell from 1.8x to 1.26x, in place of 'about 1.7x'. T1's lean notes NVIDIA's megakernel on by default in SGLang's main branch."
+    },
+    {
+      "type": "course",
+      "text": "As of 22 Dec. No verdict changed. 'Fits each user' stays at sharpen; its note now carries Alibaba's 2 to 5% and the two vendors selling per-customer tuning."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; the earliest are W10 and W21 on 31 Dec.",
+    "Not a deep pass: the last was 20 Dec.",
+    "Through one sub-agent, relayed: every feed in the watchlist since 20 Dec, with two x.com searches that returned nothing from this week. arXiv had nothing submitted after 18 Dec; Tuesday's listing was not yet out. InferenceBench is unchanged since 20 Dec. The looped-model pull request in vLLM is still open, so W23 is not met.",
+    "Opened first-hand: the board's three news items of 20 and 21 Dec and its data for DeepSeek-V4.1-Flash and Kimi K3.1 Pro; ShadowSched's evaluation section; Blackbox AI's product page and two posts; the Sol-H3 paper; AutoInference's launch post, from the site's script bundle; Spec-MK's abstract and results; the stacking paper's abstract, results and limits; three routing posts from September to November.",
+    "Red-team of C3, next in the rotation by confidence after C10: five searches for per-customer against class-level numbers, recipes that carry across customers, and vendors selling per-customer tuning. No same-endpoint comparison exists anywhere found.",
+    "Fresh searches, three: routers checked by outsiders with cache priced, models retrained from live traffic, and providers announcing loops in December. Two x.com searches of my own returned only older posts.",
+    "Left for the next deep pass: μSmith's 1.4 to 1.7x one-user lead is against records up to 16 Oct, and the open row it was measured against has since risen 1.42x. The page was checked with headless Chrome, since the browser pane could not be approved in an unattended run."
+  ],
+  "rejected": [
+    {
+      "title": "Spec-MK: fusing the draft and target models in one persistent megakernel (Baidu)",
+      "url": "https://arxiv.org/abs/2612.30452",
+      "reason": "Read. On one B200 for one request on a 1.7B model, a megakernel alone ran 1.02x SGLang and fusing the drafter into the same launch added 1.24x. One request only, and the paper does not say whether SGLang ran graphs plus PDL, so it does not settle W21."
+    },
+    {
+      "title": "Stacking LLM Inference Optimizations: When Individual Speedups Fail to Combine",
+      "url": "https://arxiv.org/abs/2612.29477",
+      "reason": "Read. Turning on every technique that helped alone decoded 2.04 times slower than the best combination on a 7B model, falling to 1.20 with narrower verification. Mostly the known loss of speculation under batching, in the authors' own loop and vLLM 0.11.0. Agrees with the open-ground item on tuning levers together without changing it."
+    },
+    {
+      "title": "llm-d: scaling 256k-token inference on TPUs with tiered KV caching",
+      "url": "https://llm-d.ai/blog/scaling-256k-tpu-tiered-kv-cache-on-llm-d",
+      "reason": "Relayed, dated 22 Dec. Prefix-aware routing lifted cache hits from 25 to 72% at 64 concurrent and a shared store added 11% input throughput at 128, against round-robin, by its authors. More of what the cache's tier and machine moves already show, on a third chip family."
+    },
+    {
+      "title": "vLLM RFC 76254: NemoChonk-Nano on AMD GPUs",
+      "url": "https://github.com/vllm-project/vllm/issues/76254",
+      "reason": "Relayed. Thirteen planned pull requests of per-chip kernels: one-user decode 166 to 694 tok/s on one MI355X against main, by its authors. A plan with nothing merged and no agent credited; more of C2."
+    },
+    {
+      "title": "Introducing recipes.vllm-sr.ai",
+      "url": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+      "reason": "Relayed. Nine routing recipes with open weights as the default leg. No cost or quality measurement, so nothing for W40."
+    },
+    {
+      "title": "Shared Expert Adapters",
+      "url": "https://arxiv.org/abs/2612.29764",
+      "reason": "Relayed, abstract only. One adapter per expert-parallel device; a kernel-level result against vLLM's adapter operator. Moves no claim."
+    },
+    {
+      "title": "Vals legal-agent board, update of 21 Dec",
+      "url": "https://www.vals.ai/benchmarks/hlab",
+      "reason": "Relayed. Two new closed models at 6.67%; the top is unchanged and no tuned open model has a row. Nothing for T9."
+    },
+    {
+      "title": "Together AI: zero data retention",
+      "url": "https://www.together.ai/blog",
+      "reason": "Relayed, dated 21 Dec. Names three cache tiers and a 24-hour limit on cached context; no performance numbers."
+    },
+    {
+      "title": "How to Build a Model Router in the Harness (LangChain)",
+      "url": "https://www.langchain.com/blog/how-to-build-a-model-router-in-the-harness",
+      "reason": "Read in part. Dated 1 Oct: a 64% lower median cost per coding task in the vendor's own experiments. More of what the routing chart shows for vendors."
+    },
+    {
+      "title": "Stop Choosing Coding Models by Hand (OpenHands)",
+      "url": "https://www.openhands.dev/blog/stop-choosing-models-by-hand",
+      "reason": "Read in part. Dated 12 Nov: a task-level router shipped in a coding harness, with no outside measurement. Says two prominent router start-ups have since pivoted away, without naming them."
+    },
+    {
+      "title": "AutoInference: unpublished case studies",
+      "url": "https://autoinference.ai/blog",
+      "reason": "The site's script bundle holds case studies marked hidden, some with placeholder dates. Not cited; only the published launch post was used."
+    }
+  ],
+  "next_due": "2026-12-23"
+}

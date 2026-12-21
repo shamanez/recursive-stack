@@ -1,0 +1,65 @@
+{
+  "id": "2026-12-21-inferencex-gpt-ada-kernels-preview",
+  "title": "Kimi K3.1 Pro OpenAI GPT-Ada: MI355X 2.09x higher perf per TCO than GB300 NVL72 at 571 tok/s/user interactivity",
+  "url": "https://inferencex.semianalysis.com/news/2026-12-21-kimi-k31-pro-mi355x-gpt-ada",
+  "org": "SemiAnalysis (InferenceX); the kernels are credited to OpenAI's GPT-Ada",
+  "published": "2026-12-21",
+  "added": "2026-12-22",
+  "kind": "benchmark",
+  "layers": [
+    "kernels",
+    "engine"
+  ],
+  "mechanism": "agent",
+  "venue": "cluster",
+  "gist": "The public agent board posted two preview runs of Kimi K3.1 Pro whose GPU kernels it says were written by OpenAI's GPT-Ada model, one on AMD's MI355X and one on NVIDIA's GB300. It puts each at about twice the performance per cost of the best public runs. In the board's data the MI355X run serves one user at 571 tok/s on eight GPUs, against 316 for the best public row.",
+  "changes": "If it holds, a model's kernels lead every open engine on two vendors' chips at once, by about 1.8x for one user: a new private lead for C7 to time, and end-to-end evidence for C1. Today it is a preview nobody can rerun. W44 opened.",
+  "caveats": "A preview. The rows carry no run link and are dated 4 and 8 December, though posted on 21 December. The board does not say how the kernels were written, how long it took or what was checked, and performance per cost is its own measure. No write-up from OpenAI was found. The one-user ratio is computed by this tracker.",
+  "numbers": [
+    {
+      "metric": "Speed for one user, Kimi K3.1 Pro on MI355X, 90th percentile",
+      "value": "571 tok/s on 8 GPUs (1.81x)",
+      "baseline": "316 tok/s, the best public row (TokenSpeed, 5 Dec, 8 GPUs)",
+      "verification": "unverified",
+      "setup": "a preview row with no run link"
+    },
+    {
+      "metric": "Performance per cost on MI355X with these kernels",
+      "value": "2.09x at 571 tok/s per user; 1.99x at 150",
+      "baseline": "the best public GB300 run, and the best public MI355X run",
+      "verification": "unverified",
+      "setup": "the board's own cost measure"
+    },
+    {
+      "metric": "Performance per cost on GB300 with these kernels",
+      "value": "1.98x at 400 tok/s per user; 2.10x at 500",
+      "baseline": "the best public Vera Rubin run",
+      "verification": "unverified",
+      "setup": "the board's own cost measure"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C7",
+      "direction": "challenges",
+      "note": "A new lead of about 1.8x for one user over every open engine on one model, with kernels that are not public. Unconfirmed; the clock on it starts on 21 December."
+    },
+    {
+      "claim": "C1",
+      "direction": "complicates",
+      "note": "Kernels credited to a model top an end-to-end public board on two chips, but as preview rows nobody can rerun."
+    }
+  ],
+  "also": [
+    {
+      "label": "The GB300 preview",
+      "url": "https://inferencex.semianalysis.com/news/2026-12-21-kimi-k31-pro-gb300-gpt-ada"
+    },
+    {
+      "label": "Board data, latest (API)",
+      "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=Kimi-K3.1-Pro"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

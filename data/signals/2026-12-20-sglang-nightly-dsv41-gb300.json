@@ -1,0 +1,70 @@
+{
+  "id": "2026-12-20-sglang-nightly-dsv41-gb300",
+  "title": "DeepSeek V4.1 Flash on GB300 NVL72 reaches 1,370 tok/s/user on SGLang nightly",
+  "url": "https://inferencex.semianalysis.com/news/2026-12-20-dsv41-flash-gb300-sglang-nightly-min-latency",
+  "org": "SemiAnalysis (InferenceX); the run is NVIDIA's, on upstream SGLang",
+  "published": "2026-12-20",
+  "added": "2026-12-22",
+  "kind": "benchmark",
+  "layers": [
+    "engine",
+    "kernels"
+  ],
+  "mechanism": "hand",
+  "venue": "cluster",
+  "gist": "NVIDIA's new submission to the public agent board runs official SGLang nightly images built from main. For one user on DeepSeek-V4.1-Flash on GB300 it reached 1,370 tok/s at the 90th percentile on eight GPUs, up from 962 on 1 December. The board says the changes behind it, including PDL triggers, CUDA graph savings and NVIDIA's megakernel, are merged and on by default. The closed TileRT runtime's rows stand at 1,724 on 28 GPUs and 1,515 on 12.",
+  "changes": "The closed runtime's one-user lead on NVIDIA's chip fell from 1.79x to 1.26x in nineteen days, through code in an open engine's main branch. Against the runtime's 12-GPU row the gap is 1.11x. It is not matched, so W31 stays open and C7 holds.",
+  "caveats": "The ratios are computed by this tracker from the board's data, one run each, on different GPU counts: 8 against 28 and 12, where the earlier open row used 4. All rows use 4-bit weights and the model's own draft head. The item credits no agent. The submission is NVIDIA's through Dynamo, not the SGLang team's.",
+  "numbers": [
+    {
+      "metric": "Speed for one user, DeepSeek-V4.1-Flash on GB300, 90th percentile",
+      "value": "1,370 tok/s on 8 GPUs (1.42x)",
+      "baseline": "962 tok/s on the board's curve of 1 Dec",
+      "verification": "public-run",
+      "setup": "SGLang nightly from main through Dynamo, two nodes, FP4 weights, one request at a time"
+    },
+    {
+      "metric": "The closed runtime's lead for one user, same model and chip",
+      "value": "1.26x (1,724 against 1,370 tok/s)",
+      "baseline": "1.79x on 1 Dec (1,724 against 962)",
+      "verification": "public-run",
+      "setup": "TileRT on 28 GPUs; its 12-GPU row is 1,515, a lead of 1.11x"
+    },
+    {
+      "metric": "Throughput per GPU at 400 tok/s per user",
+      "value": "2.6x; 2.3x at 600 tok/s per user",
+      "baseline": "the board's curve of 1 Dec",
+      "verification": "public-run",
+      "setup": "as stated by the board; not recomputed"
+    },
+    {
+      "metric": "vLLM for one user on MI355X, same model",
+      "value": "943 tok/s on 8 GPUs, 21 Dec",
+      "baseline": "787 tok/s on 3 Dec; the closed runtime and AMD's open engine are both at 1,333",
+      "verification": "public-run"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C7",
+      "direction": "supports",
+      "note": "A closed runtime's one-user lead on NVIDIA's chip shrank from 1.79x to 1.26x in nineteen days through code merged into an open engine's main branch. It is not yet matched."
+    }
+  ],
+  "also": [
+    {
+      "label": "Board data, latest (API)",
+      "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4.1-Flash"
+    },
+    {
+      "label": "The SGLang run's recipe",
+      "url": "https://inferencex.semianalysis.com/api/v1/reproduce?id=450034"
+    },
+    {
+      "label": "The TileRT run's recipe",
+      "url": "https://inferencex.semianalysis.com/api/v1/reproduce?id=450123"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}
