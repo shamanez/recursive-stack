@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-21-uno-hybrid-self-drafting",
+  "title": "Making Self-Drafting Fast on a Hybrid Model: A Study of Uno on Qwen3.8-27B",
+  "url": "https://arxiv.org/abs/2612.33910",
+  "org": "Celeris",
+  "authors": "Li Wan, Wentao Lu, Jesse Clark",
+  "published": "2026-12-21",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "serving",
+    "model"
+  ],
+  "mechanism": "hand",
+  "venue": "any",
+  "gist": "Uno trains adapters so a model drafts its own next tokens, with no separate drafter. The authors carried it to a 27B hybrid model in vLLM, cut the drafting pass to half the layers and ran it in low precision. For one request it decoded 3.6 times as fast as plain decoding and 9.6% ahead of the small drafter released for that model. From four concurrent requests the separate drafter was level or ahead.",
+  "changes": "The first run of a model drafting for itself beside a released separate drafter, on one model and engine. Self-drafting won only for a single request. Its draft pass reads four times the weights, a gap that grows with model size, so at a provider's batch sizes the small separate drafter is cheaper to serve.",
+  "caveats": "The authors' own runs on one H200, 192 short prompts, at most 256 generated tokens. Their drafter uses their own verification path and the released one uses vLLM's stock path, so the systems are compared as served. Neither drafter was trained on a deployment's traffic. Concurrency stops at 32.",
+  "numbers": [
+    {
+      "metric": "Decode throughput, one request",
+      "value": "236 tok/s (3.63x)",
+      "baseline": "65 with plain decoding; the released separate drafter reached 215 (3.31x)",
+      "verification": "self-reported",
+      "setup": "Qwen3.8-27B in vLLM on one H200, thinking on, greedy"
+    },
+    {
+      "metric": "Decode throughput, 32 concurrent",
+      "value": "2,060 tok/s (1.62x)",
+      "baseline": "1,268 with plain decoding; the released separate drafter reached 2,155 (1.70x)",
+      "verification": "self-reported",
+      "setup": "same model and GPU; both drafters at four draft tokens"
+    },
+    {
+      "metric": "Weights read per draft pass",
+      "value": "13.5B for the half-depth self-drafter, 26.4B at full depth",
+      "baseline": "3.2B for the five-layer separate drafter; on a dense 8B the ratio was 4.7",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Rounds where the first drafted token was right",
+      "value": "98.9%, with 13% more tokens kept per round",
+      "baseline": "83.1% for the released drafter at the same block size",
+      "verification": "self-reported",
+      "setup": "full-depth self-drafter, adapters trained in one pass over 2 billion tokens"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "Which drafter wins flips with load on one model and chip: the self-drafter for one request, the small separate one from four."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text (HTML)",
+      "url": "https://arxiv.org/html/2612.33910"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

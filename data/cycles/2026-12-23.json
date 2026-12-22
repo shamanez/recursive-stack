@@ -1,0 +1,119 @@
+{
+  "id": "2026-12-23",
+  "n": 22,
+  "agent": "Claude Code (Fable 5.2)",
+  "deep": false,
+  "summary": "No confidence moved. llm-d showed the failure mode of cache-aware routing: a cluster sized on warm caches completed a third of its requests after losing half its pods, until the router queued and shed load. Two papers on speculation: an outside group measured why a draft costs differently on mixture-of-experts models (T10), and a 27B model drafting for itself lost to a small separate drafter from four concurrent requests (T12). C5 held at 0.30 after its red-team, which corrected one roster line. Warning accepted: 116 active signals against a guide of 90; the next deep pass should cut.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-12-22-llmd-prefix-routing-pod-disruptions",
+      "text": "Read first-hand. With warm caches a cluster served about five times its cold capacity. After 4 of 8 pods were deleted, sticky routing spilled onto busy survivors and completion stayed at 33.8% even once every pod was back; queueing at the router restored 90.2%, and shedding cold low-priority requests 91.5% with 8% refused. The project's own test. Lever 2's link to its neighbours and build step 3's warning now carry it."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-19-moe-speculation-expert-footprint",
+      "text": "Read first-hand. In SGLang on three small mixture-of-experts models, checking a draft cost by the number of distinct experts the batch woke, which rose with arrival rate and levelled off. A draft tree sized by that count gave 46.2 tok/s per request at the heaviest load against 20.4 for the best fixed tree and 18.5 for SGLang's own adaptive setting. Supports C2; one row added to the chart on what adaptive speculation adds."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-21-uno-hybrid-self-drafting",
+      "text": "Read first-hand. A 27B hybrid model drafting through its own adapters in vLLM ran 3.63x plain decoding for one request and 1.62x at 32; the small separate drafter released for it ran 3.31x and 1.70x. The self-drafter's pass reads four times the weights. Two rows added to the chart on speculation under load."
+    },
+    {
+      "type": "tension",
+      "ref": "T10",
+      "text": "Still leaning. The side that expected speculation to pay more with load on mixture-of-experts models now has its mechanism measured in a real engine by an outside group. The curves against plain decoding that would settle it are still missing."
+    },
+    {
+      "type": "tension",
+      "ref": "T12",
+      "text": "Still open. Self-drafting was run beside a released separate drafter for the first time: ahead for one request, behind at 32. Neither has yet been run beside a traffic-trained drafter."
+    },
+    {
+      "type": "confidence",
+      "ref": "C5",
+      "text": "Held at 0.30 after its red-team. No curve shows gain per cycle rising. Anydev-Auto's 2.27x from an evolving verifier came from rules engineers revised by hand over 19 versions; FleetRSI's serial runs found gains as late as round 81 after long plateaus; Assay's loop added 13.3% beside a 1.92x mostly entered by its user."
+    },
+    {
+      "type": "revised",
+      "text": "Roster: Anydev-Auto's line said a second agent rewrote the verifier's rules to reach 10.1x. The paper says engineers revised them by hand; an agent now drafts revisions, with one adopted after human approval. Corrected."
+    },
+    {
+      "type": "added",
+      "text": "One roster row. Assay (19 Dec, Trinity College Dublin): agents propose kernels and engine changes while fixed code measures and decides; on a 4B model in vLLM on one RTX 5090 the loop added 13.3% in 7.9 hours. A kernel 1.10x faster in its harness cut end-to-end throughput 55% by making the driver reserve memory the cache needed. Picture point 2 now counts 48 recent teams."
+    },
+    {
+      "type": "watch",
+      "ref": "W29",
+      "text": "Still open. An outside group's run of SGLang's built-in adaptive speculation on a small mixture-of-experts model stayed below the best fixed tree at every load point. Another engine's mechanism, with no plain-decoding row."
+    },
+    {
+      "type": "watch",
+      "ref": "W32",
+      "text": "Still open. The 27B self-drafter is not looped; noted because it shows a self-drafter's cost growing with the model."
+    },
+    {
+      "type": "course",
+      "text": "As of 23 Dec. No verdict changed."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; the earliest are W10 and W21 on 31 Dec.",
+    "Not a deep pass: the last was 20 Dec.",
+    "Every feed in the watchlist, first-hand, for posts dated 21 to 23 Dec: the raw pages were searched for date strings as well as the visible text. The public board, InferenceBench, Inferact, Together, Sarvam, Doubleword, Databricks' routing docs and the SemiAnalysis newsletter had nothing new. The looped-model pull request in vLLM is still open, so W23 is not met.",
+    "arXiv: six listings (the three feeds, cache transfer, speculative decoding in serving, self-improving serving), 151 entries, 17 submitted since 17 Dec. Abstract pages opened for five and full text for four.",
+    "Opened first-hand: both vLLM posts of 21 and 22 Dec, llm-d's post on pod disruptions, Fireworks' Flex and Spot post, Base Labs' multi-LoRA report in part, the legal board's table of 22 Dec, vLLM's and SGLang's recent RFC lists.",
+    "Red-team of C5, next in the rotation by confidence after C3: four searches for loops that plateau, memory that hurts and a gain per cycle that rises; then the full text of Anydev-Auto, FleetRSI and Assay.",
+    "Two x.com searches returned nothing from this week; the newest hit was the SemiAnalysis essay of mid-December already weighed on 20 Dec.",
+    "The page was checked with headless Chrome, since the browser pane cannot be approved in an unattended run."
+  ],
+  "rejected": [
+    {
+      "title": "Exploiting Activation Sparsity in Amazon Ergo (vLLM, Red Hat)",
+      "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity",
+      "reason": "Read. Hand-written kernels skip expert weights that one model's activation zeroes: 7 to 10% faster decode per user at 4 to 32 agent sessions on B200, with the dense path ahead again past about 100 concurrent. A kernel stage 1.7 to 2.1x faster alone. Off by default, no agent credited; more of C2."
+    },
+    {
+      "title": "Muse Glimmer 1.5 on vLLM: From DGX Spark to the Datacenter",
+      "url": "https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5",
+      "reason": "Read. A second lab ships a drafter with every checkpoint, and the day-zero recipe sets draft length by batch size, with a different schedule per chip. No speed-up against plain decoding is given, so nothing for the speculation charts; T12 already counts lab-shipped drafters."
+    },
+    {
+      "title": "Co-Optimizing Compute and Network for Fast KV Cache Migration Across LLM Agents",
+      "url": "https://arxiv.org/abs/2612.34363",
+      "reason": "Abstract read. Per-layer choice of reuse, projection or recompute when a cache moves between models, built on vLLM: first-token time up to 80.7% below earlier migration methods on nine pairs up to 70B, for at most 2.1 points of task score. Authors' own runs, nothing merged, so W25 is not met and C13 does not move. Worth a full read at the next deep pass."
+    },
+    {
+      "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
+      "url": "https://arxiv.org/abs/2612.35519",
+      "reason": "Abstract read. A training recipe for looped models whose shallow passes check drafts, shown on a 4.8B mixture-of-experts model with 0.46B active. No numbers in the abstract and below W32's size; agrees with C11 that extra loops cost time roughly in proportion."
+    },
+    {
+      "title": "Making always-on intelligence affordable with Flex and Spot inference (Fireworks AI)",
+      "url": "https://fireworks.ai/blog/flex-spot-generally-available",
+      "reason": "Read. Speed tiers for one open model, with cached input free on the slow tier; the provider says 94% of that model's tokens on its platform are cache hits. Pricing, with no serving measurement. The 94% agrees with the nine-tenths in the cache chart."
+    },
+    {
+      "title": "The dynamics of Multi-LoRA RL Inference at Scale (Base Labs)",
+      "url": "https://labs.baseten.co/articles/running-multi-lora-rl-inference-at-scale",
+      "reason": "Read in part. An explainer on serving many adapters over one base model for training rollouts; notes that each weight update invalidates cached prefixes. No measured result in the text read."
+    },
+    {
+      "title": "Vals legal-agent board, update of 22 Dec",
+      "url": "https://www.vals.ai/benchmarks/hlab",
+      "reason": "Read. The top is a general model at 27.92%; the one vendor-tuned legal model sits at 14.17%, below its general sibling at 17.08%, as on 21 Dec. Still no tuned open model on the board, so nothing for T9."
+    },
+    {
+      "title": "StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains",
+      "url": "https://arxiv.org/abs/2612.35240",
+      "reason": "Abstract only. Replicas in one rack sharing weights and cache; more of the cache's move between machines, with no number in the part read."
+    },
+    {
+      "title": "The Economics of Recursive Self-Improvement",
+      "url": "https://arxiv.org/abs/2609.15802",
+      "reason": "Not opened; a search summary. Cites a study where agents' returns on a training-speed task flattened at a few thousand dollars a run. Training, not serving, and second-hand."
+    }
+  ],
+  "next_due": "2026-12-24"
+}

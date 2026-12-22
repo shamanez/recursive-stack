@@ -71,7 +71,7 @@
       "clock": "request",
       "status": "working",
       "bought": "2.9x input throughput on code generation against round-robin, nothing on decode-bound work. A policy searched per cluster in a simulator checked on live traffic cut P90 first-token time 27% at Alibaba. A missed route cut reuse from 89% to 29% in one production trace.",
-      "connects": "Sticky routing is what makes the prompt cache pay, and the cache is most of an agent workload's cost. It needs the cache map kept by lever 3, and it can take hints from the agent harness about priority and expected length.",
+      "connects": "Sticky routing is what makes the prompt cache pay, and the cache is most of an agent workload's cost. It needs lever 3's cache map and can take harness hints on priority and length. A cluster sized on warm caches can collapse when pods die.",
       "signals": [
         "2026-08-17-llmd-sticky-until-saturated",
         "2026-09-08-vllm-agentx",
@@ -79,7 +79,8 @@
         "2026-10-16-m365-kv-residency",
         "2026-11-dynamo-planner-retune",
         "2026-12-09-shadowsched",
-        "2026-12-16-vllm-gr-tiktok-onetrans"
+        "2026-12-16-vllm-gr-tiktok-onetrans",
+        "2026-12-22-llmd-prefix-routing-pod-disruptions"
       ],
       "claims": [
         "C2"
@@ -495,7 +496,7 @@
       ],
       "do": "Search the settings you already have against the rig: cache-aware and sticky routing, the prefill and decode split, caps on long prefills, cache retention. Use plain search here, not agents. Screen candidates in a simulator first; Alibaba checks its simulator against live traffic continuously.",
       "bought": "The largest reported gains for the least risk: 2.9x from cache-aware routing on code generation, 3.9x from a host-memory cache tier once sessions outgrew GPU memory, up to 93% from a prefill cap. One default flag explained 78% of a gap between two engines.",
-      "watch": "In an independent test, search still won throughput; an agent won overall with its own decode engine. Prefill gains miss decode work. A shared-storage cache tier paid only on failover, slowing first tokens 14 to 66%.",
+      "watch": "Search won throughput in an independent test. Prefill gains miss decode work. A shared-storage cache tier paid only on failover. A cluster sized on warm caches completed a third of requests after losing half its pods.",
       "signals": [
         "2026-08-17-llmd-sticky-until-saturated",
         "2026-09-08-vllm-agentx",
@@ -505,7 +506,8 @@
         "2026-10-09-blis-simulate-before-you-scale",
         "2026-07-30-copilot-agent-traces",
         "2026-10-16-m365-kv-residency",
-        "2026-12-09-shadowsched"
+        "2026-12-09-shadowsched",
+        "2026-12-22-llmd-prefix-routing-pod-disruptions"
       ],
       "parts": [
         {

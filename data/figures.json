@@ -294,9 +294,23 @@
         "to": 1.7,
         "note": "ZAYA1.5-8B-Diffusion in vLLM on one GB300, 1 then 128 concurrent; on one MI355X, 1.8x at 8 and 1.25x at 128. Measured by the model's lab and the engine's maintainers",
         "signal": "2026-12-10-vllm-zaya-self-speculative"
+      },
+      {
+        "label": "27B hybrid model drafting through its own adapters",
+        "from": 3.63,
+        "to": 1.62,
+        "note": "Uno-Half on Qwen3.8-27B in vLLM on one H200, 1 then 32 concurrent, thinking on. The authors' own runs",
+        "signal": "2026-12-21-uno-hybrid-self-drafting"
+      },
+      {
+        "label": "Same model, the small separate drafter released for it",
+        "from": 3.31,
+        "to": 1.7,
+        "note": "DFlash2 as released, same runs; ahead of the self-drafter from four concurrent",
+        "signal": "2026-12-21-uno-hybrid-self-drafting"
       }
     ],
-    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the first two mixture-of-experts rows, the fixed recipe fell below break-even and the trimmed draft did not, the opposite of a cost model's prediction for both. A lab-trained fixed draft on a third held 1.66x at 256. The two lookup rows are one model on one chip: trimming turned a 35% loss at 64 concurrent into a 22% gain. A small looped model that drafts for itself kept 2.1x at 80, and a small sparse one that drafts and checks in one pass kept 1.7x at 128. The two stock-drafter rows share an engine and a chip: the dense model lost under load and the small mixture-of-experts model gained, as the cost model predicted for it. The last row is that dense model's public head on traffic it was not trained for: below break-even even for one request.",
+    "caption": "Speed-up over plain decoding. Different models and drafters; read each row as a slope. Of the first two mixture-of-experts rows, the fixed recipe fell below break-even and the trimmed draft did not, the opposite of a cost model's prediction for both. A lab-trained fixed draft on a third held 1.66x at 256. The two lookup rows are one model on one chip: trimming turned a 35% loss at 64 concurrent into a 22% gain. A small looped model that drafts for itself kept 2.1x at 80, and a small sparse one that drafts and checks in one pass kept 1.7x at 128. The two stock-drafter rows share an engine and a chip: the dense model lost under load and the small mixture-of-experts model gained, as the cost model predicted for it. The public-head row is that dense model on traffic its head was not trained for: below break-even even for one request. The last two rows are one 27B model on one chip: drafting through its own adapters led for one request and trailed the small separate drafter at 32.",
     "claims": [
       "C2"
     ],
@@ -306,7 +320,7 @@
     "id": "adaptive-speculation-gain",
     "type": "bars",
     "title": "What making speculation adaptive adds",
-    "takeaway": "Adapting has bought 8 to 50% over a fixed setting; training a drafter nonstop on the serving GPU bought nothing.",
+    "takeaway": "Adapting has bought 8 to 50% over a fixed setting, and about 2x once, on a small mixture-of-experts model at peak load.",
     "unit": "x",
     "reference": 1,
     "reference_label": "a fixed setting",
@@ -383,6 +397,13 @@
         "group": "measured",
         "note": "Cadence on Qwen3-32B, one H200, high load, against SGLang's default speculation; requests slowed fell from 31% to 0.5%",
         "signal": "2026-12-02-cadence-speculation-externality"
+      },
+      {
+        "label": "Draft tree sized by experts woken, heaviest load",
+        "value": 2.0,
+        "group": "measured",
+        "note": "Qwen3-30B-A3B in SGLang on one GPU against the best fixed tree: 46.2 against 20.4 tok/s per request. SGLang's own adaptive setting gave 18.5",
+        "signal": "2026-12-19-moe-speculation-expert-footprint"
       }
     ],
     "caption": "Each bar is a gain over that source's own fixed baseline, and the baselines differ. At a steady load an adaptive policy can only tie the best fixed setting; the gain comes when the load moves.",

@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-19-moe-speculation-expert-footprint",
+  "title": "Routing the Speculation: Expert-Activation Footprint as a Missing Dimension in MoE Speculative Decoding",
+  "url": "https://arxiv.org/abs/2612.32635",
+  "org": "York University",
+  "authors": "Farhoud Jafari Kaleibar, Amr M. Zaki, Honggeun Ji, Marin Litoiu",
+  "published": "2026-12-19",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "serving"
+  ],
+  "mechanism": "online",
+  "venue": "any",
+  "gist": "On a mixture-of-experts model, checking a draft costs by how many distinct experts the batch wakes, not by how many tokens it holds. Measured inside SGLang on three such models, that count rises with arrival rate and then levels off, as later tokens land on experts already in use. A picker that sizes the draft tree from this cost model at each load level beat the best fixed tree and SGLang's own adaptive setting.",
+  "changes": "T10 gets a measured mechanism. The cost model that predicted speculation paying more with load on these models is right about what a guess costs. A draft sized by it ran about twice as fast as the best fixed one at the heaviest load, and the engine's built-in adaptation sat below the fixed tree.",
+  "caveats": "Three small models with public EAGLE-3 heads, each on one older GPU, public datasets with Poisson arrivals. No row for plain decoding, so it does not show which way each model's speed-up moves with load. The cost model is refitted at every load level. On a smaller card with no headroom the picker only matched the fixed tree. Authors' own runs.",
+  "numbers": [
+    {
+      "metric": "Decode speed per request at the heaviest load",
+      "value": "46.2 tok/s",
+      "baseline": "20.4 with the best fixed draft tree, 29.1 with a budget that counts tokens, 18.5 with SGLang's built-in adaptive speculation",
+      "verification": "self-reported",
+      "setup": "Qwen3-30B-A3B with its public EAGLE-3 head in SGLang on one GPU, batch cap 32, 12 requests a second"
+    },
+    {
+      "metric": "Gain from sizing the tree by experts woken, the paper's summary",
+      "value": "up to 2x",
+      "baseline": "the best fixed tree; up to 63% over a token-count budget",
+      "verification": "self-reported",
+      "setup": "Qwen3-30B-A3B and gpt-oss-20b across batch caps and arrival rates"
+    },
+    {
+      "metric": "Fit of the cost model for a verification step (R squared)",
+      "value": "0.92, 0.90 and 0.91 on three models",
+      "baseline": "0.78, 0.63 and 0.77 counting draft tokens only",
+      "verification": "self-reported",
+      "setup": "Qwen3-30B-A3B, GLM-4.7-Flash and gpt-oss-20b, measured in SGLang"
+    },
+    {
+      "metric": "Decode speed per request where the card has no headroom",
+      "value": "24.3 tok/s, level with the fixed tree",
+      "baseline": "11.3 with the token-count budget",
+      "verification": "self-reported",
+      "setup": "gpt-oss-20b on one L40S, batch cap 8, 2 requests a second"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "The best draft shape depends on the model's architecture and the arrival rate; one fixed tree left half the per-request speed unclaimed at heavy load."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text (HTML)",
+      "url": "https://arxiv.org/html/2612.32635"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "2026-12-22-llmd-prefix-routing-pod-disruptions",
+  "title": "Keeping Prefix-Cache Routing Resilient Under Pod Disruptions in llm-d",
+  "url": "https://llm-d.ai/blog/keeping-prefix-cache-routing-resilient-under-pod-disruptions",
+  "org": "llm-d (Google, DigitalOcean, IBM Research and Red Hat authors)",
+  "authors": "Cheng-Hsiang Chiu, Abdullah Gharaibeh, Damodar Yekkuluri, Pavani Penumalla, Kaushik Mitra, Robert Shaw",
+  "published": "2026-12-22",
+  "added": "2026-12-23",
+  "kind": "blog",
+  "layers": [
+    "routing",
+    "serving"
+  ],
+  "mechanism": "rules",
+  "venue": "any",
+  "gist": "A cluster with warm prompt caches serves about five times what it can when every prompt is read afresh, and normal load sits between the two limits. The llm-d team deleted four of eight pods mid-run. Sticky routing spilled requests onto busy survivors, evicted their caches, and left the cluster completing a third of requests even after every pod returned. Holding excess requests at the router, then shedding cold low-priority ones, restored 90 to 92%.",
+  "changes": "Cache-aware routing has a failure mode its throughput numbers hide. Capacity planned on warm caches vanishes when pods die, and the rule that helps in steady state then makes the outage worse. A provider sizing on cache hits needs admission control at the router, or a shared cache store, before relying on it.",
+  "caveats": "The project's own test: one synthetic workload of 253 shared 12,000-token prefixes on eight replicas of a 32B model, one outage pattern. The first-token threshold was set tighter than the default to provoke the cascade. The last fix refused 8% of requests, so part of its gain is work turned away. No production incident is described.",
+  "numbers": [
+    {
+      "metric": "Requests completed through the loss of 4 of 8 pods",
+      "value": "90.2% with requests queued at the router; 91.5% with cold low-priority requests also shed",
+      "baseline": "33.8% with neither, same run",
+      "verification": "self-reported",
+      "setup": "16 H200, eight replicas of Qwen3-32B in vLLM 0.31, 20 requests a second, 14,400 requests, 120 s client timeout"
+    },
+    {
+      "metric": "Capacity with warm caches against cold",
+      "value": "about 5x",
+      "baseline": "the same cluster reading every prompt afresh",
+      "verification": "self-reported",
+      "setup": "12,000-token shared prompt, 1,200-token question, 300 output tokens"
+    },
+    {
+      "metric": "First-token time over the whole run, median and P90",
+      "value": "0.33 s and 0.71 s with queueing and shedding",
+      "baseline": "0.16 s and 67.0 s unprotected; 0.15 s and 69.1 s with queueing alone",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Peak requests waiting on the GPUs",
+      "value": "195 with queueing at the router; 9 with shedding as well",
+      "baseline": "2,373 unprotected",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Breaks of stickiness during the outage",
+      "value": "46 with a guard against spilling onto full pods (-94%)",
+      "baseline": "793 without it; the guard alone left completion at 33%",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Requests refused by the shedding step",
+      "value": "1,195 of 14,400",
+      "baseline": "none refused with queueing alone, which left 1,388 timeouts",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "complicates",
+      "note": "The routing rule that wins in steady state made an outage worse, so the right setting depends on the cluster's state as well as its traffic."
+    }
+  ],
+  "also": [
+    {
+      "label": "The earlier post on sticky routing",
+      "url": "https://llm-d.ai/blog/sticky-until-saturated-token-aware-routing"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

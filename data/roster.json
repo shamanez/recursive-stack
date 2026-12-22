@@ -14,6 +14,17 @@
       "read": "opened"
     },
     {
+      "who": "Sicheng Zhao, Trinity College Dublin",
+      "system": "Assay",
+      "kind": "Academic group",
+      "when": "2026-12-19",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents propose kernels and engine changes; fixed code measures and decides. On a 4B model in vLLM on one RTX 5090 the loop added 13.3% in eight hours.",
+      "url": "https://arxiv.org/abs/2612.31832",
+      "read": "opened"
+    },
+    {
       "who": "OpenAI with Etched",
       "system": "Kernels for an unseen chip",
       "kind": "Model lab with a chip start-up",
@@ -263,7 +274,7 @@
       "when": "2026-12-07",
       "means": "agent",
       "stage": "research",
-      "gist": "A coding agent tunes a robot-model engine on Jetson while a second agent rewrites the verifier's rules between runs: 3.37x alone, 10.1x with both, over BF16.",
+      "gist": "A coding agent tunes a robot-model engine on Jetson under a verifier engineers revised over 19 versions: 3.37x alone, 10.1x with it. An agent now drafts revisions.",
       "url": "https://arxiv.org/abs/2612.10445",
       "read": "opened"
     },
