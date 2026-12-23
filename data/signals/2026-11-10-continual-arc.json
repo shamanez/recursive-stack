@@ -1,0 +1,62 @@
+{
+  "id": "2026-11-10-continual-arc",
+  "title": "Continual-ARC: Measuring Skill Acquisition over a Working Lifetime",
+  "url": "https://arxiv.org/abs/2611.14505",
+  "org": "Unify",
+  "authors": "Daniel Lenton, Yusha Arif, Haris Mahmood",
+  "published": "2026-11-10",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "A long stream of puzzles in which tasks return after gaps and new ones keep arriving. A 9B model in an agent harness either keeps notes or has its weights trained each round to copy a stronger model. Both are scored by how much paid feedback they save, on tasks seen before and on new ones.",
+  "changes": "Reaches the opposite answer to the Apple study with the same 9B model. Notes the model wrote saved nothing measurable, and only training helped on tasks it had not met. The difference is likely raw replay against written notes, and a stronger teacher.",
+  "caveats": "Puzzles, not work. The trained model needs a stronger teacher, and most of 177 training phases changed nothing. Part of what it learned was simply how to drive the harness. A stronger model given explicit guidance did use notes well on tasks it had seen.",
+  "numbers": [
+    {
+      "metric": "Feedback saved on tasks seen before",
+      "value": "0.57 with trained weights; nothing measurable with its own notes",
+      "baseline": "the same model wiped before each task",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-9B, share of the feedback budget"
+    },
+    {
+      "metric": "Feedback saved on new tasks",
+      "value": "0.29 with trained weights; nothing measurable with notes",
+      "baseline": "the same model wiped before each task",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-9B"
+    },
+    {
+      "metric": "New tasks solved",
+      "value": "47 to 52 of 100",
+      "baseline": "13 to 26 untrained",
+      "verification": "self-reported",
+      "setup": "Four plays each"
+    },
+    {
+      "metric": "Cost of training",
+      "value": "263 GPU-hours, $1,182, plus $71 of teacher labels",
+      "baseline": "not applicable",
+      "verification": "self-reported",
+      "setup": "H100s, one user's stream"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C15",
+      "direction": "supports",
+      "note": "Only weight training helped a 9B model on tasks it had not met; its own notes saved nothing measurable."
+    },
+    {
+      "claim": "C12",
+      "direction": "supports",
+      "note": "Continuous training of a 9B on one stream cost about $1,250, a price small enough to repeat per task family."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

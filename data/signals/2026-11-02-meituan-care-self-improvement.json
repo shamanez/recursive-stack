@@ -1,0 +1,73 @@
+{
+  "id": "2026-11-02-meituan-care-self-improvement",
+  "title": "CARE: Grounded Recursive Self-Improvement for Production Customer-Service Agents",
+  "url": "https://arxiv.org/abs/2611.02839",
+  "org": "Meituan (Keeta), University of Melbourne, Fudan University",
+  "authors": "Yanbei Jiang, Chao Lei, Rena Gao, Xiaochen Zhao and others",
+  "published": "2026-11-02",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "model",
+    "loop"
+  ],
+  "mechanism": "online",
+  "venue": "dedicated",
+  "gist": "A food-delivery company replaced a frontier model in customer service with its own 31B open model. It started from the incumbent's logged conversations, then went through five rounds of retraining on its own confirmed failures. Each failure is first traced to the model, a tool or the harness, and only the model's mistakes become training examples. A person approves each release.",
+  "changes": "The clearest case yet of a small model kept fit by its own use: live traffic, a frontier model beside it throughout, and gains over five rounds. Also a warning, since the usual training methods broke the model on the same data.",
+  "caveats": "The company's own figures and its own inspectors. The harness changed during the same months, so not all of the gain is training. User satisfaction reached parity, not a lead (p=0.47). The cost saving leaves out research and operations staff. Called recursive self-improvement; the model does not improve the process.",
+  "numbers": [
+    {
+      "metric": "Confirmed bad conversations",
+      "value": "6.42% to 1.97% over five rounds",
+      "baseline": "4.60% for GPT-5.4 on the same inspection",
+      "verification": "self-reported",
+      "setup": "Gemma-4-31B, seven regions"
+    },
+    {
+      "metric": "User satisfaction gap to the frontier model",
+      "value": "-4.6 to +1.7 points",
+      "baseline": "GPT-5.4 serving alongside; the last gap is not significant",
+      "verification": "self-reported",
+      "setup": "Live traffic split"
+    },
+    {
+      "metric": "Serving cost per order",
+      "value": "70.5% lower",
+      "baseline": "GPT-5.4 at full replacement",
+      "verification": "self-reported",
+      "setup": "Model serving alone fell 92.8%"
+    },
+    {
+      "metric": "Simulated cases passed after preference training on the same 280 repairs",
+      "value": "15.1%",
+      "baseline": "94.1% with the method used; plain fine-tuning collapsed",
+      "verification": "self-reported",
+      "setup": "One retraining round"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C15",
+      "direction": "supports",
+      "note": "Five rounds of training on its own failures took a 31B model from behind a frontier model to parity with it in live service."
+    },
+    {
+      "claim": "C10",
+      "direction": "supports",
+      "note": "A tuned 31B model matched a frontier model on the company's own live task at 70.5% lower cost per order."
+    },
+    {
+      "claim": "C12",
+      "direction": "supports",
+      "note": "Retraining from live use is a standing process here, with traffic split against the incumbent before each release."
+    },
+    {
+      "claim": "C5",
+      "direction": "complicates",
+      "note": "Gains came in steps, the largest in rounds one and five, with people setting the tests and approving each release."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

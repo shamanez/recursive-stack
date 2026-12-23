@@ -556,6 +556,57 @@
       ],
       "status": "open",
       "lens": true
+    },
+    {
+      "id": "W45",
+      "what": "Trimming an agent's history in step with the cache merged into vLLM, SGLang, llama.cpp or llm-d, or reported in production by a provider, with sessions per GPU before and after.",
+      "why": "Two research systems report gains of 14 to 73% and neither is merged. vLLM has two open pull requests for a compaction endpoint (56970 and 74716), which would give the engine a say in when it happens.",
+      "opened": "2026-12-23",
+      "due": "2027-03-31",
+      "claims": [
+        "C14"
+      ],
+      "status": "open",
+      "lens": true
+    },
+    {
+      "id": "W46",
+      "what": "One stream of repeated work run with replayed runs, written notes and trained weights on the same small model, with the serving cost of each counted.",
+      "why": "The studies behind T13 reach opposite answers and none prices both sides. It decides whether a provider should build a trainer or buy cache memory.",
+      "opened": "2026-12-23",
+      "due": "2027-04-30",
+      "claims": [
+        "C15",
+        "C12"
+      ],
+      "status": "open",
+      "lens": true
+    },
+    {
+      "id": "W47",
+      "what": "A small open model trained in a task environment run against a frontier model on live traffic, or followed for three months after release.",
+      "why": "Every gain so far is on held-out or benchmark tasks and measured by the builder. Meituan's live comparison came from logged conversations, not from a built environment.",
+      "opened": "2026-12-23",
+      "due": "2027-03-31",
+      "claims": [
+        "C16",
+        "C10"
+      ],
+      "status": "open",
+      "lens": true
+    },
+    {
+      "id": "W48",
+      "what": "A checkpoint tuned in one harness, or across several, tested in a harness it has not seen by someone other than its trainer.",
+      "why": "In Microsoft's test a supervised tune lost 25 to 39 points when the harness changed. Some trainers say that varying the harness during training fixes this; nobody outside has checked.",
+      "opened": "2026-12-23",
+      "due": "2027-02-28",
+      "claims": [
+        "C16",
+        "C15",
+        "C10"
+      ],
+      "status": "open"
     }
   ],
   "feeds": [
@@ -693,6 +744,36 @@
       "name": "AA-AgentPerf (Artificial Analysis)",
       "url": "https://artificialanalysis.ai/articles/aa-agentperf",
       "why": "A second public board for agent serving. It replays coding-agent trajectories and counts how many agents a system serves within latency targets; tuners get a sample and the full set stays private, so results resist tuning to the test."
+    },
+    {
+      "name": "arXiv: context compaction",
+      "url": "https://arxiv.org/search/?query=%22context+compaction%22&searchtype=abstract&order=-announced_date_first&size=25",
+      "why": "Asked for by the reader. New ways to shorten an agent's history, and what they cost in accuracy or cache. Look for results on open models with a serving measurement."
+    },
+    {
+      "name": "vLLM pull requests on compaction",
+      "url": "https://github.com/vllm-project/vllm/pulls?q=is%3Apr+compaction+in%3Atitle+sort%3Aupdated-desc",
+      "why": "Where compaction would reach an open engine first. Two endpoint pull requests were open on 23 December; W45 waits for one that is timed to the cache."
+    },
+    {
+      "name": "arXiv: continual learning in agent harnesses",
+      "url": "https://arxiv.org/search/?query=%22continual+learning%22+agent+harness&searchtype=abstract&order=-announced_date_first&size=25",
+      "why": "Asked for by the reader. Learning from use, in the prompt, the harness or the weights. T13 and W46 need a study that prices both sides."
+    },
+    {
+      "name": "arXiv: reinforcement-learning environments",
+      "url": "https://arxiv.org/search/?query=%22RL+environments%22&searchtype=abstract&order=-announced_date_first&size=25",
+      "why": "Asked for by the reader. A busy listing: open only what trains an open model for a narrow job with a before and after, or tests whether graders can be trusted."
+    },
+    {
+      "name": "Prime Intellect blog",
+      "url": "https://www.primeintellect.ai/blog",
+      "why": "Builds and audits task environments and publishes the open library many use. Sells training, so read the audits before the case studies."
+    },
+    {
+      "name": "Crusoe blog",
+      "url": "https://www.crusoe.ai/resources/blog",
+      "why": "A provider that posts small-model training runs on narrow jobs with costs and failed stages. Sells the service."
     }
   ]
 }

@@ -1,0 +1,43 @@
+{
+  "id": "2025-08-29-complexity-trap-masking",
+  "title": "The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management",
+  "url": "https://arxiv.org/abs/2508.21433",
+  "org": "JetBrains Research, TU Munich",
+  "authors": "Tobias Lindenbauer, Igor Slinko, Ludwig Felder, Egor Bogomolov and others",
+  "published": "2025-08-29",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "serving"
+  ],
+  "mechanism": "rules",
+  "venue": "any",
+  "gist": "Compares three ways to run a coding agent on SWE-bench Verified: keep everything, hide all but the latest ten tool results, or have a model summarise the history. Five model set-ups, open and closed, from 32B up.",
+  "changes": "The case that shortening history needs no cleverness: hiding old tool results halved cost and solved about as many tasks as summaries did. Two later tests on self-run engines found the same trick losing accuracy, which is what T14 now tracks.",
+  "caveats": "Costs are API prices, not GPU time, and the authors note the 32B price ignores cache hits, which inflates its cost. Last revised in October 2025, on models since replaced. Solve rates for the small model are low, so intervals overlap.",
+  "numbers": [
+    {
+      "metric": "Tasks solved, Qwen3-32B",
+      "value": "15.0% masked, 16.0% summarised",
+      "baseline": "17.0% with full history",
+      "verification": "self-reported",
+      "setup": "SWE-agent on SWE-bench Verified"
+    },
+    {
+      "metric": "Cost per task, Qwen3-32B",
+      "value": "51% lower masked, 55% lower summarised",
+      "baseline": "full history, at API prices",
+      "verification": "self-reported",
+      "setup": "Price ignores cache hits"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C14",
+      "direction": "complicates",
+      "note": "Hiding old tool results halved API cost with no significant loss, with no care for the cache at all. Later tests on self-run engines disagree."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-09-carta-compaction-with-the-cache",
+  "title": "CARTA: Coordinating Session Admission, Context Compaction, and Cache Eviction for Memory-Constrained LLM Agent Serving",
+  "url": "https://arxiv.org/abs/2612.14381",
+  "org": "Stony Brook University, New York University",
+  "authors": "Yanhang Shi, Jian Li, Yong Liu",
+  "published": "2026-12-09",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "serving",
+    "engine"
+  ],
+  "mechanism": "online",
+  "venue": "dedicated",
+  "gist": "The harness plans which old tool results to mask, weighing tokens saved against the chance of fetching them again. The engine, a modified vLLM, applies the plan only when no reusable cache would be lost, and uses the expected savings to decide how many sessions to admit. Tested on 9B and 27B models on one 96 GB GPU.",
+  "changes": "Puts a number on the clash between compaction and the prompt cache. Harness rewrites almost always destroy a live cache, and the simplest one served less than doing nothing. Coordinated with the engine, the same trimming pays.",
+  "caveats": "Authors' own replays. The gain needs memory pressure: 24% with the 9B model squeezed to 10.9 GiB of cache, 3% at 23.6. The quality test is small, with an interval of -9.3 to +6.6 points, and on continuations the method was not fitted to it scored 68.6 against 72.9%. Not merged.",
+  "numbers": [
+    {
+      "metric": "Requests per second under memory pressure",
+      "value": "14 to 32% more",
+      "baseline": "Concur, an adaptive admission controller, on the same engine",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-9B and 27B, SWE-bench replays, one RTX PRO 6000"
+    },
+    {
+      "metric": "Tasks resolved from a mid-session start",
+      "value": "71.7%, with 36% fewer cumulative context tokens",
+      "baseline": "72.6% with no compaction; 61.3% with rolling masking",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-27B, 106 continuations of 49 tasks"
+    },
+    {
+      "metric": "Harness rewrites that threw away a live cache",
+      "value": "93 to 99%",
+      "baseline": "0% when the engine applies the plan",
+      "verification": "self-reported",
+      "setup": "Masking, clearing and summarising, Qwen3.5-9B"
+    },
+    {
+      "metric": "Requests per second on long sessions",
+      "value": "1.51x timed with the engine; 0.57x for rolling masking",
+      "baseline": "no compaction, on the same engine",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-9B, 10.9 GiB cache pool"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C14",
+      "direction": "supports",
+      "note": "Compaction that spares the live cache served 1.51x the requests of none; masking on the harness's own clock served 0.57x."
+    },
+    {
+      "claim": "C14",
+      "direction": "complicates",
+      "note": "With a larger cache pool the gain over the best rival falls to 3%, so it pays only where memory is the limit."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

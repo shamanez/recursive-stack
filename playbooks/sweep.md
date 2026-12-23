@@ -54,7 +54,13 @@ Before reading anything new:
 
 - Work through `feeds` in `data/watchlist.json`, looking only at what is new since
   the last cycle. On a daily cadence that is usually a handful of posts.
-- Run two or three fresh searches of your own for the last few days.
+- Run two or three fresh searches of your own for the last few days. Give one of
+  them each day to one of the reader's three small-model angles, in turn:
+  **continual learning** (in the harness, the prompt or the weights: C15, T13),
+  **context compaction** (C14, T14) and **task environments** (C16). Six feeds
+  cover them too. Keep what trains or serves an open model and gives a before and
+  after; the listings are busy and most of what they hold moves nothing. Say in
+  `swept` which angle had its turn.
 - Search X, at the reader's request. Run one or two web searches limited to
   `x.com` for the last few days: maintainers, providers and labs announcing a
   loop, a number or a launch. A single post opens without signing in; X's own
@@ -102,7 +108,7 @@ More than three signals in a day means you are not triaging.
 The page is figure-first, with text where it explains. Update the pictures before
 the prose, and leave alone whatever is still true.
 
-- **The lever map** (`data/map.json`). Seven levers, each with what it listens to,
+- **The lever map** (`data/map.json`). Eight levers, each with what it listens to,
   its clock, its `status` (`working`, `early`, `planned`), what it has `bought`
   (with a baseline) and how it `connects` to its neighbours. Each also has the
   `then` and `now` lines and the `how` (choose, train, rewrite) that the

@@ -1,0 +1,63 @@
+{
+  "id": "2026-11-20-contexture-runtime-context-eviction",
+  "title": "Contexture: Runtime Context Eviction for High-Throughput Agent Serving",
+  "url": "https://arxiv.org/abs/2611.26980",
+  "org": "A*STAR, NTU, Microsoft and others",
+  "authors": "Colin Hong, Bryan Shan, Wei Siong Pang, Chengzhi Lu and others",
+  "published": "2026-11-20",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "serving",
+    "engine"
+  ],
+  "mechanism": "online",
+  "venue": "dedicated",
+  "gist": "A layer in vLLM that drops tool outputs a later operation has made obsolete, such as a file read before the file was edited. It finds them by rule, with no extra model call, and removes them only when the cached copy is already gone or the cache pool is over 80% full. Tested on two open models of 27B and 35B, two agent harnesses and two benchmarks.",
+  "changes": "Shows that cache memory, not compute, caps agent sessions on one GPU, and that trimming history from inside the engine raises the cap. Timing is what separates it from a harness that rewrites the prompt whenever it likes.",
+  "caveats": "The authors' own runs. Throughput comes from replayed sessions and accuracy from separate live runs. Simple masking was faster in three of the eight set-ups, at a cost of 9 to 28 points of accuracy. Not merged into vLLM. The benchmarks are coding and code questions only.",
+  "numbers": [
+    {
+      "metric": "Sessions per minute within a latency limit",
+      "value": "20 to 73% more",
+      "baseline": "the best of no trimming, the harness's own compaction, AgentDiet and Continuum",
+      "verification": "self-reported",
+      "setup": "Qwen3.8-27B on one H200, Qwen3.6-35B-A3B on one H100"
+    },
+    {
+      "metric": "Task accuracy",
+      "value": "+1.4 points on average, -3.7 at worst",
+      "baseline": "the same agent with its full history, unloaded",
+      "verification": "self-reported",
+      "setup": "Eight set-ups; masking old tool results lost 3 to 28 points"
+    },
+    {
+      "metric": "Peak sessions per minute when the cache pool is halved",
+      "value": "0.35",
+      "baseline": "0.59 with the full pool of 1.5M tokens",
+      "verification": "self-reported",
+      "setup": "Pool cut to 0.76M tokens on the same H200"
+    },
+    {
+      "metric": "Wait for one summary written by the model",
+      "value": "91 s, median",
+      "baseline": "no wait when tool outputs are dropped by rule",
+      "verification": "self-reported",
+      "setup": "Recorded sessions"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C14",
+      "direction": "supports",
+      "note": "Trimming timed to the cache gave 20 to 73% more sessions per minute on one GPU with accuracy level on average."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "Halving the cache pool cut peak agent throughput by two fifths, so memory for context sets the limit for this traffic."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

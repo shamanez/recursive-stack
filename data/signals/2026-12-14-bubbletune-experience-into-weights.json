@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-14-bubbletune-experience-into-weights",
+  "title": "BubbleTune: Moving Agent Experience into Weights with Spare Serving Capacity",
+  "url": "https://arxiv.org/abs/2612.21547",
+  "org": "MBZUAI, McGill University, City University of Hong Kong",
+  "authors": "Jianshu She, Jiaxuan Chen, Anton Egorov, Lan Wei and others",
+  "published": "2026-12-14",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "model",
+    "serving"
+  ],
+  "mechanism": "online",
+  "venue": "dedicated",
+  "gist": "A serving system that trains a small adapter on an agent's own checked runs, in the gaps when the serving GPUs wait on tools and people, then swaps it in without a restart. The comparison is with keeping the same experience as text in every prompt. A 32B model on four H200s.",
+  "changes": "Prices learned text for whoever serves it. A playbook of 30,000 tokens takes cache memory and slows every request, even when cached; the same experience in an adapter costs nothing per request. It gives the provider a reason to prefer weights.",
+  "caveats": "Authors' own runs. Traffic timing is replayed from real sessions but the text is synthetic. The adapter recovers about four fifths of the best text method's gain on agent tasks and beats it on only one of four tests. No test of forgetting was found. Per-user playbooks are the worst case for a cache.",
+  "numbers": [
+    {
+      "metric": "Slowest 1% of first tokens with a shared 30.1K-token playbook",
+      "value": "0.86 s",
+      "baseline": "0.09 s with the experience in an adapter",
+      "verification": "self-reported",
+      "setup": "Qwen3-32B, vLLM, four H200, prefix caching on, 4 requests a second"
+    },
+    {
+      "metric": "Median time per token when each user has their own playbook",
+      "value": "318 ms, with first tokens at 34 s and the engine full at 1 request a second",
+      "baseline": "46 times less per token with the experience in an adapter",
+      "verification": "self-reported",
+      "setup": "Same set-up"
+    },
+    {
+      "metric": "AppWorld agent tasks",
+      "value": "33.4%",
+      "baseline": "27.2% untrained; 35.2% with an 11K-token playbook",
+      "verification": "self-reported",
+      "setup": "Qwen3-32B"
+    },
+    {
+      "metric": "Financial tagging (FiNER)",
+      "value": "75.2%",
+      "baseline": "62.8% untrained; 72.6% with a playbook of 17K to 60K tokens",
+      "verification": "self-reported",
+      "setup": "Qwen3-32B"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C15",
+      "direction": "supports",
+      "note": "Moving a playbook into an adapter kept about four fifths of its gain on agent tasks and removed its cost from every request."
+    },
+    {
+      "claim": "C12",
+      "direction": "supports",
+      "note": "An adapter was trained in the idle gaps of the serving GPUs and swapped in live within latency limits."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

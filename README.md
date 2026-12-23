@@ -9,7 +9,7 @@ code, and how they connect. It holds a thesis made of claims that can lose, weig
 new source against them, lays out a build order, and tells you where your own
 framing is holding and where it is not. An agent re-runs it every day.
 
-> Seven levers adapt, from which model answers to how deep each token goes. Some
+> Eight levers adapt, from which model answers to what a session carries forward. Some
 > move while serving, some through training on real traffic, some through code that
 > coding agents rewrite. Agents are what make the re-tuning affordable.
 
@@ -25,7 +25,7 @@ What is on the dashboard. The tabs come in three groups after the overview.
 | Group | Tab | What it shows |
 |---|---|---|
 | | Overview | For a newcomer: the path one request takes through serving, each part shown as it was set before and as it adapts now, with one request followed through it; how to read the site; five things to know; a verdict on your framing |
-| Understand | Big picture | The same picture with every source, the seven levers side by side, how the cache moves between tiers, machines and models, what each part follows and how it adapts, the optimisation loop stage by stage |
+| Understand | Big picture | The same picture with every source, the eight levers side by side, how the cache moves between tiers, machines and models, what each part follows and how it adapts, the optimisation loop stage by stage |
 | | Build | A build order for a provider: what each step has bought others, what to watch out for, and open-source parts to reuse |
 | | Who | Every team found that has described the loop, on a timeline, with what each one actually did |
 | | Glossary | Plain definitions; dotted words anywhere on the page show them |

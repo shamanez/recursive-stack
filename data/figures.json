@@ -1248,5 +1248,224 @@
       "C5"
     ],
     "featured": false
+  },
+  {
+    "id": "compaction-timing",
+    "type": "bars",
+    "title": "Trimming an agent's history, by who decides when",
+    "takeaway": "The same engine served 1.51x with trimming timed to its cache, and 0.57x with simple masking on the harness's clock.",
+    "unit": "x",
+    "reference": 1,
+    "reference_label": "no compaction",
+    "groups": [
+      {
+        "id": "harness",
+        "name": "The harness decides when"
+      },
+      {
+        "id": "engine",
+        "name": "Timed with the engine's cache"
+      }
+    ],
+    "rows": [
+      {
+        "label": "Hide all but recent tool results",
+        "value": 0.57,
+        "group": "harness",
+        "note": "93% of rewrites threw away a cache still in memory; 39 of 246 tasks completed",
+        "signal": "2026-12-09-carta-compaction-with-the-cache"
+      },
+      {
+        "label": "Summarise the history",
+        "value": 1.17,
+        "group": "harness",
+        "note": "99% of rewrites threw away a live cache",
+        "signal": "2026-12-09-carta-compaction-with-the-cache"
+      },
+      {
+        "label": "Clear old tool results in batches",
+        "value": 1.25,
+        "group": "harness",
+        "note": "97% of rewrites threw away a live cache",
+        "signal": "2026-12-09-carta-compaction-with-the-cache"
+      },
+      {
+        "label": "Mask only when no cache is lost",
+        "value": 1.51,
+        "group": "engine",
+        "note": "No live cache lost; 244 of 246 tasks completed",
+        "signal": "2026-12-09-carta-compaction-with-the-cache"
+      }
+    ],
+    "caption": "Requests per second on long coding sessions, against no compaction. A 9B model on one GPU with 10.9 GiB of cache; with 23.6 GiB the timed method led its best rival by only 3%. The authors' own replay.",
+    "claims": [
+      "C14"
+    ],
+    "featured": false
+  },
+  {
+    "id": "compaction-accuracy",
+    "type": "pairs",
+    "title": "What a very short memory costs open models",
+    "takeaway": "Squeezed to 16,000 tokens, every open model tested solved fewer coding tasks. One nearly stopped working.",
+    "unit": "%",
+    "from_label": "full history",
+    "to_label": "history held to 16,000 tokens",
+    "rows": [
+      {
+        "label": "Qwen 3.6 27B",
+        "from": 68.6,
+        "to": 65.0,
+        "note": "69.4% at a 48,000-token limit",
+        "signal": "2026-11-03-you-dont-need-long-context"
+      },
+      {
+        "label": "MiniMax M2.7",
+        "from": 72.6,
+        "to": 67.8,
+        "note": "73.0% at a 48,000-token limit",
+        "signal": "2026-11-03-you-dont-need-long-context"
+      },
+      {
+        "label": "Gemma 4 31B",
+        "from": 65.2,
+        "to": 58.0,
+        "note": "65.0% at a 48,000-token limit",
+        "signal": "2026-11-03-you-dont-need-long-context"
+      },
+      {
+        "label": "Step 3.7 Flash",
+        "from": 70.0,
+        "to": 56.6,
+        "note": "66.8% at a 48,000-token limit",
+        "signal": "2026-11-03-you-dont-need-long-context"
+      },
+      {
+        "label": "Qwen 3 Coder Next",
+        "from": 53.0,
+        "to": 3.6,
+        "note": "49.2% at a 48,000-token limit",
+        "signal": "2026-11-03-you-dont-need-long-context"
+      }
+    ],
+    "caption": "SWE-bench Verified, 500 tasks, history summarised by the same model at each limit. None had been trained to compact. In a separate test, training a 4B to summarise its own history took it from 45.8 to 51.1% in a 32,000-token window.",
+    "claims": [
+      "C14"
+    ],
+    "featured": false
+  },
+  {
+    "id": "learning-in-prompt-or-weights",
+    "type": "bars",
+    "title": "The same 9B model, learning from its own runs",
+    "takeaway": "Replaying past runs in the prompt beat training the weights. The cost of the longer prompt was not counted.",
+    "unit": "%",
+    "reference": 28.8,
+    "reference_label": "the frozen model",
+    "groups": [
+      {
+        "id": "prompt",
+        "name": "In the prompt"
+      },
+      {
+        "id": "weights",
+        "name": "In the weights"
+      },
+      {
+        "id": "both",
+        "name": "Both"
+      }
+    ],
+    "rows": [
+      {
+        "label": "Self-distillation",
+        "value": 27.1,
+        "group": "weights",
+        "signal": "2026-11-15-adapt-in-context-or-weights"
+      },
+      {
+        "label": "Reinforcement learning",
+        "value": 37.0,
+        "group": "weights",
+        "signal": "2026-11-15-adapt-in-context-or-weights"
+      },
+      {
+        "label": "Replay past runs",
+        "value": 49.4,
+        "group": "prompt",
+        "note": "Up to 75,776 tokens of history",
+        "signal": "2026-11-15-adapt-in-context-or-weights"
+      },
+      {
+        "label": "Replay and train",
+        "value": 51.6,
+        "group": "both",
+        "signal": "2026-11-15-adapt-in-context-or-weights"
+      }
+    ],
+    "caption": "Mean success over 109 tasks in four environments, five task orders. UC San Diego and Apple. Two other studies found the reverse on puzzles and on serving cost; see T13.",
+    "claims": [
+      "C15"
+    ],
+    "featured": false
+  },
+  {
+    "id": "task-environment-gains",
+    "type": "pairs",
+    "title": "An open model before and after training on one job's tasks",
+    "takeaway": "Large gains on narrow work, all measured by whoever did the training. The hardest benchmarks stay low.",
+    "unit": "%",
+    "from_label": "before training",
+    "to_label": "after",
+    "rows": [
+      {
+        "label": "9B, legal drafting",
+        "from": 50.9,
+        "to": 85.2,
+        "note": "763 graded examples gave 25.6 of the 34.3 points",
+        "signal": "2026-12-22-crusoe-legal-small-models"
+      },
+      {
+        "label": "27B, legal drafting",
+        "from": 86.5,
+        "to": 92.5,
+        "note": "An older closed frontier model scored 91.8%",
+        "signal": "2026-12-22-crusoe-legal-small-models"
+      },
+      {
+        "label": "Nemotron 3.5 Super VL, office workflows",
+        "from": 34.0,
+        "to": 57.7,
+        "note": "2,500 generated tasks; public split of the benchmark they were modelled on",
+        "signal": "2026-10-15-prime-intellect-nvidia-enterprise-tasks"
+      },
+      {
+        "label": "9B, spreadsheets",
+        "from": 42.0,
+        "to": 60.8,
+        "note": "525 machine-made tasks with a code grader",
+        "signal": "2026-12-08-officerl-verified-office-tasks"
+      },
+      {
+        "label": "9B, slides",
+        "from": 32.5,
+        "to": 52.5,
+        "note": "The same training run",
+        "signal": "2026-12-08-officerl-verified-office-tasks"
+      },
+      {
+        "label": "9B, Word documents",
+        "from": 13.1,
+        "to": 19.8,
+        "note": "The same run; a frontier agent is cited at 87.1%",
+        "signal": "2026-12-08-officerl-verified-office-tasks"
+      }
+    ],
+    "caption": "Each row on its own benchmark, so compare the change and not the level. Three sources, all self-reported.",
+    "claims": [
+      "C16",
+      "C10"
+    ],
+    "featured": false
   }
 ]

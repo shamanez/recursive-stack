@@ -1,0 +1,57 @@
+{
+  "id": "2026-11-15-adapt-in-context-or-weights",
+  "title": "Where Should LLM Agents Adapt at Test Time? In Context, in Weights, or Both",
+  "url": "https://arxiv.org/abs/2611.19700",
+  "org": "UC San Diego, Apple",
+  "authors": "Parsa Mirtaheri, Mohammadreza Armandpour, Keivan Alizadeh, Iman Mirzadeh and others",
+  "published": "2026-11-15",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "A head-to-head of ways an agent can learn from its own runs: replaying past runs in the prompt, updating the weights, or both. Fourteen methods on one 9B model, 109 tasks in four environments, five task orders. Each task is scored before the agent may learn from it.",
+  "changes": "The best evidence against rushing to the weights. Replaying raw past runs gave most of the gain; training added a little on top and one kind of training lost ground.",
+  "caveats": "One model size. The replayed history runs to 75,776 tokens, and what that costs to serve is not reported, which is the very point BubbleTune raises. Agents that replayed past runs began to skip checking their work. Runs from other environments sometimes hurt.",
+  "numbers": [
+    {
+      "metric": "Mean success, past runs replayed in the prompt",
+      "value": "49.4%",
+      "baseline": "28.8% for the frozen model",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-9B, four environments"
+    },
+    {
+      "metric": "Mean success, weights updated by reinforcement learning alone",
+      "value": "37.0%",
+      "baseline": "28.8% frozen",
+      "verification": "self-reported",
+      "setup": "Same tasks and orders"
+    },
+    {
+      "metric": "Mean success, both together",
+      "value": "51.6%",
+      "baseline": "49.4% with replay alone",
+      "verification": "self-reported",
+      "setup": "Same tasks and orders"
+    },
+    {
+      "metric": "Mean success, self-distillation alone",
+      "value": "27.1%",
+      "baseline": "28.8% frozen",
+      "verification": "self-reported",
+      "setup": "Same tasks and orders"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C15",
+      "direction": "challenges",
+      "note": "With a 9B model, replaying past runs in the prompt gained 20.6 points where training the weights gained 8."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

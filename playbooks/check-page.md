@@ -28,7 +28,7 @@ Numbers, Tensions, Sources; Checks, Change log. For each:
 
 - The browser console shows no errors.
 - Nothing is clipped, overlapping or spilling out of its box.
-- The Overview drew its picture: the request strip, six boxes on the path, three
+- The Overview drew its picture: the request strip, seven boxes on the path, three
   bands under it (the cache, the model, the loop), a colour key and a detail
   panel. "How to read this site" shows four routes and the marks, and the three
   start buttons jump down the page.
@@ -43,7 +43,7 @@ Numbers, Tensions, Sources; Checks, Change log. For each:
   colours go grey and dashed before, and the filter row hides. Select a box or a
   band: it is outlined and the panel below changes. Light up the task, the load
   and the system in turn: the other boxes dim. Press Follow one request: it steps
-  through all nine parts, and Back, Next and the arrow keys move it by hand.
+  through all ten parts, and Back, Next and the arrow keys move it by hand.
 - Select a square in the nine squares on the Big picture: the panel below it
   changes.
 - Select a stage in the loop ring: the panel beside it changes.

@@ -1,0 +1,54 @@
+{
+  "id": "2026-05-14-orchard-harness-mismatch",
+  "title": "Orchard: An Open-Source Agentic Modeling Framework",
+  "url": "https://arxiv.org/abs/2605.15040",
+  "org": "Microsoft Research",
+  "authors": "Baolin Peng, Wenlin Yao, Qianhui Wu, Hao Cheng and others",
+  "published": "2026-05-14",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "model",
+    "loop"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "An open service that runs training environments for agents, with recipes for software, browser and assistant tasks. Among its tests, the same model was trained on runs from one coding harness and then used in another, in both directions.",
+  "changes": "Shows that a tune belongs to its harness. Swapping the harness after training cost 25 to 39 points, so for a provider the harness is one more thing a tuned model is tied to, beside its drafter and its engine.",
+  "caveats": "The harness test uses supervised training on recorded runs. Training across several harnesses, or by reinforcement learning, may hold up better, and other groups report that it does. Authors' own runs, revised in July on models since replaced.",
+  "numbers": [
+    {
+      "metric": "Trained and used in the same harness",
+      "value": "57.9%",
+      "baseline": "19.0% when used in the other harness",
+      "verification": "self-reported",
+      "setup": "Software tasks, first direction"
+    },
+    {
+      "metric": "The reverse direction",
+      "value": "53.5%",
+      "baseline": "28.0% when used in the other harness",
+      "verification": "self-reported",
+      "setup": "Same tasks"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C16",
+      "direction": "complicates",
+      "note": "An environment trains a model for one harness: moved to another, the same tune lost 25 to 39 points."
+    },
+    {
+      "claim": "C10",
+      "direction": "complicates",
+      "note": "A tuned model is tied to the harness it was trained in, which adds to what must be redone when anything changes."
+    },
+    {
+      "claim": "C15",
+      "direction": "complicates",
+      "note": "What is learned in the weights did not carry over when the harness changed, so experience stored there can go stale too."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

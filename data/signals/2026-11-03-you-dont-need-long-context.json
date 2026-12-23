@@ -1,0 +1,63 @@
+{
+  "id": "2026-11-03-you-dont-need-long-context",
+  "title": "You don't need long context",
+  "url": "https://arxiv.org/abs/2611.05306",
+  "org": "Authors of arXiv 2611.05306",
+  "authors": "Peter Belcak, Saurav Muralidharan, Jindong Jiang, Yonggan Fu and others",
+  "published": "2026-11-03",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "serving",
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "Agents were run with their history summarised and restarted at limits from 48,000 down to 16,000 tokens. Two frontier models lost little or nothing. Five open models small enough for a desktop machine were tested the same way, and the serving cost of long windows was measured on H100s for three open models.",
+  "changes": "Prices what a long history costs whoever runs the model, and shows where the saving stops for smaller ones. A 48,000-token limit is about free; at 16,000 every open model lost ground on coding tasks, one of them almost everything.",
+  "caveats": "The headline result is for frontier models; the open-model tables are in the appendix, with quantised weights and no intervals seen. Costs are derived from peak decode throughput at a rented H100 price. Summaries were written by the same model. None of the open models had been trained to compact.",
+  "numbers": [
+    {
+      "metric": "Decode throughput with a 16K window",
+      "value": "3.6x GLM 5.2, 5.6x Kimi K2.6, 7x Qwen 3 Coder Next",
+      "baseline": "the same model and GPUs with a 256K window",
+      "verification": "self-reported",
+      "setup": "vLLM on H100"
+    },
+    {
+      "metric": "SWE-bench Verified, Qwen 3.6 27B",
+      "value": "69.4% at a 48K limit, 65.0% at 16K",
+      "baseline": "68.6% with full history",
+      "verification": "self-reported",
+      "setup": "NVFP4 weights"
+    },
+    {
+      "metric": "SWE-bench Verified, Gemma 4 31B",
+      "value": "65.0% at a 48K limit, 58.0% at 16K",
+      "baseline": "65.2% with full history",
+      "verification": "self-reported",
+      "setup": null
+    },
+    {
+      "metric": "SWE-bench Verified, Qwen 3 Coder Next",
+      "value": "49.2% at a 48K limit, 3.6% at 16K",
+      "baseline": "53.0% with full history",
+      "verification": "self-reported",
+      "setup": null
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C14",
+      "direction": "supports",
+      "note": "Holding the window at 16K tokens instead of 256K gave 3.6 to 7 times the decode throughput on the same GPUs."
+    },
+    {
+      "claim": "C14",
+      "direction": "complicates",
+      "note": "At a 16K limit every open model tested lost coding accuracy, from 4 points to nearly all of it."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

@@ -1,6 +1,6 @@
 {
-  "_about": "The big picture. The front-page picture (the path a request takes, each part shown as it was set before and as it adapts now), seven levers in the order a request meets them, the cache that ties them together and how it moves, the loop that re-tunes them, and a build order for the reader's position. Each lever says what it listens to, how often it changes, what it has bought (with a baseline) and how it depends on its neighbours. Update a lever's status only when the evidence changes.",
-  "umbrella": "Inference is becoming adaptive. Seven parts of the stack that were set once now follow the task, the load or the system underneath, each on its own clock. Some adapt while serving, some through training, some through code that agents rewrite. The prompt cache and the model tie them together, so changing one means redoing others.",
+  "_about": "The big picture. The front-page picture (the path a request takes, each part shown as it was set before and as it adapts now), eight levers in the order a request meets them, the cache that ties them together and how it moves, the loop that re-tunes them, and a build order for the reader's position. Each lever says what it listens to, how often it changes, what it has bought (with a baseline) and how it depends on its neighbours. Update a lever's status only when the evidence changes.",
+  "umbrella": "Inference is becoming adaptive. Eight parts of the stack that were set once now follow the task, the load or the system underneath, each on its own clock. Some adapt while serving, some through training, some through code that agents rewrite. The prompt cache and the model tie them together, so changing one means redoing others.",
   "picture": {
     "intro": "The path a request takes through a serving system, from the prompt to the answer. Each box is a decision. Switch between how those decisions were made before and how they are made now, then select a box or follow one request through.",
     "then_label": "Before: set once",
@@ -225,12 +225,12 @@
       "how": [
         "train"
       ],
-      "adapts": "The weights: reinforcement learning or fine-tuning on a customer's tasks, code and tool formats, retraining from live use, distilling a frontier model into a small one, and how hard they are quantised.",
+      "adapts": "The weights: reinforcement learning in a simulated task environment, fine-tuning on a customer's work, retraining from live use, distilling a frontier model into a small one, and how hard they are quantised.",
       "listens": "The domain's tasks and tool-calling format, logged production outputs to learn from, and where the general model fails or is slower than it needs to be.",
       "clock": "release",
       "status": "working",
-      "bought": "A company-tuned model kept 17% more code. After six rounds of retraining on its failures, a small model beat a frontier one 74.5 to 73 on its maker's judge, seven times faster, for about 90% less. Tunes go stale within months.",
-      "connects": "A tuned model lets lever 1 send more sessions down the cheap path. It needs its own drafter (lever 4) and compiled engine (lever 5), and it dies when its base model is withdrawn. General models passed one tune within three months. Adapters sharing one deployment keep it affordable.",
+      "bought": "Shopify's small model beat a frontier one after six rounds on its own failures, for about 90% less; Meituan's 31B drew level in live service after five. A few hundred graded tasks lifted 9B models 2 to 34 points. Tunes go stale within months.",
+      "connects": "A tuned model lets lever 1 send more down the cheap path. It needs its own drafter (lever 4) and engine (lever 5), fits the harness it trained in, and dies with its base model. General models passed one tune within three months. Adapters sharing one deployment keep it affordable.",
       "signals": [
         "2026-08-05-shopify-sidekick-continual-learning",
         "2026-05-15-google-gemini-for-google",
@@ -240,10 +240,20 @@
         "2026-11-04-cognition-swe-2-flash",
         "2026-05-07-openai-fine-tuning-wind-down",
         "2026-12-04-sglang-v1-weight-updates",
-        "2026-12-02-tuning-crossover"
+        "2026-12-02-tuning-crossover",
+        "2026-11-02-meituan-care-self-improvement",
+        "2026-12-22-crusoe-legal-small-models",
+        "2026-12-08-officerl-verified-office-tasks",
+        "2026-11-10-continual-arc",
+        "2026-11-15-adapt-in-context-or-weights",
+        "2026-12-14-bubbletune-experience-into-weights",
+        "2026-09-08-co-evolving-harness-and-model",
+        "2026-05-14-orchard-harness-mismatch"
       ],
       "claims": [
-        "C10"
+        "C10",
+        "C15",
+        "C16"
       ],
       "story": "Under all of it sits the model itself. If the product retrains it from live use, as one does round after round, or the provider keeps training its drafter on this traffic, part of the fit happened before the request arrived.",
       "tags": [
@@ -286,6 +296,39 @@
         "task",
         "load"
       ]
+    },
+    {
+      "id": "context",
+      "n": 8,
+      "name": "What it carries forward",
+      "question": "How much of this session's history should the next turn read again, and when should the rest go?",
+      "then": "Keep everything until the window fills, then summarise it.",
+      "now": "In research, the engine drops stale tool results when the cache is already gone.",
+      "how": [
+        "choose",
+        "train"
+      ],
+      "adapts": "What is kept of a long session: stale tool results dropped by rule, older turns summarised, or everything. And the moment it happens, which decides whether the cached copy survives.",
+      "listens": "How full the cache pool is, whether this session's cached copy is still live, which tool results a later step made obsolete, and how well this model works from a summary.",
+      "clock": "request",
+      "status": "early",
+      "bought": "In research, trimming timed to the cache gave 20 to 73% more sessions per GPU at level accuracy. Simple masking on the harness's clock served 0.57x of doing nothing. Training a 4B model to summarise its own history won back what compaction cost it.",
+      "connects": "An edit voids the cache from that point on, which undoes lever 2 unless the cache is already lost, and makes it a cheap moment to change model (lever 1). Fewer tokens kept means more sessions per GPU (lever 3). Summarising well is trained into the weights (lever 6).",
+      "signals": [
+        "2026-11-20-contexture-runtime-context-eviction",
+        "2026-12-09-carta-compaction-with-the-cache",
+        "2026-11-03-you-dont-need-long-context",
+        "2026-10-19-recap-trained-compaction",
+        "2025-08-29-complexity-trap-masking"
+      ],
+      "claims": [
+        "C14"
+      ],
+      "story": "The answer is written and the history is 142,000 tokens long. Its cache is warm, so a cache-aware engine leaves it alone until the session goes quiet and is evicted. A harness on a fixed limit might summarise now and lose it.",
+      "tags": [
+        "task",
+        "load"
+      ]
     }
   ],
   "loop": {
@@ -293,7 +336,7 @@
     "hint": "agents and a measuring rig re-tune every lever as the load changes",
     "then": "An engineer re-tunes by hand, a few times a year.",
     "now": "Coding agents re-tune against replayed traffic; a person approves what ships.",
-    "text": "None of the seven levers is new. What changed in 2026 is the cost of re-tuning them. Coding agents, pointed at a rig that replays real traffic and measures end to end, now do in a day what took a performance engineer a month, and can do it again when the model, the chip or the traffic changes.",
+    "text": "None of the eight levers is new. What changed in 2026 is the cost of re-tuning them. Coding agents, pointed at a rig that replays real traffic and measures end to end, now do in a day what took a performance engineer a month, and can do it again when the model, the chip or the traffic changes.",
     "connects": "Today the loop works mostly on lever 5, a little on levers 3 and 4, and has only begun on 1 and 6 (one company had an agent run its fine-tuning). Its limit is not the agent but the rig: knowing whether a change is real.",
     "signals": [
       "2026-11-inferact-autonomous-inference-system",
@@ -310,7 +353,7 @@
     "now": "Moved between memory tiers and machines, and in research between models.",
     "text": "When a model reads a prompt it stores what it computed, the KV cache, so the next turn need not read it again. In agent work that is nine-tenths of the tokens. The cache belongs to one model on one machine, which is why it ties the levers together. In Copilot's traces, a model change left 6% of it.",
     "story": "Of the 142,000 tokens, 136,000 were read on earlier turns and sit in this server's cache, for this model. Keeping and finding them is what makes the turn cheap; losing them means reading everything again.",
-    "connects": "It is why routing is sticky (lever 2), why the model is chosen once per session (lever 1) and why the cluster decides which context to keep (lever 3). Moving it cheaply between models would loosen all three.",
+    "connects": "It is why routing is sticky (lever 2), why the model is chosen once per session (lever 1), why the cluster decides which context to keep (lever 3) and why trimming a history has to be timed (lever 8). Moving it cheaply between models would loosen the first three.",
     "moves": [
       {
         "id": "tiers",
@@ -373,7 +416,8 @@
     ],
     "claims": [
       "C9",
-      "C13"
+      "C13",
+      "C14"
     ],
     "checks": [
       "W25"
@@ -385,7 +429,7 @@
       "2026-10-16-m365-kv-residency"
     ]
   },
-  "build_intro": "Written for a provider serving many models. The order follows where others report the most gain for the least new code. Steps 4 to 7 repeat for every model, so do them for the few that carry most of your traffic and rely on the open engines for the rest. It is drawn from published accounts, not from a system anyone has documented end to end.",
+  "build_intro": "Written for a provider serving many models. The order follows where others report the most gain for the least new code. Steps 4 to 6 repeat for every model, and steps 7 and 8 for every job, so do them for the few that carry most of your traffic and rely on the open engines for the rest. It is drawn from published accounts, not from a system anyone has documented end to end.",
   "build": [
     {
       "name": "Record your traffic and learn to replay it",
@@ -492,9 +536,10 @@
       "name": "Tune what needs no new code",
       "levers": [
         "worker",
-        "split"
+        "split",
+        "context"
       ],
-      "do": "Search the settings you already have against the rig: cache-aware and sticky routing, the prefill and decode split, caps on long prefills, cache retention. Use plain search here, not agents. Screen candidates in a simulator first; Alibaba checks its simulator against live traffic continuously.",
+      "do": "Search the settings you already have against the rig: cache-aware and sticky routing, the prefill and decode split, caps on long prefills, cache retention, when history is trimmed. Use plain search, not agents. Screen candidates in a simulator first, checked against live traffic.",
       "bought": "The largest reported gains for the least risk: 2.9x from cache-aware routing on code generation, 3.9x from a host-memory cache tier once sessions outgrew GPU memory, up to 93% from a prefill cap. One default flag explained 78% of a gap between two engines.",
       "watch": "Search won throughput in an independent test. Prefill gains miss decode work. A shared-storage cache tier paid only on failover. A cluster sized on warm caches completed a third of requests after losing half its pods.",
       "signals": [
@@ -507,7 +552,8 @@
         "2026-07-30-copilot-agent-traces",
         "2026-10-16-m365-kv-residency",
         "2026-12-09-shadowsched",
-        "2026-12-22-llmd-prefix-routing-pod-disruptions"
+        "2026-12-22-llmd-prefix-routing-pod-disruptions",
+        "2026-12-09-carta-compaction-with-the-cache"
       ],
       "parts": [
         {
@@ -665,13 +711,53 @@
       ]
     },
     {
+      "name": "Build a task environment for each narrow job",
+      "levers": [
+        "weights",
+        "model"
+      ],
+      "do": "Take one narrow job. Write its tasks, its simulated tools and a grader, in code where you can, then try to cheat it. Use it to compare models, then to fit the prompt and tools, and only then to train a small model.",
+      "bought": "A few hundred graded tasks lifted 9B models by 2 to 34 points on office and legal work. Rewriting the harness first took a 30B from 29 to 78% on narrow tasks. One 2,500-task run took 11 hours on 128 GPUs, three quarters of them generating attempts.",
+      "watch": "About 15% of one generated task set could be cheated. The best agent finds a grader's unfair tests 57.5% of the time, at $111 an audit. A tune lost 25 to 39 points in another harness.",
+      "signals": [
+        "2026-12-22-crusoe-legal-small-models",
+        "2026-12-08-officerl-verified-office-tasks",
+        "2026-10-15-prime-intellect-nvidia-enterprise-tasks",
+        "2026-12-14-rsi-audit-unfair-tests",
+        "2026-05-14-orchard-harness-mismatch",
+        "2026-09-08-co-evolving-harness-and-model"
+      ],
+      "parts": [
+        {
+          "label": "verifiers",
+          "url": "https://github.com/PrimeIntellect-ai/verifiers",
+          "note": "Prime Intellect, MIT licence. A library for writing environments that both evaluate and train."
+        },
+        {
+          "label": "NeMo Gym",
+          "url": "https://github.com/NVIDIA-NeMo/Gym",
+          "note": "NVIDIA, Apache licence. Runs agents on tasks, scores every attempt, and feeds the results to a trainer."
+        },
+        {
+          "label": "Repo2RLEnv",
+          "url": "https://github.com/huggingface/Repo2RLEnv",
+          "note": "Hugging Face. Turns a code repository into checkable tasks, at $0.16 to $2.10 each by its own cost page."
+        },
+        {
+          "label": "OfficeRL",
+          "url": "https://github.com/baidu-frontier-research/OfficeRL",
+          "note": "Baidu. A worked example with everything released: 675 checkable rules for Word, Excel and PowerPoint edits."
+        }
+      ]
+    },
+    {
       "name": "Choose between models, and tune one where the job is narrow",
       "levers": [
         "model",
         "weights"
       ],
-      "do": "Start from the best single model for the job and route only where the work is varied, deciding at session start or where no cache is lost. Post-train an open model only for single jobs where you have the data and a grader.",
-      "bought": "Routing: 35 to 74% lower cost by vendors' accounts on their own work, 7 to 17% on public benchmarks. Two outside indexes found every shipped router matched or beaten by a single model. Tuning: 11 to 21 points on a legal benchmark.",
+      "do": "Start from the best single model and route only where work is varied, deciding at session start or where no cache is lost. Train an open model only for a single job where your environment still shows a gap after the harness is fitted.",
+      "bought": "Routing: 35 to 74% lower cost by vendors' accounts, 7 to 17% on public benchmarks; no shipped router beat the best single model in two outside indexes. Tuning: 11 to 21 points on a legal benchmark, and parity with a frontier model in one company's live service.",
       "watch": "Live-session router tests with the cache priced are all the vendor's own. A tune needs its own drafter and engine, has been passed by general models within three months, and dies with its base model.",
       "signals": [
         "2026-08-13-databricks-smart-routing",
@@ -684,7 +770,8 @@
         "2026-11-03-vals-router-index",
         "2026-11-26-aimultiple-router-benchmark",
         "2026-05-02-augment-prism-router",
-        "2026-07-22-cursor-router"
+        "2026-07-22-cursor-router",
+        "2026-11-02-meituan-care-self-improvement"
       ],
       "parts": [
         {
@@ -794,35 +881,43 @@
     },
     {
       "head": "Tuning the levers together",
-      "text": "Levers are tuned alone, yet coupled through the cache and the model. Tuned apart from autoscaling, NVIDIA's routing lost 14%. Scheduling draft length with prefill chunk size gained Meta and Cambridge 4 to 14%.",
+      "text": "Levers are tuned alone, yet coupled through the cache. Tuned apart from autoscaling, NVIDIA's routing lost 14%. Harnesses trimming history on their own clock voided a live cache 93 to 99% of the time.",
       "claims": [
-        "C2"
+        "C2",
+        "C14"
       ],
-      "checks": [],
+      "checks": [
+        "W45"
+      ],
       "signals": [
         "2026-07-06-dspark",
         "2026-07-30-copilot-agent-traces",
         "2025-12-27-nightjar",
         "2026-12-01-musmith",
         "2026-11-dynamo-planner-retune",
-        "2026-11-26-pipelilt"
+        "2026-11-26-pipelilt",
+        "2026-12-09-carta-compaction-with-the-cache"
       ]
     },
     {
-      "head": "What the loop costs per model",
-      "text": "Building one model's engine took one lab's agents 655 to 7,971 GPU-hours; another took about 200. Nobody gives what keeping an engine tuned costs per model per month.",
+      "head": "What keeping a model fitted costs",
+      "text": "Building one model's engine took one lab's agents 655 to 7,971 GPU-hours; keeping a 9B learning took 263. Nobody gives a cost per model per month, or prices lessons kept in the prompt.",
       "claims": [
         "C3",
-        "C6"
+        "C6",
+        "C15"
       ],
       "checks": [
         "W12",
-        "W19"
+        "W19",
+        "W46"
       ],
       "signals": [
         "2026-10-02-baseten-agentic-engine",
         "2026-11-27-a2optimizer",
-        "2026-12-01-musmith"
+        "2026-12-01-musmith",
+        "2026-11-10-continual-arc",
+        "2026-12-14-bubbletune-experience-into-weights"
       ]
     },
     {
@@ -934,21 +1029,24 @@
         "to": "load",
         "head": "Follow the cache, guess less when busy",
         "stat": "Cache-aware routing: 2.9x input throughput",
-        "text": "Each request goes to the server that already holds its history. The cluster moves machines between reading prompts and writing answers as traffic changes. Draft models guess fewer tokens ahead when batches are full.",
+        "text": "Each request goes to the server that already holds its history. The cluster moves machines between reading and writing as traffic changes. Draft models guess less when batches are full. In research, the engine drops stale history once its cache is gone.",
         "number": "Cache-aware routing gave 2.9x input throughput on code generation, against round-robin. A scheduler that sets speculation by load raised one lab's live throughput by about half.",
         "status": "working",
         "levers": [
           "worker",
           "split",
-          "decode"
+          "decode",
+          "context"
         ],
         "signals": [
           "2026-08-17-llmd-sticky-until-saturated",
           "2026-07-06-dspark",
-          "2026-11-09-evolving-infra"
+          "2026-11-09-evolving-infra",
+          "2026-11-20-contexture-runtime-context-eviction"
         ],
         "claims": [
-          "C2"
+          "C2",
+          "C14"
         ]
       },
       {
@@ -978,8 +1076,8 @@
         "to": "task",
         "head": "Retrain the model on the work it does",
         "stat": "Tuned on company code: 17% more kept",
-        "text": "A product retrains its own model on what users do with it, or tunes a model on one company's code or one field's tasks, and ships new weights behind an A/B test. It must be redone as base models change.",
-        "number": "Google's model tuned on its own code kept 17% more code. Shopify's small model passed a frontier one after six retraining rounds. Cursor's five-hour cycle kept 2.3% more edits; its later models are static.",
+        "text": "A product retrains its own model on what users do with it, tunes one on a company's code, or trains a small one in a simulated task environment, then tests it on live traffic. Redone as base models change.",
+        "number": "Google's model, tuned on its own code, kept 17% more. Shopify's small model passed a frontier one after six rounds; Meituan's drew level after five. Graded task sets lifted 9B models 2 to 34 points.",
         "status": "working",
         "levers": [
           "weights",
@@ -988,12 +1086,16 @@
         "signals": [
           "2026-05-15-google-gemini-for-google",
           "2026-08-05-shopify-sidekick-continual-learning",
-          "2026-03-26-cursor-real-time-rl",
-          "2026-11-24-baseten-harvey-post-training"
+          "2026-11-24-baseten-harvey-post-training",
+          "2026-11-02-meituan-care-self-improvement",
+          "2026-12-08-officerl-verified-office-tasks",
+          "2026-12-22-crusoe-legal-small-models"
         ],
         "claims": [
           "C12",
-          "C10"
+          "C10",
+          "C15",
+          "C16"
         ]
       },
       {

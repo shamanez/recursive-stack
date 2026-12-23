@@ -257,12 +257,13 @@
         ]
       },
       {
-        "held_by": "Shopify, and Cursor in March",
-        "position": "Neither: keep retraining, so the tune follows the product instead of going stale. Shopify repairs failed conversations nightly and retrains a small model on them in rounds; after six it led the frontier model it replaced, 74.5 to 73. Cursor showed a five-hour cycle on an earlier model; its staff later said the next checkpoint was static. Google's company model was left on an older base.",
+        "held_by": "Shopify, Meituan, and Cursor in March",
+        "position": "Neither: keep retraining, so the tune follows the product instead of going stale. Shopify repairs failed conversations nightly and retrains a small model on them in rounds; after six it led the frontier model it replaced, 74.5 to 73. Meituan's customer-service model drew level with a frontier one after five rounds. Cursor showed a five-hour cycle on an earlier model; its staff later said the next checkpoint was static. Google's company model was left on an older base.",
         "signals": [
           "2026-03-26-cursor-real-time-rl",
           "2026-08-05-shopify-sidekick-continual-learning",
-          "2026-05-15-google-gemini-for-google"
+          "2026-05-15-google-gemini-for-google",
+          "2026-11-02-meituan-care-self-improvement"
         ]
       }
     ],
@@ -378,5 +379,68 @@
       "C2"
     ],
     "status": "open"
+  },
+  {
+    "id": "T13",
+    "question": "Where should learning from use live: in the weights, or in the prompt?",
+    "sides": [
+      {
+        "held_by": "Unify, BubbleTune's authors, Meituan",
+        "position": "In the weights. A 9B model's own notes saved it nothing measurable where training did, a 30,000-token playbook slowed every request while an adapter cost nothing per request, and one company's 31B caught a frontier model by retraining on its failures.",
+        "signals": [
+          "2026-11-10-continual-arc",
+          "2026-12-14-bubbletune-experience-into-weights",
+          "2026-11-02-meituan-care-self-improvement"
+        ]
+      },
+      {
+        "held_by": "UC San Diego and Apple",
+        "position": "In the prompt. On four environments, replaying raw past runs took a 9B model from 28.8 to 49.4%; training the weights reached 37.0%, and both together 51.6%.",
+        "signals": [
+          "2026-11-15-adapt-in-context-or-weights"
+        ]
+      },
+      {
+        "held_by": "Salesforce AI",
+        "position": "In the harness first. Rewriting the prompt, tools and checks took a 30B from 29.2 to 78.0% on narrow tasks with no training, and copying a stronger model's runs afterwards lost ground.",
+        "signals": [
+          "2026-09-08-co-evolving-harness-and-model"
+        ]
+      }
+    ],
+    "settles_when": "One stream of real work run three ways on the same small model (replayed runs, written notes, trained weights), scored for accuracy and for serving cost per request.",
+    "lean": "An order of work more than a winner: harness first, then examples in the prompt, then the weights once the prompt gets long enough to hurt. The studies disagree partly because they store different things. Raw replay kept what worked; notes the model wrote about itself did not. The study favouring the prompt did not price prompts of up to 75,776 tokens, and the one favouring weights did not beat the best prompt method on three of its four tests.",
+    "claims": [
+      "C15",
+      "C12"
+    ],
+    "status": "open"
+  },
+  {
+    "id": "T14",
+    "question": "Is hiding old tool results a free saving?",
+    "sides": [
+      {
+        "held_by": "JetBrains Research",
+        "position": "Yes. Keeping only the latest ten tool results halved the cost of a coding agent and solved about as many tasks as model-written summaries did, across five set-ups.",
+        "signals": [
+          "2025-08-29-complexity-trap-masking"
+        ]
+      },
+      {
+        "held_by": "The authors of Contexture and CARTA",
+        "position": "No, not on an engine you run. The same trick lost 3 to 28 points across eight set-ups in one test. In the other it solved 61.3% against 72.6% and served 0.57x the requests, because each step rewrote a live cache.",
+        "signals": [
+          "2026-11-20-contexture-runtime-context-eviction",
+          "2026-12-09-carta-compaction-with-the-cache"
+        ]
+      }
+    ],
+    "settles_when": "Masking, summarising and cache-timed trimming run in one engine on the same small model, with accuracy and sessions per GPU reported at several cache sizes.",
+    "lean": "By who pays. The saving was counted at API prices, where the lost cache is the provider's problem. Counted on your own GPUs it can cost more than it saves. The accuracy gap may be age: the first study used older models that solved few tasks, which leaves less to lose. Raising the limit helps everyone: at 48,000 tokens most open models lost little.",
+    "claims": [
+      "C14"
+    ],
+    "status": "leaning"
   }
 ]

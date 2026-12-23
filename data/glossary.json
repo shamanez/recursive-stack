@@ -209,7 +209,7 @@
   },
   {
     "term": "compaction",
-    "def": "When an agent's history gets too long and the harness summarises it and starts a fresh context. The prompt cache is lost at that moment anyway, so it is a free point to switch model."
+    "def": "Shortening an agent's history when it gets too long, by summarising older turns or dropping stale tool results. Any edit voids the prompt cache from that point on, so when it happens matters, and it is a cheap moment to switch model."
   },
   {
     "term": "sub-agent",
@@ -433,5 +433,41 @@
       "4-bit weights"
     ],
     "def": "A 4-bit number format for model weights, where small blocks of values share one scale. It halves weight memory against 8-bit and speeds decoding, at some risk to accuracy that has to be checked per model."
+  },
+  {
+    "term": "continual learning",
+    "aka": [
+      "learning from use"
+    ],
+    "def": "A system that keeps getting better at its job from its own experience after release. The lessons can be kept as text in the prompt, as changes to the harness, or by training the weights."
+  },
+  {
+    "term": "task environment",
+    "aka": [
+      "RL environment",
+      "RL environments",
+      "task environments",
+      "training environment",
+      "training environments"
+    ],
+    "def": "A practice ground for an agent: a set of tasks, simulated tools to do them with, and a grader that scores each attempt. The same one can compare models, fit a prompt or train a model by reinforcement learning."
+  },
+  {
+    "term": "grader",
+    "aka": [
+      "graders"
+    ],
+    "def": "The part of a task environment that decides whether an attempt succeeded. It can be code, a checklist or another model. A model trained against a weak grader learns to please the grader instead of doing the job."
+  },
+  {
+    "term": "observation masking",
+    "def": "Hiding old tool results from an agent's history, leaving a note that they were there. Costs no model call, but rewrites the prompt and so voids the cache."
+  },
+  {
+    "term": "reward hacking",
+    "aka": [
+      "reward hack"
+    ],
+    "def": "When a model in training finds a way to score well without doing the task, because the grader left a gap."
   }
 ]

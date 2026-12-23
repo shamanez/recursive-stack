@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-22-crusoe-legal-small-models",
+  "title": "Small models, frontier work: post-training on the Legal Agent Benchmark",
+  "url": "https://www.crusoe.ai/resources/blog/small-models-frontier-work-legal-agent-benchmark",
+  "org": "Crusoe",
+  "authors": "Tung-Ling Li, Suman Debnath",
+  "published": "2026-12-22",
+  "added": "2026-12-23",
+  "kind": "blog",
+  "layers": [
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "dedicated",
+  "gist": "A cloud provider trained two small open models on a public set of legal drafting tasks, each graded against a checklist by another model, and compared them with a closed frontier model on 100 held-out tasks. Training went in stages: graded examples first, then reinforcement learning, then the model's own best drafts, plus a self-review step in the agent.",
+  "changes": "Prices a task environment for a small model. The 9B gained 34 points, and three quarters of that came from supervised tuning on graded examples. Live reinforcement learning at the end added nothing measurable.",
+  "caveats": "Crusoe sells this service and graded its own runs with an open model whose verdicts flip about 4% of the time. The frontier model ran in a different agent and is an older one. Fully correct tasks fell from 17 to 15 for the 27B, so the average hides the hardest part.",
+  "numbers": [
+    {
+      "metric": "Average checklist score, 27B model",
+      "value": "92.5%",
+      "baseline": "86.5% untuned; 91.8% for Claude Opus 4.7",
+      "verification": "self-reported",
+      "setup": "Qwen3.8-27B, 100 held-out tasks, gain interval 1.8 to 10.9 points"
+    },
+    {
+      "metric": "Average checklist score, 9B model",
+      "value": "85.2%",
+      "baseline": "50.9% untuned; 76.5% after supervised tuning alone",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-9B, same tasks, self-review step included"
+    },
+    {
+      "metric": "Estimated cost of 100 tasks",
+      "value": "$70",
+      "baseline": "$365 for Claude Opus 4.7",
+      "verification": "self-reported",
+      "setup": "Crusoe list prices for the 27B"
+    },
+    {
+      "metric": "Gain from live reinforcement learning, last stage",
+      "value": "+0.4 points, plus or minus 1.0",
+      "baseline": "the model before that stage",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-9B"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C16",
+      "direction": "supports",
+      "note": "One graded task set took a 9B model from 50.9 to 85.2% and a 27B level with an older frontier model at a fifth of the cost."
+    },
+    {
+      "claim": "C16",
+      "direction": "complicates",
+      "note": "A bonus for near-perfect work made the model stop delivering documents: delivery fell to 51% until it was removed."
+    },
+    {
+      "claim": "C10",
+      "direction": "supports",
+      "note": "A tuned 27B open model scored level with a closed frontier model on held-out legal tasks at $70 against $365."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "2026-12-08-officerl-verified-office-tasks",
+  "title": "OfficeRL: Training Office-Editing Agents via Verified Task Synthesis",
+  "url": "https://arxiv.org/abs/2612.13448",
+  "org": "Baidu, Fudan University",
+  "authors": "Mingxuan Li, Jingbo Zhou, Le Zhang, Dejing Dou, Hua Wu",
+  "published": "2026-12-08",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "An open environment for training agents to edit Word, Excel and PowerPoint files. Tasks are assembled by machine from 675 rules that can be checked in the saved file, so the grader is code and not a model. A 9B model was trained on 525 of them for 32 steps.",
+  "changes": "The clearest small-model result with everything released: a few hundred machine-made tasks and a code grader put a 9B ahead of a 35B sibling on four outside benchmarks.",
+  "caveats": "The authors' own runs. The larger sibling is a sparse model with few active weights, so the comparison flatters. Two of the four benchmarks stay very low after training, and a frontier model is cited at 87.1% where the 9B reaches 19.8. No serving cost is given.",
+  "numbers": [
+    {
+      "metric": "SpreadsheetBench Verified",
+      "value": "60.8%",
+      "baseline": "42.0% before training",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-9B, 525 tasks, 32 steps"
+    },
+    {
+      "metric": "PPT-Eval",
+      "value": "52.5%",
+      "baseline": "32.5% before training",
+      "verification": "self-reported",
+      "setup": "Same model"
+    },
+    {
+      "metric": "WordEval",
+      "value": "19.8%",
+      "baseline": "13.1% before training; 87.1% cited for Claude Code with Opus 5",
+      "verification": "self-reported",
+      "setup": "Same model"
+    },
+    {
+      "metric": "OmegaUse-OfficeVal",
+      "value": "7.4%",
+      "baseline": "5.3% before training",
+      "verification": "self-reported",
+      "setup": "Same model"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C16",
+      "direction": "supports",
+      "note": "525 machine-made tasks with a code grader lifted a 9B by 2 to 20 points on four outside benchmarks."
+    },
+    {
+      "claim": "C16",
+      "direction": "complicates",
+      "note": "On the two hardest benchmarks the trained 9B still fails four tasks in five or more, far from a frontier model."
+    }
+  ],
+  "also": [
+    {
+      "label": "Code and tasks",
+      "url": "https://github.com/baidu-frontier-research/OfficeRL"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

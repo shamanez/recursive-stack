@@ -53,6 +53,13 @@ new source did, so treat it as the highest-priority input there is.
 - They asked whether **looped models, and looped models drafting for themselves**,
   will matter more. Tracked through lever 7, C11, T11, T12 (who makes the draft
   model) and W32.
+- They expect **three angles to matter more for small models and local use**, and
+  said they may be wrong: **continual learning** (in the harness and tasks as well
+  as the weights), **context compaction**, and **reinforcement-learning
+  environments built for one task**. Each has a claim that can lose (C15, C14,
+  C16) and a verdict in `data/course.json`. Compaction is lever 8, environments
+  are a build step, learning sits under lever 6, and T13, T14 and W45 to W48 track
+  what is unsettled. Every daily sweep searches one of the three, in turn.
 - When they send a long collection of sources, add only what moves something,
   and say what was left out and why.
 

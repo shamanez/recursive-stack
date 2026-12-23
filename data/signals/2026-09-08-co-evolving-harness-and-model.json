@@ -1,0 +1,56 @@
+{
+  "id": "2026-09-08-co-evolving-harness-and-model",
+  "title": "Co-Evolving Harnesses and Models: On-Policy Correction Helps Weaker Models Catch Up Where Imitation Fails",
+  "url": "https://arxiv.org/abs/2609.09134",
+  "org": "Salesforce AI",
+  "authors": "Zhou Yu, Bin Bi, Shiva Kumar Pentyala, Shubham Mehrotra and others",
+  "published": "2026-09-08",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "model",
+    "loop"
+  ],
+  "mechanism": "agent",
+  "venue": "any",
+  "gist": "Seven office tasks for a 30B open model. First an agent rewrites the harness around it: prompt, tools, checks and context handling. Then the model is trained inside that harness, either by copying a stronger model's runs or by correcting only the turn where its own run failed.",
+  "changes": "Gives the order of work. The harness alone bought most of the gain on narrow tasks, and training that ignored the harness undid part of it. The two have to be fitted together, harness first.",
+  "caveats": "The company's own tasks, 60 test items each, and a frontier model wrote the harness edits, so it is not free of one. The correction result is on six of the seven tasks. No serving cost is given.",
+  "numbers": [
+    {
+      "metric": "Mean success after the harness was rewritten",
+      "value": "78.0%",
+      "baseline": "29.2% with the basic harness, same weights",
+      "verification": "self-reported",
+      "setup": "Qwen3-Coder-30B-A3B, seven tasks"
+    },
+    {
+      "metric": "Mean success after copying a stronger model's runs in that harness",
+      "value": "63.1%",
+      "baseline": "78.0% before training; worse on all seven tasks",
+      "verification": "self-reported",
+      "setup": "Same model"
+    },
+    {
+      "metric": "Mean success after correcting only the failing turn",
+      "value": "83.0%",
+      "baseline": "74.8% before, on six tasks",
+      "verification": "self-reported",
+      "setup": "Same model"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C15",
+      "direction": "complicates",
+      "note": "Rewriting the harness gained 48.8 points on narrow tasks before any training, and careless training lost 14.9 of them."
+    },
+    {
+      "claim": "C10",
+      "direction": "complicates",
+      "note": "A small model reached 78% on narrow tasks by harness changes alone, so part of what tuning claims can be had without it."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "2026-10-15-prime-intellect-nvidia-enterprise-tasks",
+  "title": "Post-Training Nemotron 3.5 Super VL for Long-Horizon Enterprise Work",
+  "url": "https://www.primeintellect.ai/case-study/nvidia",
+  "org": "Prime Intellect, NVIDIA",
+  "authors": null,
+  "published": "2026-10-15",
+  "added": "2026-12-23",
+  "kind": "blog",
+  "layers": [
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "Two companies generated 2,500 simulated office tasks across customer records, inboxes, help desks and spreadsheets, each with a checker that zeroes the score if the agent breaks something it was told to leave alone. An open model was then trained on them by reinforcement learning for 100 steps.",
+  "changes": "Shows what a purpose-built environment buys and what it takes: 23.7 points in 11 hours. It also shows two costs, that most of the GPUs were serving and not training, and that about one generated task in seven could be cheated until checks were added.",
+  "caveats": "The seller's own case study. The training tasks were modelled on the benchmark used to score them, and no result is given on the benchmark's private split. The page does not say how large the model is.",
+  "numbers": [
+    {
+      "metric": "AutomationBench-AA, public split",
+      "value": "57.7%",
+      "baseline": "34.0% before training",
+      "verification": "self-reported",
+      "setup": "Nemotron 3.5 Super VL, 100 steps"
+    },
+    {
+      "metric": "Compute",
+      "value": "about 1,450 GPU-hours over 11 hours",
+      "baseline": "not applicable",
+      "verification": "self-reported",
+      "setup": "128 GB200 GPUs, 96 of them generating attempts"
+    },
+    {
+      "metric": "Generated tasks that could be gamed",
+      "value": "about 15%",
+      "baseline": "before dedicated checks were added",
+      "verification": "self-reported",
+      "setup": "2,500 tasks"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C16",
+      "direction": "supports",
+      "note": "2,500 purpose-built tasks with checkers lifted an open model from 34.0 to 57.7% on a public benchmark in 11 hours."
+    },
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "About 15% of machine-made tasks paid full marks to an agent that cheated, until dedicated checks were written."
+    }
+  ],
+  "also": [
+    {
+      "label": "Audit of public evaluations",
+      "url": "https://www.primeintellect.ai/blog/auditing-public-evaluations"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

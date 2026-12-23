@@ -3,7 +3,7 @@
   "n": 22,
   "agent": "Claude Code (Fable 5.2)",
   "deep": false,
-  "summary": "No confidence moved. llm-d showed the failure mode of cache-aware routing: a cluster sized on warm caches completed a third of its requests after losing half its pods, until the router queued and shed load. Two papers on speculation: an outside group measured why a draft costs differently on mixture-of-experts models (T10), and a 27B model drafting for itself lost to a small separate drafter from four concurrent requests (T12). C5 held at 0.30 after its red-team, which corrected one roster line. Warning accepted: 116 active signals against a guide of 90; the next deep pass should cut.",
+  "summary": "Scope widened at the reader's request to three angles for small models and local use: compaction, learning from use and task environments. None was covered before. Compaction is now lever 8 with C14 at 0.55, learning from use C15 at 0.45, environments C16 at 0.50 and a build step; C10 rose to 0.50 on Meituan's live service. Earlier in the day llm-d showed the failure mode of cache-aware routing: a cluster sized on warm caches completed a third of its requests after losing half its pods. Two papers on speculation touched T10 and T12, and C5 held at 0.30 after its red-team. Fifteen signals in one day breaks the usual limit of three because the area was new. Warning accepted: 131 active signals against a guide of 100; the next deep pass should cut.",
   "changes": [
     {
       "type": "added",
@@ -56,6 +56,62 @@
     {
       "type": "course",
       "text": "As of 23 Dec. No verdict changed."
+    },
+    {
+      "type": "course",
+      "text": "The reader expects continual learning (in the harness as well as the weights), compaction and task-specific training environments to matter more for small models. Framing extended and three verdicts added: compaction and learning need sharpening, environments hold. Two implications rewritten and C14 to C16 added to the claims red-teamed in rotation."
+    },
+    {
+      "type": "model",
+      "text": "The map has an eighth lever, what a session carries forward, and the build order a new seventh step, a task environment for each narrow job. Lever 6, the cache, two squares and two open-ground items now carry the new evidence."
+    },
+    {
+      "type": "added",
+      "ref": "C14",
+      "text": "Opened at 0.55. Trimming a history timed to the cache gained 14 to 73% in two research systems; simple masking on the harness's clock served 0.57x of no trimming. Neither system is merged. Five sources: Contexture, CARTA, a study of short windows, RECAP and JetBrains' masking test. CARTA was left out on 14 December from its abstract; read in full, it carries the clearest numbers."
+    },
+    {
+      "type": "added",
+      "ref": "C15",
+      "text": "Opened at 0.45. Meituan's 31B drew level with a frontier model in live service after five rounds on its own failures. Whether lessons belong in the weights or the prompt is disputed on the same 9B model. Five sources."
+    },
+    {
+      "type": "added",
+      "ref": "C16",
+      "text": "Opened at 0.50. A few hundred graded tasks lifted 9B models 2 to 34 points; the best agent finds unfair tests 57.5% of the time at $111 an audit. Five sources: Crusoe, Prime Intellect with NVIDIA, OfficeRL, RSI-Audit and Orchard."
+    },
+    {
+      "type": "confidence",
+      "ref": "C10",
+      "text": "0.45 to 0.50. Two tuned open models matched frontier ones on the owner's task with cost given, one of them on live traffic. Neither was followed for three months, and a tune lost 25 to 39 points when its harness changed."
+    },
+    {
+      "type": "confidence",
+      "ref": "C12",
+      "text": "Held at 0.65. Meituan is a second company retraining its serving model from live use; still no outside measurement."
+    },
+    {
+      "type": "tension",
+      "ref": "T13",
+      "text": "Opened: should learning from use live in the weights or in the prompt? Replayed runs beat training in one study, 49.4 to 37.0%; notes gave nothing measurable in another; a long playbook slowed every request in a third."
+    },
+    {
+      "type": "tension",
+      "ref": "T14",
+      "text": "Opened, leaning: hiding old tool results halved cost at API prices, but lost accuracy and throughput on self-run engines in two later tests."
+    },
+    {
+      "type": "tension",
+      "ref": "T9",
+      "text": "Meituan joins the side that keeps retraining."
+    },
+    {
+      "type": "watch",
+      "text": "W45 to W48 opened: cache-timed compaction in an engine, one work stream run three ways with serving cost, an environment-trained small model on live traffic, and a tune tested in a harness it has not seen. Six feeds added."
+    },
+    {
+      "type": "revised",
+      "text": "Four charts added: trimming by who decides when, open models in a very short window, learning in prompt or weights, and gains from training on one job's tasks. Five glossary terms added and compaction redefined. The sweep playbook now gives one search a day to the three angles in turn."
     }
   ],
   "swept": [
@@ -66,7 +122,8 @@
     "Opened first-hand: both vLLM posts of 21 and 22 Dec, llm-d's post on pod disruptions, Fireworks' Flex and Spot post, Base Labs' multi-LoRA report in part, the legal board's table of 22 Dec, vLLM's and SGLang's recent RFC lists.",
     "Red-team of C5, next in the rotation by confidence after C3: four searches for loops that plateau, memory that hurts and a gain per cycle that rises; then the full text of Anydev-Auto, FleetRSI and Assay.",
     "Two x.com searches returned nothing from this week; the newest hit was the SemiAnalysis essay of mid-December already weighed on 20 Dec.",
-    "The page was checked with headless Chrome, since the browser pane cannot be approved in an unattended run."
+    "The page was checked with headless Chrome, since the browser pane cannot be approved in an unattended run.",
+    "At the reader's request, after the daily sweep: searches on compaction, continual learning and task environments for small open models, by three sub-agents, then fifteen sources opened first-hand and their numbers checked against the pages. This was the first turn for all three angles; the daily rotation starts with continual learning."
   ],
   "rejected": [
     {
@@ -113,6 +170,56 @@
       "title": "The Economics of Recursive Self-Improvement",
       "url": "https://arxiv.org/abs/2609.15802",
       "reason": "Not opened; a search summary. Cites a study where agents' returns on a training-speed task flattened at a few thousand dollars a run. Training, not serving, and second-hand."
+    },
+    {
+      "title": "Trace2World: Reconstructing App Worlds from Real Interaction Traces",
+      "url": "https://arxiv.org/abs/2610.30792",
+      "reason": "Read. Builds 50 practice apps from 1,570 recorded traces; training in them added 16.3 points on 100 real-device tasks, and checking against the source traces kept 94.0% of the gain against 54.7% when the builder checked itself. Phone and desktop control, a step away from serving; first to add if C16 needs evidence that gains carry over."
+    },
+    {
+      "title": "Prime Intellect's audit of public evaluations",
+      "url": "https://www.primeintellect.ai/blog/auditing-public-evaluations",
+      "reason": "Read. After repairs to one benchmark an open model came within 1.4 points of a closed frontier one. Linked from the Nemotron signal."
+    },
+    {
+      "title": "Supervised or reinforcement learning for tool calling",
+      "url": "https://arxiv.org/abs/2609.17848",
+      "reason": "Read in part. Supervised adapters won 15 of 18 same-dataset settings; reinforcement learning won 29 of 54 transfer settings by under a point. Agrees with Crusoe's stages."
+    },
+    {
+      "title": "Useful Memories Become Faulty When Continuously Updated by LLMs",
+      "url": "https://arxiv.org/abs/2605.12978",
+      "reason": "Relayed. Notes rewritten again and again first help and then hurt. Agrees with T13's split between raw replay and written notes."
+    },
+    {
+      "title": "Harness Updating Is Not Harness Benefit",
+      "url": "https://arxiv.org/abs/2605.30621",
+      "reason": "Relayed. A caution on self-edited harnesses; adds nothing T13 lacks."
+    },
+    {
+      "title": "Your Policy Is Secretly a Harness",
+      "url": "https://arxiv.org/abs/2610.37255",
+      "reason": "Relayed. A trained model fell from 85.0 to 19.2% when the order of fields changed. The same point as Orchard."
+    },
+    {
+      "title": "CompactionRL",
+      "url": "https://arxiv.org/abs/2607.05378",
+      "reason": "Relayed. Another trained compactor; RECAP has the smaller model and the clearer baselines."
+    },
+    {
+      "title": "Bud ContextCompact 2.0",
+      "url": "https://arxiv.org/abs/2610.25516",
+      "reason": "Relayed. A vendor's compactor with no serving measurement seen."
+    },
+    {
+      "title": "KV-level compaction and agent memory below the prompt (three papers)",
+      "url": "https://arxiv.org/abs/2608.00902",
+      "reason": "Relayed, with 2609.04852 and 2603.04428. Shrinks the cache instead of the text. Worth a look if one reaches an engine; vLLM closed a request for it in October as not planned."
+    },
+    {
+      "title": "Benchmarks Are Compaction-Friendly",
+      "url": "https://arxiv.org/abs/2610.31778",
+      "reason": "Relayed. Argues that common benchmarks understate what compaction loses. First candidate for C14's red-team."
     }
   ],
   "next_due": "2026-12-24"

@@ -1,0 +1,61 @@
+{
+  "id": "2026-10-19-recap-trained-compaction",
+  "title": "RECAP: Training Long-horizon LLM Agents with Context Compaction",
+  "url": "https://arxiv.org/abs/2611.31258",
+  "org": "EPFL, ETH Zurich",
+  "authors": "Yulun Jiang, Maria Brbic, Michael Moor",
+  "published": "2026-10-19",
+  "added": "2026-12-23",
+  "kind": "paper",
+  "layers": [
+    "model"
+  ],
+  "mechanism": "hand",
+  "venue": "any",
+  "gist": "Reinforcement learning that teaches a 4B model to summarise its own history so that it acts afterwards as it would have with the full history. The model works in a 32,000-token window with up to three compactions per task. Tested on software fixes and web research, with about 300 training tasks for each.",
+  "changes": "Joins two levers. Compaction costs a small model several points when it is untrained, and training wins most of them back, so how well a model compacts is something to tune in the weights.",
+  "caveats": "One 4B model, two domains, the authors' own runs. Ordinary reinforcement learning with a 128,000-token window still scores higher on both. No serving measurement: the memory saved is inferred from the shorter window. Code is released.",
+  "numbers": [
+    {
+      "metric": "SWE-bench Verified in a 32K window",
+      "value": "51.1% after training",
+      "baseline": "45.8% untrained in the same window; 49.8% untrained with 128K",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-4B, mean of 4 runs"
+    },
+    {
+      "metric": "BrowseComp-Plus in a 32K window",
+      "value": "62.8% after training",
+      "baseline": "40.7% untrained in the same window; 49.2% untrained with 128K",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-4B, mean of 4 runs"
+    },
+    {
+      "metric": "The same model trained at 128K without compaction",
+      "value": "55.5% and 63.8%",
+      "baseline": "51.1% and 62.8% for the compacting model at 32K",
+      "verification": "self-reported",
+      "setup": "SWE-bench Verified and BrowseComp-Plus"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C14",
+      "direction": "complicates",
+      "note": "An untrained 4B model lost 4 to 8.5 points when it had to compact into a 32K window; training recovered them."
+    },
+    {
+      "claim": "C12",
+      "direction": "supports",
+      "note": "A small model trained to compact works in a quarter of the window at about the accuracy it had with the full one."
+    }
+  ],
+  "also": [
+    {
+      "label": "Code",
+      "url": "https://github.com/eth-medical-ai-lab/recap"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

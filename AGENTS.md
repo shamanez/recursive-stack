@@ -30,7 +30,7 @@ over paragraphs. What they have said so far is listed at the top of
 data/                 the source of truth; everything else is generated from it
   thesis.json         headline, intro paragraph, the five points, the claims with confidence history
   map.json            the big picture: the front-page picture (the path of one request, each part
-                      before and now), seven levers, the cache and how it moves, the loop, the nine
+                      before and now), eight levers, the cache and how it moves, the loop, the nine
                       squares (what each part follows, by how it adapts), and the build order
   course.json         the reader's framing judged part by part, their position, what the evidence implies for it
   signals/*.json      one file per source that moved something

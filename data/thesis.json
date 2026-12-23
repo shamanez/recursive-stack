@@ -5,12 +5,12 @@
   "picture": [
     {
       "head": "Training has become part of serving",
-      "text": "Traffic-trained drafters gain 1.2 to 1.45x. Shopify's model passed a frontier one after six rounds of retraining on its failures; Cursor's later models are static. One legal tune went stale in three months.",
+      "text": "Traffic-trained drafters gain 1.2 to 1.45x. Small models retrained on their own failures passed a frontier model at Shopify and matched one at Meituan. One legal tune went stale in three months.",
       "signals": [
         "2026-03-31-together-aurora",
         "2025-10-10-together-atlas",
         "2026-08-05-shopify-sidekick-continual-learning",
-        "2026-03-26-cursor-real-time-rl",
+        "2026-11-02-meituan-care-self-improvement",
         "2026-08-26-harvey-tenet"
       ],
       "more": "map"
@@ -29,13 +29,14 @@
     },
     {
       "head": "The prompt cache ties the levers together",
-      "text": "Nine-tenths of agent tokens are re-read context, cached per model and machine; a model change keeps 6%. So routing is sticky and models change at session start or sub-agent launch. Translating caches is research.",
+      "text": "Nine-tenths of agent tokens are re-read context, cached per model and machine; a model change keeps 6%. Rewriting a session's history voids it too. So routing is sticky, and trimming has to be timed.",
       "signals": [
         "2026-07-30-copilot-agent-traces",
         "2026-08-13-databricks-smart-routing",
         "2026-09-08-vllm-agentx",
         "2026-11-24-delegent",
-        "2026-10-16-m365-kv-residency"
+        "2026-10-16-m365-kv-residency",
+        "2026-12-09-carta-compaction-with-the-cache"
       ],
       "more": "cache"
     },
@@ -379,7 +380,7 @@
       "statement": "Tuning an open model to one domain or harness (post-training, reinforcement learning, distillation) works as an inference optimisation: a smaller tuned model does a narrow job at lower cost and latency than a general one.",
       "plain": "Instead of making a big model run faster, you make a small one good enough at your one job.",
       "why": "For a provider this is the lever with the most lock-in and the shortest shelf life. A tuned model needs its own drafter and its own compiled engine, and it is tied to a base model that may be withdrawn within months.",
-      "confidence": 0.45,
+      "confidence": 0.5,
       "history": [
         {
           "cycle": "2026-11-19",
@@ -400,6 +401,11 @@
           "cycle": "2026-12-21",
           "confidence": 0.45,
           "why": "Held at 0.45 after its first red-team since the cut. Read first-hand: a December paper found a laptop-tuned 8B adapter tied Claude Sonnet 5.5 on a public classification task with first tokens four times sooner, but it pays back only on a busy machine and kept stale labels after they changed. Mistral's self-serve fine-tuning is marked deprecated, with its tooling archived in June; a third provider in the letter of the lowering condition, but the trend was already counted on 12 December and an enterprise service replaced it. Two July accounts, Pallet's production model and Fermisense's simulated catalogue review, matched or beat current frontier models with cost; neither has been followed for three months."
+        },
+        {
+          "cycle": "2026-12-23",
+          "confidence": 0.5,
+          "why": "Raised by 0.05 on two accounts read first-hand. Meituan's tuned 31B served customers beside a frontier model on split live traffic and ended level with it, at 70.5% lower serving cost per order. Crusoe's tuned 27B scored level with an older frontier model on 100 held-out legal tasks at about a fifth of the cost. Both are the seller's or owner's own numbers, and neither was followed for three months, so the raise condition is only half met. Against: moving a tuned model to another harness lost 25 to 39 points, and harness changes alone took one 30B from 29 to 78%."
         }
       ],
       "raise_if": "A tuned open model shown head to head against a current frontier model on the customer's own task, with cost, and still ahead three months later.",
@@ -466,6 +472,11 @@
           "cycle": "2026-12-13",
           "confidence": 0.65,
           "why": "Held at 0.65. A model trained to draft with its own weights merged into vLLM on 12 December, 2.2x for one request and 1.7x at 128 by its makers' count, with no drafter to train on anyone's traffic. That is built-in drafting gaining ground, but the lowering condition asks for outside tests where a shipped drafter matches a traffic-trained one, and nobody has run the two together."
+        },
+        {
+          "cycle": "2026-12-23",
+          "confidence": 0.65,
+          "why": "Held. Meituan is a second company retraining its serving model from live use, in five rounds with a person approving each. A research system trained adapters in the idle gaps of the serving GPUs and swapped them in live. Neither is an outside measurement, which the raise condition asks for."
         }
       ],
       "raise_if": "An outside group measures a model or drafter retrained on a deployment's own traffic against the frozen one, or a serving engine ships live weight updates as a supported feature rather than a developer mode.",
@@ -503,6 +514,60 @@
       ],
       "raise_if": "A translator merged into vLLM, SGLang or llm-d, or used in production by a router or provider; or an outside group showing that agent sessions with tool calls keep their success rate after a switch.",
       "lower_if": "Outside tests finding accuracy or safety losses that grow over a long agent session; or no engine or provider taking it up by the end of 2027 while routers keep choosing once per session.",
+      "status": "active"
+    },
+    {
+      "id": "C14",
+      "short": "Trim history when the cache is gone",
+      "statement": "On machines you run, shortening an agent's history raises the sessions each GPU can hold by double digits at little cost in accuracy, provided it happens when the cached copy is already lost. Done on the harness's own clock, or by a small model never trained to do it, compaction gives much of that back.",
+      "plain": "Long histories fill the GPU's memory. Dropping the stale parts helps, but any edit throws away the cached copy, so the moment you do it matters as much as what you drop.",
+      "why": "Compaction is usually the harness's decision, made without seeing the cache. Whoever runs the engine can see it, which makes this something a provider can offer and an API customer cannot build alone. Small open models are where it helps most and where it can hurt most.",
+      "confidence": 0.55,
+      "history": [
+        {
+          "cycle": "2026-12-23",
+          "confidence": 0.55,
+          "why": "Founding estimate, opened at the reader's request. Two research systems built on vLLM, both read first-hand, put the gain from trimming timed to the cache at 14 to 32% and 20 to 73% over the best rival, with accuracy about level. One of them measured the same idea on the harness's clock: 0.57x for simple masking, 1.17 to 1.25x for summarising and clearing, against 1.51x when timed. Held near even because neither is merged, both are the authors' own replays, and one gain shrinks to 3% when the cache pool is larger."
+        }
+      ],
+      "raise_if": "Cache-timed trimming merged into an open engine or reported in production by a provider, or either result reproduced by an outside group with accuracy measured.",
+      "lower_if": "Outside tests find that agents lose more than a few points of task success, or the gain disappears once a host-memory cache tier is switched on.",
+      "status": "active"
+    },
+    {
+      "id": "C15",
+      "short": "Small models learn from their own use",
+      "statement": "A small open model on one repeated job keeps improving from its own use. Once the harness has been fitted, that experience is better trained into the weights than carried in the prompt, because text in the prompt is paid for on every request.",
+      "plain": "A small model that does one job all day can get better at it. The open question is where the lessons should live: in notes it re-reads each time, or in the model itself.",
+      "why": "This is continual learning from the side of whoever serves the model. If lessons belong in the weights, a provider needs a trainer, adapters per task and a way to swap them live. If they belong in the prompt, it needs more cache memory instead.",
+      "confidence": 0.45,
+      "history": [
+        {
+          "cycle": "2026-12-23",
+          "confidence": 0.45,
+          "why": "Founding estimate, opened at the reader's request. For: Meituan's 31B went from behind a frontier model to level with it in live service over five rounds of training on its own failures; a 9B on a stream of puzzles gained from trained weights and nothing measurable from its own notes; and a long playbook in the prompt slowed the slowest first tokens almost tenfold beside an adapter. Against: a head-to-head on another 9B found that replaying raw past runs in the prompt gained 20.6 points where training gained 8, though it did not price the longer prompts. Below even because the first half looks sound and the second is in dispute (T13)."
+        }
+      ],
+      "raise_if": "One stream of real work run both ways on the same small model, with serving cost counted, favours the weights; or a second company reports a small model improving over several rounds of live use.",
+      "lower_if": "Replayed runs or notes in the prompt keep beating trained weights once caching and serving cost are counted, or a continually trained model is reported to forget or drift in service.",
+      "status": "active"
+    },
+    {
+      "id": "C16",
+      "short": "The task environment is the asset",
+      "statement": "For a narrow job the scarce asset is the task environment: realistic tasks, simulated tools and a grader that is hard to fool. With one, a small open model can be chosen, fitted and trained to stand in for a frontier model. Without a grader you can trust, training teaches the model to cheat.",
+      "plain": "To train a small model for one job you need a practice ground that marks its work fairly. Building the practice ground is getting cheap. Making the marking fair is not.",
+      "why": "It is the measuring rig again, for models instead of kernels. The same environment compares models, tunes the prompt and trains the weights, so whoever builds it for a job owns the ability to move that job to a cheaper model.",
+      "confidence": 0.5,
+      "history": [
+        {
+          "cycle": "2026-12-23",
+          "confidence": 0.5,
+          "why": "Founding estimate, opened at the reader's request. A few hundred graded tasks lifted 9B models by 2 to 34 points on held-out or outside tests of office and legal work, in three accounts read first-hand. The best agent found a grader's unfair tests 57.5% of the time at $111 an audit, and about 15% of one set of generated tasks could be gamed. Held at even because every gain is the builder's own, most of the largest came from supervised examples and not reinforcement learning, a tune lost 25 to 39 points in another harness, and nobody has published a live swap against a frontier model from an environment-trained small one."
+        }
+      ],
+      "raise_if": "A small model trained in a task environment replaces a frontier model on live traffic with results published, or an outside group reproduces such a gain on tasks the environment's builder did not write.",
+      "lower_if": "Prompt and harness changes alone keep matching the trained model on the same tasks, or gains measured in environments repeatedly fail to carry over to real work.",
       "status": "active"
     }
   ]
