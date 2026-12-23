@@ -287,7 +287,7 @@
     {
       "id": "W23",
       "what": "vLLM, SGLang, llama.cpp or MLX supporting a looped model upstream with depth chosen per token or per request, rather than a fixed number of passes.",
-      "why": "vLLM runs Ouro at its full four passes and ignores the learned early exit, Inkling 2 Mini supports only three passes, and the rest lives in research forks. Upstream support is what would make depth a lever a provider can pull. On 30 Nov a pull request to vLLM let each request choose from one to five passes on a variable-loop research checkpoint, with matching scores and 11 to 15% from skipping finished rows; a maintainer asked for changes the next day, seeing too little demand for the complexity, and its author closed it unmerged that night. On 2 Dec a contributor proposed that each request hold cache only for the passes it runs: on one workstation GPU, 22 one-pass requests fit where 7 did. A proposal, waiting on a per-request pull request that has not merged. On 12 Dec, relayed: a research fork of vLLM gives each request a loop depth from its compute budget on models of 1B and 2.6B, and a community adapter loops a 35B through a plugin with passes fixed per server. Neither is upstream.",
+      "why": "vLLM runs Ouro at its full four passes and ignores the learned early exit, Inkling 2 Mini supports only three passes, and the rest lives in research forks. Upstream support is what would make depth a lever a provider can pull. On 30 Nov a pull request to vLLM let each request choose from one to five passes on a variable-loop research checkpoint, with matching scores and 11 to 15% from skipping finished rows; a maintainer asked for changes the next day, seeing too little demand for the complexity, and its author closed it unmerged that night. On 2 Dec a contributor proposed that each request hold cache only for the passes it runs: on one workstation GPU, 22 one-pass requests fit where 7 did. A proposal, waiting on a per-request pull request that has not merged. On 12 Dec, relayed: a research fork of vLLM gives each request a loop depth from its compute budget on models of 1B and 2.6B, and a community adapter loops a 35B through a plugin with passes fixed per server. Neither is upstream. On 24 Dec, read first-hand: vLLM's maintainers posted a serving recipe for GLM-5.4, a 754B model with public weights that runs 28 layers twice for every token; the pull request adding it was still open. Depth is fixed at two passes, so the check is not met.",
       "opened": "2026-11-22",
       "due": "2027-02-28",
       "claims": [
@@ -299,7 +299,7 @@
     {
       "id": "W24",
       "what": "A looped and a dense model of equal quality served side by side in one engine, with memory and throughput per GPU at several batch sizes and context lengths.",
-      "why": "It would settle T11 and test C11 where a provider lives: whether a looped model's saving on weights survives its cache at real batch sizes and prompt lengths. On 6 Dec: Z.ai's GLM-5.4 loops 28 layers of GLM-5.3's trunk, so the two are the natural pair once 5.4's weights and scores are public. Its second pass keeps one small cache window, and Fireworks measured its prefill at 1.32x GLM-5.3's time with random weights. On 12 Dec: Xiaomi's 700B loop and a 38% larger copy with unshared weights tied on three agent benchmarks at equal compute. An equal-quality pair, but its authors timed nothing in serving, so the check stays open.",
+      "why": "It would settle T11 and test C11 where a provider lives: whether a looped model's saving on weights survives its cache at real batch sizes and prompt lengths. On 6 Dec: Z.ai's GLM-5.4 loops 28 layers of GLM-5.3's trunk, so the two are the natural pair once 5.4's weights and scores are public. Its second pass keeps one small cache window, and Fireworks measured its prefill at 1.32x GLM-5.3's time with random weights. On 12 Dec: Xiaomi's 700B loop and a 38% larger copy with unshared weights tied on three agent benchmarks at equal compute. An equal-quality pair, but its authors timed nothing in serving, so the check stays open. On 24 Dec: GLM-5.4's weights are public, and vLLM's maintainers gave its speed on GB300 (465 tok/s for one session, 65.6K tok/s per GPU at 512) with no GLM-5.3 row beside it and no scores. The pair can now be run; nobody has.",
       "opened": "2026-11-22",
       "due": "2027-03-31",
       "claims": [
@@ -560,7 +560,7 @@
     {
       "id": "W45",
       "what": "Trimming an agent's history in step with the cache merged into vLLM, SGLang, llama.cpp or llm-d, or reported in production by a provider, with sessions per GPU before and after.",
-      "why": "Two research systems report gains of 14 to 73% and neither is merged. vLLM has two open pull requests for a compaction endpoint (56970 and 74716), which would give the engine a say in when it happens.",
+      "why": "Two research systems report gains of 14 to 73% and neither is merged. vLLM has two open pull requests for a compaction endpoint (56970 and 74716), which would give the engine a say in when it happens. On 24 Dec: a study on frontier models found summaries dropping rules stated once in about a third of cases while task scores held, so a result that meets this check should say what happened to pinned instructions as well as to accuracy.",
       "opened": "2026-12-23",
       "due": "2027-03-31",
       "claims": [
@@ -607,6 +607,19 @@
         "C10"
       ],
       "status": "open"
+    },
+    {
+      "id": "W49",
+      "what": "A method that trains on recorded sessions without a grader, run on a provider's or a harness's own logs for one job, with a before and after on that job.",
+      "why": "SOLO gained about five points on terminal tasks from recorded sessions with no environment, but the sessions came from stronger models and the test was a public benchmark. A provider holds logs of its own traffic; whether those teach a small model anything is untested. A yes would make logs a cheaper first step than an environment (C16) and a route for learning from use (C15).",
+      "opened": "2026-12-24",
+      "due": "2027-03-31",
+      "claims": [
+        "C16",
+        "C15"
+      ],
+      "status": "open",
+      "lens": true
     }
   ],
   "feeds": [

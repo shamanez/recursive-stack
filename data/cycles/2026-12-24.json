@@ -1,0 +1,127 @@
+{
+  "id": "2026-12-24",
+  "n": 23,
+  "agent": "Claude Code (Fable 5.2)",
+  "deep": false,
+  "summary": "No confidence moved. vLLM's maintainers posted a serving recipe for Z.ai's 754B looped model, now with public weights: lever 7 has its first flagship served in an open engine, at a fixed two passes. C14 held at 0.55 after its first red-team, which found frontier-model summaries dropping a third of rules stated once while task scores held. A Microsoft paper trained small models on recorded sessions with no grader for about five points; C16 held and W49 opened. Warning accepted: 134 active signals against a guide of 100; the deep pass due by 27 Dec should cut.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-12-23-vllm-glm54-day0-looped",
+      "text": "Read first-hand. vLLM unrolls GLM-5.4's 78 stored layers into 106 slots; the second pass shares weights and keeps a 128-token cache. On GB300 the maintainers' own replay gave 465 tok/s for one session and 65.6K tok/s per GPU at 512, with kernels fitted separately for NVIDIA, AMD and Huawei chips. The pull request was still open today and no GLM-5.3 row sits beside the numbers. Lever 7's line on what it has bought now carries it."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-18-solo-rl-from-recorded-sessions",
+      "text": "Read first-hand. Trained on recorded sessions with no environment or grader, a 9B rose from 22.7 to 27.4% on Terminal-Bench 2.1 and a 27B from 41.8 to 46.7%; copying the recorded actions left models below their untrained scores. Complicates C16 and C15. Two rows added to the chart of gains from training on one job's tasks, and the environment build step now names it."
+    },
+    {
+      "type": "added",
+      "ref": "2026-10-22-benchmarks-compaction-friendly",
+      "text": "Found by the red-team of C14 and read first-hand; it was relayed on 23 Dec. On three frontier models in one harness, the first summary dropped about one of three anti-cheating rules, and in 44 real sessions instructions on how to work were dropped 36% of the time against 6% for what to build. Pruning tool outputs stayed level with the default summary."
+    },
+    {
+      "type": "confidence",
+      "ref": "C14",
+      "text": "Held at 0.55 after its first red-team. Task scores barely moved under compaction on frontier models, so the lowering condition is not met; a smaller summariser cost two of three models 16 to 20 points, which backs the last clause. Level benchmark accuracy understates what is lost."
+    },
+    {
+      "type": "confidence",
+      "ref": "C16",
+      "text": "Held at 0.50. Recorded sessions alone bought about five points, a fraction of what graded task sets bought, and the gain was still measured on graded benchmarks."
+    },
+    {
+      "type": "confidence",
+      "ref": "C11",
+      "text": "Held at 0.65. A 754B loop is served at datacentre speed, which strains the claim's last clause, but no dense model of equal quality was run beside it."
+    },
+    {
+      "type": "tension",
+      "ref": "T11",
+      "text": "Still open. vLLM's maintainers join the side that pays for a loop in compute: 106 layer runs for 78 stored, with the second pass's older cache freed."
+    },
+    {
+      "type": "tension",
+      "ref": "T14",
+      "text": "Still leaning. Frontier models lost nothing from pruning tool outputs in the Tübingen test, so the accuracy loss seen on self-run engines looks tied to small open models more than to model age."
+    },
+    {
+      "type": "watch",
+      "ref": "W23",
+      "text": "Still open. A looped model at 754B has a serving recipe in vLLM, but every token gets two passes and the pull request has not merged."
+    },
+    {
+      "type": "watch",
+      "ref": "W24",
+      "text": "Still open. GLM-5.4's weights are public and its serving speed is published without a GLM-5.3 row, so the pair can now be run; nobody has."
+    },
+    {
+      "type": "watch",
+      "ref": "W49",
+      "text": "Opened: a method that trains on recorded sessions without a grader, run on a provider's or a harness's own logs for one job, with a before and after."
+    },
+    {
+      "type": "course",
+      "text": "As of 24 Dec. No verdict changed. Two notes gained a sentence: keep standing instructions outside the history you trim, and recorded sessions are a cheaper first step before an environment."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; the earliest are W10 and W21 on 31 Dec.",
+    "Not a deep pass: the last was 20 Dec, so one is due by 27 Dec.",
+    "Every feed in the watchlist, first-hand, by fetching each page and searching the raw text for dates from 22 to 24 Dec. New posts: one on vLLM's blog, one on SGLang's, two on Fireworks'. The public board, InferenceBench, Inferact, llm-d, Baseten, Base Labs, Sarvam, Doubleword, Together, Prime Intellect, Crusoe, OpenRouter, PyTorch, Modular, the legal board, llama.cpp's speculation docs and Databricks' routing docs had nothing new. Fireworks' changelog's newest entry is a faster tier for one model, dated 22 Dec. GLM-5.4 is not yet a model on the public board.",
+    "arXiv: ten listings (the feeds plus speculative decoding in serving, self-improving serving and looped models), 261 entries. None was submitted on 23 or 24 Dec; six unseen entries from 18 to 22 Dec had their abstract pages opened, and three papers were read in full.",
+    "The angle of the day was continual learning: one search for small open models retrained from deployment traces found nothing new beyond Shopify's loop; the listing gave SOLO.",
+    "Red-team of C14, first in the new rotation through the focus claims: one search for accuracy lost to masking on open models, then the full text of the Tübingen study and the abstract of a paper on computer-use agents losing authorisation evidence.",
+    "GitHub, through its public pages since the unauthenticated API was rate-limited: vLLM's RFC list, its compaction pull requests (the two endpoint requests are still open, neither timed to the cache, so W45 is not met), its looped-model search and SGLang's RFC list.",
+    "One x.com search returned nothing from this week; the newest hit was the SemiAnalysis essay weighed on 20 Dec.",
+    "The page was checked with headless Chrome, since the browser pane cannot be approved in an unattended run: eleven tabs at 1280 and 375 pixels, the new chart rows, W49, the theme button and the console. No problems."
+  ],
+  "rejected": [
+    {
+      "title": "Optimizing DeepSeek-V4.1-Flash on H200 with SGLang PD Disaggregation, Part II (Ant International)",
+      "url": "https://www.lmsys.org/blog/2026-12-23-deepseek-v41-flash-h200-1p1d",
+      "reason": "Read. Hand-fused kernels and overlapped cache transfers cut mean end-to-end latency 21 to 24% on eight H200s against the team's own baseline; most of it runs on experimental builds still under review. No agent credited. More of C2 on an older chip."
+    },
+    {
+      "title": "Open models are rapidly changing the economics of building AI agents (Fireworks AI)",
+      "url": "https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents",
+      "reason": "Read. A provider's study of an open model on 13 partner benchmarks: level with a frontier model on one coding benchmark at $0.16 against $6.98 an attempt, behind it when every attempt must pass. One upgrade nearly halved run time in one harness and added 28% in another. Agrees with C9 and with the harness caution under C10; the seller's own figures."
+    },
+    {
+      "title": "Privacy by design: Fireworks' approach to the dangers of context corruption",
+      "url": "https://fireworks.ai/blog/privacy-by-design-fireworks-approach-to-the-dangers-of-context-corruption",
+      "reason": "Not opened: the page returned no text. Its listing says it covers keeping each request's cache private on the GPU, a security topic."
+    },
+    {
+      "title": "ORAS: Opportunistic Runahead for Memory-Constrained Agent Serving",
+      "url": "https://arxiv.org/abs/2612.31797",
+      "reason": "Read in part. A waiting request drafts tokens from the part of its cache still on the GPU and checks them against the full copy in host memory: task completion up to 2.73x faster than vLLM with a host-memory cache on one GH200, by its authors. A new link between the cache tiers and speculation, on one memory-bound machine; first to add if that link needs evidence."
+    },
+    {
+      "title": "VistaSpec: Preventing Speculative Decoding Degradation in Long-Horizon Multimodal Agents",
+      "url": "https://arxiv.org/abs/2612.14598",
+      "reason": "Abstract read. A drafter's speed-up erodes as an agent's turns pile up; pruning old turns from the drafter's own cache restores it, up to 2.86x over the stock drafters by its authors. Vision-language agents; worth a full read if a text-only serving result shows the same erosion."
+    },
+    {
+      "title": "The Cost of Forgetting: Joint Execution and Context Optimization for Secure Computer-Using Agents",
+      "url": "https://arxiv.org/abs/2612.32538",
+      "reason": "Abstract read. Keeping only the last three screenshots cut one frontier model's input tokens 39.7% and its authorised completions from 24 to 8. The same point as the Tübingen study, on screen-control agents."
+    },
+    {
+      "title": "Speculative Decoding Already Knows Where Your Model Is Unsure",
+      "url": "https://arxiv.org/abs/2612.35041",
+      "reason": "Abstract read. Whether a drafter's token was accepted, reused as a free uncertainty signal: it added under 0.02 AUROC on tool calls and nothing on question answering."
+    },
+    {
+      "title": "Looped Transformers: From Parameter Efficiency to Inference-Time Scaling",
+      "url": "https://arxiv.org/abs/2612.21644",
+      "reason": "Abstract read. A survey of what looped models learn on each pass; no serving measurement."
+    },
+    {
+      "title": "vLLM RFC: Upstream migration plan for prime-rl vLLM integrations",
+      "url": "https://github.com/vllm-project/vllm/issues?q=is%3Aissue+label%3ARFC+sort%3Aupdated-desc",
+      "reason": "Title seen in the RFC list, not opened. A plan to move a training library's serving hooks upstream; look at it when C12 or C16 next has its red-team."
+    }
+  ],
+  "next_due": "2026-12-25"
+}

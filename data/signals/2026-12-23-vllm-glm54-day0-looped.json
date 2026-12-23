@@ -1,0 +1,91 @@
+{
+  "id": "2026-12-23-vllm-glm54-day0-looped",
+  "title": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model",
+  "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+  "org": "Inferact and the vLLM team, with Z.ai and vLLM Ascend",
+  "published": "2026-12-23",
+  "added": "2026-12-24",
+  "kind": "blog",
+  "layers": [
+    "model",
+    "engine",
+    "kernels",
+    "serving"
+  ],
+  "mechanism": "hand",
+  "venue": "cluster",
+  "gist": "vLLM's maintainers describe serving Z.ai's GLM-5.4, a 754B mixture-of-experts model that runs its middle 28 layers twice. The engine unrolls 78 stored layers into 106 slots; second-pass slots share weights and keep a cache of only their last 128 tokens. Attention kernels are fitted separately for NVIDIA, AMD and Huawei chips. On GB300 their replay of agent sessions gave 465 tok/s for one session and 65,600 tok/s per GPU at 512.",
+  "changes": "The first looped flagship with public weights and a serving recipe in an open engine. Every token gets two passes, so depth is served but nothing yet chooses it per request. A trainer that matches the served model bit for bit shipped alongside.",
+  "caveats": "The maintainers' own unofficial runs of 13 December; the model is not on the public board, and the pull request adding it was still open on 24 December. No GLM-5.3 row sits beside it, so nothing prices the loop in serving. Acceptance lengths are synthetic. The long-prompt prefill layout sets the second pass's sliding-window cache option to false; the post does not say what that costs. No agent is credited.",
+  "numbers": [
+    {
+      "metric": "Speed for one agent session",
+      "value": "465 tok/s per user at P90, first token in 1.19 s",
+      "baseline": "none given; no unlooped model was run beside it",
+      "verification": "self-reported",
+      "setup": "GB300, MXFP8 weights, 12 GPUs: a four-GPU prefill node feeding an eight-GPU decode group, drafter proposing 7 tokens"
+    },
+    {
+      "metric": "Throughput at 512 sessions",
+      "value": "65.6K tok/s per GPU, input plus output, each user still above 100 tok/s",
+      "baseline": "none given",
+      "verification": "self-reported",
+      "setup": "GB300 NVL72, five prefill instances feeding one 16-GPU decode instance; a replay of 393 coding sessions with about 300,000-token prompts"
+    },
+    {
+      "metric": "Layer runs per token",
+      "value": "106",
+      "baseline": "78 layers stored; an unlooped model would run 78",
+      "verification": "self-reported",
+      "setup": "26 layers, then 28 run twice, then 24; the second pass adds a cache of 128 tokens per looped layer"
+    },
+    {
+      "metric": "Decode step time with kernels fitted to a few tokens",
+      "value": "8.90 ms for one session (1.44x), 24.69 ms at 16 (1.16x)",
+      "baseline": "12.80 and 28.64 ms on the stock decode path",
+      "verification": "self-reported",
+      "setup": "GB300, eight GPUs over two trays, 32,000-token prompts; the fitted path is used only up to 128 tokens per step"
+    },
+    {
+      "metric": "Tokens whose log-probabilities differ between trainer and server",
+      "value": "0 of 18.6M over 41 training steps",
+      "baseline": "any mismatch shows as a non-zero divergence; here it was exactly zero at every step",
+      "verification": "self-reported",
+      "setup": "rank-32 adapter merged and requantised to MXFP8 after each step, 32 GB200s"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C11",
+      "direction": "complicates",
+      "note": "A 754B looped model is served where compute and latency bind, not weight memory, and its extra pass is paid in compute: 106 layer runs from 78 stored. No dense model of equal quality was run beside it, so neither of the claim's conditions is met."
+    },
+    {
+      "claim": "C6",
+      "direction": "complicates",
+      "note": "A new architecture needed a slot schedule, a two-part attention and new kernels on three chip families. People working with the lab before release had all three ready when the weights opened. The Ascend port still lists tuning to do."
+    },
+    {
+      "claim": "C12",
+      "direction": "supports",
+      "note": "A trainer that reproduces the serving engine's outputs bit for bit shipped with the model, on the full looped model in its released precision. Training inside the serving path is now part of a launch."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "The fused decode path is chosen by tokens per step and by chip: 1.44x for one session, 1.16x at 16, switched off above 128 tokens."
+    }
+  ],
+  "also": [
+    {
+      "label": "Model card and weights",
+      "url": "https://huggingface.co/zai-org/GLM-5.4"
+    },
+    {
+      "label": "vLLM pull request, open on 24 Dec",
+      "url": "https://github.com/vllm-project/vllm/pull/77220"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

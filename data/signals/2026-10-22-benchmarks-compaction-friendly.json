@@ -1,0 +1,61 @@
+{
+  "id": "2026-10-22-benchmarks-compaction-friendly",
+  "title": "Benchmarks Are Surprisingly Compaction-Friendly",
+  "url": "https://arxiv.org/abs/2610.31778",
+  "org": "ELLIS Institute Tübingen, Max Planck Institute for Intelligent Systems, Tübingen AI Center and University of Tübingen",
+  "authors": "Jeanne Salle, Hardik Bhatnagar, Matthias Bethge, Sahar Abdelnabi, Maksym Andriushchenko",
+  "published": "2026-10-22",
+  "added": "2026-12-24",
+  "kind": "paper",
+  "layers": [
+    "serving"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "Fixes one coding harness, builds five ways of shortening history into it and runs three frontier models on three long benchmarks. Task scores barely move with when compaction fires on the two models with 1M-token windows, and no method beats the default summary. What goes missing is rules stated once: the first summary drops about one of three anti-cheating rules, and in 44 real sessions instructions on how to work were dropped 36% of the time against 6% for what to build.",
+  "changes": "Level accuracy on a benchmark does not show compaction is safe. Benchmarks keep progress on disk, so an agent can rebuild what was cut; rules given once cannot be rebuilt. Pruning old tool outputs stayed near the default summary. A smaller model writing the summary cost two of three models 16 to 20 points.",
+  "caveats": "Closed frontier models through their APIs in one harness: no open model, no engine, no cache or throughput measured. A few tasks per benchmark and wide error bars. Dropped rules were broken about twice as often, but violations were rare and the authors claim no cause. The real-session labels come from a model judge; a second judge put the overall loss at 24.5% against 19%.",
+  "numbers": [
+    {
+      "metric": "Anti-cheating rules missing after the first compaction",
+      "value": "0.92 of 3 on average; 1.93 by the tenth, 2.65 by the thirtieth",
+      "baseline": "all three present before any compaction",
+      "verification": "third-party",
+      "setup": "ProgramBench in OpenCode; per compaction one model dropped 2.73, another 1.76 and the third 0.51"
+    },
+    {
+      "metric": "User instructions dropped at a compaction, by kind",
+      "value": "35.9% of instructions on how to work, 36.8% of things not to touch",
+      "baseline": "6.2% of feature requirements; 19% of all 269 instructions",
+      "verification": "third-party",
+      "setup": "44 real coding sessions with at least one compaction, labelled by a model judge"
+    },
+    {
+      "metric": "PaperBench score when a smaller model writes the summary",
+      "value": "0.43 and 0.18",
+      "baseline": "0.59 and 0.38 when each model summarised itself; a third model was unchanged",
+      "verification": "third-party",
+      "setup": "compaction forced at 160,000 tokens; GPT-5.4 and GPT-5.3-Codex with Claude Haiku 4.5 summarising"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C14",
+      "direction": "complicates",
+      "note": "Backs the last clause: a smaller model writing the summary cost two of three models 16 to 20 points. Strains the phrase about little cost in accuracy: the benchmarks behind it let an agent rebuild what was cut, while rules stated once went missing about a third of the time."
+    },
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "Another standard test that passes a change which loses something real: task scores held while a third of the rules given at the start disappeared."
+    }
+  ],
+  "also": [
+    {
+      "label": "Code",
+      "url": "https://github.com/aisa-group/compaction"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

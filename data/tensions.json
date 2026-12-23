@@ -331,10 +331,11 @@
         ]
       },
       {
-        "held_by": "Z.ai and Fireworks",
-        "position": "Neither: pay in compute. GLM-5.4's second pass reads the first pass's cache plus its own last 128 tokens, so a 750B loop adds one small window of cache and takes 1.32x the prefill time instead.",
+        "held_by": "Z.ai, Fireworks and vLLM's maintainers",
+        "position": "Neither: pay in compute. GLM-5.4's second pass reads the first pass's cache plus its own last 128 tokens, so a 750B loop adds one small window of cache and takes 1.32x the prefill time instead. vLLM's recipe frees the second pass's older cache the same way and runs 106 layers for 78 stored.",
         "signals": [
-          "2026-12-02-fireworks-looped-pipeline-glm54"
+          "2026-12-02-fireworks-looped-pipeline-glm54",
+          "2026-12-23-vllm-glm54-day0-looped"
         ]
       }
     ],
@@ -421,10 +422,11 @@
     "question": "Is hiding old tool results a free saving?",
     "sides": [
       {
-        "held_by": "JetBrains Research",
-        "position": "Yes. Keeping only the latest ten tool results halved the cost of a coding agent and solved about as many tasks as model-written summaries did, across five set-ups.",
+        "held_by": "JetBrains Research, and a Tübingen study of frontier models",
+        "position": "Yes. Keeping only the latest ten tool results halved the cost of a coding agent and solved about as many tasks as model-written summaries did, across five set-ups. On three frontier models, pruning old tool outputs scored level with the default summary.",
         "signals": [
-          "2025-08-29-complexity-trap-masking"
+          "2025-08-29-complexity-trap-masking",
+          "2026-10-22-benchmarks-compaction-friendly"
         ]
       },
       {
@@ -437,7 +439,7 @@
       }
     ],
     "settles_when": "Masking, summarising and cache-timed trimming run in one engine on the same small model, with accuracy and sessions per GPU reported at several cache sizes.",
-    "lean": "By who pays. The saving was counted at API prices, where the lost cache is the provider's problem. Counted on your own GPUs it can cost more than it saves. The accuracy gap may be age: the first study used older models that solved few tasks, which leaves less to lose. Raising the limit helps everyone: at 48,000 tokens most open models lost little.",
+    "lean": "By who pays. The saving was counted at API prices, where the lost cache is the provider's problem. Counted on your own GPUs it can cost more than it saves. The accuracy gap looks like model size: frontier models lost nothing from pruning tool outputs in a later test, while small open models did. Raising the limit helps everyone: at 48,000 tokens most open models lost little.",
     "claims": [
       "C14"
     ],

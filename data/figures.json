@@ -1413,7 +1413,7 @@
     "id": "task-environment-gains",
     "type": "pairs",
     "title": "An open model before and after training on one job's tasks",
-    "takeaway": "Large gains on narrow work, all measured by whoever did the training. The hardest benchmarks stay low.",
+    "takeaway": "Graded task sets bought 6 to 34 points on narrow work; recorded sessions with no grader bought about five. All self-reported.",
     "unit": "%",
     "from_label": "before training",
     "to_label": "after",
@@ -1459,9 +1459,23 @@
         "to": 19.8,
         "note": "The same run; a frontier agent is cited at 87.1%",
         "signal": "2026-12-08-officerl-verified-office-tasks"
+      },
+      {
+        "label": "9B, terminal tasks, recorded sessions only",
+        "from": 22.7,
+        "to": 27.4,
+        "note": "No environment or grader in training; sessions recorded from stronger models",
+        "signal": "2026-12-18-solo-rl-from-recorded-sessions"
+      },
+      {
+        "label": "27B, terminal tasks, recorded sessions only",
+        "from": 41.8,
+        "to": 46.7,
+        "note": "The same recorded sessions",
+        "signal": "2026-12-18-solo-rl-from-recorded-sessions"
       }
     ],
-    "caption": "Each row on its own benchmark, so compare the change and not the level. Three sources, all self-reported.",
+    "caption": "Each row on its own benchmark, so compare the change and not the level. Four sources, all self-reported. The last two rows trained on recorded sessions with no environment.",
     "claims": [
       "C16",
       "C10"

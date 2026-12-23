@@ -1,0 +1,76 @@
+{
+  "id": "2026-12-18-solo-rl-from-recorded-sessions",
+  "title": "SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions",
+  "url": "https://arxiv.org/abs/2612.31328",
+  "org": "Microsoft Research and Georgia Institute of Technology",
+  "authors": "Ethan Mendes, Syrine Belakaria, Alan Ritter, Jennifer Neville, Jihoon Tack",
+  "published": "2026-12-18",
+  "added": "2026-12-24",
+  "kind": "paper",
+  "layers": [
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "Trains an open model on recorded agent sessions with no environment, grader or sandbox. Some actions or tool results in a recorded session are swapped for plausible fakes, and the model is rewarded for spotting them in a single response. A 9B trained this way on terminal sessions rose from 22.7 to 27.4% on Terminal-Bench 2.1, and a 27B from 41.8 to 46.7%. Copying the recorded actions instead left models below their untrained scores.",
+  "changes": "A way to train on session logs a provider already holds, before any task environment exists. The gain is about five points, a fraction of what graded task sets bought, so it reads as a first step and not a replacement. Trained on a second domain, the model kept the first.",
+  "caveats": "The authors' own runs on public benchmarks. The recorded sessions came from stronger models and from human shoppers, not from the trained model's own use. Measuring the gain still took graded benchmarks. No serving cost and no live traffic. The largest gains are on a puzzle and a shopping simulator, and the comparison with live reinforcement learning is on the puzzle, where an environment is cheap.",
+  "numbers": [
+    {
+      "metric": "Terminal-Bench 2.1, 9B open model, first attempt",
+      "value": "27.4%",
+      "baseline": "22.7% untrained",
+      "verification": "self-reported",
+      "setup": "Qwen-3.5-9B trained on recorded terminal sessions from o3 and DeepSeek-V3.2; five trials per task"
+    },
+    {
+      "metric": "Terminal-Bench 2.1, 27B open model, first attempt",
+      "value": "46.7%",
+      "baseline": "41.8% untrained",
+      "verification": "self-reported",
+      "setup": "Qwen-3.5-27B, the same recorded sessions; a 20B mixture-of-experts model rose from 13.0 to 15.5%"
+    },
+    {
+      "metric": "Terminal tasks after training only on shopping sessions",
+      "value": "28.7%",
+      "baseline": "26.4% untrained; 1.0% after copying the recorded actions",
+      "verification": "self-reported",
+      "setup": "9B, Terminal-Bench Lite, first attempt"
+    },
+    {
+      "metric": "A new task in the same shopping simulator",
+      "value": "66.8%",
+      "baseline": "56.6% untrained; 0.0% after copying the recorded actions",
+      "verification": "self-reported",
+      "setup": "9B, 420 navigation tasks it was not trained on"
+    },
+    {
+      "metric": "Terminal score after training on a second domain",
+      "value": "largely kept",
+      "baseline": "1.5% when the second domain was learned by copying recorded actions, against 26.4% untrained",
+      "verification": "self-reported",
+      "setup": "9B trained on terminal sessions, then on shopping"
+    },
+    {
+      "metric": "Time to reach live reinforcement learning's final score",
+      "value": "2.1x sooner",
+      "baseline": "live reinforcement learning from the same 9B, 53.0% after 853 B200 hours",
+      "verification": "self-reported",
+      "setup": "Sokoban puzzles, a cheap text environment"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C16",
+      "direction": "complicates",
+      "note": "Recorded sessions alone lifted 9B and 27B models about five points on terminal tasks with no grader in training, so an environment is not the only way in. The gain is a fraction of what graded task sets bought, and measuring it still took graded benchmarks."
+    },
+    {
+      "claim": "C15",
+      "direction": "complicates",
+      "note": "Training on session logs can hurt: copying the recorded actions left a 9B below its untrained score away from the training task. A different objective on the same logs gained about five points and kept an earlier domain. The logs were other models' sessions, not the model's own use."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

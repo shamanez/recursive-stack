@@ -434,6 +434,11 @@
           "cycle": "2026-12-18",
           "confidence": 0.65,
           "why": "Held after its red-team. Three searches found no looped and dense pair of equal quality timed in one engine. The nearest are a looped design ahead of plain models at equal compute up to 1.3B, keeping 87 to 93% of decode speed by its authors' count, and a prefill method that halves a looped model's cache at 51B and 69B. Both press on the cache half of the claim; neither is the lowering condition."
+        },
+        {
+          "cycle": "2026-12-24",
+          "confidence": 0.65,
+          "why": "Held. vLLM's maintainers served Z.ai's 754B looped model at 465 tok/s for one session on GB300, so a loop now runs where compute and latency bind. That strains the last clause again, as Xiaomi's result did, but no dense model of equal quality was run beside it, so neither the raising nor the lowering condition is met."
         }
       ],
       "raise_if": "A looped and a dense model of equal quality served in one engine, with the looped one ahead where weights limit what fits and behind where cache or compute does.",
@@ -528,6 +533,11 @@
           "cycle": "2026-12-23",
           "confidence": 0.55,
           "why": "Founding estimate, opened at the reader's request. Two research systems built on vLLM, both read first-hand, put the gain from trimming timed to the cache at 14 to 32% and 20 to 73% over the best rival, with accuracy about level. One of them measured the same idea on the harness's clock: 0.57x for simple masking, 1.17 to 1.25x for summarising and clearing, against 1.51x when timed. Held near even because neither is merged, both are the authors' own replays, and one gain shrinks to 3% when the cache pool is larger."
+        },
+        {
+          "cycle": "2026-12-24",
+          "confidence": 0.55,
+          "why": "Held after its first red-team. A study of three frontier models in one harness found task scores barely moved under compaction, so the lowering condition is not met. It did find summaries dropping about a third of rules stated once, and a smaller summariser costing two of three models 16 to 20 points. The second backs the claim's last clause. The first means level accuracy on a benchmark understates the loss. Nothing new on engines: no merge, no outside rerun of either cache-timed system."
         }
       ],
       "raise_if": "Cache-timed trimming merged into an open engine or reported in production by a provider, or either result reproduced by an outside group with accuracy measured.",
@@ -564,6 +574,11 @@
           "cycle": "2026-12-23",
           "confidence": 0.5,
           "why": "Founding estimate, opened at the reader's request. A few hundred graded tasks lifted 9B models by 2 to 34 points on held-out or outside tests of office and legal work, in three accounts read first-hand. The best agent found a grader's unfair tests 57.5% of the time at $111 an audit, and about 15% of one set of generated tasks could be gamed. Held at even because every gain is the builder's own, most of the largest came from supervised examples and not reinforcement learning, a tune lost 25 to 39 points in another harness, and nobody has published a live swap against a frontier model from an environment-trained small one."
+        },
+        {
+          "cycle": "2026-12-24",
+          "confidence": 0.5,
+          "why": "Held. Microsoft and Georgia Tech trained 9B and 27B models on recorded sessions with no environment or grader and gained about five points on terminal tasks. That is a way in without the scarce asset, but a fraction of the largest gains graded task sets bought, and the gain was still measured on graded benchmarks. Neither lowering condition is met."
         }
       ],
       "raise_if": "A small model trained in a task environment replaces a frontier model on live traffic with results published, or an outside group reproduces such a gain on tasks the environment's builder did not write.",
