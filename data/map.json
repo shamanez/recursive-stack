@@ -249,7 +249,8 @@
         "2026-12-14-bubbletune-experience-into-weights",
         "2026-09-08-co-evolving-harness-and-model",
         "2026-05-14-orchard-harness-mismatch",
-        "2026-12-18-solo-rl-from-recorded-sessions"
+        "2026-12-18-solo-rl-from-recorded-sessions",
+        "2026-06-03-experience-internalization-collapse"
       ],
       "claims": [
         "C10",
@@ -276,7 +277,7 @@
       "listens": "How sure the model already is of the next token, how full the batches are, the request's latency budget, and how much cache memory each extra pass would take.",
       "clock": "request",
       "status": "early",
-      "bought": "At 700B, a loop added by fine-tuning matched a 38% larger model for 0.74% more weights, at 1.5x the layer work. vLLM serves Z.ai's 754B loop at 465 tok/s for one session; prefill costs 1.32x. Re-running 7% of tokens adds 3 to 4 points.",
+      "bought": "At 700B, a loop added by fine-tuning matched a 38% larger model for 0.74% more weights, at 1.5x the work. vLLM serves a 754B loop at 465 tok/s for one session. Fewer passes over prompts gave small research models 1.9 to 3x the throughput.",
       "connects": "Depth meets speculation here: a looped model can draft with a shallow pass and check at full depth, 2 to 6x faster in one study, with no separate drafter (lever 4). A cache per pass fits fewer sequences per GPU; GLM-5.4 keeps one small window and pays in compute.",
       "signals": [
         "2026-11-20-inkling-2-mini",
@@ -288,7 +289,8 @@
         "2026-11-25-floodgates-looped-self-drafting",
         "2026-12-02-fireworks-looped-pipeline-glm54",
         "2026-12-08-mimimo-looped-700b",
-        "2026-12-23-vllm-glm54-day0-looped"
+        "2026-12-23-vllm-glm54-day0-looped",
+        "2026-11-04-loopduet-prefill-depth"
       ],
       "claims": [
         "C11"
@@ -693,7 +695,8 @@
         "2026-09-30-alibaba-herschel",
         "2026-11-27-a2optimizer",
         "2026-12-01-musmith",
-        "2026-12-18-vllm-isolated-specialized-models"
+        "2026-12-18-vllm-isolated-specialized-models",
+        "2026-12-23-kda-kernel-design-agents"
       ],
       "parts": [
         {
@@ -704,7 +707,7 @@
         {
           "label": "Kernel Design Agents",
           "url": "https://github.com/NVlabs/kda",
-          "note": "NVIDIA Research and MIT. A contract, plan and verify workflow for kernel work."
+          "note": "NVIDIA and academics. Contracts, a judge agents cannot reach, and short hardware skills; adding 1,550 pages of vendor manuals made kernels 8.9% slower."
         },
         {
           "label": "MetaInfer",

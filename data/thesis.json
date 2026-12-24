@@ -16,14 +16,15 @@
       "more": "map"
     },
     {
-      "head": "Forty-eight teams have described a loop since early November",
-      "text": "Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, model labs, workload owners and academics, counting updates. Seventy-nine more described versions earlier.",
+      "head": "Forty-nine teams have described a loop since early November",
+      "text": "Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, model labs, workload owners and academics, counting updates. Seventy-eight more described versions earlier.",
       "signals": [
         "2026-11-inferact-autonomous-inference-system",
         "2026-11-04-together-compiler",
         "2026-11-16-sarvam-token-factory",
         "2026-12-01-musmith",
-        "2026-10-16-vllm-kimi-k3-megakernel"
+        "2026-10-16-vllm-kimi-k3-megakernel",
+        "2026-12-23-kda-kernel-design-agents"
       ],
       "more": "roster"
     },
@@ -88,6 +89,11 @@
           "cycle": "2026-12-21",
           "confidence": 0.75,
           "why": "Raised by 0.05. On InferenceBench, an independent end-to-end board read first-hand, GPT-6.3 Astra passed the best search composite, 17.89x against 14.30x, so the lowering condition's search half has reversed in aggregate. It won decode 57.9x to 15.2x by writing its own engine with speculative decoding and lost throughput to search, 56.8x to 89.0x. Not the full raising condition: one 7B model on one H100, a prompt that names the agents' known failure, and a search not rerun (W43)."
+        },
+        {
+          "cycle": "2026-12-25",
+          "confidence": 0.75,
+          "why": "Held. NVIDIA and academic partners list 53 merged pull requests written with their agents and report 1.13 to 1.42x inside a full engine. The authors' own count, so the raising condition, an independent reproduction, is not met."
         }
       ],
       "raise_if": "An independent group reproduces a vendor's agent-found gain, or a benchmark with end-to-end scoring shows agents beating shipped kernels in LLM serving by a clear margin.",
@@ -225,6 +231,11 @@
           "cycle": "2026-12-23",
           "confidence": 0.3,
           "why": "Held after its red-team. No published curve shows gain per cycle rising. The one result where a loop improved its own process, a 2.27x gain from an evolving verifier on a robot-model engine, came from rules engineers revised by hand over 19 versions; the agent that drafts revisions has had one adopted, after human approval. One serial tuning run found gains as late as round 81 after long plateaus, which is neither a fall-off nor compounding. A new loop on a 4B model added 13.3% in eight hours beside a 1.92x mostly entered by its user."
+        },
+        {
+          "cycle": "2026-12-25",
+          "confidence": 0.3,
+          "why": "Held. NVIDIA's report calls its system recursive but shows no gain per cycle. Asked to write kernels, the open models it serves mostly failed: GLM-5.4 beat the baseline on none of four tasks."
         }
       ],
       "raise_if": "A published curve where gain per cycle rises, or a model trained on optimisation traces that out-optimises its teacher on a production task.",
@@ -439,6 +450,11 @@
           "cycle": "2026-12-24",
           "confidence": 0.65,
           "why": "Held. vLLM's maintainers served Z.ai's 754B looped model at 465 tok/s for one session on GB300, so a loop now runs where compute and latency bind. That strains the last clause again, as Xiaomi's result did, but no dense model of equal quality was run beside it, so neither the raising nor the lowering condition is met."
+        },
+        {
+          "cycle": "2026-12-25",
+          "confidence": 0.65,
+          "why": "Held. A vLLM plugin ran fewer passes over the prompt than over the reply for 1.9 to 3x the throughput on two small research models. That may shrink a loop's compute penalty; no dense model was compared. The public board now has GLM-5.4 rows, but its GLM-5.3 rows use lighter weights, so the pair does not match."
         }
       ],
       "raise_if": "A looped and a dense model of equal quality served in one engine, with the looped one ahead where weights limit what fits and behind where cache or compute does.",
@@ -556,6 +572,11 @@
           "cycle": "2026-12-23",
           "confidence": 0.45,
           "why": "Founding estimate, opened at the reader's request. For: Meituan's 31B went from behind a frontier model to level with it in live service over five rounds of training on its own failures; a 9B on a stream of puzzles gained from trained weights and nothing measurable from its own notes; and a long playbook in the prompt slowed the slowest first tokens almost tenfold beside an adapter. Against: a head-to-head on another 9B found that replaying raw past runs in the prompt gained 20.6 points where training gained 8, though it did not price the longer prompts. Below even because the first half looks sound and the second is in dispute (T13)."
+        },
+        {
+          "cycle": "2026-12-25",
+          "confidence": 0.45,
+          "why": "Held at 0.45 after its first red-team, which cut both ways. In a controlled test a 4B trained on its own lessons for three rounds fell from 21.0 to 8.5%, below its untrained 16.6%. A more careful recipe held at 29 to 30%, with nearly all the gain in round one, so steady improvement is less sure than the founding note said. The second half gained: the same lessons in the prompt reached 18.5%. No lowering condition is met, since nothing was in service."
         }
       ],
       "raise_if": "One stream of real work run both ways on the same small model, with serving cost counted, favours the weights; or a second company reports a small model improving over several rounds of live use.",

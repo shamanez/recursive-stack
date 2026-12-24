@@ -1410,6 +1410,78 @@
     "featured": false
   },
   {
+    "id": "learning-round-by-round",
+    "type": "bars",
+    "title": "A 4B trained on its own lessons, round after round",
+    "takeaway": "One recipe ended below the untrained model. The other held, with nearly all its gain in round one.",
+    "unit": "%",
+    "reference": 16.6,
+    "reference_label": "the untrained model",
+    "groups": [
+      {
+        "id": "all",
+        "name": "Trained, whole list at once"
+      },
+      {
+        "id": "step",
+        "name": "Trained, lessons picked per step"
+      },
+      {
+        "id": "prompt",
+        "name": "In the prompt"
+      }
+    ],
+    "rows": [
+      {
+        "label": "Whole list at once, round 1",
+        "value": 21.0,
+        "group": "all",
+        "signal": "2026-06-03-experience-internalization-collapse"
+      },
+      {
+        "label": "Whole list at once, round 2",
+        "value": 18.7,
+        "group": "all",
+        "signal": "2026-06-03-experience-internalization-collapse"
+      },
+      {
+        "label": "Whole list at once, round 3",
+        "value": 8.5,
+        "group": "all",
+        "signal": "2026-06-03-experience-internalization-collapse"
+      },
+      {
+        "label": "Picked per step, round 1",
+        "value": 29.0,
+        "group": "step",
+        "signal": "2026-06-03-experience-internalization-collapse"
+      },
+      {
+        "label": "Picked per step, round 2",
+        "value": 28.5,
+        "group": "step",
+        "signal": "2026-06-03-experience-internalization-collapse"
+      },
+      {
+        "label": "Picked per step, round 3",
+        "value": 30.0,
+        "group": "step",
+        "signal": "2026-06-03-experience-internalization-collapse"
+      },
+      {
+        "label": "Lessons in the prompt, no training",
+        "value": 18.5,
+        "group": "prompt",
+        "signal": "2026-06-03-experience-internalization-collapse"
+      }
+    ],
+    "caption": "Correct answers on WebWalkerQA, a web-research test, one run per question. Qwen3-4B writes lessons from its own runs and is trained on them each round. The authors' own figures.",
+    "claims": [
+      "C15"
+    ],
+    "featured": false
+  },
+  {
     "id": "task-environment-gains",
     "type": "pairs",
     "title": "An open model before and after training on one job's tasks",

@@ -16,7 +16,7 @@
   "venue": "cluster",
   "gist": "vLLM's maintainers describe serving Z.ai's GLM-5.4, a 754B mixture-of-experts model that runs its middle 28 layers twice. The engine unrolls 78 stored layers into 106 slots; second-pass slots share weights and keep a cache of only their last 128 tokens. Attention kernels are fitted separately for NVIDIA, AMD and Huawei chips. On GB300 their replay of agent sessions gave 465 tok/s for one session and 65,600 tok/s per GPU at 512.",
   "changes": "The first looped flagship with public weights and a serving recipe in an open engine. Every token gets two passes, so depth is served but nothing yet chooses it per request. A trainer that matches the served model bit for bit shipped alongside.",
-  "caveats": "The maintainers' own unofficial runs of 13 December; the model is not on the public board, and the pull request adding it was still open on 24 December. No GLM-5.3 row sits beside it, so nothing prices the loop in serving. Acceptance lengths are synthetic. The long-prompt prefill layout sets the second pass's sliding-window cache option to false; the post does not say what that costs. No agent is credited.",
+  "caveats": "The headline speeds are the maintainers' own unofficial runs of 13 December, with synthetic acceptance lengths. The public board has since run the model on eight B300s and eight MI355Xs, but its GLM-5.3 rows on that chip use FP4 weights, so nothing prices the loop cleanly. The pull request was still open on 25 December. The long-prompt layout drops a cache option without saying what that costs.",
   "numbers": [
     {
       "metric": "Speed for one agent session",
@@ -52,6 +52,13 @@
       "baseline": "any mismatch shows as a non-zero divergence; here it was exactly zero at every step",
       "verification": "self-reported",
       "setup": "rank-32 adapter merged and requantised to MXFP8 after each step, 32 GB200s"
+    },
+    {
+      "metric": "Public board, one session, median speed per user",
+      "value": "339 tok/s in SGLang, 271 in vLLM",
+      "baseline": "GLM-5.3 in SGLang on the same chips gave 379 on 19 December, but with FP4 weights",
+      "verification": "public-run",
+      "setup": "eight B300s, FP8, 24 December; vLLM on eight MI355Xs gave 145"
     }
   ],
   "bears_on": [
@@ -84,6 +91,10 @@
     {
       "label": "vLLM pull request, open on 24 Dec",
       "url": "https://github.com/vllm-project/vllm/pull/77220"
+    },
+    {
+      "label": "Board run of 24 Dec (vLLM, B300)",
+      "url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/51389382749"
     }
   ],
   "read": "opened",

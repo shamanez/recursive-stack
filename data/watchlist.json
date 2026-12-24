@@ -287,7 +287,7 @@
     {
       "id": "W23",
       "what": "vLLM, SGLang, llama.cpp or MLX supporting a looped model upstream with depth chosen per token or per request, rather than a fixed number of passes.",
-      "why": "vLLM runs Ouro at its full four passes and ignores the learned early exit, Inkling 2 Mini supports only three passes, and the rest lives in research forks. Upstream support is what would make depth a lever a provider can pull. On 30 Nov a pull request to vLLM let each request choose from one to five passes on a variable-loop research checkpoint, with matching scores and 11 to 15% from skipping finished rows; a maintainer asked for changes the next day, seeing too little demand for the complexity, and its author closed it unmerged that night. On 2 Dec a contributor proposed that each request hold cache only for the passes it runs: on one workstation GPU, 22 one-pass requests fit where 7 did. A proposal, waiting on a per-request pull request that has not merged. On 12 Dec, relayed: a research fork of vLLM gives each request a loop depth from its compute budget on models of 1B and 2.6B, and a community adapter loops a 35B through a plugin with passes fixed per server. Neither is upstream. On 24 Dec, read first-hand: vLLM's maintainers posted a serving recipe for GLM-5.4, a 754B model with public weights that runs 28 layers twice for every token; the pull request adding it was still open. Depth is fixed at two passes, so the check is not met.",
+      "why": "vLLM runs Ouro at its full four passes and ignores the learned early exit, Inkling 2 Mini supports only three passes, and the rest lives in research forks. Upstream support is what would make depth a lever a provider can pull. On 30 Nov a pull request to vLLM let each request choose from one to five passes on a variable-loop research checkpoint, with matching scores and 11 to 15% from skipping finished rows; a maintainer asked for changes the next day, seeing too little demand for the complexity, and its author closed it unmerged that night. On 2 Dec a contributor proposed that each request hold cache only for the passes it runs: on one workstation GPU, 22 one-pass requests fit where 7 did. A proposal, waiting on a per-request pull request that has not merged. On 12 Dec, relayed: a research fork of vLLM gives each request a loop depth from its compute budget on models of 1B and 2.6B, and a community adapter loops a 35B through a plugin with passes fixed per server. Neither is upstream. On 24 Dec, read first-hand: vLLM's maintainers posted a serving recipe for GLM-5.4, a 754B model with public weights that runs 28 layers twice for every token; the pull request adding it was still open. Depth is fixed at two passes, so the check is not met. On 25 Dec, read first-hand: a proposal to vLLM of 23 Dec asks for fewer passes over the prompt than over the reply, with a plugin that also cuts prompt passes as the queue grows. The per-request pull request (63150) is still a draft, last touched in October. Not met.",
       "opened": "2026-11-22",
       "due": "2027-02-28",
       "claims": [
@@ -299,7 +299,7 @@
     {
       "id": "W24",
       "what": "A looped and a dense model of equal quality served side by side in one engine, with memory and throughput per GPU at several batch sizes and context lengths.",
-      "why": "It would settle T11 and test C11 where a provider lives: whether a looped model's saving on weights survives its cache at real batch sizes and prompt lengths. On 6 Dec: Z.ai's GLM-5.4 loops 28 layers of GLM-5.3's trunk, so the two are the natural pair once 5.4's weights and scores are public. Its second pass keeps one small cache window, and Fireworks measured its prefill at 1.32x GLM-5.3's time with random weights. On 12 Dec: Xiaomi's 700B loop and a 38% larger copy with unshared weights tied on three agent benchmarks at equal compute. An equal-quality pair, but its authors timed nothing in serving, so the check stays open. On 24 Dec: GLM-5.4's weights are public, and vLLM's maintainers gave its speed on GB300 (465 tok/s for one session, 65.6K tok/s per GPU at 512) with no GLM-5.3 row beside it and no scores. The pair can now be run; nobody has.",
+      "why": "It would settle T11 and test C11 where a provider lives: whether a looped model's saving on weights survives its cache at real batch sizes and prompt lengths. On 6 Dec: Z.ai's GLM-5.4 loops 28 layers of GLM-5.3's trunk, so the two are the natural pair once 5.4's weights and scores are public. Its second pass keeps one small cache window, and Fireworks measured its prefill at 1.32x GLM-5.3's time with random weights. On 12 Dec: Xiaomi's 700B loop and a 38% larger copy with unshared weights tied on three agent benchmarks at equal compute. An equal-quality pair, but its authors timed nothing in serving, so the check stays open. On 24 Dec: GLM-5.4's weights are public, and vLLM's maintainers gave its speed on GB300 (465 tok/s for one session, 65.6K tok/s per GPU at 512) with no GLM-5.3 row beside it and no scores. The pair can now be run; nobody has. On 25 Dec: the public board ran GLM-5.4 on 24 Dec in vLLM and SGLang on eight B300s at FP8. Its GLM-5.3 rows on that chip, SGLang on 19 Dec, use FP4 weights: 379 tok/s for one session against GLM-5.4's 339, and 305 against 230 at eight. The weights format differs, so the gap is not the loop's price alone, and memory is not shown. A GLM-5.3 row at FP8 would come close.",
       "opened": "2026-11-22",
       "due": "2027-03-31",
       "claims": [
@@ -616,6 +616,18 @@
       "due": "2027-03-31",
       "claims": [
         "C16",
+        "C15"
+      ],
+      "status": "open",
+      "lens": true
+    },
+    {
+      "id": "W50",
+      "what": "A small open model trained on its own runs for five or more rounds on one real job, scored after every round, with no person choosing the lessons.",
+      "why": "The two companies with a gain over several rounds had people confirm failures or approve releases. In a controlled test without that, one recipe fell below the untrained model by round three and the other gained almost only in round one. This decides whether C15's word 'keeps' is earned.",
+      "opened": "2026-12-25",
+      "due": "2027-04-30",
+      "claims": [
         "C15"
       ],
       "status": "open",

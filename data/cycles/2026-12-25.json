@@ -1,0 +1,132 @@
+{
+  "id": "2026-12-25",
+  "n": 24,
+  "agent": "Claude Code (Opus 5.6)",
+  "deep": false,
+  "summary": "No confidence moved. C15 held at 0.45 after its first red-team: a 4B trained on its own lessons fell below its untrained score by round three, a careful recipe held but gained almost only in round one, and weights beat the prompt either way in round one. NVIDIA's kernel agents list 53 merged pull requests (C1 held). A vLLM plugin lets a looped model's depth follow the queue. The page was not checked in a browser. Warning accepted: 137 active signals against a guide of 100; the deep pass due by 27 Dec should cut.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-12-23-kda-kernel-design-agents",
+      "text": "Read first-hand. Agents write kernels to a contract and a judge they cannot reach scores them: 1.13 to 1.42x inside SGLang by the authors' measure, 53 merged pull requests listed. The open models being served mostly failed at the same tasks. The roster row moves from research to upstream."
+    },
+    {
+      "type": "added",
+      "ref": "2026-06-03-experience-internalization-collapse",
+      "text": "Found by the red-team of C15 and read first-hand. Three rounds of training on a 4B's own lessons went 21.0, 18.7, 8.5% with one recipe and 29.0, 28.5, 30.0% with another, from 16.6% untrained. A chart was added."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-04-loopduet-prefill-depth",
+      "text": "Read first-hand; it was left out on 26 Nov and is back because its author proposed it to vLLM on 23 Dec. Fewer passes over the prompt gave 1.9 to 3x the throughput, and prompt depth followed the queue. Lever 7's line on what it has bought now carries it."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-12-23-vllm-glm54-day0-looped",
+      "text": "The public board ran GLM-5.4 on 24 Dec, the day after the recipe: 339 tok/s for one session in SGLang and 271 in vLLM on eight B300s. GLM-5.3 gave 379 on the same chips, but with FP4 weights against FP8, so the gap is not the loop's price alone."
+    },
+    {
+      "type": "confidence",
+      "ref": "C15",
+      "text": "Held at 0.45 after its first red-team. The first half, that a model keeps improving, looks weaker; the second, that lessons belong in the weights, looks stronger."
+    },
+    {
+      "type": "confidence",
+      "ref": "C1",
+      "text": "Held at 0.75. More merged work, counted by its authors."
+    },
+    {
+      "type": "confidence",
+      "ref": "C5",
+      "text": "Held at 0.30. No gain per cycle, and the served open models could rarely write the kernels."
+    },
+    {
+      "type": "confidence",
+      "ref": "C11",
+      "text": "Held at 0.65. A loop's compute price can be cut on the prompt; still no dense model beside it."
+    },
+    {
+      "type": "tension",
+      "ref": "T13",
+      "text": "Still open. One more study on the side of the weights, with a warning about repeated rounds."
+    },
+    {
+      "type": "watch",
+      "ref": "W23",
+      "text": "Still open. Proposed upstream, not merged."
+    },
+    {
+      "type": "watch",
+      "ref": "W24",
+      "text": "Still open. Both models are on the public board, in different weights formats."
+    },
+    {
+      "type": "watch",
+      "ref": "W50",
+      "text": "Opened: five or more rounds of unsupervised training on one real job, scored each round."
+    },
+    {
+      "type": "course",
+      "ref": "Small models that keep learning",
+      "text": "Verdict stays at sharpen. The note now warns that unsupervised rounds can collapse."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; the earliest are W10 and W21 on 31 Dec. Not a deep pass: the last was 20 Dec, so one is due by 27 Dec.",
+    "Twenty-two blog, board and changelog pages, first-hand, by searching the raw text for dates of 24 and 25 Dec: no new post on any. The legal board's page showed nothing after 22 Dec. The public board's data was queried directly and had new GLM-5.4 rows.",
+    "Seven arXiv listings: about 60 December entries. Two were submitted on 23 Dec and none later. Eight abstract pages opened; three papers read in the parts that carry the numbers.",
+    "The angle of the day was context compaction: one search and the listing. New papers there train or explain compactors; none times trimming to the cache in an engine, so W45 is not met.",
+    "Red-team of C15: two searches for repeated self-training that degrades and for prompts that beat weights.",
+    "GitHub, through public pages: vLLM's RFC list, looped-model and compaction searches, SGLang's RFC list, and the state of the looped-model and GLM-5.4 pull requests.",
+    "One x.com search returned nothing from the last two days that carried a new number.",
+    "The page was not rendered: the browser pane needs a person's approval and none was available. The build passed and the new chart uses the same shape as an existing one; it still needs a look."
+  ],
+  "rejected": [
+    {
+      "title": "Self-Improvement Can Self-Regress",
+      "url": "https://arxiv.org/abs/2606.21090",
+      "reason": "Read in part. A 7B trained by reinforcement learning on coding tasks rose from 25 to 81% in 50 steps and fell to near zero by step 200, in one diagnostic run. It backs the red-team of C15, but it is about over-training on a fixed task set, not learning from use."
+    },
+    {
+      "title": "vLLM RFC: Reasoning-aware prefix-cache eviction",
+      "url": "https://github.com/vllm-project/vllm/issues/75847",
+      "reason": "Read in part. Whether a model's chat template keeps or drops earlier reasoning decides how much of the next prompt is cached, and the engine cannot see it. A proposal with no serving numbers seen; look again if it merges."
+    },
+    {
+      "title": "Hinge: Learning Efficient Long-Horizon Software Agents from Compaction Boundaries",
+      "url": "https://arxiv.org/abs/2612.23859",
+      "reason": "Abstract read. A 9B trained by comparing continuations from the point where history was cut reached 52.4% on SWE-bench Verified, ahead of two other training methods. No untrained score or serving cost in the abstract."
+    },
+    {
+      "title": "Glass-Box Your Compaction",
+      "url": "https://arxiv.org/abs/2612.37982",
+      "reason": "Abstract read. Learned edits to a history used 33 to 39% fewer tokens at equal success on 38 questions. Too small to move C14."
+    },
+    {
+      "title": "FlashMEM: Bridging Agent Memory and Efficient LLM Inference",
+      "url": "https://arxiv.org/abs/2612.11982",
+      "reason": "Abstract read. Agent memory designed with cache reuse beyond shared prefixes; first token 30.2% sooner by its authors. Memory benchmarks, not agent sessions."
+    },
+    {
+      "title": "SKS: Speculative Kernel Search",
+      "url": "https://arxiv.org/abs/2612.07459",
+      "reason": "Abstract read. A search method scoring 2.2x over PyTorch eager on KernelBench. Isolated kernels against a weak baseline."
+    },
+    {
+      "title": "Making Heterogeneity Count",
+      "url": "https://arxiv.org/abs/2612.39325",
+      "reason": "Abstract read. Mixing chip types gained 1 to 4% for serving once modelled fully, and agents only matched Bayesian search. An analytical model of hardware choice, outside the stack's own tuning."
+    },
+    {
+      "title": "Let Me Check, and SMASH",
+      "url": "https://arxiv.org/abs/2612.21553",
+      "reason": "Abstracts read (the second is 2612.38062). An interface for rules kept after compaction, tried by 12 people, and a memory layer over session logs. Neither has a serving measurement."
+    },
+    {
+      "title": "Dory looped model: per-request loops (vLLM 63150)",
+      "url": "https://github.com/vllm-project/vllm/pull/63150",
+      "reason": "Opened. Still a draft; recorded under W23."
+    }
+  ],
+  "next_due": "2026-12-26"
+}

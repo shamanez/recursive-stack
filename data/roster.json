@@ -786,10 +786,11 @@
       "kind": "Chip vendor with academics",
       "when": "2026-05",
       "means": "agent",
-      "stage": "research",
-      "gist": "A contract, plan and verify workflow for coding agents on CUDA kernels. Took the top three places in the MLSys kernel contest.",
-      "url": "https://github.com/NVlabs/kda",
-      "read": "opened"
+      "stage": "upstream",
+      "gist": "Agents write kernels to a contract, scored by a judge they cannot reach. 53 pull requests merged, 43 in SGLang; first place in one serving contest.",
+      "read": "opened",
+      "updated": "2026-12-23",
+      "signal": "2026-12-23-kda-kernel-design-agents"
     },
     {
       "who": "University of Washington",

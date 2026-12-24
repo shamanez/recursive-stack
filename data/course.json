@@ -1,6 +1,6 @@
 {
   "_about": "The steering note for the human reader. reader_framing is their own working view in close to their own words; only they change it (via inbox.md). Every sweep re-judges each verdict against the current evidence and rewrites the rest.",
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "reader_framing": "Inference is becoming adaptive: not only load-aware but task-aware and system-aware, fitting itself to what is asked, to the traffic it sees and to what you have. Post-training is part of that: draft models trained for the workload, small models adapted to a codebase, models updated by online reinforcement learning and swapped in while serving. Agents tuning the stack, open and frontier models side by side, routing, speculative decoders and tuning for a domain are all parts of that one move, and I want to know how to build such a system. I also expect three things to matter more for small models and local use, though I may be wrong: continual learning, in the harness and the tasks as well as the model; context compaction; and reinforcement-learning environments built for one task.",
   "verdicts": [
     {
@@ -42,8 +42,8 @@
     {
       "part": "Small models that keep learning",
       "verdict": "sharpen",
-      "short": "Real at two companies. Fit the harness first; whether lessons belong in prompt or weights is disputed.",
-      "note": "You are right that it matters, and you were right to name the harness. Meituan replaced a frontier model in customer service with a 31B that it retrained five times on its own confirmed failures; confirmed bad conversations fell from 6.42 to 1.97%, against 4.60% for the frontier model. Shopify did much the same in six rounds. But the first gain is usually not learning at all. On seven narrow office tasks, rewriting the harness took a 30B from 29 to 78% before any training, and training it carelessly afterwards lost 15 of those points. After that, sources split. One study found replaying past runs in the prompt beat training a 9B, 49.4 to 37.0%. Two others found the reverse: a 9B's own notes saved it nothing, and a long playbook in the prompt slowed every request where an adapter did not. For you as a provider the split decides what to build, a trainer or more cache memory. Nobody has priced both on the same work."
+      "short": "Real at two companies. Unsupervised rounds can collapse; fit the harness first, and check every round.",
+      "note": "You are right that it matters, and you were right to name the harness. Meituan replaced a frontier model in customer service with a 31B that it retrained five times on its own confirmed failures; confirmed bad conversations fell from 6.42 to 1.97%, against 4.60% for the frontier model. Shopify did much the same in six rounds. But the first gain is usually not learning at all. On seven narrow office tasks, rewriting the harness took a 30B from 29 to 78% before any training, and training it carelessly afterwards lost 15 of those points. After that, sources split. One study found replaying past runs in the prompt beat training a 9B, 49.4 to 37.0%. Two others found the reverse: a 9B's own notes saved it nothing, and a long playbook in the prompt slowed every request where an adapter did not. For you as a provider the split decides what to build, a trainer or more cache memory. Nobody has priced both on the same work. A caution from 25 December: in a controlled test, a 4B trained on its own lessons fell below its untrained score by the third round. Picking lessons for each step stopped the fall, but nearly all the gain still came in round one. So treat keeping on learning as something to measure each round, with the old weights ready to restore."
     },
     {
       "part": "Context compaction",

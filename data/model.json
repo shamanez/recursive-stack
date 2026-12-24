@@ -161,7 +161,8 @@
         "2026-05-20-inferencebench",
         "2026-10-09-blis-simulate-before-you-scale",
         "2026-12-09-shadowsched",
-        "2026-12-11-kcert"
+        "2026-12-11-kcert",
+        "2026-12-23-kda-kernel-design-agents"
       ]
     },
     {

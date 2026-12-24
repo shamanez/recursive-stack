@@ -1,0 +1,62 @@
+{
+  "id": "2026-11-04-loopduet-prefill-depth",
+  "title": "Not All Loops Cost the Same: Phase-Dependent Depth for Serving Looped Transformers",
+  "url": "https://arxiv.org/abs/2611.07211",
+  "org": "Affiliations not recorded",
+  "authors": "Zhixu Du, Yuhan Cheng, Hai \"Helen\" Li, Yiran Chen",
+  "published": "2026-11-04",
+  "added": "2026-12-25",
+  "kind": "paper",
+  "layers": [
+    "model",
+    "engine",
+    "serving"
+  ],
+  "mechanism": "online",
+  "venue": "cluster",
+  "gist": "A looped model need not run every pass on every prompt token. LoopDuet, a vLLM plugin, runs fewer passes over the prompt and full passes on its last token and on the reply, with no retraining. A controller then cuts prompt passes further when requests queue and restores them when the queue clears. Its author proposed it to vLLM on 23 December.",
+  "changes": "The first system here where depth follows the load, which lever 7 listed without a measured case. It also cuts the compute price of a loop where agent traffic pays most, on the prompt.",
+  "caveats": "Authors' own runs on two small research models with weak scores, one A100, one question set. Prefix caching was off, and a cache built at one prompt depth is wrong for another, so agent sessions that re-read history are untested. A strong burst still missed the target for one request in eight. A proposal, not merged.",
+  "numbers": [
+    {
+      "metric": "Throughput with 8 prompt passes instead of 32",
+      "value": "2.98x (9.16 to 27.32 requests/s), accuracy down 0.07 points",
+      "baseline": "the same model at 32 passes throughout",
+      "verification": "self-reported",
+      "setup": "recurrent OLMo-2, 64 concurrent, one A100, vLLM 0.14.1"
+    },
+    {
+      "metric": "Throughput with 16 prompt passes instead of 32",
+      "value": "1.87x (0.98 to 1.82 requests/s), accuracy down 0.09 points",
+      "baseline": "the same model at 32 passes throughout",
+      "verification": "self-reported",
+      "setup": "Huginn, 64 concurrent, one A100"
+    },
+    {
+      "metric": "Requests answered within a second at 60 a second",
+      "value": "100%, accuracy 37.27",
+      "baseline": "fixed at four passes: 8.6%, accuracy 38.04; fixed at three: 100%, 36.35",
+      "verification": "self-reported",
+      "setup": "OLMo-2, prompt passes moved between two and four by queue age"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C11",
+      "direction": "complicates",
+      "note": "Much of a loop's extra compute sits on prompt tokens that do not need it, so the penalty where compute binds may be smaller than the claim assumes. No dense model was compared."
+    }
+  ],
+  "also": [
+    {
+      "label": "vLLM proposal of 23 Dec",
+      "url": "https://github.com/vllm-project/vllm/issues/77322"
+    },
+    {
+      "label": "Code",
+      "url": "https://github.com/ZhixuDu/LoopDuet"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

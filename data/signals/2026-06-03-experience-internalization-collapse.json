@@ -1,0 +1,62 @@
+{
+  "id": "2026-06-03-experience-internalization-collapse",
+  "title": "Rethinking Continual Experience Internalization for Self-Evolving LLM Agents",
+  "url": "https://arxiv.org/abs/2606.04703",
+  "org": "Not shown on the abstract page; code under RUCBM on GitHub",
+  "published": "2026-06-03",
+  "added": "2026-12-25",
+  "kind": "paper",
+  "layers": [
+    "model"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "A 4B and an 8B model answer web-research questions, write down lessons from their own runs, and are trained to behave as if they had those lessons in the prompt. Then they do it again, three rounds in all. The paper compares kinds of lesson, ways of feeding them in, and whose runs to train on.",
+  "changes": "The first controlled look at round after round, which C15 depends on. One recipe ends below the untrained model by round three. A careful one holds, but nearly all of its gain comes in round one. In the 4B's own lessons, weights still beat the prompt.",
+  "caveats": "Research questions, not a repeated job, so it tests the method more than the claim. Three rounds, one or three runs per question, no error bars. The prompt baseline is the untrained model with its lessons in context. Training cost is not compared with the longer prompt.",
+  "numbers": [
+    {
+      "metric": "4B, own lessons, whole list given at once, by round",
+      "value": "21.0, 18.7, 8.5%",
+      "baseline": "16.6% untrained",
+      "verification": "self-reported",
+      "setup": "WebWalkerQA, one run per question"
+    },
+    {
+      "metric": "4B, own lessons, picked for each step, by round",
+      "value": "29.0, 28.5, 30.0%",
+      "baseline": "16.6% untrained; 18.5% with the lessons in the prompt",
+      "verification": "self-reported",
+      "setup": "Same test and training method"
+    },
+    {
+      "metric": "4B, a stronger model's lessons, picked for each step, by round",
+      "value": "30.6, 30.7, 33.1%",
+      "baseline": "16.6% untrained; 25.9% with those lessons in the prompt",
+      "verification": "self-reported",
+      "setup": "Same test and training method"
+    },
+    {
+      "metric": "Answers given without any search after round three",
+      "value": "63.82%",
+      "baseline": "0% when lessons were picked for each step",
+      "verification": "self-reported",
+      "setup": "Whole list given at once"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C15",
+      "direction": "complicates",
+      "note": "Trained lessons beat the same lessons in the prompt, 29.0 to 18.5%. But repeated rounds either collapsed or stayed level, so steady improvement is not shown."
+    }
+  ],
+  "also": [
+    {
+      "label": "Code and data",
+      "url": "https://github.com/RUCBM/ExpInternalization"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

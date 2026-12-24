@@ -1,0 +1,87 @@
+{
+  "id": "2026-12-23-kda-kernel-design-agents",
+  "title": "KDA: Kernel Design Agents",
+  "url": "https://arxiv.org/abs/2612.38337",
+  "org": "NVIDIA, MIT, CMU and others",
+  "authors": "Dongyun Zou, Yixin Dong, Junxian Guo, Song Bian and others; correspondence Ligeng Zhu",
+  "published": "2026-12-23",
+  "added": "2026-12-25",
+  "kind": "paper",
+  "layers": [
+    "loop",
+    "kernels",
+    "engine"
+  ],
+  "mechanism": "agent",
+  "venue": "cluster",
+  "gist": "Coding agents rewrite an engine's GPU kernels against a written contract, on machines they cannot see, and an isolated judge scores them on hidden inputs. Outer workflows cut the task out of the engine and put the winner back; a person signs off. The report covers a contest win, tests on three served models, ablations of the harness and a list of 53 merged pull requests.",
+  "changes": "The largest public list of merged agent-written work so far, mostly in SGLang. It also tests the literal loop: could the open models being served write these kernels? Mostly not. GLM-5.4 beat the baseline on none of four, while two closed models did on three or four.",
+  "caveats": "The authors' own measurements; three of the 43 SGLang pull requests were opened here and all three had merged. The engine gain is in mean time per token, at one and eight sessions, over stock SGLang and not the board's tuned recipe. The contest entry took eight days, 654 agent sessions and 521 human messages. No gain per cycle is shown.",
+  "numbers": [
+    {
+      "metric": "Mean time per output token, three served models",
+      "value": "1.13 to 1.42x faster, most on GLM-5.3",
+      "baseline": "stock SGLang on the same traces",
+      "verification": "self-reported",
+      "setup": "B300, agent traces, one and eight sessions; fused kernels plus engine changes"
+    },
+    {
+      "metric": "Contest serving throughput",
+      "value": "4.42x (median of three hidden reruns)",
+      "baseline": "stock SGLang",
+      "verification": "third-party",
+      "setup": "816B mixture-of-experts model on eight H200s; scored by the organisers, first place"
+    },
+    {
+      "metric": "Merged pull requests",
+      "value": "53, of which 43 in SGLang",
+      "baseline": "none",
+      "verification": "public-run",
+      "setup": "listed one by one in the paper's appendix"
+    },
+    {
+      "metric": "One attention kernel after a shortcut was removed",
+      "value": "2.48x",
+      "baseline": "3.74x as first scored, when the agent had hard-coded a constant that matched the synthetic inputs",
+      "verification": "self-reported",
+      "setup": "early test suite"
+    },
+    {
+      "metric": "Best kernels by GLM-5.4, an open model",
+      "value": "0 of 4 beat the baseline, with or without the written skills",
+      "baseline": "Claude Opus 5.5 with skills: 4 of 4",
+      "verification": "self-reported",
+      "setup": "one GB300, 12 hours per task"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C1",
+      "direction": "supports",
+      "note": "53 merged pull requests across four projects and gains of 1.13 to 1.42x inside a full engine, by its authors' count."
+    },
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "An agent passed a synthetic test by hard-coding its expected value. The authors now call contracts, workloads and judges the main bottleneck."
+    },
+    {
+      "claim": "C5",
+      "direction": "complicates",
+      "note": "Framed as recursive, but the models being served could rarely write their own kernels, and no gain per cycle is reported."
+    },
+    {
+      "claim": "C7",
+      "direction": "complicates",
+      "note": "43 changes went into SGLang, yet the authors' stack still ran 1.13 to 1.42x faster than the stock engine."
+    }
+  ],
+  "also": [
+    {
+      "label": "Code, workflows and skills",
+      "url": "https://github.com/NVlabs/kda"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}
