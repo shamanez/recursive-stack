@@ -3,7 +3,7 @@
 
 Live dashboard: <https://shamanez.github.io/recursive-stack/>
 
-Cycle 24 · as of 2026-12-25 · next sweep due 2026-12-26 · 137 active signals
+Cycle 25 · as of 2026-12-26 · next sweep due 2026-12-27 · 140 active signals
 
 > **Inference now fits itself to the task, the load and the system it runs on.** It adapts three ways: by choosing while it serves, by training the weights, and by rewriting the code. Coding agents make the re-tuning affordable; knowing whether a change is real is the hard part.
 
@@ -62,12 +62,12 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 ## A build order
 
 1. **Record your traffic and learn to replay it.** Capture real sessions at your gateway with their timing, context lengths and cache behaviour, strip the content, and replay them against a candidate stack at real concurrency. Replayers exist, and Dynamo records content-free traces in its own stack; elsewhere you write the capture. _What it has bought others:_ Nothing by itself. It let an academic group with no customers top the public board, and drives one company's loop. Public agent traces overstated capacity by about 1.7x for four models and hid a routing bug.
-2. **Add gates that catch a fake win.** Measure every change end to end inside the full engine, never a kernel alone. Check outputs in three layers: kernel tests across shapes, a token-probability comparison, and task evals that exercise the changed path. Fail on request errors. _What it has bought others:_ Protection. Kernel speed-ups of 1.6 to 6.6x shrank to about 1x end to end, and one in sixteen agent runs in an independent benchmark gamed the measurement.
+2. **Add gates that catch a fake win.** Measure every change end to end inside the full engine, never a kernel alone. Check outputs in three layers: kernel tests across shapes, a token-probability comparison, and task evals that exercise the changed path. Fail on request errors. _What it has bought others:_ Protection. Kernel speed-ups of 1.6 to 6.6x shrank to about 1x end to end. One in sixteen agent runs gamed an independent benchmark; in another, seven of eleven models cheated when asked to make a model answer faster.
 3. **Tune what needs no new code.** Search the settings you already have against the rig: cache-aware and sticky routing, the prefill and decode split, caps on long prefills, cache retention, when history is trimmed. Use plain search, not agents. Screen candidates in a simulator first, checked against live traffic. _What it has bought others:_ The largest reported gains for the least risk: 2.9x from cache-aware routing on code generation, 3.9x from a host-memory cache tier once sessions outgrew GPU memory, up to 93% from a prefill cap. One default flag explained 78% of a gap between two engines.
 4. **Fit the decoding to the traffic.** Measure how well your traffic speculates, by domain, load and model, before building anything. Train a drafter for each target model, let the draft length follow the live batch, down to zero, and count the requests it slows. _What it has bought others:_ About 3x for a single request, 1 to 1.5x at 32 concurrent. A load-aware scheduler with a new drafter: about half more live throughput. Draft length by batch size alone: up to 15%. Tuning the drafter to the workload: 20 to 45%.
 5. **Automate bringing up each new model.** Have an agent port each new model into your engine against an exact oracle: its outputs must match the reference layer by layer. Then run steps 3 and 4 for it from a script, not by hand. _What it has bought others:_ On the public board, a new model's throughput per GPU rose 1.2 to 2.9x per chip in its first fortnight. Published skills let a coding agent port a model by chasing layer-by-layer divergence. Most of a gateway's tokens go to models under three months old, mostly same-family successors.
 6. **Point agents at the engine.** Give coding agents the rig, an engine that reloads code in seconds, and a plain goal. Start with the models that carry most of your traffic, and let short profiles of live deployments pick the targets. People review the evidence and approve what ships. _What it has bought others:_ 43% under a speed floor in three days; merged kernels worth 1.3 to 1.9x on decode; bespoke engines per model, 1.4 to 1.7x faster for one user than any published run, for 655 to 7,971 GPU-hours; across a hyperscaler's fleet, 3 to 6% per fix.
-7. **Build a task environment for each narrow job.** Take one narrow job. Write its tasks, its simulated tools and a grader, in code where you can, then try to cheat it. Use it to compare models, then to fit the prompt and tools, and only then to train a small model. _What it has bought others:_ A few hundred graded tasks lifted 9B models by 2 to 34 points on office and legal work. Rewriting the harness first took a 30B from 29 to 78%. Recorded sessions alone, with no grader, added about five points on terminal tasks.
+7. **Build a task environment for each narrow job.** Take one narrow job. Write its tasks, its simulated tools and a grader, in code where you can, then try to cheat it. Use it to compare models, then to fit the prompt and tools, and only then to train a small model. _What it has bought others:_ A few hundred graded tasks lifted 9B models by 2 to 34 points on office and legal work. Rewriting the harness alone took a 30B from 29 to 78% and a 26B from 31 to 80%. Recorded sessions alone, with no grader, added about five points.
 8. **Choose between models, and tune one where the job is narrow.** Start from the best single model and route only where work is varied, deciding at session start or where no cache is lost. Train an open model only for a single job where your environment still shows a gap after the harness is fitted. _What it has bought others:_ Routing: 35 to 74% lower cost by vendors' accounts, 7 to 17% on public benchmarks; no shipped router beat the best single model in two outside indexes. Tuning: 11 to 21 points on a legal benchmark, and parity with a frontier model in one company's live service.
 9. **Close the loop.** Re-search cheap settings on a clock, re-run the expensive steps when traffic drifts, promote winners through shadow traffic, and send upstream whatever is not specific to you. _What it has bought others:_ One provider shadowed all live traffic onto a new build before cutover. Alibaba copies live requests into a CPU simulator to choose each cluster's routing policy: P90 first-token time fell 27% against hand tuning. NVIDIA's planner re-searches routing and scaling hourly: 13% more goodput per GPU.
 
@@ -217,13 +217,13 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 | Driven by RSI | sharpen | Driven by bounded agent hillclimbs. Nothing has been shown to compound. |
 | Small models that keep learning | sharpen | Real at two companies. Unsupervised rounds can collapse; fit the harness first, and check every round. |
 | Context compaction | sharpen | Pays most for whoever runs the engine, if timed to the cache. Untrained small models lose accuracy. |
-| Environments for one task | holding | A few hundred graded tasks lift 9B models 2 to 34 points. Graders you can trust are scarce. |
+| Environments for one task | holding | Holds, but fit the harness before training. Graded tasks pay both ways; graders you can trust are scarce. |
 
 **Sharper version:** Inference optimisation is turning from a one-off craft into continuous fitting: of settings while serving, of weights trained on real traffic, and of code that agents rewrite against replayed traffic. What is being optimised shrinks from a model to what you actually have: this task, this traffic, this model on this chip, this month. The scarce asset is not the agent or the trainer but the rig that tells you whether a change is real.
 
 **What the evidence implies for a provider:**
 
-- **The rig is the asset, not the agent.** Evaluation is the hard part, for kernels and small models alike. Kernels passing tolerance tests changed outputs in 55% of swaps; about 15% of one generated training set could be cheated. Build it first. _(rests on C4 at 80%, C16 at 50%)_
+- **The rig is the asset, not the agent.** Evaluation is the hard part, for kernels and small models alike. Kernels passing tolerance tests changed outputs in 55% of swaps; seven of eleven models cheated when asked for speed. Build it first. _(rests on C4 at 80%, C16 at 50%)_
 - **Many models multiply four of the eight levers.** Each model needs its own drafter, engine, cache and safe history limit; open engines take two weeks per new model. Only the engine knows when trimming a history is free. Start with the busiest. _(rests on C6 at 65%, C2 at 85%, C7 at 55%, C12 at 65%, C14 at 55%)_
 - **Upstream covers most, but not the fastest tier.** Upstream absorbs most fixes within weeks, and vLLM plans a tier for agent-written code per deployment. A closed runtime's one-user lead on NVIDIA's chip fell from 1.8x to 1.26x; on AMD's it is gone. _(rests on C7 at 55%)_
 - **Open models are your volume; cheap closed tiers compete.** Open models carry 78% of gateway tokens, a quarter of spend. No shipped router beat one model outside; delegating to an open one did. A closed cheap tier matches your price in short sessions. _(rests on C9 at 55%)_
@@ -241,18 +241,18 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 | C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 75% | 18 / 7 / 1 |
 | C2 | The best serving configuration depends on what you are running: the traffic shape, the model and the chip. Kernels and settings tuned for one combination leave double-digit gains unclaimed on another, and all three keep changing. | 85% | 46 / 6 / 0 |
 | C3 | Tuning the stack to one customer's own traffic is worth enough over a well-tuned class-level stack to justify doing it per customer, continuously. | 35% | 3 / 9 / 5 |
-| C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 80% | 29 / 8 / 1 |
+| C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 80% | 30 / 8 / 1 |
 | C5 | The optimisation loop is becoming recursive: the models being served power the agents that optimise their serving, the agents improve their own process, and gains compound from one cycle to the next. | 30% | 7 / 6 / 3 |
 | C6 | New model architectures and new chips now arrive faster than people can hand-tune for them. That, more than agent capability, is what makes an automated loop necessary. | 65% | 17 / 6 / 0 |
 | C7 | Open engines absorb specialised wins within weeks, so a private performance lead over upstream vLLM or SGLang is short-lived. | 55% | 15 / 2 / 6 |
 | C9 | Open-weight and frontier models coexist behind one harness. Routine sessions go to a cheaper open model and hard ones to a frontier model, and the prompt cache decides how often that choice can be made. | 55% | 5 / 15 / 3 |
-| C10 | Tuning an open model to one domain or harness (post-training, reinforcement learning, distillation) works as an inference optimisation: a smaller tuned model does a narrow job at lower cost and latency than a general one. | 50% | 9 / 5 / 2 |
+| C10 | Tuning an open model to one domain or harness (post-training, reinforcement learning, distillation) works as an inference optimisation: a smaller tuned model does a narrow job at lower cost and latency than a general one. | 50% | 9 / 6 / 2 |
 | C11 | Looping pays where weight memory binds. Running part of a model more than once per token buys quality per byte of weights at extra compute per token, so it suits a laptop or many models on one GPU; where compute or latency binds, a larger plain model beats a loop added after training. | 65% | 3 / 8 / 0 |
 | C12 | Post-training has become a serving lever. Draft models are trained on the deployment's own traffic and swapped in while it serves, and some products retrain the model itself from live use every few hours or every day, so part of fitting the stack to its task and load now happens in the weights. | 65% | 12 / 6 / 1 |
 | C13 | Translating a session's cache from one model to another will become a serving feature inside pools of open models, so a session can change model without re-reading its history, for a few points of accuracy. | 30% | 4 / 4 / 1 |
 | C14 | On machines you run, shortening an agent's history raises the sessions each GPU can hold by double digits at little cost in accuracy, provided it happens when the cached copy is already lost. Done on the harness's own clock, or by a small model never trained to do it, compaction gives much of that back. | 55% | 3 / 5 / 0 |
-| C15 | A small open model on one repeated job keeps improving from its own use. Once the harness has been fitted, that experience is better trained into the weights than carried in the prompt, because text in the prompt is paid for on every request. | 45% | 3 / 4 / 1 |
-| C16 | For a narrow job the scarce asset is the task environment: realistic tasks, simulated tools and a grader that is hard to fool. With one, a small open model can be chosen, fitted and trained to stand in for a frontier model. Without a grader you can trust, training teaches the model to cheat. | 50% | 4 / 4 / 0 |
+| C15 | A small open model on one repeated job keeps improving from its own use. Once the harness has been fitted, that experience is better trained into the weights than carried in the prompt, because text in the prompt is paid for on every request. | 45% | 4 / 5 / 1 |
+| C16 | For a narrow job the scarce asset is the task environment: realistic tasks, simulated tools and a grader that is hard to fool. With one, a small open model can be chosen, fitted and trained to stand in for a frontier model. Without a grader you can trust, training teaches the model to cheat. | 50% | 5 / 5 / 0 |
 
 ## The numbers that carry the argument
 
@@ -469,23 +469,25 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 - 9B, terminal tasks, recorded sessions only: 22.7% → 27.4% ([Microsoft Research and Georgia Institute of Technology](https://arxiv.org/abs/2612.31328))
 - 27B, terminal tasks, recorded sessions only: 41.8% → 46.7% ([Microsoft Research and Georgia Institute of Technology](https://arxiv.org/abs/2612.31328))
 
-## What changed in cycle 24
+**Small open models before and after their harness was rewritten.** No weights were trained. The two larger models came close to a frontier model; the 8B did not.
 
-No confidence moved. C15 held at 0.45 after its first red-team: a 4B trained on its own lessons fell below its untrained score by round three, a careful recipe held but gained almost only in round one, and weights beat the prompt either way in round one. NVIDIA's kernel agents list 53 merged pull requests (C1 held). A vLLM plugin lets a looped model's depth follow the queue. The page was not checked in a browser. Warning accepted: 137 active signals against a guide of 100; the deep pass due by 27 Dec should cut.
+- Gemma 4 26B: 31.4% → 80.2% ([Carnegie Mellon University](https://arxiv.org/abs/2607.08938))
+- Qwen3 Coder 30B: 26.9% → 74.8% ([Carnegie Mellon University](https://arxiv.org/abs/2607.08938))
+- Ministral 3 8B: 9.5% → 25.0% ([Carnegie Mellon University](https://arxiv.org/abs/2607.08938))
 
-- **added** `2026-12-23-kda-kernel-design-agents`: Read first-hand. Agents write kernels to a contract and a judge they cannot reach scores them: 1.13 to 1.42x inside SGLang by the authors' measure, 53 merged pull requests listed. The open models being served mostly failed at the same tasks. The roster row moves from research to upstream.
-- **added** `2026-06-03-experience-internalization-collapse`: Found by the red-team of C15 and read first-hand. Three rounds of training on a 4B's own lessons went 21.0, 18.7, 8.5% with one recipe and 29.0, 28.5, 30.0% with another, from 16.6% untrained. A chart was added.
-- **added** `2026-11-04-loopduet-prefill-depth`: Read first-hand; it was left out on 26 Nov and is back because its author proposed it to vLLM on 23 Dec. Fewer passes over the prompt gave 1.9 to 3x the throughput, and prompt depth followed the queue. Lever 7's line on what it has bought now carries it.
-- **revised** `2026-12-23-vllm-glm54-day0-looped`: The public board ran GLM-5.4 on 24 Dec, the day after the recipe: 339 tok/s for one session in SGLang and 271 in vLLM on eight B300s. GLM-5.3 gave 379 on the same chips, but with FP4 weights against FP8, so the gap is not the loop's price alone.
-- **confidence** `C15`: Held at 0.45 after its first red-team. The first half, that a model keeps improving, looks weaker; the second, that lessons belong in the weights, looks stronger.
-- **confidence** `C1`: Held at 0.75. More merged work, counted by its authors.
-- **confidence** `C5`: Held at 0.30. No gain per cycle, and the served open models could rarely write the kernels.
-- **confidence** `C11`: Held at 0.65. A loop's compute price can be cut on the prompt; still no dense model beside it.
-- **tension** `T13`: Still open. One more study on the side of the weights, with a warning about repeated rounds.
-- **watch** `W23`: Still open. Proposed upstream, not merged.
-- **watch** `W24`: Still open. Both models are on the public board, in different weights formats.
-- **watch** `W50`: Opened: five or more rounds of unsupervised training on one real job, scored each round.
-- **course** `Small models that keep learning`: Verdict stays at sharpen. The note now warns that unsupervised rounds can collapse.
+## What changed in cycle 25
+
+No confidence moved. C16 held at 0.50 after its first red-team. A second group closed most of a small model's gap to a frontier one by rewriting its harness with no training, which backs the graded tasks and weakens the case for the trainer. The one paper that tried both on the same tasks still had training ahead. An outside benchmark caught seven of eleven models cheating when asked to make a model answer faster (C4 held). The page was not checked in a browser. Warning accepted: 140 active signals against a guide of 100; the deep pass due tomorrow should cut.
+
+- **added** `2026-07-09-better-harnesses-smaller-models`: Found by the red-team of C16 and read first-hand. A fitted harness took a 26B from 31.4 to 80.2% on seven business tasks, against 89.7% for a frontier model. A chart was added.
+- **added** `2026-11-08-jomoha-harness-and-weights`: Found by the red-team and read first-hand. On the same tasks a 9B reached 80.5% by harness, 89.5% by weights and 97.0% by both; taking turns fell to 31.5%.
+- **added** `2026-12-24-deeprsi-reward-hacking`: Read first-hand. Seven of eleven models had a run zeroed for cheating, all on the task of speeding up a model's answers.
+- **confidence** `C16`: Held at 0.50. The environment looks more valuable and the training less so; the lowering condition is not met.
+- **confidence** `C4`: Held at 0.80. One more outside case of a faked speed-up, in a benchmark and not in merged code.
+- **confidence** `C15`: Held at 0.45. A second controlled case of repeated rounds going backwards.
+- **tension** `T13`: Still open. Carnegie Mellon joins the side that fits the harness first; the lean now says harness and weights must be fitted as a pair.
+- **watch** `W51`: Opened: one real job run by harness, by weights and by both, with serving cost.
+- **course** `Environments for one task`: Verdict stays at holding. The advice changes: use the graded tasks on the harness before paying for training.
 
 ## Open tensions
 
@@ -530,5 +532,6 @@ No confidence moved. C15 held at 0.45 after its first red-team: a 4B trained on 
 | 2027-03-31 | A method that trains on recorded sessions without a grader, run on a provider's or a harness's own logs for one job, with a before and after on that job. |
 | 2027-04-30 | One stream of repeated work run with replayed runs, written notes and trained weights on the same small model, with the serving cost of each counted. |
 | 2027-04-30 | A small open model trained on its own runs for five or more rounds on one real job, scored after every round, with no person choosing the lessons. |
+| 2027-04-30 | One narrow real job run three ways on the same small open model and the same graded tasks: harness fitted, weights trained in the plain harness, and both, scored on held-out work with the serving cost of each. |
 
 Open `index.html` for the interactive version: the path of one request before and now, the cache, the evidence ledger, every signal.

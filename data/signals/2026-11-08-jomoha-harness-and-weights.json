@@ -1,0 +1,56 @@
+{
+  "id": "2026-11-08-jomoha-harness-and-weights",
+  "title": "JoMoHa: Joint Model–Harness Optimization with Reinforcement Learning",
+  "url": "https://arxiv.org/abs/2611.11499",
+  "org": "The University of Hong Kong and Salesforce AI Research",
+  "authors": "Xudong Wu, Guangchen Lan, Mingqi Yuan, Jiayu Chen",
+  "published": "2026-11-08",
+  "added": "2026-12-26",
+  "kind": "paper",
+  "layers": [
+    "model",
+    "loop"
+  ],
+  "mechanism": "agent",
+  "venue": "any",
+  "gist": "Two copies of a 9B open model are trained together by reinforcement learning on household, shopping and database tasks: one does the task, the other writes the harness code around it. The paper also trains each half alone, and tries taking turns between them, on the household tasks.",
+  "changes": "The first comparison here of harness-only and weights-only training on the same tasks. Weights won by nine points and both together by more. Taking turns went backwards after one round, so harness and weights need refitting as a pair.",
+  "caveats": "The one-sided comparison is on one simulated benchmark, ALFWorld, and starts from a model already fine-tuned on examples. Most rival scores are copied from another paper. No serving cost is given. The authors call it recursive self-improvement; it is joint training on fixed tasks.",
+  "numbers": [
+    {
+      "metric": "Success training the weights only",
+      "value": "89.5%",
+      "baseline": "80.5% training the harness writer only",
+      "verification": "self-reported",
+      "setup": "Qwen3.5-9B class, ALFWorld, 144 rounds"
+    },
+    {
+      "metric": "Success training both together",
+      "value": "97.0%",
+      "baseline": "89.5% weights only",
+      "verification": "self-reported",
+      "setup": "Same tasks"
+    },
+    {
+      "metric": "Success after four turns of alternating harness and weights",
+      "value": "31.5%",
+      "baseline": "83.0% at the start, 90.5% after one turn",
+      "verification": "self-reported",
+      "setup": "Same tasks"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C16",
+      "direction": "supports",
+      "note": "On the same graded tasks, training the weights reached 89.5% and fitting the harness alone 80.5%, so training still adds something."
+    },
+    {
+      "claim": "C15",
+      "direction": "complicates",
+      "note": "Alternating rounds of harness and weight updates rose once, then fell from 90.5 to 31.5%. More rounds did not mean more learning."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

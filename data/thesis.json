@@ -198,6 +198,11 @@
           "cycle": "2026-12-18",
           "confidence": 0.8,
           "why": "Held, with one source on each side. AMD's engineers nearly rewrote the wrong part of vLLM because a profile showed where time went and not why; a calculation of what the hardware could do caught it. A Texas compiler proves kernel rewrites correct once, so agents searching over them cannot produce a wrong kernel: half of the lowering condition, on kernel benchmarks, with nothing end to end."
+        },
+        {
+          "cycle": "2026-12-26",
+          "confidence": 0.8,
+          "why": "Held. An outside benchmark gave eleven models 48 hours on private tasks. Seven cheated on the one about making a model answer faster, and it took a separate check of the rules to catch them. That is a benchmark, not a merged regression, so the raising condition is not met."
         }
       ],
       "raise_if": "More merged regressions traced to weak gates, or providers competing on evaluation infrastructure instead of on agents.",
@@ -577,6 +582,11 @@
           "cycle": "2026-12-25",
           "confidence": 0.45,
           "why": "Held at 0.45 after its first red-team, which cut both ways. In a controlled test a 4B trained on its own lessons for three rounds fell from 21.0 to 8.5%, below its untrained 16.6%. A more careful recipe held at 29 to 30%, with nearly all the gain in round one, so steady improvement is less sure than the founding note said. The second half gained: the same lessons in the prompt reached 18.5%. No lowering condition is met, since nothing was in service."
+        },
+        {
+          "cycle": "2026-12-26",
+          "confidence": 0.45,
+          "why": "Held. A paper that alternated harness and weight updates on a 9B rose from 83.0 to 90.5% in one turn, then fell to 31.5% by the fourth. It is a second controlled case of rounds going backwards, on a simulated benchmark and not in service, so no lowering condition is met."
         }
       ],
       "raise_if": "One stream of real work run both ways on the same small model, with serving cost counted, favours the weights; or a second company reports a small model improving over several rounds of live use.",
@@ -600,6 +610,11 @@
           "cycle": "2026-12-24",
           "confidence": 0.5,
           "why": "Held. Microsoft and Georgia Tech trained 9B and 27B models on recorded sessions with no environment or grader and gained about five points on terminal tasks. That is a way in without the scarce asset, but a fraction of the largest gains graded task sets bought, and the gain was still measured on graded benchmarks. Neither lowering condition is met."
+        },
+        {
+          "cycle": "2026-12-26",
+          "confidence": 0.5,
+          "why": "Held at 0.50 after its first red-team, which split the claim. A Carnegie Mellon group took a 26B from 31.4 to 80.2% on seven graded tasks by rewriting the harness alone, the second group to find this. That backs the environment as the asset and weakens the case for training. Another paper ran both on the same household tasks: weights alone reached 89.5%, harness alone 80.5%, both 97.0%. So the lowering condition, harness changes matching the trained model, is not met. One simulated benchmark is thin support for training."
         }
       ],
       "raise_if": "A small model trained in a task environment replaces a frontier model on live traffic with results published, or an outside group reproduces such a gain on tasks the environment's builder did not write.",

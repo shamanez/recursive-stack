@@ -1553,5 +1553,45 @@
       "C10"
     ],
     "featured": false
+  },
+  {
+    "id": "harness-alone",
+    "type": "pairs",
+    "title": "Small open models before and after their harness was rewritten",
+    "takeaway": "No weights were trained. The two larger models came close to a frontier model; the 8B did not.",
+    "unit": "%",
+    "from_label": "plain harness",
+    "to_label": "fitted harness",
+    "reference": 89.7,
+    "reference_label": "Gemini 3.1 Pro, plain harness",
+    "rows": [
+      {
+        "label": "Gemma 4 26B",
+        "from": 31.4,
+        "to": 80.2,
+        "note": "About 4% of the frontier model's cost per task at API prices",
+        "signal": "2026-07-09-better-harnesses-smaller-models"
+      },
+      {
+        "label": "Qwen3 Coder 30B",
+        "from": 26.9,
+        "to": 74.8,
+        "note": "Same tasks and search budget",
+        "signal": "2026-07-09-better-harnesses-smaller-models"
+      },
+      {
+        "label": "Ministral 3 8B",
+        "from": 9.5,
+        "to": 25.0,
+        "note": "Same tasks and search budget",
+        "signal": "2026-07-09-better-harnesses-smaller-models"
+      }
+    ],
+    "caption": "Mean accuracy on held-out items of seven business tasks, three runs each. Carnegie Mellon, self-reported. An agent running the frontier model wrote the harness edits, $20 a search.",
+    "claims": [
+      "C16",
+      "C15"
+    ],
+    "featured": false
   }
 ]

@@ -403,15 +403,16 @@
         ]
       },
       {
-        "held_by": "Salesforce AI",
-        "position": "In the harness first. Rewriting the prompt, tools and checks took a 30B from 29.2 to 78.0% on narrow tasks with no training, and copying a stronger model's runs afterwards lost ground.",
+        "held_by": "Salesforce AI, Carnegie Mellon",
+        "position": "In the harness first. Rewriting the prompt, tools and checks took a 30B from 29.2 to 78.0% on narrow tasks with no training, and a 26B from 31.4 to 80.2% in a second group's hands. Copying a stronger model's runs afterwards lost ground.",
         "signals": [
-          "2026-09-08-co-evolving-harness-and-model"
+          "2026-09-08-co-evolving-harness-and-model",
+          "2026-07-09-better-harnesses-smaller-models"
         ]
       }
     ],
     "settles_when": "One stream of real work run three ways on the same small model (replayed runs, written notes, trained weights), scored for accuracy and for serving cost per request.",
-    "lean": "An order of work more than a winner: harness first, then examples in the prompt, then the weights once the prompt gets long enough to hurt. The studies disagree partly because they store different things. Raw replay kept what worked; notes the model wrote about itself did not. A 4B's written lessons reached 29.0% trained in and 18.5% in the prompt, but repeated rounds then added little or collapsed. The study favouring the prompt did not price prompts of up to 75,776 tokens, and the one favouring weights did not beat the best prompt method on three of its four tests.",
+    "lean": "An order of work more than a winner: harness first, then examples in the prompt, then the weights once the prompt gets long enough to hurt. Harness and weights also have to be fitted as a pair: trained together they beat either alone, and taking turns collapsed. The studies disagree partly because they store different things. Raw replay kept what worked; notes the model wrote about itself did not. A 4B's written lessons reached 29.0% trained in and 18.5% in the prompt, but repeated rounds then added little or collapsed. The study favouring the prompt did not price prompts of up to 75,776 tokens, and the one favouring weights did not beat the best prompt method on three of its four tests.",
     "claims": [
       "C15",
       "C12"

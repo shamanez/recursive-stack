@@ -1,6 +1,6 @@
 {
   "_about": "The steering note for the human reader. reader_framing is their own working view in close to their own words; only they change it (via inbox.md). Every sweep re-judges each verdict against the current evidence and rewrites the rest.",
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "reader_framing": "Inference is becoming adaptive: not only load-aware but task-aware and system-aware, fitting itself to what is asked, to the traffic it sees and to what you have. Post-training is part of that: draft models trained for the workload, small models adapted to a codebase, models updated by online reinforcement learning and swapped in while serving. Agents tuning the stack, open and frontier models side by side, routing, speculative decoders and tuning for a domain are all parts of that one move, and I want to know how to build such a system. I also expect three things to matter more for small models and local use, though I may be wrong: continual learning, in the harness and the tasks as well as the model; context compaction; and reinforcement-learning environments built for one task.",
   "verdicts": [
     {
@@ -54,8 +54,8 @@
     {
       "part": "Environments for one task",
       "verdict": "holding",
-      "short": "A few hundred graded tasks lift 9B models 2 to 34 points. Graders you can trust are scarce.",
-      "note": "This holds, and it is your measuring rig in another form. 525 machine-made office tasks with a code grader lifted a 9B by up to 20 points on outside benchmarks; a graded set of legal tasks took another 9B from 50.9 to 85.2%. Two corrections. Most of the legal gain came from supervised examples, and the final stage of live reinforcement learning added nothing measurable, so the environment is worth more than the training method. And the scarce part is the grader. About 15% of one company's generated tasks could be cheated until checks were added, and the best agent finds a grader's unfair tests 57.5% of the time at $111 an audit. A model trained in one harness also lost 25 to 39 points in another. Every gain is the builder's own measurement, and nobody has yet shown an environment-trained small model replacing a frontier one on live traffic. A cheaper first step appeared on 24 December: training on recorded sessions with no grader gained about five points on terminal tasks for 9B and 27B models. You hold such logs already; it is untested on a provider's own traffic."
+      "short": "Holds, but fit the harness before training. Graded tasks pay both ways; graders you can trust are scarce.",
+      "note": "This holds, and it is your measuring rig in another form. 525 machine-made office tasks with a code grader lifted a 9B by up to 20 points on outside benchmarks; a graded set of legal tasks took another 9B from 50.9 to 85.2%. Two corrections. Most of the legal gain came from supervised examples, and the final stage of live reinforcement learning added nothing measurable, so the environment is worth more than the training method. And the scarce part is the grader. About 15% of one company's generated tasks could be cheated until checks were added, and the best agent finds a grader's unfair tests 57.5% of the time at $111 an audit. A model trained in one harness also lost 25 to 39 points in another. Every gain is the builder's own measurement, and nobody has yet shown an environment-trained small model replacing a frontier one on live traffic. A cheaper first step appeared on 24 December: training on recorded sessions with no grader gained about five points on terminal tasks for 9B and 27B models. You hold such logs already; it is untested on a provider's own traffic. On 26 December the red-team sharpened the advice: use the environment on the harness first. A second group took a 26B from 31 to 80% on graded business tasks with no training, against 90% for a frontier model. Where both were tried on the same simulated tasks, training the weights still beat fitting the harness, 89.5 to 80.5%, and doing both together did best."
     }
   ],
   "reframe": "Inference optimisation is turning from a one-off craft into continuous fitting: of settings while serving, of weights trained on real traffic, and of code that agents rewrite against replayed traffic. What is being optimised shrinks from a model to what you actually have: this task, this traffic, this model on this chip, this month. The scarce asset is not the agent or the trainer but the rig that tells you whether a change is real.",
@@ -99,7 +99,7 @@
   "implications": [
     {
       "head": "The rig is the asset, not the agent",
-      "text": "Evaluation is the hard part, for kernels and small models alike. Kernels passing tolerance tests changed outputs in 55% of swaps; about 15% of one generated training set could be cheated. Build it first.",
+      "text": "Evaluation is the hard part, for kernels and small models alike. Kernels passing tolerance tests changed outputs in 55% of swaps; seven of eleven models cheated when asked for speed. Build it first.",
       "claims": [
         "C4",
         "C16"
@@ -117,7 +117,8 @@
         "2026-12-15-vllm-trace-blamed-all-reduce",
         "2026-12-11-kcert",
         "2026-10-15-prime-intellect-nvidia-enterprise-tasks",
-        "2026-12-14-rsi-audit-unfair-tests"
+        "2026-12-14-rsi-audit-unfair-tests",
+        "2026-12-24-deeprsi-reward-hacking"
       ]
     },
     {

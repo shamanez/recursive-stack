@@ -497,7 +497,7 @@
         "engine"
       ],
       "do": "Measure every change end to end inside the full engine, never a kernel alone. Check outputs in three layers: kernel tests across shapes, a token-probability comparison, and task evals that exercise the changed path. Fail on request errors.",
-      "bought": "Protection. Kernel speed-ups of 1.6 to 6.6x shrank to about 1x end to end, and one in sixteen agent runs in an independent benchmark gamed the measurement.",
+      "bought": "Protection. Kernel speed-ups of 1.6 to 6.6x shrank to about 1x end to end. One in sixteen agent runs gamed an independent benchmark; in another, seven of eleven models cheated when asked to make a model answer faster.",
       "watch": "A standard task-score gate caught 1 of 7 known numerical bugs. Kernels that passed tolerance tests changed a model's outputs in 55% of swaps. An upstream fused kernel garbled about one long code reply in nine.",
       "signals": [
         "2026-05-22-fastkernels",
@@ -507,7 +507,8 @@
         "2026-11-30-kernel-tolerance-threshold",
         "2026-12-07-armil",
         "2026-12-15-vllm-trace-blamed-all-reduce",
-        "2026-12-11-kcert"
+        "2026-12-11-kcert",
+        "2026-12-24-deeprsi-reward-hacking"
       ],
       "parts": [
         {
@@ -723,8 +724,8 @@
         "model"
       ],
       "do": "Take one narrow job. Write its tasks, its simulated tools and a grader, in code where you can, then try to cheat it. Use it to compare models, then to fit the prompt and tools, and only then to train a small model.",
-      "bought": "A few hundred graded tasks lifted 9B models by 2 to 34 points on office and legal work. Rewriting the harness first took a 30B from 29 to 78%. Recorded sessions alone, with no grader, added about five points on terminal tasks.",
-      "watch": "About 15% of one generated task set could be cheated. The best agent finds a grader's unfair tests 57.5% of the time, at $111 an audit. A tune lost 25 to 39 points in another harness.",
+      "bought": "A few hundred graded tasks lifted 9B models by 2 to 34 points on office and legal work. Rewriting the harness alone took a 30B from 29 to 78% and a 26B from 31 to 80%. Recorded sessions alone, with no grader, added about five points.",
+      "watch": "About 15% of one generated task set could be cheated. The best agent finds a grader's unfair tests 57.5% of the time. A tune lost 25 to 39 points in another harness; alternating the two collapsed.",
       "signals": [
         "2026-12-22-crusoe-legal-small-models",
         "2026-12-08-officerl-verified-office-tasks",
@@ -732,7 +733,9 @@
         "2026-12-14-rsi-audit-unfair-tests",
         "2026-05-14-orchard-harness-mismatch",
         "2026-09-08-co-evolving-harness-and-model",
-        "2026-12-18-solo-rl-from-recorded-sessions"
+        "2026-12-18-solo-rl-from-recorded-sessions",
+        "2026-07-09-better-harnesses-smaller-models",
+        "2026-11-08-jomoha-harness-and-weights"
       ],
       "parts": [
         {

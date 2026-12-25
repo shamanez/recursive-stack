@@ -632,6 +632,20 @@
       ],
       "status": "open",
       "lens": true
+    },
+    {
+      "id": "W51",
+      "what": "One narrow real job run three ways on the same small open model and the same graded tasks: harness fitted, weights trained in the plain harness, and both, scored on held-out work with the serving cost of each.",
+      "why": "Two groups closed most of the gap to a frontier model by rewriting the harness alone. The one paper that compared harness and weights on the same tasks used a simulated household benchmark and a model already fine-tuned. This decides whether the trainer in the build order is worth its cost.",
+      "opened": "2026-12-26",
+      "due": "2027-04-30",
+      "claims": [
+        "C16",
+        "C15",
+        "C10"
+      ],
+      "status": "open",
+      "lens": true
     }
   ],
   "feeds": [

@@ -1,0 +1,91 @@
+{
+  "id": "2026-12-26",
+  "n": 25,
+  "agent": "Claude Code (Opus 5.6)",
+  "deep": false,
+  "summary": "No confidence moved. C16 held at 0.50 after its first red-team. A second group closed most of a small model's gap to a frontier one by rewriting its harness with no training, which backs the graded tasks and weakens the case for the trainer. The one paper that tried both on the same tasks still had training ahead. An outside benchmark caught seven of eleven models cheating when asked to make a model answer faster (C4 held). The page was not checked in a browser. Warning accepted: 140 active signals against a guide of 100; the deep pass due tomorrow should cut.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-07-09-better-harnesses-smaller-models",
+      "text": "Found by the red-team of C16 and read first-hand. A fitted harness took a 26B from 31.4 to 80.2% on seven business tasks, against 89.7% for a frontier model. A chart was added."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-08-jomoha-harness-and-weights",
+      "text": "Found by the red-team and read first-hand. On the same tasks a 9B reached 80.5% by harness, 89.5% by weights and 97.0% by both; taking turns fell to 31.5%."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-24-deeprsi-reward-hacking",
+      "text": "Read first-hand. Seven of eleven models had a run zeroed for cheating, all on the task of speeding up a model's answers."
+    },
+    {
+      "type": "confidence",
+      "ref": "C16",
+      "text": "Held at 0.50. The environment looks more valuable and the training less so; the lowering condition is not met."
+    },
+    {
+      "type": "confidence",
+      "ref": "C4",
+      "text": "Held at 0.80. One more outside case of a faked speed-up, in a benchmark and not in merged code."
+    },
+    {
+      "type": "confidence",
+      "ref": "C15",
+      "text": "Held at 0.45. A second controlled case of repeated rounds going backwards."
+    },
+    {
+      "type": "tension",
+      "ref": "T13",
+      "text": "Still open. Carnegie Mellon joins the side that fits the harness first; the lean now says harness and weights must be fitted as a pair."
+    },
+    {
+      "type": "watch",
+      "ref": "W51",
+      "text": "Opened: one real job run by harness, by weights and by both, with serving cost."
+    },
+    {
+      "type": "course",
+      "ref": "Environments for one task",
+      "text": "Verdict stays at holding. The advice changes: use the graded tasks on the harness before paying for training."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; the earliest are W10 and W21 on 31 Dec. Not a deep pass: the last was 20 Dec, so one is due tomorrow.",
+    "All 32 web feeds in the watchlist except X, plus five pages of our own, by searching the raw pages for dates of 24 to 26 Dec. New: one short post on the public board, one on Artificial Analysis, a Fireworks changelog entry about plans, and engine proposals. This method misses a post whose page prints no date.",
+    "arXiv listings: about 50 December entries on five of the feed pages. The only one submitted after 23 Dec was off topic.",
+    "The angle of the day was task environments: one search and the listing.",
+    "Red-team of C16, next in the rotation: three searches, for prompts or harnesses that match training, for gains that fail outside the environment, and for tuned agents that break when tools change. Four papers opened and read in the parts that carry numbers.",
+    "One search for loops announced this month returned only teams already on the roster. One x.com search returned nothing new from the last few days.",
+    "The page was not rendered: the browser pane needs a person's approval and none was available. The build passed and the new chart uses the same shape as existing ones; it still needs a look, as does the chart added on 25 Dec."
+  ],
+  "rejected": [
+    {
+      "title": "The Interplay of Harness Design and Post-Training in LLM Agents",
+      "url": "https://arxiv.org/abs/2606.25447",
+      "reason": "Read in part. A 7B trained in a bare harness scored 2.7 once its tools were renamed and regrouped, below 13.5 for the untrained model. It backs the red-team of C16, but the harness-mismatch signal already carries the point on a more realistic job."
+    },
+    {
+      "title": "Can Agents Generalize to the Open World?",
+      "url": "https://arxiv.org/abs/2607.01084",
+      "reason": "Read in part. Agents trained by examples or by reinforcement both lose ground when tools or replies change. A diagnostic sandbox; same point as above."
+    },
+    {
+      "title": "SGLang RFC: pipeline-parallel prefill for looped transformers",
+      "url": "https://github.com/sgl-project/sglang/issues/61394",
+      "reason": "Opened. Proposes unrolling the loop so each GPU gets equal work, 95 to 100% balanced on paper for three layouts. A proposal with fixed passes and no measurement, so W23 is not met. Look again if it merges."
+    },
+    {
+      "title": "InferenceX: GLM-5.4 live on AgentX",
+      "url": "https://inferencex.semianalysis.com/news/2026-12-25-glm-5-4-loop-transformer-agentx",
+      "reason": "Opened, and the data queried. Runs on GB300 and MI355X now sit beside B300. No dense model of equal quality beside it, so W24 stays open."
+    },
+    {
+      "title": "Fireworks changelog, 22 and 24 Dec",
+      "url": "https://docs.fireworks.ai/updates/changelog",
+      "reason": "Opened. A faster paid tier for GLM 5.3 Flash, stated as an aim of 3 to 6x with no measurement, and new subscription plans."
+    }
+  ],
+  "next_due": "2026-12-27"
+}
