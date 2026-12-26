@@ -1,0 +1,43 @@
+{
+  "id": "2026-09-22-vllm-hardware-agnostic-layers",
+  "title": "Hardware-Agnostic Models in vLLM",
+  "url": "https://pytorch.org/blog/hardware-agnostic-models-in-vllm/",
+  "org": "IBM, Meta and Hugging Face, on the PyTorch blog",
+  "authors": "Thomas Parnell, Thomas Ortner, Richard Zou, Harry Mellor",
+  "published": "2026-09-22",
+  "added": "2026-12-27",
+  "kind": "blog",
+  "layers": [
+    "engine",
+    "compiler",
+    "kernels"
+  ],
+  "mechanism": "hand",
+  "venue": "cluster",
+  "gist": "vLLM is splitting in two. New frontier models get code written per model and per chip, which breaks the shared compiler path. For everything else (older GPUs, other vendors' accelerators, rarer models) its maintainers are building portable layers in plain PyTorch, Triton and Helion. On H100, for three recent models, those layers came close to the CUDA-tuned ones.",
+  "changes": "Counter-evidence for C6 where a provider runs older chips: a new model on portable layers lost only a few percent, with no kernels written for it. On the newest racks the same post supports C6, since the project is giving up shared code there because models and chips diverge too fast.",
+  "caveats": "Measured by the people building it. Both sides ran through vLLM's Transformers backend, so the baseline is vLLM's older shared layers, not the per-model code its fastest results use. The authors say top speed on Blackwell is not the goal. Only some layers had landed in September.",
+  "numbers": [
+    {
+      "metric": "Total token throughput with portable layers",
+      "value": "within 3.4%, geometric mean of three recent models",
+      "baseline": "vLLM's native CUDA-tuned layers, same Transformers backend",
+      "verification": "self-reported",
+      "setup": "NVIDIA H100"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C6",
+      "direction": "complicates",
+      "note": "One portable set of layers nearly matched tuned ones for new models on H100, while the newest chips push vLLM toward code per model and chip."
+    },
+    {
+      "claim": "C2",
+      "direction": "complicates",
+      "note": "On an older chip one general path was close to tuned; the authors expect that to fail on the newest hardware."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

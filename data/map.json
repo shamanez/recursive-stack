@@ -39,7 +39,6 @@
         "2026-11-03-vals-router-index",
         "2026-11-25-latent-in-the-middle",
         "2026-11-09-kv-translation-hybrid-attention",
-        "2026-11-09-bridgekv-big-prefill-small-decode",
         "2026-11-26-aimultiple-router-benchmark",
         "2026-11-24-delegent",
         "2026-12-07-openrouter-session-cost-deepseek-claude",
@@ -200,7 +199,8 @@
         "2026-12-01-musmith",
         "2026-12-15-vllm-trace-blamed-all-reduce",
         "2026-12-18-openai-etched-kernels",
-        "2026-12-19-sglang-ties-tilert-glm53-mi355x"
+        "2026-12-19-sglang-ties-tilert-glm53-mi355x",
+        "2026-09-22-vllm-hardware-agnostic-layers"
       ],
       "claims": [
         "C1",
@@ -412,7 +412,6 @@
           "2026-11-27-speculative-encoding-outside-rerun",
           "2026-11-09-kv-translation-hybrid-attention",
           "2026-09-01-cachebridge",
-          "2026-11-09-bridgekv-big-prefill-small-decode",
           "2026-08-04-cross-model-kv-transfer-linear",
           "2026-11-25-latent-in-the-middle",
           "2026-07-30-copilot-agent-traces"
@@ -648,14 +647,15 @@
       ],
       "do": "Have an agent port each new model into your engine against an exact oracle: its outputs must match the reference layer by layer. Then run steps 3 and 4 for it from a script, not by hand.",
       "bought": "On the public board, a new model's throughput per GPU rose 1.2 to 2.9x per chip in its first fortnight. Published skills let a coding agent port a model by chasing layer-by-layer divergence. Most of a gateway's tokens go to models under three months old, mostly same-family successors.",
-      "watch": "Bring-up times show on the public board; no provider has published its own time or cost. Porting has an exact oracle and optimisation does not, so the gate for one will not do for the other.",
+      "watch": "No provider has published its own bring-up time or cost. On H100, vLLM's portable layers came within 3.4% of its CUDA-tuned ones for three recent models, so measure before writing kernels for older chips.",
       "signals": [
         "2026-11-20-agentx-kimi-k31-first-fortnight",
         "2026-06-18-modular-agent-skills",
         "2026-07-02-sglang-agent-assisted-development",
         "2026-11-inferact-autonomous-inference-system",
         "2026-12-openrouter-state-of-ai-2026",
-        "2026-12-18-openai-etched-kernels"
+        "2026-12-18-openai-etched-kernels",
+        "2026-09-22-vllm-hardware-agnostic-layers"
       ],
       "parts": [
         {

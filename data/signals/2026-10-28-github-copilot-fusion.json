@@ -13,7 +13,7 @@
   "venue": "cluster",
   "gist": "GitHub replaced its automatic model picker with a system that chooses and combines models for each prompt: one model alone, a cheap draft with a quality check and escalation, or a draft, a review by a second model and a revision. In November it joined a public terminal-task leaderboard. The models it names are all closed.",
   "changes": "GitHub has changed sides. In June it routed only at session start and compaction to protect the cache; since October it decides for every prompt. It is also the first shipped router reported ahead of the leading single models on a public agentic board, at lower cost, by its own reading.",
-  "caveats": "The leaderboard is hosted by others, but the comparison is GitHub's own and the board itself was not opened. Neither post says how the cache is handled or priced when the model changes, which is the question this tracker cares about. A limited-time 30% discount applies to its use. No open-weight model is named in its pool.",
+  "caveats": "The leaderboard is hosted by others, but the comparison is GitHub's own and the board itself was not opened. Neither post says how the cache is handled or priced when the model changes. A limited-time 30% discount applies to its use. On 27 December GitHub's docs still listed only closed models in its pool; the open-weight Kimi K3.1 Pro can be picked by hand.",
   "numbers": [
     {
       "metric": "Tasks resolved on a public terminal-task leaderboard",
@@ -40,6 +40,14 @@
     {
       "label": "November update with the leaderboard result",
       "url": "https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models/"
+    },
+    {
+      "label": "Kimi K3.1 Pro added to Copilot, 15 December",
+      "url": "https://github.blog/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
+    },
+    {
+      "label": "Models in the automatic pool",
+      "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models"
     }
   ],
   "read": "opened",

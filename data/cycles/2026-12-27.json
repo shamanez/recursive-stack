@@ -1,0 +1,112 @@
+{
+  "id": "2026-12-27",
+  "n": 26,
+  "agent": "Claude Code (Opus 5.6)",
+  "deep": true,
+  "summary": "Deep pass. No confidence moved. One thing this page said was wrong: Copilot did not lose its open model, it swapped it for a newer one on 15 December. C9 holds at 0.55 because the automatic router's pool is still all closed. The red-team of C6 found counter-evidence, portable vLLM layers within 3.4% of tuned ones on H100, and C6 holds at 0.65. The page was not checked in a browser. Warning accepted: 140 active signals against a guide of 100. One was retired and one added; the rest were kept because each carries a number on the page, a roster row, a side of a tension or scarce counter-evidence, or is under two weeks old.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-09-22-vllm-hardware-agnostic-layers",
+      "text": "Read in full. vLLM's portable layers came within 3.4% of its CUDA-tuned ones on H100, while new frontier models get code per model and chip. Complicates C6 and C2."
+    },
+    {
+      "type": "retired",
+      "ref": "2026-11-09-bridgekv-big-prefill-small-decode",
+      "text": "Its idea, reading with a big model and writing with a small one, rests on small models and a simulation, carries no number on the page, and C13 has three better-measured translators behind it."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-10-28-github-copilot-fusion",
+      "text": "GitHub's docs list 17 models in the automatic pool, all closed. Kimi K3.1 Pro, open-weight, is selectable by hand since 15 December."
+    },
+    {
+      "type": "confidence",
+      "ref": "C9",
+      "text": "Held at 0.55. One of the two reasons for the cut of 12 December was overtaken when GitHub replaced the open model it retired; the other stands."
+    },
+    {
+      "type": "confidence",
+      "ref": "C6",
+      "text": "Held at 0.65. Part of the lowering condition has a case, on an older chip and against a baseline that is not vLLM's fastest path."
+    },
+    {
+      "type": "course",
+      "ref": "Task-aware too",
+      "text": "Verdict stays at holding. The line about Copilot losing its only open model is corrected."
+    },
+    {
+      "type": "watch",
+      "ref": "W23",
+      "text": "Still open. A proposal would schedule loop passes one at a time in vLLM; its first step keeps depth fixed."
+    },
+    {
+      "type": "watch",
+      "ref": "W44",
+      "text": "Still open. A new public SGLang run on MI355X reached 304 tok/s for one user against the preview's 571."
+    },
+    {
+      "type": "revised",
+      "ref": "roster",
+      "text": "Contour added. Six relayed entries opened first-hand (FleetRSI, QDA, SpecPilot, Inco AI, Baseten's kernels, MetaInfer), two gists corrected (FleetRSI, StackEvolve), and the default view moved to 15 November onward."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; the earliest are W10 and W21 on 31 Dec. Deep pass: the last was 20 Dec.",
+    "All web feeds in the watchlist except X, plus 14 pages of our own, by searching the raw pages for dates of 25 to 27 Dec. New: chip microbenchmarks on the public board and engine proposals. A post whose page prints no date would be missed.",
+    "The public board's data for four models, queried directly. New since 24 Dec: GLM-5.4 rows on four chips and Kimi K3.1 Pro on MI355X.",
+    "The angle of the day was continual learning: one search and the listing. Nothing compared notes against weights with serving cost.",
+    "Red-team of the focus claims, one search each for C4, C6, C7, C9, C12, C13 and C14, reading results and opening only what looked strong. C15 had only the continual-learning search. C16 was red-teamed yesterday and not repeated. Lighter than one claim gets on a daily sweep.",
+    "Roster search by kind of team: providers, chip vendors, model labs, workload owners, academics. One missing team found. Two x.com searches returned nothing new.",
+    "All active signals had already been opened, so the relayed pass went to roster entries; 56 there are still relayed. The front-page points, implications, build order and open ground were re-read against the claims; only the team count and one build step changed.",
+    "The page was not rendered: starting the local server needs a person's approval. No template or figure changed today, but the charts added on 25 and 26 Dec still need a look."
+  ],
+  "rejected": [
+    {
+      "title": "RFC: Native Loop Transformer Support in vLLM",
+      "url": "https://github.com/vllm-project/vllm/issues/78104",
+      "reason": "Opened and read in part. A proposal with no GPU timings; noted on W23."
+    },
+    {
+      "title": "We built our own inference engine (Backboard)",
+      "url": "https://dev.to/jon_at_backboardio/we-built-our-own-inference-engine-and-put-it-up-against-vllm-and-sglang-on-four-models-and-three-12b",
+      "reason": "Opened. A closed engine claiming 1.4 to 4.9x over vLLM. All its own numbers, with the baselines' settings barely described and a private draft head in one test. No agent loop, so not on the roster. It would challenge C7 if a public run showed it."
+    },
+    {
+      "title": "Serve and retrain draft models (Flyte)",
+      "url": "https://www.union.ai/docs/v2/flyte/tutorials/speculative-decoding/serve-and-retrain/",
+      "reason": "Read in part. One retraining cycle gave no gain, because the traffic matched what the drafter had already been trained on. A tutorial with 46 test prompts; worth remembering for C12."
+    },
+    {
+      "title": "Learning on the Job",
+      "url": "https://arxiv.org/abs/2607.22157",
+      "reason": "Abstract and parts read. Rules kept outside a frozen model raised banking-task success 1.6 to 2.6x. A single run on large models, with no trained-weights arm and no serving cost, so it cannot move T13."
+    },
+    {
+      "title": "WaveFront Decoding, and Towards One-Loop Inference",
+      "url": "https://arxiv.org/abs/2609.23033",
+      "reason": "Abstracts read. More ways for small looped models to draft for themselves or skip passes. Below the 7B that W32 asks for; Floodgates carries the point."
+    },
+    {
+      "title": "Intelligence per Iteration",
+      "url": "https://arxiv.org/abs/2611.39471",
+      "reason": "Abstract read. Prices looped models on 47 devices; a third of builds ran but gave wrong answers. Its abstract reports no dense model beside them, so C11 does not move."
+    },
+    {
+      "title": "The Price of Control",
+      "url": "https://arxiv.org/abs/2612.39995",
+      "reason": "Abstract read. Five models writing kernels in four languages on isolated operators. Nothing end to end."
+    },
+    {
+      "title": "Optimizing Self-Hosted Gemma (Callstack)",
+      "url": "https://www.callstack.com/blog/optimizing-self-hosted-gemma-for-production-inference",
+      "reason": "Read in part. Speculation gave 2.48x for one request and 1.09x at 100. T10 already holds this curve."
+    },
+    {
+      "title": "Grok 4.8 and GPT-6 Astra as looped models",
+      "url": "https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and",
+      "reason": "Read in part. Press reports say Astra loops and OpenAI has not confirmed it; xAI's announcement would not open. Look again if either lab describes how it serves one."
+    }
+  ],
+  "next_due": "2026-12-28"
+}

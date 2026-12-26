@@ -1,6 +1,6 @@
 {
   "_about": "Who has described an optimisation loop for inference, one line each. An entry needs either a signal (it has been weighed against the thesis) or a url (noted, not yet weighed). 'when' is when it was first described; 'updated' is a later post that matters. recent_from sets what the front page shows before 'show all'. Every sweep checks for teams missing from this list.",
-  "recent_from": "2026-11-08",
+  "recent_from": "2026-11-15",
   "entries": [
     {
       "who": "OpenAI",
@@ -153,7 +153,7 @@
       "when": "2026-12-10",
       "means": "agent",
       "stage": "research",
-      "gist": "Parallel agents behind four fixed gates tuned three 8-GPU stacks: 1.21x on vLLM serving for 409 GPU-hours of benchmarking, and 2.32x per step on the team's own training.",
+      "gist": "Parallel agents behind fixed checks tuned 8-GPU stacks. Five of their SGLang changes, ported to current SGLang, added 15.6% serving throughput; training steps ran 2.32x faster.",
       "url": "https://arxiv.org/abs/2612.16914",
       "read": "opened"
     },
@@ -164,9 +164,9 @@
       "when": "2026-12-10",
       "means": "agent",
       "stage": "research",
-      "gist": "Agents lease GPUs from a pool that keeps engines warm. On 64 GPUs, 128 agents raised one model's throughput 30% in an hour, on a synthetic load.",
+      "gist": "Agents lease GPUs from a pool that keeps engines warm. On 64 GPUs, 128 agents raised one model's throughput 30% in an hour, on fixed-length requests.",
       "url": "https://arxiv.org/abs/2612.16214",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "Jeffrey T. H. Wong and co-authors",
@@ -188,7 +188,7 @@
       "stage": "claimed",
       "gist": "Says agents rebuild and retune its engine per model, chip and live traffic, shipping only changes verified correct and faster. No agent-attributed number.",
       "url": "https://inco.ai/blog/introducing-inco-ai/",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "Tobias Lütke (GitHub: tobi)",
@@ -210,7 +210,7 @@
       "stage": "research",
       "gist": "An agent designs the quantisation recipe per model and precision: one model at 4-bit kept 98.3% of FP8 accuracy against 96.9% for the best vendor checkpoint.",
       "url": "https://arxiv.org/abs/2611.23388",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "UC Berkeley, Princeton, Stanford and NVIDIA",
@@ -221,7 +221,7 @@
       "stage": "research",
       "gist": "Agents search speculative-decoding algorithms and system changes per deployment, every token checked: speed-up over plain decoding rose from 4.46x to 10.87x for one request.",
       "url": "https://arxiv.org/abs/2611.02501",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "Hedra",
@@ -431,7 +431,7 @@
       "stage": "production",
       "gist": "Agent-written kernels ship in production: end-to-end latency fell 42% and 15% on two image models, and an early language-model result added 5.5% tokens per second.",
       "url": "https://www.baseten.co/blog/agentic-kernels-in-production/",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "Amazon Web Services",
@@ -759,7 +759,7 @@
       "read": "relayed"
     },
     {
-      "who": "Authors of arXiv 2607.12875",
+      "who": "Tian Chen and co-authors",
       "system": "MetaInfer",
       "kind": "Academic group",
       "when": "2026-07-14",
@@ -767,7 +767,7 @@
       "stage": "research",
       "gist": "An agent ports models to less common accelerators by following a costed map of routes. Baseten's engine run built on it.",
       "url": "https://arxiv.org/abs/2607.12875",
-      "read": "relayed"
+      "read": "opened"
     },
     {
       "who": "Modular",
@@ -1415,6 +1415,17 @@
       "stage": "research",
       "gist": "An evolutionary kernel search turns CUDA know-how into kernels for Apple's MLX: 0.97x the native attention kernel, and up to 20x the community Mamba kernel on prefill.",
       "url": "https://bair.berkeley.edu/blog/2026/07/29/cuda-to-mlx-k-search/",
+      "read": "opened"
+    },
+    {
+      "who": "University of Michigan, University of Texas at Austin and University of Glasgow",
+      "system": "Contour",
+      "kind": "Academic group",
+      "when": "2026-08-01",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents set typed scheduling knobs and a compiler writes the kernel. Every kernel was correct on two research accelerators; direct code-writing managed 17 of 38.",
+      "url": "https://arxiv.org/abs/2608.00894",
       "read": "opened"
     }
   ]
