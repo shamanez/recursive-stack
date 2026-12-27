@@ -137,6 +137,11 @@
           "cycle": "2026-12-18",
           "confidence": 0.85,
           "why": "Held. More of the same kind of support: on one AMD chip the faster weight layout flips with the number of GPUs per copy, TikTok's retrieval service schedules and caches unlike agent serving, and a third chip family reached the public board with its own methods. None carries a recipe across workloads or chips, which W39 and W41 wait for."
+        },
+        {
+          "cycle": "2026-12-28",
+          "confidence": 0.85,
+          "why": "Held after a red-team. An outside study ran twelve vLLM settings on five models and five workloads like for like, and the best choice changed with both. That is close to the workload half of the raise condition. It does not raise the claim, because among the best settings for one model the gap was mostly single digits, while the claim says double. It tested three settings on an old release and no kernels, drafters or batch caps. A search for one recipe that carries across workloads again found none. W41 stays open."
         }
       ],
       "raise_if": "A second public workload that is not coding agents, or a second chip family, shows a different set of winning optimisations under like-for-like measurement.",
@@ -555,10 +560,10 @@
     {
       "id": "C14",
       "short": "Trim history when the cache is gone",
-      "statement": "On machines you run, shortening an agent's history raises the sessions each GPU can hold by double digits at little cost in accuracy, provided it happens when the cached copy is already lost. Done on the harness's own clock, or by a small model never trained to do it, compaction gives much of that back.",
+      "statement": "On machines you run, shortening an agent's history raises the sessions each GPU can hold by double digits at little cost in accuracy, provided few live caches are lost: trim when the cached copy is already gone, or cut rarely and deeply. Frequent edits on the harness's own clock, or summaries by a small model never trained to write them, give much of that back.",
       "plain": "Long histories fill the GPU's memory. Dropping the stale parts helps, but any edit throws away the cached copy, so the moment you do it matters as much as what you drop.",
       "why": "Compaction is usually the harness's decision, made without seeing the cache. Whoever runs the engine can see it, which makes this something a provider can offer and an API customer cannot build alone. Small open models are where it helps most and where it can hurt most.",
-      "confidence": 0.55,
+      "confidence": 0.5,
       "history": [
         {
           "cycle": "2026-12-23",
@@ -569,6 +574,11 @@
           "cycle": "2026-12-24",
           "confidence": 0.55,
           "why": "Held after its first red-team. A study of three frontier models in one harness found task scores barely moved under compaction, so the lowering condition is not met. It did find summaries dropping about a third of rules stated once, and a smaller summariser costing two of three models 16 to 20 points. The second backs the claim's last clause. The first means level accuracy on a benchmark understates the loss. Nothing new on engines: no merge, no outside rerun of either cache-timed system."
+        },
+        {
+          "cycle": "2026-12-28",
+          "confidence": 0.5,
+          "why": "Lowered by 0.05, and the statement narrowed. A paper read first-hand cut history on the harness's clock, rarely and deeply, and a small model served on vLLM spent 1.6 to 2.1x less time in model calls with accuracy within two points. The claim had said the engine must choose the moment; that rested on one paper's replay, where cuts on the harness's clock gained 1.25x at best. Neither named condition has occurred: nothing merged, and no cache-timed system was rerun. Not cut further because the paper states no concurrency and never meets a cache-timed rival. W52 asks for that."
         }
       ],
       "raise_if": "Cache-timed trimming merged into an open engine or reported in production by a provider, or either result reproduced by an outside group with accuracy measured.",

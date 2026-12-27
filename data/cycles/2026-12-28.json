@@ -1,0 +1,86 @@
+{
+  "id": "2026-12-28",
+  "n": 27,
+  "agent": "Claude Code (Opus 5.6)",
+  "deep": false,
+  "summary": "C14 went from 0.55 to 0.50 and its wording was narrowed: a harness that cuts history rarely and deeply, blind to the cache, ran 1.6 to 2.1x faster on vLLM, so the engine need not always choose the moment. C2 held at 0.85 after a red-team found the best settings changing across five workloads but mostly by single digits. Both papers are months old and were missed until now; nothing new was published on the feeds beyond engine proposals. Warning accepted: 142 active signals against a guide of 100, reviewed in yesterday's deep pass. The page was not checked in a browser.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-09-22-cliffcompaction",
+      "text": "Read in the parts that carry the method, results, costs and limits. Challenges the timing half of C14 and joins the yes side of T14."
+    },
+    {
+      "type": "added",
+      "ref": "2026-07-10-vllm-settings-five-workloads",
+      "text": "Read in the parts that carry the design, results and threats. First like-for-like workload comparison under C2, and it cuts both ways."
+    },
+    {
+      "type": "confidence",
+      "ref": "C14",
+      "text": "0.55 to 0.50, statement narrowed from 'when the cached copy is already lost' to 'when few live caches are lost'."
+    },
+    {
+      "type": "confidence",
+      "ref": "C2",
+      "text": "Held at 0.85. The optimum moves with the workload; the size of the move, for three settings, is smaller than the claim says."
+    },
+    {
+      "type": "tension",
+      "ref": "T14",
+      "text": "The lean changed from who pays to how often you cut."
+    },
+    {
+      "type": "watch",
+      "ref": "W52",
+      "text": "Opened: rare harness cuts beside cache-timed trimming in one engine under load."
+    },
+    {
+      "type": "course",
+      "ref": "Context compaction",
+      "text": "Verdict stays at sharpen. The provider's advantage from seeing the cache is smaller than the page said."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; the earliest are W10 and W21 on 31 Dec. Not a deep pass: the last was yesterday.",
+    "All web feeds in the watchlist except X, by searching the raw pages for dates of 26 to 28 Dec. Only vLLM's issue and pull-request lists had any. A post whose page prints no date would be missed.",
+    "Seven arXiv listings, newest five entries each: the latest submission shown was 24 Dec, off topic.",
+    "The angle of the day was context compaction: one search and the listing. The compaction pull request updated on 26 Dec is still open, so W45 is not met.",
+    "Red-team of C2, next after the focus claims by confidence: three searches for one configuration that carries across workloads or chips. None found.",
+    "One search for new loops returned only known teams. One x.com search returned one unseen recipe.",
+    "The page was not rendered or tried in a browser today: earlier unattended runs were refused for want of a person's approval. No template, chart or roster entry changed; the charts added on 25 and 26 Dec still need a look."
+  ],
+  "rejected": [
+    {
+      "title": "Recovering Tool Caches from Mutable Contexts via Projection Steering (Reprise)",
+      "url": "https://arxiv.org/abs/2612.25827",
+      "reason": "Read in part. Reuses cached tool results after a compaction, within 1.66% of full recomputation in accuracy. The 1.46x is against another reuse method; I found no speed-up stated against simply re-reading. Would bear on C14 if it had one."
+    },
+    {
+      "title": "Practical Online KV Cache Compaction for LLM Agents",
+      "url": "https://arxiv.org/abs/2608.00902",
+      "reason": "Abstract read. Shrinks the cache itself by 80% with most accuracy kept. A different technique from trimming history, and the abstract gives no size for the throughput gain."
+    },
+    {
+      "title": "P-PAS: Prefill-Pressure Adaptive Scheduling",
+      "url": "https://arxiv.org/abs/2608.15171",
+      "reason": "Abstract read. A batch budget that follows the load beat the best fixed one by 3%. Agrees with C2 in direction and adds nothing in size."
+    },
+    {
+      "title": "XPerf",
+      "url": "https://arxiv.org/abs/2608.20370",
+      "reason": "Abstract read. A replay tool with eight agent applications. No result in the abstract that moves a claim; worth knowing for the first build step."
+    },
+    {
+      "title": "RFC: Run the native OffloadingManager outside EngineCore",
+      "url": "https://github.com/vllm-project/vllm/issues/78261",
+      "reason": "Read in part. A CPU prototype towards replicas sharing one host-memory cache index. A proposal; nothing measured on a GPU in the part read."
+    },
+    {
+      "title": "InkLoop: Inkling 2 Mini on GB10",
+      "url": "https://x.com/itsjeffyang/status/2130698850507882792",
+      "reason": "Post read, dated 9 Dec. Claims 80 tok/s, twice stock vLLM and SGLang. It mentions no agent, and the link it points to was not found, so it is not on the roster."
+    }
+  ],
+  "next_due": "2026-12-29"
+}

@@ -510,7 +510,7 @@
     {
       "id": "W41",
       "what": "One engine and recipe tuned on coding-agent traces run on a second public workload (retrieval, chat or batch) beside a recipe tuned for that workload: does the agent-tuned one lose by double digits?",
-      "why": "The workload twin of W39. C2 says the best configuration depends on the traffic, yet nearly all its evidence is coding agents on one trace set. On 14 Dec the first other workload arrived: on LinkedIn's retrieval replays SGLang served a ninth to a quarter of the load until it got its own output and attention paths. That is one owner's private replay against a slow callback, not a tuned recipe carried across. SGLang and vLLM both now publish retrieval numbers on a public recommendation model, each on its own build. On 18 Dec: TikTok's production retrieval service on vLLM gives a second owner's design (newest request first under overload, a blocking cache lookup, 35 to 60% of input tokens reused), still with no agent-tuned recipe beside it.",
+      "why": "The workload twin of W39. C2 says the best configuration depends on the traffic, yet nearly all its evidence is coding agents on one trace set. On 14 Dec the first other workload arrived: on LinkedIn's retrieval replays SGLang served a ninth to a quarter of the load until it got its own output and attention paths. That is one owner's private replay against a slow callback, not a tuned recipe carried across. SGLang and vLLM both now publish retrieval numbers on a public recommendation model, each on its own build. On 18 Dec: TikTok's production retrieval service on vLLM gives a second owner's design (newest request first under overload, a blocking cache lookup, 35 to 60% of input tokens reused), still with no agent-tuned recipe beside it. On 28 Dec: an outside study found the best of twelve vLLM settings changing across five workloads, but mostly by single digits near the top, and with no agent-tuned recipe carried across.",
       "opened": "2026-12-14",
       "due": "2027-02-28",
       "claims": [
@@ -643,6 +643,18 @@
         "C16",
         "C15",
         "C10"
+      ],
+      "status": "open",
+      "lens": true
+    },
+    {
+      "id": "W52",
+      "what": "Rare, deep history cuts made by the harness run beside trimming timed to the engine's cache, in one engine under concurrent load, with sessions per GPU and task accuracy for both.",
+      "why": "Cache-timed trimming beat harness-timed cuts in two papers by their own authors. A harness that cuts rarely and deeply also did well on vLLM, with no concurrency stated. If the two tie, the engine's view of the cache is worth little and compaction is not a provider's advantage.",
+      "opened": "2026-12-28",
+      "due": "2027-04-30",
+      "claims": [
+        "C14"
       ],
       "status": "open",
       "lens": true

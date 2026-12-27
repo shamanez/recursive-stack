@@ -424,11 +424,12 @@
     "question": "Is hiding old tool results a free saving?",
     "sides": [
       {
-        "held_by": "JetBrains Research, and a Tübingen study of frontier models",
-        "position": "Yes. Keeping only the latest ten tool results halved the cost of a coding agent and solved about as many tasks as model-written summaries did, across five set-ups. On three frontier models, pruning old tool outputs scored level with the default summary.",
+        "held_by": "JetBrains Research, a Tübingen study of frontier models, and the authors of CliffCompaction",
+        "position": "Yes. Keeping only the latest ten tool results halved the cost of a coding agent and solved about as many tasks as model-written summaries did, across five set-ups. On three frontier models, pruning old tool outputs scored level with the default summary. Dropping long results in rare, deep cuts kept six open models within three points at a 32,000-token limit.",
         "signals": [
           "2025-08-29-complexity-trap-masking",
-          "2026-10-22-benchmarks-compaction-friendly"
+          "2026-10-22-benchmarks-compaction-friendly",
+          "2026-09-22-cliffcompaction"
         ]
       },
       {
@@ -441,7 +442,7 @@
       }
     ],
     "settles_when": "Masking, summarising and cache-timed trimming run in one engine on the same small model, with accuracy and sessions per GPU reported at several cache sizes.",
-    "lean": "By who pays. The saving was counted at API prices, where the lost cache is the provider's problem. Counted on your own GPUs it can cost more than it saves. The accuracy gap looks like model size: frontier models lost nothing from pruning tool outputs in a later test, while small open models did. Raising the limit helps everyone: at 48,000 tokens most open models lost little.",
+    "lean": "By how often you cut. Masking at every step rewrites a live cache each time and lost on self-run engines. Cutting once at a set length kept over 90% of reads cached for one model in one harness, and another ran 1.6 to 2.1x faster on vLLM. Accuracy still depends on the model and the limit: at 32,000 tokens most open models lost little, at 8,000 all tested lost. No test puts rare cuts beside cache-timed ones.",
     "claims": [
       "C14"
     ],

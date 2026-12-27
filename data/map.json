@@ -316,7 +316,7 @@
       "listens": "How full the cache pool is, whether this session's cached copy is still live, which tool results a later step made obsolete, and how well this model works from a summary.",
       "clock": "request",
       "status": "early",
-      "bought": "In research, trimming timed to the cache gave 20 to 73% more sessions per GPU at level accuracy. Simple masking on the harness's clock served 0.57x of doing nothing. Training a 4B model to summarise its own history won back what compaction cost it.",
+      "bought": "In research, trimming timed to the cache gave 20 to 73% more sessions per GPU at level accuracy. On the harness's clock, constant masking served 0.57x of doing nothing; rare deep cuts ran 1.6 to 2.1x faster on one small model.",
       "connects": "An edit voids the cache from that point on, which undoes lever 2 unless the cache is already lost, and makes it a cheap moment to change model (lever 1). Fewer tokens kept means more sessions per GPU (lever 3). Summarising well is trained into the weights (lever 6).",
       "signals": [
         "2026-11-20-contexture-runtime-context-eviction",
@@ -324,7 +324,8 @@
         "2026-11-03-you-dont-need-long-context",
         "2026-10-19-recap-trained-compaction",
         "2025-08-29-complexity-trap-masking",
-        "2026-10-22-benchmarks-compaction-friendly"
+        "2026-10-22-benchmarks-compaction-friendly",
+        "2026-09-22-cliffcompaction"
       ],
       "claims": [
         "C14"

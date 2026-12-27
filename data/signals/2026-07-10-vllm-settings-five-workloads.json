@@ -1,0 +1,56 @@
+{
+  "id": "2026-07-10-vllm-settings-five-workloads",
+  "title": "Attention to Detail: Evaluating Energy, Performance, and Accuracy Trade-offs Across vLLM Configurations",
+  "url": "https://arxiv.org/abs/2607.09172",
+  "org": "Univ. Lille, Inria, Univ. Bordeaux and Vrije Universiteit Amsterdam",
+  "authors": "Nada Zine, Tristan Coignion, Vincenzo Stoico and others",
+  "published": "2026-07-10",
+  "added": "2026-12-28",
+  "kind": "paper",
+  "layers": [
+    "engine",
+    "serving"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "An outside, controlled test of three vLLM settings (attention kernel, prefix caching, chunked prefill) in every combination, on five dense models and five workloads: coding-assistant sessions, code puzzles, long documents, short questions and chat. Each combination was run 30 times on A100s.",
+  "changes": "The first like-for-like test here of whether the best settings change with the workload. They do, and the effect of the attention kernel depended on the task for every model. But among the best choices for one model the differences are mostly single digits, and one kernel saves energy almost everywhere.",
+  "caveats": "Three settings on vLLM 0.10.2, an old release, with batch caps left at default. A100 only, small dense models, no load sweep. No kernels, drafters or quantisation, where the larger gains sit. Energy readings on A100 can be well off. Chat and assistant sessions ran as fixed batches.",
+  "numbers": [
+    {
+      "metric": "Largest median gap between settings, one model and one workload",
+      "value": "38.8% in energy, 80.6% in latency, 324% in first-token time",
+      "baseline": "median differences between the 12 combinations",
+      "verification": "third-party",
+      "setup": "Five models, five workloads, vLLM 0.10.2 on A100"
+    },
+    {
+      "metric": "Gap among the best settings for one model",
+      "value": "about 7% energy for 5 to 6% latency",
+      "baseline": "FlashInfer against FlashAttention-3 on Llama 8B",
+      "verification": "third-party",
+      "setup": "Code puzzles"
+    },
+    {
+      "metric": "Accuracy, same model and task, by attention kernel",
+      "value": "0.37 to 0.43",
+      "baseline": "0.20 to 0.35 with the other two kernels",
+      "verification": "third-party",
+      "setup": "Qwen3-4B on 30 long-document tasks"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "complicates",
+      "note": "The best settings changed with workload and model, but near the top the choice was worth single digits, not the double digits C2 names."
+    },
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "Settings meant only for speed shifted measured accuracy for several models, so a settings search needs an output check too."
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

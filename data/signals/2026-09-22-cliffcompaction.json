@@ -1,0 +1,63 @@
+{
+  "id": "2026-09-22-cliffcompaction",
+  "title": "CliffCompaction: Cost-Efficient Compaction for Long-Horizon Coding Agents",
+  "url": "https://arxiv.org/abs/2609.26779",
+  "org": "Trang Nguyen, Tim Dettmers and others",
+  "authors": "Trang Nguyen, Eulrang Cho, Bingqing Chen, Tim Dettmers",
+  "published": "2026-09-22",
+  "added": "2026-12-28",
+  "kind": "paper",
+  "layers": [
+    "serving"
+  ],
+  "mechanism": "rules",
+  "venue": "any",
+  "gist": "A rule in the harness, or a proxy in front of it, that leaves a session alone until it reaches a set length, then cuts once and deeply: long tool results dropped, tool calls reduced to signatures, recent turns kept, the previous cut thrown away. No model writes a summary. Tested on open models from the Kimi and GLM families in three harnesses, with one model served on vLLM.",
+  "changes": "The first test here on a self-run engine where a harness trimming on its own clock pays this well. Cuts were rare, so most reads still hit the cache. That weakens the part of C14 that says the engine must choose the moment.",
+  "caveats": "The authors' own runs. The vLLM figure is total time in model calls, with no concurrency stated and no sessions per GPU. It was not run beside cache-timed trimming. Dollar costs assume perfect caching; metered bills saved from nothing to 72%. At 8,000 tokens every model tested lost accuracy. Dropped rules were not checked.",
+  "numbers": [
+    {
+      "metric": "Total time in model calls, self-hosted",
+      "value": "1.60x faster at a 32,000-token limit, 2.10x at 16,000",
+      "baseline": "the same agent with full history, 234 hours",
+      "verification": "self-reported",
+      "setup": "GLM-4.7-Flash on vLLM, RTX PRO 6000, SWE-bench Verified"
+    },
+    {
+      "metric": "Tasks solved, same model",
+      "value": "43.6% at 32,000 tokens, 41.2% at 16,000, 30.7% at 8,000",
+      "baseline": "43.2% with full history",
+      "verification": "self-reported",
+      "setup": "GLM-4.7-Flash, mini-swe-agent, SWE-bench Verified"
+    },
+    {
+      "metric": "Tasks solved, Kimi K2.6 at 16,000 tokens",
+      "value": "61.4%",
+      "baseline": "55.5% with the harness's own summaries at the same limit; 59.2% with a full window",
+      "verification": "self-reported",
+      "setup": "Terminal-Bench 2.0, Terminus-2"
+    },
+    {
+      "metric": "Provider's cache hit rate, Kimi K2.6",
+      "value": "95% at 32,000 tokens, 92% at 16,000",
+      "baseline": "96% with full history",
+      "verification": "self-reported",
+      "setup": "Metered by the API provider, mini-swe-agent"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C14",
+      "direction": "challenges",
+      "note": "Cutting rarely and deeply on the harness's clock ran 1.6 to 2.1x faster on vLLM at close to level accuracy, on a small model never trained for it."
+    }
+  ],
+  "also": [
+    {
+      "label": "Code",
+      "url": "https://github.com/nguyenvuthientrang/cliffcompaction"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}
