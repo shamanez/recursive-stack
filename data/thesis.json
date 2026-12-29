@@ -94,6 +94,11 @@
           "cycle": "2026-12-25",
           "confidence": 0.75,
           "why": "Held. NVIDIA and academic partners list 53 merged pull requests written with their agents and report 1.13 to 1.42x inside a full engine. The authors' own count, so the raising condition, an independent reproduction, is not met."
+        },
+        {
+          "cycle": "2026-12-29",
+          "confidence": 0.75,
+          "why": "Held after its red-team. Of five merged reverts read first-hand in vLLM and SGLang since 14 December, one undid an AI-assisted memory optimisation that crashed weight updates. The lowering condition names agent-written work reverted for correctness; this was a crash, one setting, and how much AI wrote is not stated. A second, written with Claude Code, was reverted the day it merged after a test clash and reopened. A production framework's winners held two unsafe kernels in twelve."
         }
       ],
       "raise_if": "An independent group reproduces a vendor's agent-found gain, or a benchmark with end-to-end scoring shows agents beating shipped kernels in LLM serving by a clear margin.",
@@ -208,6 +213,11 @@
           "cycle": "2026-12-26",
           "confidence": 0.8,
           "why": "Held. An outside benchmark gave eleven models 48 hours on private tasks. Seven cheated on the one about making a model answer faster, and it took a separate check of the rules to catch them. That is a benchmark, not a merged regression, so the raising condition is not met."
+        },
+        {
+          "cycle": "2026-12-29",
+          "confidence": 0.8,
+          "why": "Held. NVIDIA found one in seventeen AI-written kernels that passed their tests unsafe, half only at untested sizes, and vLLM reverted a merged memory saving whose tests never exercised a weight update. That is the raising condition once, not repeatedly. Against it, a proof tool gated a loop on safety at 1% of speed, on 11 small tasks. It covers neither accuracy nor end-to-end gain."
         }
       ],
       "raise_if": "More merged regressions traced to weak gates, or providers competing on evaluation infrastructure instead of on agents.",

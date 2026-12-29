@@ -1,0 +1,107 @@
+{
+  "id": "2026-12-29",
+  "n": 28,
+  "agent": "Claude Code (Opus 5.6)",
+  "deep": false,
+  "summary": "No confidence moved. C1 held at 0.75 after its red-team: vLLM reverted an AI-assisted memory saving four days after merging it, because it crashed live weight updates. C4 held at 0.80 with evidence on both sides: NVIDIA found one in seventeen AI-written kernels that passed their tests unsafe, and a proof tool that gates a loop on safety at about 1% of speed. W53 opened. Warning accepted: 145 active signals against a guide of 100, reviewed in the deep pass two days ago. The page was not checked in a browser.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-12-04-nvidia-correct-but-unsafe-kernels",
+      "text": "Read in the parts that carry the design, results and limits. Supports C4, complicates C1."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-11-kernelarmor",
+      "text": "Read in the parts that carry the loop experiment, costs and results. The counter-evidence to C4 of the day."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-28-vllm-reverts-cache-margin",
+      "text": "Both pull requests read. A merged regression that the author's listed tests did not cover."
+    },
+    {
+      "type": "confidence",
+      "ref": "C1",
+      "text": "Held at 0.75. One small AI-assisted revert is short of the lowering condition."
+    },
+    {
+      "type": "confidence",
+      "ref": "C4",
+      "text": "Held at 0.80. One merged regression for it, one cheap safety gate against it."
+    },
+    {
+      "type": "watch",
+      "ref": "W53",
+      "text": "Opened: a safety check required upstream for agent-written kernels, or a merged one reverted for such a fault."
+    },
+    {
+      "type": "revised",
+      "ref": "Build step: gates",
+      "text": "Now says to run a sanitiser at untested sizes and a live weight update through the changed path."
+    },
+    {
+      "type": "revised",
+      "ref": "2026-12-23-kda-kernel-design-agents",
+      "text": "Caveat added: NVIDIA's study found a race in one of six released KDA kernels."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; the earliest are W10 and W21 on 31 Dec. Not a deep pass: the last was on 27 Dec.",
+    "All web feeds in the watchlist except X, by searching the raw pages for dates of 27 to 29 Dec. A post whose page prints no date would be missed.",
+    "arXiv listings, newest seven entries each: the latest submission shown was 24 Dec.",
+    "The angle of the day was task environments: two searches and the listing. Nothing new trained an open model for a narrow job with a before and after.",
+    "Red-team of C1, next by confidence: two searches, then vLLM and SGLang pull requests merged since 14 Dec with 'revert' in the title. Five reverts were read, one more on diffusion was not; a revert under another title would be missed.",
+    "The public board's data for Kimi K3.1 Pro, GLM-5.3 and DeepSeek-V4.1-Flash: no rows dated 26 Dec or later, so W31 and W44 are unchanged. vLLM's compaction pull request updated on 28 Dec is still open, so W45 is not met.",
+    "One x.com search returned nothing from the last few days.",
+    "The page was not rendered: starting the preview needs a person's approval. No template, chart or roster entry changed. A chart of unsafe kernels by type of check was left out rather than added unseen; the charts added on 25 and 26 Dec still need a look."
+  ],
+  "rejected": [
+    {
+      "title": "How Much of a Real Workload Can LLM-Generated GPU Kernels Actually Reach?",
+      "url": "https://arxiv.org/abs/2609.21058",
+      "reason": "Puts the end-to-end ceiling for generated kernels on transformers at roughly 1%. The page's chart of kernel gains before and after honest measurement already says so with served models."
+    },
+    {
+      "title": "The Correctness Illusion in LLM-Generated GPU Kernels",
+      "url": "https://arxiv.org/abs/2606.20128",
+      "reason": "Same point as NVIDIA's study on 24 planted examples, not kernels models wrote. Abstract read only."
+    },
+    {
+      "title": "Revert of Muse Spark speed-ups for AMD in SGLang",
+      "url": "https://github.com/sgl-project/sglang/pull/58147",
+      "reason": "Written with Claude Code, merged and reverted on 14 Dec. The follow-up cites a test clash and review fixes, not wrong outputs, and is still open. Counted in C1's history."
+    },
+    {
+      "title": "Playing with Fire: What Transfers When RL Trains a Language Agent?",
+      "url": "https://icml.cc/virtual/2026/78184",
+      "reason": "A 4B's gains did not carry to a scaffold it had not seen, but on a card game, by its own trainers. W48 wants an outsider on real work. Abstract read only."
+    },
+    {
+      "title": "MiniMax M4 official preview on AgentX",
+      "url": "https://inferencex.semianalysis.com/news/2026-12-28-minimax-m4-gb300-official-preview-sglang",
+      "reason": "First rows for a new model on both open engines. Eleven rows and no earlier point to compare; revisit after a fortnight for C6."
+    },
+    {
+      "title": "From Vendor Forks to Native Plugins: vLLM Ascend",
+      "url": "https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin",
+      "reason": "Not opened beyond its summary on the index: an account of plugin architecture, with no sign of a loop or a before and after."
+    },
+    {
+      "title": "MAGI-2 day-0 support in vLLM-Omni and SGLang Diffusion",
+      "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "reason": "A diffusion model. Judged from the index; outside the language-model serving this page tracks."
+    },
+    {
+      "title": "Numerical testing for specialised decode, updated 28 Dec",
+      "url": "https://github.com/vllm-project/vllm/issues/68016",
+      "reason": "Proposes error bounds derived from arithmetic instead of hand-set tolerances. Already noted under AMD's fused kernels, and still a plan."
+    },
+    {
+      "title": "GLM-5.4 at 4 bits on four B200s: stray tokens and runaway loops",
+      "url": "https://github.com/vllm-project/vllm/issues/78401",
+      "reason": "One user's bug report from 28 Dec, title only, no diagnosis yet."
+    }
+  ],
+  "next_due": "2026-12-30"
+}

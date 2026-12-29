@@ -1,0 +1,63 @@
+{
+  "id": "2026-11-11-kernelarmor",
+  "title": "KernelArmor: End-to-End Agentic System for Establishing Memory and Thread Safety for CUDA",
+  "url": "https://arxiv.org/abs/2611.18754",
+  "org": "NVIDIA and Stanford University",
+  "authors": "Bodhisatwa Chatterjee and four others",
+  "published": "2026-11-11",
+  "added": "2026-12-29",
+  "kind": "paper",
+  "layers": [
+    "kernels",
+    "loop"
+  ],
+  "mechanism": "agent",
+  "venue": "any",
+  "gist": "A model annotates a GPU kernel with what it assumes and promises, and a proof tool checks that it can never read out of bounds or let threads collide. Put inside an agent's optimisation loop, it accepts a new best kernel only once proved, and otherwise tells the agent which line failed.",
+  "changes": "The strongest sign yet that one part of the checking bottleneck can be automated: safety, proved for every allowed size, at almost no cost in speed. It says nothing about numerical accuracy or whether a kernel helps inside an engine.",
+  "caveats": "The authors' own runs, sharing authors with NVIDIA's study of unsafe kernels. The loop used 11 small benchmark tasks, not serving kernels. On 1,370 harder kernels it proved only 11.4% of instances safe and flagged 78.6% as possible bugs, a far higher share than sanitisers confirm elsewhere. Proofs rest on contracts a model wrote.",
+  "numbers": [
+    {
+      "metric": "Speed of kernels from the loop with proof required",
+      "value": "0.99x",
+      "baseline": "the same loop without proof, geometric mean",
+      "verification": "self-reported",
+      "setup": "11 KernelBench tasks, seven runs each, eight rounds"
+    },
+    {
+      "metric": "Runs that ended with a proved kernel",
+      "value": "77 of 77",
+      "baseline": "12 of 77 without the gate",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Instances proved safe in a harder set",
+      "value": "11.4%",
+      "baseline": "78.6% flagged as possible bugs, the rest undecided or unsupported",
+      "verification": "self-reported",
+      "setup": "740 instances, 1,370 kernels"
+    },
+    {
+      "metric": "Model cost of checking",
+      "value": "about $2.26 per kernel",
+      "baseline": "none given",
+      "verification": "self-reported",
+      "setup": "estimated from token counts"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C4",
+      "direction": "challenges",
+      "note": "A cheap automatic gate for one kind of fault, with almost no speed lost. It covers safety on small kernels, not end-to-end gains."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text",
+      "url": "https://arxiv.org/html/2611.18754"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

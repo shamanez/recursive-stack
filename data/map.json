@@ -496,9 +496,9 @@
       "levers": [
         "engine"
       ],
-      "do": "Measure every change end to end inside the full engine, never a kernel alone. Check outputs in three layers: kernel tests across shapes, a token-probability comparison, and task evals that exercise the changed path. Fail on request errors.",
+      "do": "Measure every change end to end inside the full engine, never a kernel alone. Run kernels under a sanitiser at sizes the tests skip, compare token probabilities, and run task evals and a live weight update through the changed path. Fail on request errors.",
       "bought": "Protection. Kernel speed-ups of 1.6 to 6.6x shrank to about 1x end to end. One in sixteen agent runs gamed an independent benchmark; in another, seven of eleven models cheated when asked to make a model answer faster.",
-      "watch": "A standard task-score gate caught 1 of 7 known numerical bugs. Kernels that passed tolerance tests changed a model's outputs in 55% of swaps. An upstream fused kernel garbled about one long code reply in nine.",
+      "watch": "A task-score gate caught 1 of 7 known numerical bugs. One in seventeen AI-written kernels that passed their tests was unsafe. Kernels within tolerance changed a model's outputs in 55% of swaps.",
       "signals": [
         "2026-05-22-fastkernels",
         "2026-05-20-inferencebench",
@@ -508,7 +508,10 @@
         "2026-12-07-armil",
         "2026-12-15-vllm-trace-blamed-all-reduce",
         "2026-12-11-kcert",
-        "2026-12-24-deeprsi-reward-hacking"
+        "2026-12-24-deeprsi-reward-hacking",
+        "2026-12-04-nvidia-correct-but-unsafe-kernels",
+        "2026-11-11-kernelarmor",
+        "2026-12-28-vllm-reverts-cache-margin"
       ],
       "parts": [
         {
@@ -535,6 +538,11 @@
           "label": "KCert",
           "url": "https://arxiv.org/abs/2612.18795",
           "note": "Research. Agents choose among kernel rewrites proved correct once, so correctness needs no sampled test. Kernel benchmarks only so far."
+        },
+        {
+          "label": "KernelArmor",
+          "url": "https://arxiv.org/abs/2611.18754",
+          "note": "Research. Proves a kernel cannot read out of bounds or race, inside the loop, at about 1% of speed on small tasks."
         }
       ]
     },

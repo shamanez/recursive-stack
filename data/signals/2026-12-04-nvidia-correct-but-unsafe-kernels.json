@@ -1,0 +1,74 @@
+{
+  "id": "2026-12-04-nvidia-correct-but-unsafe-kernels",
+  "title": "Correct but Unsafe: Memory- and Thread-Safety Violations in LLM-Generated CUDA Kernels",
+  "url": "https://arxiv.org/abs/2612.06798",
+  "org": "NVIDIA",
+  "authors": "Mohamed Tarek Ibn Ziad, Bodhisatwa Chatterjee, Siva Kumar Sastry Hari, Rajan Yadav, Humphrey Shi, Christos Kozyrakis",
+  "published": "2026-12-04",
+  "added": "2026-12-29",
+  "kind": "paper",
+  "layers": [
+    "kernels",
+    "loop"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "Eight models wrote GPU kernels for 201 tasks. NVIDIA took those that passed the benchmark's own tests and ran them again at other sizes the task allows, looking for reads outside a buffer, reads of unset memory and threads colliding. It then did the same to kernels from outside sources and inside a ten-round optimisation loop.",
+  "changes": "Matching outputs on the tested inputs does not show a kernel is safe to ship, and running a sanitiser on the same inputs misses half the problem. The check has to run in every round, at sizes nobody asked for. Loops that keep whatever is fast and correct skip this.",
+  "caveats": "A preprint by a chip vendor on its own chips. Two models supply over half the unsafe kernels. The tools cannot see every kind of collision, so the true rate may be higher. Some confirmed races look harmless in practice. The fix in the loop was shown on one model with many bad kernels. Nothing was measured inside a serving engine.",
+  "numbers": [
+    {
+      "metric": "Accepted kernels with a confirmed safety fault",
+      "value": "170 of 2,876 (5.9%)",
+      "baseline": "1.8% for the best model, 10.0% for the worst",
+      "verification": "self-reported",
+      "setup": "201 tasks, eight models, B300 and GB300"
+    },
+    {
+      "metric": "Faults that appear only at untested sizes",
+      "value": "86 of 170",
+      "baseline": "84 at the sizes the benchmark tests",
+      "verification": "self-reported"
+    },
+    {
+      "metric": "Winners of a production kernel-tuning framework with a fault",
+      "value": "2 of 12",
+      "baseline": "7.7% of all its accepted candidates",
+      "verification": "self-reported",
+      "setup": "framework not named"
+    },
+    {
+      "metric": "Unsafe final kernels from GPT-6 Sol with a wide check every round",
+      "value": "2 of 157",
+      "baseline": "17 with no check; 6 with a sanitiser at the tested sizes only",
+      "verification": "self-reported",
+      "setup": "ten rounds, 80 tasks"
+    },
+    {
+      "metric": "Speed given up for the check",
+      "value": "14% for GPT-6 Sol, 2.5% for Claude",
+      "baseline": "the same loop without a check",
+      "verification": "self-reported"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "The usual acceptance test passes unsafe kernels about one time in seventeen, and a better prompt did not detectably help."
+    },
+    {
+      "claim": "C1",
+      "direction": "complicates",
+      "note": "Agents' kernels win on speed and pass, yet a production framework's own chosen winners included two unsafe ones in twelve."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text",
+      "url": "https://arxiv.org/html/2612.06798"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

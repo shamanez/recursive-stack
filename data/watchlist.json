@@ -658,6 +658,19 @@
       ],
       "status": "open",
       "lens": true
+    },
+    {
+      "id": "W53",
+      "what": "vLLM or SGLang requiring a memory-safety check at untested sizes for agent-written kernels, or either reverting a merged one for such a fault.",
+      "why": "NVIDIA found one in seventeen accepted AI-written kernels unsafe, and a race in one of six kernels from a team with 53 merged pull requests. Nobody has said whether merged kernels were checked. A rule would be a cheap gate arriving (against C4); a revert would count against C1.",
+      "opened": "2026-12-29",
+      "due": "2027-04-30",
+      "claims": [
+        "C4",
+        "C1"
+      ],
+      "status": "open",
+      "lens": true
     }
   ],
   "feeds": [

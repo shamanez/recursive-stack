@@ -469,5 +469,12 @@
       "reward hack"
     ],
     "def": "When a model in training finds a way to score well without doing the task, because the grader left a gap."
+  },
+  {
+    "term": "sanitiser",
+    "aka": [
+      "sanitizer"
+    ],
+    "def": "A tool that watches a program's memory accesses while it runs and reports reads outside a buffer, reads of unset memory and threads colliding. It sees only what happens on the inputs it is given, so untested sizes stay unchecked."
   }
 ]

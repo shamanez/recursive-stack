@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-28-vllm-reverts-cache-margin",
+  "title": "[ROCm] Lower the extensible KV cache margin floor to 1 GiB revert (#73673)",
+  "url": "https://github.com/vllm-project/vllm/pull/78458",
+  "org": "vLLM contributors on AMD",
+  "published": "2026-12-28",
+  "added": "2026-12-29",
+  "kind": "repo",
+  "layers": [
+    "engine"
+  ],
+  "mechanism": "hand",
+  "venue": "any",
+  "gist": "A change written with AI help gave vLLM's cache up to 1 GiB more memory per AMD GPU by trimming a safety margin. It merged on 24 December. Swapping new weights into a running server needs that margin, so workers began to run out of memory, and the change was undone four days later.",
+  "changes": "The first reverted optimisation found here that was written with AI help and broke something. Its author's listed tests covered speculative decoding and the cache, never a weight update. Engines now retrain while they serve, so a memory saving has to be tested against that too.",
+  "caveats": "One small setting on one vendor's chips. The pull request says AI assisted; how much is not stated, and no optimisation loop is described. The failure was a crash, not a wrong answer. The revert's author had to adjust reported memory to reproduce it on another host.",
+  "numbers": [
+    {
+      "metric": "Test runs on the main branch that timed out after the change",
+      "value": "14 of 37",
+      "baseline": "none in the 90 days before",
+      "verification": "public-run",
+      "setup": "distributed test job, MI355X"
+    },
+    {
+      "metric": "Weight-update runs that passed with the change undone",
+      "value": "23 of 23",
+      "baseline": "3 of 11 with it in place",
+      "verification": "public-run",
+      "setup": "three MI355X, memory adjusted to match the test hosts"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "A merged regression traced to a gap in what was tested. It failed only sometimes, so checks before merging did not stop it."
+    },
+    {
+      "claim": "C1",
+      "direction": "complicates",
+      "note": "A merged AI-assisted optimisation reverted for breaking the engine, though small and not from an agent loop."
+    }
+  ],
+  "also": [
+    {
+      "label": "The original change",
+      "url": "https://github.com/vllm-project/vllm/pull/73673"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

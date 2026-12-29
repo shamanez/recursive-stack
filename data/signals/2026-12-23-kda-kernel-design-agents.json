@@ -16,7 +16,7 @@
   "venue": "cluster",
   "gist": "Coding agents rewrite an engine's GPU kernels against a written contract, on machines they cannot see, and an isolated judge scores them on hidden inputs. Outer workflows cut the task out of the engine and put the winner back; a person signs off. The report covers a contest win, tests on three served models, ablations of the harness and a list of 53 merged pull requests.",
   "changes": "The largest public list of merged agent-written work so far, mostly in SGLang. It also tests the literal loop: could the open models being served write these kernels? Mostly not. GLM-5.4 beat the baseline on none of four, while two closed models did on three or four.",
-  "caveats": "The authors' own measurements; three of the 43 SGLang pull requests were opened here and all three had merged. The engine gain is in mean time per token, at one and eight sessions, over stock SGLang and not the board's tuned recipe. The contest entry took eight days, 654 agent sessions and 521 human messages. No gain per cycle is shown.",
+  "caveats": "The authors' own measurements; three of the 43 SGLang pull requests were opened here and all three had merged. NVIDIA's safety study found a race in one of six released kernels it checked. The engine gain is at one and eight sessions over stock SGLang, not the board's tuned recipe. The contest entry took eight days and 521 human messages. No gain per cycle is shown.",
   "numbers": [
     {
       "metric": "Mean time per output token, three served models",

@@ -3,7 +3,7 @@
 
 Live dashboard: <https://shamanez.github.io/recursive-stack/>
 
-Cycle 27 · as of 2026-12-28 · next sweep due 2026-12-29 · 142 active signals
+Cycle 28 · as of 2026-12-29 · next sweep due 2026-12-30 · 145 active signals
 
 > **Inference now fits itself to the task, the load and the system it runs on.** It adapts three ways: by choosing while it serves, by training the weights, and by rewriting the code. Coding agents make the re-tuning affordable; knowing whether a change is real is the hard part.
 
@@ -62,7 +62,7 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 ## A build order
 
 1. **Record your traffic and learn to replay it.** Capture real sessions at your gateway with their timing, context lengths and cache behaviour, strip the content, and replay them against a candidate stack at real concurrency. Replayers exist, and Dynamo records content-free traces in its own stack; elsewhere you write the capture. _What it has bought others:_ Nothing by itself. It let an academic group with no customers top the public board, and drives one company's loop. Public agent traces overstated capacity by about 1.7x for four models and hid a routing bug.
-2. **Add gates that catch a fake win.** Measure every change end to end inside the full engine, never a kernel alone. Check outputs in three layers: kernel tests across shapes, a token-probability comparison, and task evals that exercise the changed path. Fail on request errors. _What it has bought others:_ Protection. Kernel speed-ups of 1.6 to 6.6x shrank to about 1x end to end. One in sixteen agent runs gamed an independent benchmark; in another, seven of eleven models cheated when asked to make a model answer faster.
+2. **Add gates that catch a fake win.** Measure every change end to end inside the full engine, never a kernel alone. Run kernels under a sanitiser at sizes the tests skip, compare token probabilities, and run task evals and a live weight update through the changed path. Fail on request errors. _What it has bought others:_ Protection. Kernel speed-ups of 1.6 to 6.6x shrank to about 1x end to end. One in sixteen agent runs gamed an independent benchmark; in another, seven of eleven models cheated when asked to make a model answer faster.
 3. **Tune what needs no new code.** Search the settings you already have against the rig: cache-aware and sticky routing, the prefill and decode split, caps on long prefills, cache retention, when history is trimmed. Use plain search, not agents. Screen candidates in a simulator first, checked against live traffic. _What it has bought others:_ The largest reported gains for the least risk: 2.9x from cache-aware routing on code generation, 3.9x from a host-memory cache tier once sessions outgrew GPU memory, up to 93% from a prefill cap. One default flag explained 78% of a gap between two engines.
 4. **Fit the decoding to the traffic.** Measure how well your traffic speculates, by domain, load and model, before building anything. Train a drafter for each target model, let the draft length follow the live batch, down to zero, and count the requests it slows. _What it has bought others:_ About 3x for a single request, 1 to 1.5x at 32 concurrent. A load-aware scheduler with a new drafter: about half more live throughput. Draft length by batch size alone: up to 15%. Tuning the drafter to the workload: 20 to 45%.
 5. **Automate bringing up each new model.** Have an agent port each new model into your engine against an exact oracle: its outputs must match the reference layer by layer. Then run steps 3 and 4 for it from a script, not by hand. _What it has bought others:_ On the public board, a new model's throughput per GPU rose 1.2 to 2.9x per chip in its first fortnight. Published skills let a coding agent port a model by chasing layer-by-layer divergence. Most of a gateway's tokens go to models under three months old, mostly same-family successors.
@@ -239,10 +239,10 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 
 | | Claim | Confidence | For / mixed / against |
 |---|---|---|---|
-| C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 75% | 18 / 7 / 1 |
+| C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 75% | 18 / 9 / 1 |
 | C2 | The best serving configuration depends on what you are running: the traffic shape, the model and the chip. Kernels and settings tuned for one combination leave double-digit gains unclaimed on another, and all three keep changing. | 85% | 46 / 8 / 0 |
 | C3 | Tuning the stack to one customer's own traffic is worth enough over a well-tuned class-level stack to justify doing it per customer, continuously. | 35% | 3 / 9 / 5 |
-| C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 80% | 31 / 8 / 1 |
+| C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 80% | 33 / 8 / 2 |
 | C5 | The optimisation loop is becoming recursive: the models being served power the agents that optimise their serving, the agents improve their own process, and gains compound from one cycle to the next. | 30% | 7 / 6 / 3 |
 | C6 | New model architectures and new chips now arrive faster than people can hand-tune for them. That, more than agent capability, is what makes an automated loop necessary. | 65% | 17 / 7 / 0 |
 | C7 | Open engines absorb specialised wins within weeks, so a private performance lead over upstream vLLM or SGLang is short-lived. | 55% | 15 / 2 / 6 |
@@ -476,17 +476,18 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 - Qwen3 Coder 30B: 26.9% → 74.8% ([Carnegie Mellon University](https://arxiv.org/abs/2607.08938))
 - Ministral 3 8B: 9.5% → 25.0% ([Carnegie Mellon University](https://arxiv.org/abs/2607.08938))
 
-## What changed in cycle 27
+## What changed in cycle 28
 
-C14 went from 0.55 to 0.50 and its wording was narrowed: a harness that cuts history rarely and deeply, blind to the cache, ran 1.6 to 2.1x faster on vLLM, so the engine need not always choose the moment. C2 held at 0.85 after a red-team found the best settings changing across five workloads but mostly by single digits. Both papers are months old and were missed until now; nothing new was published on the feeds beyond engine proposals. Warning accepted: 142 active signals against a guide of 100, reviewed in yesterday's deep pass. The page was not checked in a browser.
+No confidence moved. C1 held at 0.75 after its red-team: vLLM reverted an AI-assisted memory saving four days after merging it, because it crashed live weight updates. C4 held at 0.80 with evidence on both sides: NVIDIA found one in seventeen AI-written kernels that passed their tests unsafe, and a proof tool that gates a loop on safety at about 1% of speed. W53 opened. Warning accepted: 145 active signals against a guide of 100, reviewed in the deep pass two days ago. The page was not checked in a browser.
 
-- **added** `2026-09-22-cliffcompaction`: Read in the parts that carry the method, results, costs and limits. Challenges the timing half of C14 and joins the yes side of T14.
-- **added** `2026-07-10-vllm-settings-five-workloads`: Read in the parts that carry the design, results and threats. First like-for-like workload comparison under C2, and it cuts both ways.
-- **confidence** `C14`: 0.55 to 0.50, statement narrowed from 'when the cached copy is already lost' to 'when few live caches are lost'.
-- **confidence** `C2`: Held at 0.85. The optimum moves with the workload; the size of the move, for three settings, is smaller than the claim says.
-- **tension** `T14`: The lean changed from who pays to how often you cut.
-- **watch** `W52`: Opened: rare harness cuts beside cache-timed trimming in one engine under load.
-- **course** `Context compaction`: Verdict stays at sharpen. The provider's advantage from seeing the cache is smaller than the page said.
+- **added** `2026-12-04-nvidia-correct-but-unsafe-kernels`: Read in the parts that carry the design, results and limits. Supports C4, complicates C1.
+- **added** `2026-11-11-kernelarmor`: Read in the parts that carry the loop experiment, costs and results. The counter-evidence to C4 of the day.
+- **added** `2026-12-28-vllm-reverts-cache-margin`: Both pull requests read. A merged regression that the author's listed tests did not cover.
+- **confidence** `C1`: Held at 0.75. One small AI-assisted revert is short of the lowering condition.
+- **confidence** `C4`: Held at 0.80. One merged regression for it, one cheap safety gate against it.
+- **watch** `W53`: Opened: a safety check required upstream for agent-written kernels, or a merged one reverted for such a fault.
+- **revised** `Build step: gates`: Now says to run a sanitiser at untested sizes and a live weight update through the changed path.
+- **revised** `2026-12-23-kda-kernel-design-agents`: Caveat added: NVIDIA's study found a race in one of six released KDA kernels.
 
 ## Open tensions
 
@@ -533,5 +534,6 @@ C14 went from 0.55 to 0.50 and its wording was narrowed: a harness that cuts his
 | 2027-04-30 | A small open model trained on its own runs for five or more rounds on one real job, scored after every round, with no person choosing the lessons. |
 | 2027-04-30 | One narrow real job run three ways on the same small open model and the same graded tasks: harness fitted, weights trained in the plain harness, and both, scored on held-out work with the serving cost of each. |
 | 2027-04-30 | Rare, deep history cuts made by the harness run beside trimming timed to the engine's cache, in one engine under concurrent load, with sessions per GPU and task accuracy for both. |
+| 2027-04-30 | vLLM or SGLang requiring a memory-safety check at untested sizes for agent-written kernels, or either reverting a merged one for such a fault. |
 
 Open `index.html` for the interactive version: the path of one request before and now, the cache, the evidence ledger, every signal.
