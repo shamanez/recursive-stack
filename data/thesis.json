@@ -218,6 +218,11 @@
           "cycle": "2026-12-29",
           "confidence": 0.8,
           "why": "Held. NVIDIA found one in seventeen AI-written kernels that passed their tests unsafe, half only at untested sizes, and vLLM reverted a merged memory saving whose tests never exercised a weight update. That is the raising condition once, not repeatedly. Against it, a proof tool gated a loop on safety at 1% of speed, on 11 small tasks. It covers neither accuracy nor end-to-end gain."
+        },
+        {
+          "cycle": "2026-12-30",
+          "confidence": 0.8,
+          "why": "Held. Alibaba's loop on stock engines saw 95 of 99 unscreened proposals fail or gain nothing, and a warm measurement read 2% where a clean process read 17%. That supports the claim from inside a loop, by its authors, but it is neither a merged regression nor providers competing on evaluation."
         }
       ],
       "raise_if": "More merged regressions traced to weak gates, or providers competing on evaluation infrastructure instead of on agents.",
@@ -256,6 +261,11 @@
           "cycle": "2026-12-25",
           "confidence": 0.3,
           "why": "Held. NVIDIA's report calls its system recursive but shows no gain per cycle. Asked to write kernels, the open models it serves mostly failed: GLM-5.4 beat the baseline on none of four tasks."
+        },
+        {
+          "cycle": "2026-12-30",
+          "confidence": 0.3,
+          "why": "Held. Alibaba's loop used the open model it was serving as its agent, so the first clause of the claim was shown again. Nothing carried from one cycle to the next, and no gain per cycle is reported."
         }
       ],
       "raise_if": "A published curve where gain per cycle rises, or a model trained on optimisation traces that out-optimises its teacher on a production task.",
@@ -485,6 +495,11 @@
           "cycle": "2026-12-25",
           "confidence": 0.65,
           "why": "Held. A vLLM plugin ran fewer passes over the prompt than over the reply for 1.9 to 3x the throughput on two small research models. That may shrink a loop's compute penalty; no dense model was compared. The public board now has GLM-5.4 rows, but its GLM-5.3 rows use lighter weights, so the pair does not match."
+        },
+        {
+          "cycle": "2026-12-30",
+          "confidence": 0.65,
+          "why": "Held after its red-team. Two searches and the listing found no looped and dense pair timed in one engine. For the claim, a paper unrolled a looped 1.4B into separate layers and beat it by 3 to 11 points at the same compute, paying in weights. Against the time half, a 2025 ByteDance design runs loops for different tokens in one pass and claims a plain model's latency, and a December paper ran the last loop twice side by side for 14 to 29% less time per token than a deeper loop. All three by their authors on small models, abstracts only; none is the lowering condition."
         }
       ],
       "raise_if": "A looped and a dense model of equal quality served in one engine, with the looped one ahead where weights limit what fits and behind where cache or compute does.",
@@ -528,6 +543,11 @@
           "cycle": "2026-12-23",
           "confidence": 0.65,
           "why": "Held. Meituan is a second company retraining its serving model from live use, in five rounds with a person approving each. A research system trained adapters in the idle gaps of the serving GPUs and swapped them in live. Neither is an outside measurement, which the raise condition asks for."
+        },
+        {
+          "cycle": "2026-12-30",
+          "confidence": 0.65,
+          "why": "Held. vLLM's training toolkit now updates a drafter and the main weights inside running engines and sends only changed weights, 0.38 GiB where a full sync sent 57. A frozen drafter fell behind the weights it drafted for. Maintainers measured it inside a training loop, not on served traffic, so no outside test exists yet, and the post does not say whether vLLM's weight updates have left developer mode."
         }
       ],
       "raise_if": "An outside group measures a model or drafter retrained on a deployment's own traffic against the frozen one, or a serving engine ships live weight updates as a supported feature rather than a developer mode.",

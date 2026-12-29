@@ -1,0 +1,65 @@
+{
+  "id": "2026-12-29-vime-online-drafter-sparse-sync",
+  "title": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms",
+  "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+  "org": "vime contributors and the vLLM team",
+  "published": "2026-12-29",
+  "added": "2026-12-30",
+  "kind": "blog",
+  "layers": [
+    "model",
+    "serving"
+  ],
+  "mechanism": "online",
+  "venue": "any",
+  "gist": "vime trains a model by reinforcement learning with vLLM generating the samples. This release trains the draft model beside the main one and pushes both into running engines, sends only the weights that changed, and keeps requests and their cache alive across an update. On a 30B, a drafter trained this way made sampling 2.02x faster and a whole training step 1.21x.",
+  "changes": "The first run here of a drafter kept in step with weights that keep changing, beside one left frozen: the frozen one's acceptance fell as the updated one's rose. Retraining a served model from use (lever 6) means retraining its drafter too (lever 4). Sending only changed weights makes the swap cheap.",
+  "caveats": "By the maintainers, inside a training loop on maths problems, not on served traffic, so W36 is not met. The frozen-against-updated run is a 4B on four Ascend chips, reported as a gap in acceptance with no throughput. The larger drafter's acceptance barely moved in 30 rounds, so drafters may hold longer than this suggests. Sync times cover three updates.",
+  "numbers": [
+    {
+      "metric": "Acceptance-rate lead of the updated drafter over the frozen one, last five rounds",
+      "value": "8.3 points",
+      "baseline": "3.7 points in the first five rounds",
+      "verification": "self-reported",
+      "setup": "Qwen3-4B, EAGLE3 drafting three tokens, four Ascend chips, maths problems"
+    },
+    {
+      "metric": "Data sent per weight update",
+      "value": "0.38 GiB (99.3% less)",
+      "baseline": "56.87 GiB, the full model",
+      "verification": "self-reported",
+      "setup": "Qwen3-30B-A3B, three updates after the first sync"
+    },
+    {
+      "metric": "Time per weight update",
+      "value": "12.58 s (60% less)",
+      "baseline": "31.63 s, the full model",
+      "verification": "self-reported",
+      "setup": "as above"
+    },
+    {
+      "metric": "Sampling time per round with a drafter trained alongside",
+      "value": "46.0 s (2.02x)",
+      "baseline": "93.1 s, plain decoding",
+      "verification": "self-reported",
+      "setup": "Qwen3-30B-A3B, DSpark drafting three tokens, 8 GPUs, 30 rounds"
+    },
+    {
+      "metric": "Whole training step in the same run",
+      "value": "147.0 s (1.21x)",
+      "baseline": "178.3 s, plain decoding",
+      "verification": "self-reported",
+      "setup": "as above"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C12",
+      "direction": "supports",
+      "note": "An open toolkit now updates the main weights and the drafter inside running engines as routine, and measured a frozen drafter falling behind the weights it drafts for."
+    }
+  ],
+  "also": [],
+  "read": "opened",
+  "status": "active"
+}

@@ -140,20 +140,21 @@
       "id": "propose",
       "name": "Propose",
       "does": "Agents write candidate kernels, engine patches or settings.",
-      "hard": "Cheap to generate, poor in yield: on benchmark tasks seven in ten agent changes gained under 1%, and judges barely predicted which would pay. A plain instruction has beaten expert-written playbooks.",
+      "hard": "Cheap to generate, poor in yield: on benchmark tasks seven in ten agent changes gained under 1%, and judges barely predicted which would pay. On a real engine, 95 of 99 unscreened proposals failed or gained nothing. A plain instruction has beaten expert-written playbooks.",
       "status": "working",
       "signals": [
         "2026-11-16-together-deleted-megakernels",
         "2026-10-02-baseten-agentic-engine",
         "2026-11-09-inferenceforge",
-        "2026-12-13-premortem"
+        "2026-12-13-premortem",
+        "2026-12-28-fastrsi"
       ]
     },
     {
       "id": "evaluate",
       "name": "Evaluate",
       "does": "Measure each candidate on realistic inputs, end to end, and check outputs still match.",
-      "hard": "Synthetic inputs and isolated benchmarks give wrong answers. One provider checks a simulator against live traffic, for routing only. Nobody can yet simulate traffic they have not seen. In research, kernel rewrites can be proved correct once and reused; that settles outputs, not end-to-end speed.",
+      "hard": "Synthetic inputs and isolated benchmarks give wrong answers. One provider checks a simulator against live traffic, for routing only. Nobody can yet simulate traffic they have not seen. In research, kernel rewrites can be proved correct once and reused; that settles outputs, not end-to-end speed. Each trial also costs a restart of minutes; rebuilding the engine around weights that stay loaded doubled one loop's trial rate.",
       "status": "bottleneck",
       "signals": [
         "2026-05-22-fastkernels",
@@ -163,7 +164,8 @@
         "2026-12-09-shadowsched",
         "2026-12-11-kcert",
         "2026-12-23-kda-kernel-design-agents",
-        "2026-12-04-nvidia-correct-but-unsafe-kernels"
+        "2026-12-04-nvidia-correct-but-unsafe-kernels",
+        "2026-12-28-fastrsi"
       ]
     },
     {

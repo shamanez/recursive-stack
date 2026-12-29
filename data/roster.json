@@ -3,6 +3,17 @@
   "recent_from": "2026-11-15",
   "entries": [
     {
+      "who": "Alibaba Group",
+      "system": "FastRSI",
+      "kind": "Hyperscaler",
+      "when": "2026-12-28",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A removable agent loop on unmodified SGLang and vLLM. Rebuilds the engine around loaded weights in seconds, 2.26x the trials per hour; winners re-measured in a clean process.",
+      "signal": "2026-12-28-fastrsi",
+      "read": "opened"
+    },
+    {
       "who": "OpenAI",
       "system": "GPT-Ada kernels on the public board",
       "kind": "Model lab",

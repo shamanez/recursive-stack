@@ -1,0 +1,81 @@
+{
+  "id": "2026-12-28-vllm-router-agent-aware-scheduling",
+  "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
+  "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+  "org": "vLLM-Router team",
+  "published": "2026-12-28",
+  "added": "2026-12-30",
+  "kind": "blog",
+  "layers": [
+    "routing",
+    "serving"
+  ],
+  "mechanism": "online",
+  "venue": "cluster",
+  "gist": "vLLM's router now schedules a whole agent session where it used to place single requests. It admits a session only where the cache has room for it to grow, weighs reusable cache against each server's queue, and holds the session's place through short tool calls for a time fitted to recent gaps. Replaying AgentX at 128 sessions on 16 H20-3e GPUs, the first token came 26% sooner than with session hashing, at level throughput.",
+  "changes": "Cache hit rate has stopped telling lever 2 apart: both routers hit 95% and requests still queued about 20 seconds. What is left is queueing, and fixing it bought first-token time, hardly any throughput, and five times more on Ascend than on NVIDIA. Tuning its limits online is planned, not built.",
+  "caveats": "Maintainers' own runs, one replay per point; they call small gaps ties. Whole configurations were compared, with protocol and tokeniser cache differing too, so no feature is isolated. At 128 sessions tokens after the first came slower. SGLang's gateway gave a sooner first token at low load. Experimental builds, since merged. Chips are an export-grade NVIDIA part and Ascend, not the public board's.",
+  "numbers": [
+    {
+      "metric": "Mean time to first token, 128 sessions",
+      "value": "15.65 s (26% sooner)",
+      "baseline": "21.23 s, the previous release hashing each session to a server",
+      "verification": "self-reported",
+      "setup": "16 H20-3e, DeepSeek-V4.1-Flash, AgentX Full, one-hour replay, prefill and decode together"
+    },
+    {
+      "metric": "Output throughput in the same run",
+      "value": "1,854 tok/s (+0.14%)",
+      "baseline": "1,852 tok/s, session hashing",
+      "verification": "self-reported",
+      "setup": "as above"
+    },
+    {
+      "metric": "Prefix cache hit rate in the same run",
+      "value": "about 95%",
+      "baseline": "about 95%, session hashing",
+      "verification": "self-reported",
+      "setup": "as above"
+    },
+    {
+      "metric": "Output throughput at 64 sessions on Ascend",
+      "value": "995 tok/s (+25.5%)",
+      "baseline": "793 tok/s, session hashing; the same comparison on H20-3e gave +5.5%",
+      "verification": "self-reported",
+      "setup": "32 Ascend 910C dies, 4-bit weights, AgentX Full"
+    },
+    {
+      "metric": "Input tokens outside the locally cached prefix",
+      "value": "11.2% rotating over four servers",
+      "baseline": "3.1% staying on one",
+      "verification": "self-reported",
+      "setup": "simulation over 28,444 AgentX requests, no eviction"
+    },
+    {
+      "metric": "Median time to prepare a request with the tokeniser cache",
+      "value": "3.2 to 3.5 ms",
+      "baseline": "58 to 70 ms without it",
+      "verification": "self-reported",
+      "setup": "two mock workers"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "The same scheduler change was worth 5.5% more throughput on one chip and 25.5% on another, and helped first-token time more than throughput."
+    }
+  ],
+  "also": [
+    {
+      "label": "The scheduling change merged into vLLM-Router",
+      "url": "https://github.com/vllm-project/router/pull/797"
+    },
+    {
+      "label": "Cardea, a paper of the same day: capping tasks in flight by cache footprint on unmodified vLLM (abstract read only)",
+      "url": "https://arxiv.org/abs/2612.45137"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

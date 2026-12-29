@@ -1,0 +1,97 @@
+{
+  "id": "2026-12-28-fastrsi",
+  "title": "FastRSI Technical Report: Fast, Non-Intrusive Recursive Self-Improvement on Production Inference Engines",
+  "url": "https://arxiv.org/abs/2612.45300",
+  "org": "Alibaba Group",
+  "authors": "Yifei Wu, Luping Wang, Jiyu Luo, Weigao Chen, Haoran Geng, Wenchao Wu, Rui Zhang, Yonghe Zhang",
+  "published": "2026-12-28",
+  "added": "2026-12-30",
+  "kind": "paper",
+  "layers": [
+    "loop",
+    "engine"
+  ],
+  "mechanism": "agent",
+  "venue": "any",
+  "gist": "FastRSI attaches an agent loop to unmodified SGLang or vLLM and removes itself afterwards. It tests each edit by rebuilding the scheduler, memory pools and captured graphs around weights that stay loaded, in 4 to 30 seconds where a restart took 85 to 318. A replay of the engine's own scheduler ranks candidates first, and every winner is measured again in a fresh stock process.",
+  "changes": "Supports C4 from inside a loop: 95 of 99 unscreened proposals that reached a GPU failed or gained nothing, and a warm reading said 2% where a clean one said 17%. Most of the gain was settings; agent-written code added 4 to 10% on top. The agent was the open model being served.",
+  "caveats": "Authors' own single runs of two to six hours. The 1.6 to 3.9x is over stock settings they launched themselves, not a tuned recipe or a published run. They ran the rival loops too, one on hardware it had no packages for. Serving stops while the loop holds the node. Nothing is said about production use or a code release.",
+  "numbers": [
+    {
+      "metric": "Time to try eight candidates",
+      "value": "691 s (2.26x the trial rate)",
+      "baseline": "1,564 s with a cold restart each",
+      "verification": "self-reported",
+      "setup": "8 H20, GLM-5.3-Flash on SGLang"
+    },
+    {
+      "metric": "Time to rebuild the engine around a loaded 511 GB model",
+      "value": "13.6 to 30.2 s",
+      "baseline": "317.6 s, cold launch",
+      "verification": "self-reported",
+      "setup": "8 H20, DeepSeek-V4.1-Flash"
+    },
+    {
+      "metric": "Unscreened proposals run on a GPU that failed or gained nothing",
+      "value": "95 of 99",
+      "baseline": "182 proposed; 83 were filtered before reaching a GPU",
+      "verification": "self-reported",
+      "setup": "one campaign on a mixture-of-experts model"
+    },
+    {
+      "metric": "Throughput with agent-written code",
+      "value": "3,146 tok/s (+9.5%)",
+      "baseline": "2,873 tok/s, the tuned settings alone; two other patches added 4.4% and 8.6%",
+      "verification": "self-reported",
+      "setup": "Qwen3.8-Flash, 8 RTX PRO 5000, fresh process"
+    },
+    {
+      "metric": "Throughput of promoted builds across eight deployments",
+      "value": "1.59 to 3.89x",
+      "baseline": "stock settings on the same node",
+      "verification": "self-reported",
+      "setup": "SGLang, five model families, H20, H800 and RTX PRO 5000"
+    },
+    {
+      "metric": "Certified throughput found in the same search time",
+      "value": "+11.7 to +42.9%",
+      "baseline": "the same agent searching with cold restarts",
+      "verification": "self-reported",
+      "setup": "five runs of two to six hours"
+    },
+    {
+      "metric": "Gain of one setting measured in a fresh process",
+      "value": "17.0%",
+      "baseline": "2% as measured inside the warm loop",
+      "verification": "self-reported",
+      "setup": "8 H800, prefill chunk size"
+    },
+    {
+      "metric": "Real winners a simulator veto would have thrown away",
+      "value": "18 of 77",
+      "baseline": "none, when the simulator only ranks",
+      "verification": "self-reported",
+      "setup": "veto at a predicted 2% loss, 250 trials"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "Almost every unscreened proposal failed on the GPU, a warm measurement misread a gain eightfold, and the system's whole design is about making trials cheaper and cleaner."
+    },
+    {
+      "claim": "C1",
+      "direction": "complicates",
+      "note": "An agent raised stock engines 1.6 to 3.9x, but mostly by choosing settings; the code it wrote added 4 to 10%, and nothing is reported as merged upstream."
+    },
+    {
+      "claim": "C5",
+      "direction": "complicates",
+      "note": "The agent was DeepSeek-V4.1-Flash, an open model the loop also tuned, so a served model tuned its own serving. No gain is shown carrying from one cycle to the next."
+    }
+  ],
+  "also": [],
+  "read": "opened",
+  "status": "active"
+}

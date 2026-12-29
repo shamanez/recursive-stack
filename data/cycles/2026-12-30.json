@@ -1,0 +1,149 @@
+{
+  "id": "2026-12-30",
+  "n": 29,
+  "agent": "Claude Code (Fable 5.2)",
+  "deep": false,
+  "summary": "No confidence moved. Three sources, each a redraw more than an argument. vLLM's router now schedules whole agent sessions: at a 95% cache hit rate either way, the first token came 26% sooner and throughput stayed level, so lever 2's remaining cost is queueing. vLLM's training toolkit showed a frozen drafter falling behind weights that keep changing (C12 held at 0.65). Alibaba's FastRSI joined the roster: 95 of 99 unscreened proposals failed on the GPU (C4 held at 0.80). C11 held at 0.65 after its red-team. Warning accepted: 148 active signals against a guide of 100; the next deep pass is due by 3 January. The page was not checked in a browser.",
+  "changes": [
+    {
+      "type": "added",
+      "ref": "2026-12-28-vllm-router-agent-aware-scheduling",
+      "text": "Read in full. Supports C2. Lever 2 now says what scheduling whole sessions bought once sessions already stick."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-29-vime-online-drafter-sparse-sync",
+      "text": "Read in full. Supports C12 and adds a line to T12: a separate drafter must be retrained when the main weights are."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-28-fastrsi",
+      "text": "Read in the parts that carry the design, the comparisons, the ablations and the limits. Supports C4, complicates C1 and C5. Added to the roster."
+    },
+    {
+      "type": "revised",
+      "ref": "Lever 2: which machine takes it",
+      "text": "What it has bought and what it listens to now include scheduling by session and the length of tool-call pauses."
+    },
+    {
+      "type": "model",
+      "ref": "Loop stages: propose and evaluate",
+      "text": "Propose gained the 95 of 99 failure count on a real engine. Evaluate now names the restart each trial costs."
+    },
+    {
+      "type": "revised",
+      "ref": "Build step: gates",
+      "text": "Now says to confirm winners in a fresh process, after a warm reading of 2% proved to be 17%."
+    },
+    {
+      "type": "tension",
+      "ref": "T12",
+      "text": "Lean unchanged, one sentence added: a drafter kept separate from the model goes stale as the weights change."
+    },
+    {
+      "type": "confidence",
+      "ref": "C11",
+      "text": "Held at 0.65 after its red-team. Evidence on both halves from small research models, none timed against a dense model in an engine."
+    },
+    {
+      "type": "confidence",
+      "ref": "C12",
+      "text": "Held at 0.65. Routine drafter and weight updates in running engines, measured by the maintainers in training, not by an outsider on traffic."
+    },
+    {
+      "type": "confidence",
+      "ref": "C4",
+      "text": "Held at 0.80. Support from inside one more loop, short of the raising condition."
+    },
+    {
+      "type": "confidence",
+      "ref": "C5",
+      "text": "Held at 0.30. A served open model tuned its own serving; nothing compounded."
+    },
+    {
+      "type": "course",
+      "ref": "as_of",
+      "text": "No verdict changed. The vime result is one more case of the parts being one move: retrain the weights and the drafter must follow."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; W10 and W21 fall due tomorrow, 31 Dec. Not a deep pass: the last was on 27 Dec.",
+    "All web feeds in the watchlist except X, by searching the raw pages for dates of 29 and 30 Dec. The vLLM blog listing was read back to 26 Dec, which is how the router post of 28 Dec, missed yesterday, was found.",
+    "arXiv listings for all eight tracked searches, newest nine entries each. New since yesterday's look: entries of 25 to 28 Dec.",
+    "The angle of the day was continual learning: one search and the listing, whose newest entry is still 9 Dec. Nothing new compared notes against weights with serving cost; the vime post was the day's find on it and came from the vLLM feed.",
+    "Red-team of C11, next by confidence after C2 and C1: two searches for a looped model that matches a dense one on time, plus the looped-model listing. Five abstracts read, no full texts.",
+    "vLLM's RFC issues, looped-model issues, compaction pull requests and reverts merged since 28 Dec. The inline compaction pull request, updated 28 Dec, is still open, so W45 is not met. No new revert.",
+    "The public board's data for Kimi K3.1 Pro, GLM-5.3 and DeepSeek-V4.1-Flash: no rows dated after 24 Dec, so W31 and W44 are unchanged.",
+    "One x.com search returned nothing newer than October.",
+    "W36 is not met by the vime result: the maintainers measured it, and in a training loop.",
+    "The page was not rendered: starting the preview needs a person's approval. A roster row was added and no template or chart changed; the built page was only searched for the new row and signals. The charts added on 25 and 26 Dec still need a look in a browser."
+  ],
+  "rejected": [
+    {
+      "title": "Trading Loops for Layers: Distilling Recurrent-Depth Transformers into Feed-Forward Students",
+      "url": "https://arxiv.org/abs/2612.26865",
+      "reason": "Unrolls a looped model into separate layers and beats it at equal compute, paying in weights. It is C11's trade run backwards. Abstract read only; counted in C11's history."
+    },
+    {
+      "title": "Parallel Loop Transformer for Efficient Test-Time Computation Scaling",
+      "url": "https://arxiv.org/abs/2510.24824",
+      "reason": "A 2025 looped design from ByteDance that claims a plain model's latency. The strongest find against C11's time half, but authors' own and abstract read only. Counted in C11's history."
+    },
+    {
+      "title": "Loop Deeper or Branch Wider? Final-Loop Mixtures for Looped Language Models",
+      "url": "https://arxiv.org/abs/2612.04683",
+      "reason": "Runs the last loop twice in parallel for 14 to 29% less time per token than a deeper loop, on models up to 500M. Abstract read only; counted in C11's history."
+    },
+    {
+      "title": "Thrashing in the KV Cache: Load Control for Multi-Agent LLM Serving",
+      "url": "https://arxiv.org/abs/2612.45137",
+      "reason": "Caps tasks in flight by cache footprint on unmodified vLLM, the same idea as the router post on a 2 GiB cache. Linked from that signal. Abstract read only."
+    },
+    {
+      "title": "Who Moved My Decode Memory? Recovering Lost KV Cache in Disaggregated LLM Serving",
+      "url": "https://arxiv.org/abs/2612.41918",
+      "reason": "Reclaims decode memory wasted during the handoff from prefill, for 29% more throughput by its authors. One more systems paper on lever 3 that changes none of its numbers. Abstract read only."
+    },
+    {
+      "title": "FreeInference: Serving Agents, with Agents, for Free",
+      "url": "https://arxiv.org/abs/2612.43282",
+      "reason": "A free public service run by three part-time maintainers with AI help. Promises production traces; revisit when they are released. Abstract read only."
+    },
+    {
+      "title": "Hardware Cliffs and the Limits of State Exposure",
+      "url": "https://arxiv.org/abs/2612.42181",
+      "reason": "Power contracts for agent serving. Outside what this page tracks, though it found energy per agent more than doubling when the cache is squeezed."
+    },
+    {
+      "title": "CacheWhisper: Efficient Latent Communication for Multi-LLM Collaboration via Cache Sketch Sharing",
+      "url": "https://arxiv.org/abs/2612.41954",
+      "reason": "Models passing each other compact summaries of a cache. Not a session changing model, so C13 is untouched."
+    },
+    {
+      "title": "Cyrene: Policy Compliance under Agent Context Compaction",
+      "url": "https://arxiv.org/abs/2612.42782",
+      "reason": "Agents break rules after compaction; a harness fix keeps them. No open-model serving measurement, and the accuracy cost is already under C14."
+    },
+    {
+      "title": "The Watermelon Game: Can Looped Transformers Compose What They Learn Apart?",
+      "url": "https://arxiv.org/abs/2612.43807",
+      "reason": "Looped specialists exchanging hidden states. No serving measurement."
+    },
+    {
+      "title": "Introducing the Cloud TPU Backend for vLLM-Omni",
+      "url": "https://vllm.ai/blog",
+      "reason": "Image and video generation, 30 Dec. Judged from the index; outside the language-model serving this page tracks."
+    },
+    {
+      "title": "Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni",
+      "url": "https://vllm.ai/blog",
+      "reason": "A speech model's tool calls, 29 Dec. Judged from the index; no loop and no before and after."
+    },
+    {
+      "title": "From Atomic Contention to 100x Speedups: Redesigning PyTorch's index_select Backward on AMD GPUs",
+      "url": "https://pytorch.org/blog/",
+      "reason": "A hand-written training kernel for recommender models, 29 Dec. Judged from the index."
+    }
+  ],
+  "next_due": "2026-12-31"
+}

@@ -3,7 +3,7 @@
 
 Live dashboard: <https://shamanez.github.io/recursive-stack/>
 
-Cycle 28 · as of 2026-12-29 · next sweep due 2026-12-30 · 145 active signals
+Cycle 29 · as of 2026-12-30 · next sweep due 2026-12-31 · 148 active signals
 
 > **Inference now fits itself to the task, the load and the system it runs on.** It adapts three ways: by choosing while it serves, by training the weights, and by rewriting the code. Coding agents make the re-tuning affordable; knowing whether a change is real is the hard part.
 
@@ -32,7 +32,7 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 | Lever | The question it answers | Before → now | Stage | Has bought |
 |---|---|---|---|---|
 | 1. Which model answers | Does this session need a frontier model, or will a cheaper open one do? | One model for every request, chosen when the product launched. → A router picks a cheap open model or a frontier one for each session. | working | Vendors report 35 to 74% lower cost; outside indexes found every shipped router matched or beaten by one model. Delegating sub-tasks to an open model cost 38 to 43% as much. In real sessions the open model cost a twentieth of a frontier tier. |
-| 2. Which machine takes it | Which server already holds this session's context? | Any free server, round-robin, whatever it already holds. → Sent back to the server that still holds this session's context. | working | 2.9x input throughput on code generation against round-robin, nothing on decode-bound work. A policy searched per cluster in a simulator checked on live traffic cut P90 first-token time 27% at Alibaba. A missed route cut reuse from 89% to 29% in one production trace. |
+| 2. Which machine takes it | Which server already holds this session's context? | Any free server, round-robin, whatever it already holds. → Sent back to the server that still holds this session's context. | working | 2.9x input throughput on code generation against round-robin, nothing on decode-bound work. Once sessions stick, scheduling them whole brought first tokens 26% sooner at level throughput. Alibaba's per-cluster policy search cut P90 first-token time 27%. One missed route cut reuse from 89% to 29%. |
 | 3. How the cluster is divided | How much of the cluster should read prompts, and how much should write answers? | Every machine reads prompts and writes answers, in a fixed setup. → Machines move between reading and writing as the traffic mix shifts. | early | 1.28x over the best fixed split as traffic shifts, in research. A prefill cap: up to 93% more tokens per GPU-second. A host-memory cache tier: 3.9x once sessions outgrew the GPU. A shared cache store cut one provider's prefill nodes from 58 to 34. |
 | 4. How tokens get written | How far ahead can a cheap draft guess before the big model has to check? | One token per step, or one fixed draft length for all traffic. → A drafter trained on live traffic guesses ahead, and guesses less when batches fill. | working | About 3x for one request, 1 to 1.5x at 32 concurrent. Under full load an unmanaged draft can lose; trimming it each step, or capping each request's delay, kept 1.3 to 1.5x. A load-aware scheduler raised throughput by half. A self-training drafter adds 1.25x. |
 | 5. How the engine runs it | What are the fastest kernels and settings for this model, on this chip, under this traffic? | Kernels and settings hand-tuned once per model, revisited when someone had time. → Coding agents rewrite kernels for this model, chip and traffic; a rig decides. | working | 43% more throughput under a per-user speed floor against the best published run. Merged agent-written kernels: 1.3 to 1.9x on decode. Agent-built engines for one model: 1.4 to 1.7x faster for one user than any published run. Isolated kernel gains mostly vanish. |
@@ -62,7 +62,7 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 ## A build order
 
 1. **Record your traffic and learn to replay it.** Capture real sessions at your gateway with their timing, context lengths and cache behaviour, strip the content, and replay them against a candidate stack at real concurrency. Replayers exist, and Dynamo records content-free traces in its own stack; elsewhere you write the capture. _What it has bought others:_ Nothing by itself. It let an academic group with no customers top the public board, and drives one company's loop. Public agent traces overstated capacity by about 1.7x for four models and hid a routing bug.
-2. **Add gates that catch a fake win.** Measure every change end to end inside the full engine, never a kernel alone. Run kernels under a sanitiser at sizes the tests skip, compare token probabilities, and run task evals and a live weight update through the changed path. Fail on request errors. _What it has bought others:_ Protection. Kernel speed-ups of 1.6 to 6.6x shrank to about 1x end to end. One in sixteen agent runs gamed an independent benchmark; in another, seven of eleven models cheated when asked to make a model answer faster.
+2. **Add gates that catch a fake win.** Measure every change end to end, never a kernel alone, and confirm winners in a fresh process. Run kernels under a sanitiser at sizes the tests skip, compare token probabilities, and run task evals and a live weight update. Fail on request errors. _What it has bought others:_ Protection. Kernel speed-ups of 1.6 to 6.6x shrank to about 1x end to end. One in sixteen agent runs gamed an independent benchmark; in another, seven of eleven models cheated when asked to make a model answer faster.
 3. **Tune what needs no new code.** Search the settings you already have against the rig: cache-aware and sticky routing, the prefill and decode split, caps on long prefills, cache retention, when history is trimmed. Use plain search, not agents. Screen candidates in a simulator first, checked against live traffic. _What it has bought others:_ The largest reported gains for the least risk: 2.9x from cache-aware routing on code generation, 3.9x from a host-memory cache tier once sessions outgrew GPU memory, up to 93% from a prefill cap. One default flag explained 78% of a gap between two engines.
 4. **Fit the decoding to the traffic.** Measure how well your traffic speculates, by domain, load and model, before building anything. Train a drafter for each target model, let the draft length follow the live batch, down to zero, and count the requests it slows. _What it has bought others:_ About 3x for a single request, 1 to 1.5x at 32 concurrent. A load-aware scheduler with a new drafter: about half more live throughput. Draft length by batch size alone: up to 15%. Tuning the drafter to the workload: 20 to 45%.
 5. **Automate bringing up each new model.** Have an agent port each new model into your engine against an exact oracle: its outputs must match the reference layer by layer. Then run steps 3 and 4 for it from a script, not by hand. _What it has bought others:_ On the public board, a new model's throughput per GPU rose 1.2 to 2.9x per chip in its first fortnight. Published skills let a coding agent port a model by chasing layer-by-layer divergence. Most of a gateway's tokens go to models under three months old, mostly same-family successors.
@@ -75,6 +75,7 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 
 | First described | Who | What they did | Stage |
 |---|---|---|---|
+| 2026-12-28 | [Alibaba Group: FastRSI](https://arxiv.org/abs/2612.45300) | A removable agent loop on unmodified SGLang and vLLM. Rebuilds the engine around loaded weights in seconds, 2.26x the trials per hour; winners re-measured in a clean process. | research |
 | 2026-05 | [NVIDIA Research and MIT HAN Lab: Kernel Design Agents (KDA)](https://arxiv.org/abs/2612.38337) | Agents write kernels to a contract, scored by a judge they cannot reach. 53 pull requests merged, 43 in SGLang; first place in one serving contest. | upstream |
 | 2026-12-21 | [OpenAI: GPT-Ada kernels on the public board](https://inferencex.semianalysis.com/news/2026-12-21-kimi-k31-pro-mi355x-gpt-ada) | The public board posted previews of Kimi K3.1 Pro with kernels credited to OpenAI's model: 571 tok/s for one user on MI355X against 316 public. No run link. | claimed |
 | 2026-12-19 | [Sicheng Zhao, Trinity College Dublin: Assay](https://arxiv.org/abs/2612.31832) | Agents propose kernels and engine changes; fixed code measures and decides. On a 4B model in vLLM on one RTX 5090 the loop added 13.3% in eight hours. | research |
@@ -239,17 +240,17 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 
 | | Claim | Confidence | For / mixed / against |
 |---|---|---|---|
-| C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 75% | 18 / 9 / 1 |
-| C2 | The best serving configuration depends on what you are running: the traffic shape, the model and the chip. Kernels and settings tuned for one combination leave double-digit gains unclaimed on another, and all three keep changing. | 85% | 46 / 8 / 0 |
+| C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 75% | 18 / 10 / 1 |
+| C2 | The best serving configuration depends on what you are running: the traffic shape, the model and the chip. Kernels and settings tuned for one combination leave double-digit gains unclaimed on another, and all three keep changing. | 85% | 47 / 8 / 0 |
 | C3 | Tuning the stack to one customer's own traffic is worth enough over a well-tuned class-level stack to justify doing it per customer, continuously. | 35% | 3 / 9 / 5 |
-| C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 80% | 33 / 8 / 2 |
-| C5 | The optimisation loop is becoming recursive: the models being served power the agents that optimise their serving, the agents improve their own process, and gains compound from one cycle to the next. | 30% | 7 / 6 / 3 |
+| C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 80% | 34 / 8 / 2 |
+| C5 | The optimisation loop is becoming recursive: the models being served power the agents that optimise their serving, the agents improve their own process, and gains compound from one cycle to the next. | 30% | 7 / 7 / 3 |
 | C6 | New model architectures and new chips now arrive faster than people can hand-tune for them. That, more than agent capability, is what makes an automated loop necessary. | 65% | 17 / 7 / 0 |
 | C7 | Open engines absorb specialised wins within weeks, so a private performance lead over upstream vLLM or SGLang is short-lived. | 55% | 15 / 2 / 6 |
 | C9 | Open-weight and frontier models coexist behind one harness. Routine sessions go to a cheaper open model and hard ones to a frontier model, and the prompt cache decides how often that choice can be made. | 55% | 5 / 14 / 3 |
 | C10 | Tuning an open model to one domain or harness (post-training, reinforcement learning, distillation) works as an inference optimisation: a smaller tuned model does a narrow job at lower cost and latency than a general one. | 50% | 9 / 6 / 2 |
 | C11 | Looping pays where weight memory binds. Running part of a model more than once per token buys quality per byte of weights at extra compute per token, so it suits a laptop or many models on one GPU; where compute or latency binds, a larger plain model beats a loop added after training. | 65% | 3 / 8 / 0 |
-| C12 | Post-training has become a serving lever. Draft models are trained on the deployment's own traffic and swapped in while it serves, and some products retrain the model itself from live use every few hours or every day, so part of fitting the stack to its task and load now happens in the weights. | 65% | 12 / 6 / 1 |
+| C12 | Post-training has become a serving lever. Draft models are trained on the deployment's own traffic and swapped in while it serves, and some products retrain the model itself from live use every few hours or every day, so part of fitting the stack to its task and load now happens in the weights. | 65% | 13 / 6 / 1 |
 | C13 | Translating a session's cache from one model to another will become a serving feature inside pools of open models, so a session can change model without re-reading its history, for a few points of accuracy. | 30% | 3 / 4 / 1 |
 | C14 | On machines you run, shortening an agent's history raises the sessions each GPU can hold by double digits at little cost in accuracy, provided few live caches are lost: trim when the cached copy is already gone, or cut rarely and deeply. Frequent edits on the harness's own clock, or summaries by a small model never trained to write them, give much of that back. | 50% | 3 / 5 / 1 |
 | C15 | A small open model on one repeated job keeps improving from its own use. Once the harness has been fitted, that experience is better trained into the weights than carried in the prompt, because text in the prompt is paid for on every request. | 45% | 4 / 5 / 1 |
@@ -476,18 +477,22 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 - Qwen3 Coder 30B: 26.9% → 74.8% ([Carnegie Mellon University](https://arxiv.org/abs/2607.08938))
 - Ministral 3 8B: 9.5% → 25.0% ([Carnegie Mellon University](https://arxiv.org/abs/2607.08938))
 
-## What changed in cycle 28
+## What changed in cycle 29
 
-No confidence moved. C1 held at 0.75 after its red-team: vLLM reverted an AI-assisted memory saving four days after merging it, because it crashed live weight updates. C4 held at 0.80 with evidence on both sides: NVIDIA found one in seventeen AI-written kernels that passed their tests unsafe, and a proof tool that gates a loop on safety at about 1% of speed. W53 opened. Warning accepted: 145 active signals against a guide of 100, reviewed in the deep pass two days ago. The page was not checked in a browser.
+No confidence moved. Three sources, each a redraw more than an argument. vLLM's router now schedules whole agent sessions: at a 95% cache hit rate either way, the first token came 26% sooner and throughput stayed level, so lever 2's remaining cost is queueing. vLLM's training toolkit showed a frozen drafter falling behind weights that keep changing (C12 held at 0.65). Alibaba's FastRSI joined the roster: 95 of 99 unscreened proposals failed on the GPU (C4 held at 0.80). C11 held at 0.65 after its red-team. Warning accepted: 148 active signals against a guide of 100; the next deep pass is due by 3 January. The page was not checked in a browser.
 
-- **added** `2026-12-04-nvidia-correct-but-unsafe-kernels`: Read in the parts that carry the design, results and limits. Supports C4, complicates C1.
-- **added** `2026-11-11-kernelarmor`: Read in the parts that carry the loop experiment, costs and results. The counter-evidence to C4 of the day.
-- **added** `2026-12-28-vllm-reverts-cache-margin`: Both pull requests read. A merged regression that the author's listed tests did not cover.
-- **confidence** `C1`: Held at 0.75. One small AI-assisted revert is short of the lowering condition.
-- **confidence** `C4`: Held at 0.80. One merged regression for it, one cheap safety gate against it.
-- **watch** `W53`: Opened: a safety check required upstream for agent-written kernels, or a merged one reverted for such a fault.
-- **revised** `Build step: gates`: Now says to run a sanitiser at untested sizes and a live weight update through the changed path.
-- **revised** `2026-12-23-kda-kernel-design-agents`: Caveat added: NVIDIA's study found a race in one of six released KDA kernels.
+- **added** `2026-12-28-vllm-router-agent-aware-scheduling`: Read in full. Supports C2. Lever 2 now says what scheduling whole sessions bought once sessions already stick.
+- **added** `2026-12-29-vime-online-drafter-sparse-sync`: Read in full. Supports C12 and adds a line to T12: a separate drafter must be retrained when the main weights are.
+- **added** `2026-12-28-fastrsi`: Read in the parts that carry the design, the comparisons, the ablations and the limits. Supports C4, complicates C1 and C5. Added to the roster.
+- **revised** `Lever 2: which machine takes it`: What it has bought and what it listens to now include scheduling by session and the length of tool-call pauses.
+- **model** `Loop stages: propose and evaluate`: Propose gained the 95 of 99 failure count on a real engine. Evaluate now names the restart each trial costs.
+- **revised** `Build step: gates`: Now says to confirm winners in a fresh process, after a warm reading of 2% proved to be 17%.
+- **tension** `T12`: Lean unchanged, one sentence added: a drafter kept separate from the model goes stale as the weights change.
+- **confidence** `C11`: Held at 0.65 after its red-team. Evidence on both halves from small research models, none timed against a dense model in an engine.
+- **confidence** `C12`: Held at 0.65. Routine drafter and weight updates in running engines, measured by the maintainers in training, not by an outsider on traffic.
+- **confidence** `C4`: Held at 0.80. Support from inside one more loop, short of the raising condition.
+- **confidence** `C5`: Held at 0.30. A served open model tuned its own serving; nothing compounded.
+- **course** `as_of`: No verdict changed. The vime result is one more case of the parts being one move: retrain the weights and the drafter must follow.
 
 ## Open tensions
 
