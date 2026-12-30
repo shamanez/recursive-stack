@@ -1,0 +1,189 @@
+{
+  "id": "2026-12-31",
+  "n": 30,
+  "agent": "Claude Code (Fable 5.2)",
+  "deep": false,
+  "summary": "No confidence moved. Two checks fell due and both missed: nobody published per-customer against class-level tuning on the same endpoints (W10, now W54), and nobody ran a served model's fused decode path against graphs plus PDL on an NVIDIA chip (W21, now W55), though a UC San Diego study found the two level at batch one on a 1B model. Lever 8 gained a third route: an engine that drops tool results inside the cache, 28% cheaper than summarising by its authors, so C14's statement now names it (held at 0.50). A frozen drafter was kept usable across fine-tunes with a fitted map, and Meta and AMD's fused kernels cut one model's cache pool to a sixth. Four signals, one over the daily guide: two are October papers found while settling the checks and running the compaction angle. Warning accepted: 152 active signals against a guide of 100; the deep pass is due by 3 January. The page was not checked in a browser.",
+  "changes": [
+    {
+      "type": "watch",
+      "ref": "W10",
+      "text": "Miss. No provider published per-customer against class-level tuning on the same endpoints in six weeks. W54 opened as its successor, due 31 March."
+    },
+    {
+      "type": "watch",
+      "ref": "W21",
+      "text": "Miss on its wording. An outside rebuild of two megakernels on an H100 found separate kernels with graphs plus PDL level or 5.7% ahead, at batch one on a 1B model. W55 opened for a served model at 1 to 16 concurrent."
+    },
+    {
+      "type": "added",
+      "ref": "2026-10-20-cache-engineering-akv",
+      "text": "Read in the parts that carry the design, the baselines, the serving table and the policy search. Supports and complicates C14. The outside test by an NTNU group (28 Dec) was read too and sits inside this signal. Added to the roster."
+    },
+    {
+      "type": "added",
+      "ref": "2026-10-31-megakernels-residency-can-mislead",
+      "text": "Read in the parts that carry the set-up, the comparisons and the conclusion. Backs Together's side of T1, supports C4, complicates C6."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-29-relayspec-frozen-drafter-linear-maps",
+      "text": "Read in the parts that carry the method, the main table, the serving test, the cost and the limits. Complicates C12, supports C2, and adds a sentence to T12."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-30-pytorch-tlx-muse-spark-open-mi350x",
+      "text": "Read in full. Supports C2, complicates C7, and gives T1 its first memory bill for a fused path."
+    },
+    {
+      "type": "revised",
+      "ref": "C14",
+      "text": "Statement and plain reading now name a third route, dropping entries inside the cache, and say the warning about frequent edits is about edits to the text."
+    },
+    {
+      "type": "revised",
+      "ref": "Lever 8: what it carries forward",
+      "text": "Now line, what it has bought and how it connects all changed: an engine can drop entries from the cache without a second read of what it keeps."
+    },
+    {
+      "type": "revised",
+      "ref": "Levers 4 and 5",
+      "text": "Lever 4 says a drafter can be refitted with a small map, in research. Lever 5 says a fused path can hold extra weight copies and shrink the cache pool."
+    },
+    {
+      "type": "tension",
+      "ref": "T1",
+      "text": "Lean rewritten: a first test on NVIDIA at batch one went Together's way, and on AMD the fused side gained a 2.6x result and a memory cost. Still leaning both ways by load."
+    },
+    {
+      "type": "tension",
+      "ref": "T12",
+      "text": "Lean unchanged, one sentence added: a fitted map kept one frozen drafter usable across LoRA fine-tunes."
+    },
+    {
+      "type": "tension",
+      "ref": "T14",
+      "text": "Lean now reads by how often you cut and where: frequent drops paid once made inside the cache."
+    },
+    {
+      "type": "confidence",
+      "ref": "C14",
+      "text": "Held at 0.50. A third route with its authors' numbers and an outside test that scored no tasks; nothing merged."
+    },
+    {
+      "type": "confidence",
+      "ref": "C10",
+      "text": "Held at 0.50 after its red-team. Essays on both sides and one vendor's claim, nothing measured; the legal board has not changed since 22 Dec."
+    },
+    {
+      "type": "confidence",
+      "ref": "C3",
+      "text": "Held at 0.35. A missed check is not a lowering condition, and the lean toward the class was counted on 22 Dec."
+    },
+    {
+      "type": "confidence",
+      "ref": "C12",
+      "text": "Held at 0.65. Cheaper upkeep for a drafter, by its authors, on models of 8B or less."
+    },
+    {
+      "type": "course",
+      "ref": "as_of",
+      "text": "No verdict changed. The compaction note gained the third route; the note on fitting each user now says the same-endpoint comparison never came."
+    },
+    {
+      "type": "revised",
+      "ref": "Five things to know, point 2",
+      "text": "Roster count corrected to forty-seven since mid-November and eighty-three earlier; yesterday's addition had not been counted."
+    }
+  ],
+  "swept": [
+    "Inbox empty. Two checks were due, W10 and W21; each had one or two searches before it was resolved. Not a deep pass: the last was on 27 Dec.",
+    "All web feeds in the watchlist, by fetching each page and searching its raw text for dates of 29 to 31 Dec. The vLLM blog was listed back to 28 Dec; nothing there was newer than yesterday's record.",
+    "arXiv listings for the eight tracked searches and five more (speculative decoding, routing, KV cache serving, vLLM or SGLang, self-improvement), keeping entries numbered after 2612.44. Nine abstracts read, four papers opened.",
+    "The angle of the day was context compaction: one search and the listing. The search led, by a citation in a 28 Dec paper, to the October cache-engineering paper that became a signal. The inline compaction pull request in vLLM is still open, so W45 is not met.",
+    "Red-team of C10, next by confidence after C11: two searches for tuned models overtaken by a general release and for withdrawn tuning products, plus the legal board, last changed on 22 Dec.",
+    "vLLM's RFC issues, looped-model issues, compaction pull requests and merged reverts since 29 Dec. No new revert. New RFCs on per-request latency hints and resumable streaming were read by title only.",
+    "The public board's news: one new entry since yesterday, a TokenSpeed run on GLM-5.4. No new rows bearing on W31 or W44 were looked for beyond the news list.",
+    "One x.com search returned nothing new; its one unfamiliar post had been read on 20 Dec.",
+    "The megakernel study and the cache-engineering paper are from October. Both were missed by every earlier sweep and found today through search results, not feeds.",
+    "The page was not rendered: starting the preview needs a person's approval. A roster row was added and no template or chart changed; the built page was only searched for the new row, signals and checks. The charts added on 25 and 26 Dec still need a look in a browser."
+  ],
+  "rejected": [
+    {
+      "title": "Same Text, Different Cache: Characterizing KV Cache Interventions in LLM Agents",
+      "url": "https://arxiv.org/abs/2612.44916",
+      "reason": "Not rejected so much as folded in: an outside test of the cache-engineering engine, read first-hand and recorded inside that signal. Single next actions on 25 tasks, no solved-task score."
+    },
+    {
+      "title": "Dedicated Inference: a technical deep dive (GMI Cloud, 10 Dec)",
+      "url": "https://www.gmicloud.ai/en/blog/dedicated-inference-replies-that-start-at-once-and-stay-fast-a-look-inside-the-engine",
+      "reason": "Opened. A workload-tuned drafter ran 1.21 to 1.24x over the public one from 1 to 256 concurrent on the provider's own synthetic data. Class-level and inside the known band; counted in W10's resolution."
+    },
+    {
+      "title": "Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models",
+      "url": "https://arxiv.org/abs/2612.46794",
+      "reason": "A 32-loop model re-reads the whole cache on every loop, 82% of a decode step at 64 concurrent; a fix gives 1.7 to 3.3x in vLLM. Small research loops, authors' own. Worth a line in T11 if a two-pass production loop shows the same cost. Abstract read only."
+    },
+    {
+      "title": "CASS: Critical-Path-Aware Scheduling for Self-Speculative Decoding in Looped Language Models",
+      "url": "https://arxiv.org/abs/2612.46493",
+      "reason": "Looped models drafting for themselves, 2.6 to 6.5x for one request on a desktop GPU. W32 wants 7B or more at 32 concurrent in an engine. Abstract read only."
+    },
+    {
+      "title": "Efficient Serving of LLM Agents on MoE Models",
+      "url": "https://arxiv.org/abs/2612.44757",
+      "reason": "Routes each request by its role in the agent's workflow so the same experts stay loaded: up to 1.40x decode throughput in SGLang, by its authors. One more input for lever 2 that changes none of its numbers. Abstract read only."
+    },
+    {
+      "title": "SpliceServe: Making Position-Independent KV Caching Pay Off for Concurrent Reasoning",
+      "url": "https://arxiv.org/abs/2612.45125",
+      "reason": "Reuses a document's cache at any position for retrieval workloads, 1.2 to 3x over SGLang's host-memory cache. Not agent sessions. Abstract read only."
+    },
+    {
+      "title": "When Mismatches Overlap: Concurrent Verification for Speculative Decoding",
+      "url": "https://arxiv.org/abs/2612.46503",
+      "reason": "Accepts drafts that differ from the main model's own choice, so outputs change. No engine and no load. Abstract read only."
+    },
+    {
+      "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
+      "url": "https://arxiv.org/abs/2612.45583",
+      "reason": "Drafts from a low-bit copy of the cache: 5.5x less cache on the GPU and up to 3.3x over vLLM on A100s, by its authors. No concurrency in the abstract. Abstract read only."
+    },
+    {
+      "title": "mdx-MaaS: A Scalable AI Inference Service on the Academic Cloud mdx",
+      "url": "https://arxiv.org/abs/2612.44181",
+      "reason": "Thirteen weeks of a university service on vLLM: 32 users, mostly scripts. A real trace, but no tuning loop and no before and after. Abstract read only."
+    },
+    {
+      "title": "Evaluating KV-Cache Eviction Policies for LLM Agents: The Effect on the Shared System Prompt",
+      "url": "https://arxiv.org/abs/2612.00909",
+      "reason": "Token-level eviction rules throw away the shared system prompt, which frees no memory and costs the agent its tool documentation. A caution for anyone building lever 8, on models of 14B or less. Abstract read only."
+    },
+    {
+      "title": "llama.cpp: native DFly2 drafting for HY4 Flash, merged 30 Dec",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35929",
+      "reason": "A drafter published by the model's lab now runs natively, about 2x for one slot with 80% of three-token drafts accepted. One more case for the model-ships-its-drafter side of T12, measured to four slots only."
+    },
+    {
+      "title": "InferenceX: TokenSpeed sets new MI355X highs on GLM-5.4",
+      "url": "https://inferencex.semianalysis.com/news/2026-12-29-glm-54-mi355x-tokenspeed",
+      "reason": "226 tok/s for one user and 17.1k total per GPU at 48 concurrent, with the model's built-in drafting. A first tuned point for a new model on one chip; nothing to compare it with until open-engine rows follow."
+    },
+    {
+      "title": "Fireworks changelog, 29 Dec: Muse Spark Open Ultra-fast in preview",
+      "url": "https://docs.fireworks.ai/updates/changelog",
+      "reason": "One more model on a product already tracked. No measurement on the page."
+    },
+    {
+      "title": "Part 2/3 Owning Intelligence Series: How Coinbase Built, Evaluated, and Post-Trained a Fraud Agent",
+      "url": "https://www.coinbase.com/blog/part-two-owning-intelligence-series",
+      "reason": "Not opened: the page answers scripts with a bot check, which sweeps do not work around. A search summary says newer frontier models scored lower on its own benchmark. A lead for C10 and C16 if a person opens it."
+    },
+    {
+      "title": "Why C3 AI Fine-Tunes Its Own Models, Even With Frontier AI This Strong",
+      "url": "https://c3.ai/blog/why-c3-ai-fine-tunes-its-own-models-even-with-frontier-ai-this-strong",
+      "reason": "Not opened. A vendor's claim, by a search summary, that its tuned 27B scored 74% where two frontier models scored about 60% on its own task. Found in the red-team of C10; no cost and no follow-up."
+    }
+  ],
+  "next_due": "2027-01-01"
+}

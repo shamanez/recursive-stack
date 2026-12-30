@@ -1,0 +1,77 @@
+{
+  "id": "2026-12-30-pytorch-tlx-muse-spark-open-mi350x",
+  "title": "Faster Muse Spark Open decoding on AMD MI350X with TLX kernels",
+  "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/",
+  "org": "Meta and AMD, on the PyTorch blog",
+  "published": "2026-12-30",
+  "added": "2026-12-31",
+  "kind": "blog",
+  "layers": [
+    "kernels",
+    "compiler"
+  ],
+  "mechanism": "hand",
+  "venue": "any",
+  "gist": "Meta and AMD replaced most GPU kernels under stock SGLang 1.0.0 for one 816B open model on eight MI350X, using Meta's extension to Triton. Above batch 8, five fused kernel groups run; at batch 1 to 8, each layer runs as one launch. Time per token fell 19 to 61%, most at batch one. The post names no agent.",
+  "changes": "A third fused-against-stock result on AMD chips, and the first to print the memory bill. Extra copies of the experts more than doubled the weights held and cut the cache pool to a sixth. For agent traffic, which is bound by cache, a faster decode can mean fewer sessions.",
+  "caveats": "Vendor and lab measuring their own kernels on random prompts of 8,000 tokens in and 1,000 out, never agent traces. The baseline is the public AMD recipe, so this says nothing about fused code against graphs plus PDL on an NVIDIA chip. The kernels run through Meta's Triton fork with custom glue; moving them into SGLang is listed as future work.",
+  "numbers": [
+    {
+      "metric": "Time per output token",
+      "value": "3.59 ms at batch 1 (61.6% lower); 20.47 ms at batch 64 (19.3% lower)",
+      "baseline": "9.34 and 25.38 ms, stock SGLang 1.0.0 with the public AMD recipe",
+      "verification": "self-reported",
+      "setup": "Muse Spark Open 816B at 4-bit, 8x MI350X, random prompts, median of three runs"
+    },
+    {
+      "metric": "Output tokens per second per GPU",
+      "value": "34 at batch 1 (2.6x); 349 at batch 64 (1.26x)",
+      "baseline": "13 and 278",
+      "verification": "self-reported",
+      "setup": "as above"
+    },
+    {
+      "metric": "Further gain from running a whole layer as one launch",
+      "value": "33% lower time per token at batch 1",
+      "baseline": "5.33 ms with the fused kernel groups",
+      "verification": "self-reported",
+      "setup": "as above; used only at batch 1 to 8"
+    },
+    {
+      "metric": "Weights held per GPU at load",
+      "value": "186.5 GB",
+      "baseline": "87.4 GB stock",
+      "verification": "self-reported",
+      "setup": "as above"
+    },
+    {
+      "metric": "Cache pool left",
+      "value": "3.1M tokens",
+      "baseline": "19.2M tokens stock",
+      "verification": "self-reported",
+      "setup": "as above"
+    },
+    {
+      "metric": "Accuracy difference on five benchmarks",
+      "value": "every 95% interval includes zero",
+      "baseline": "stock SGLang 1.0.0 on the same node",
+      "verification": "self-reported",
+      "setup": "GSM8K, AIME26, GPQA Diamond, MindCube, Video-MME"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "The winning kernels differ by batch size on one model and chip, and replacing the public recipe's kernels bought 1.26 to 2.6x."
+    },
+    {
+      "claim": "C7",
+      "direction": "complicates",
+      "note": "The gain sits outside the open engine for now, in a lab's Triton fork; upstreaming is planned, not done."
+    }
+  ],
+  "also": [],
+  "read": "opened",
+  "status": "active"
+}

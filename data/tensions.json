@@ -4,27 +4,29 @@
     "question": "Megakernels: fuse the whole forward pass, or delete the idea?",
     "sides": [
       {
-        "held_by": "Together AI",
-        "position": "Deleted theirs. CUDA Graphs plus PDL recover 98% of the gain, and a megakernel bakes in one model shape and one chip, which breaks as soon as either changes.",
+        "held_by": "Together AI, and a UC San Diego study",
+        "position": "Deleted theirs. CUDA Graphs plus PDL recover 98% of the gain, and a megakernel bakes in one model shape and one chip, which breaks as soon as either changes. An outside rebuild of two research megakernels as separate kernels found them level or 5.7% ahead on an H100, at batch one.",
         "signals": [
-          "2026-11-16-together-deleted-megakernels"
+          "2026-11-16-together-deleted-megakernels",
+          "2026-10-31-megakernels-residency-can-mislead"
         ]
       },
       {
-        "held_by": "vLLM, SGLang, Inferact, AMD",
-        "position": "Shipping fused decode paths in upstream vLLM, some agent-written and some by hand, for a dozen model and chip pairs. Gains of 1.2 to 2x over the stock engine for one user.",
+        "held_by": "vLLM, SGLang, Inferact, AMD, Meta",
+        "position": "Shipping fused decode paths in upstream vLLM, some agent-written and some by hand, for a dozen model and chip pairs. Gains of 1.2 to 2x over the stock engine for one user. Meta and AMD's hand-written kernels for one 816B model gave 1.26 to 2.6x over stock SGLang.",
         "signals": [
           "2026-10-16-vllm-kimi-k3-megakernel",
           "2026-07-02-sglang-agent-assisted-development",
           "2026-11-inferact-autonomous-inference-system",
           "2026-11-18-vllm-flydsl-monokernels",
           "2026-12-18-vllm-isolated-specialized-models",
-          "2026-12-20-sglang-nightly-dsv41-gb300"
+          "2026-12-20-sglang-nightly-dsv41-gb300",
+          "2026-12-30-pytorch-tlx-muse-spark-open-mi350x"
         ]
       }
     ],
     "settles_when": "Someone runs the same model on the same chip on AgentX with a fused path against a CUDA Graphs plus PDL path, or either camp changes course.",
-    "lean": "Both, by load. With graph replay on both sides, fused decode won by 1.2 to 2.3x for one user on AMD chips, and the gain shrank as concurrency rose. The price is code: 12 per-model packages and 165k lines. Nobody has yet run fused against graphs plus PDL on one NVIDIA chip. On 18 December vLLM proposed moving such per-model, per-chip paths into their own directories, each checked against the general model's outputs in CI. On 20 December the board reported NVIDIA's megakernel on by default in SGLang's main branch, beside graph and PDL changes; their shares of a 1.42x one-user gain were not separated.",
+    "lean": "Both, by load, and the NVIDIA half has had a first test. With graph replay on both sides, fused decode won by 1.2 to 2.3x for one user on AMD chips, shrinking as concurrency rose. On 30 December Meta and AMD reported 2.6x at batch one and 1.26x at 64 over stock SGLang for one 816B model. The price is code, 12 per-model packages and 165k lines in vLLM, and memory: Meta's path doubled the weights held and cut the cache pool to a sixth. On NVIDIA, a UC San Diego rebuild of two research megakernels as separate kernels with graphs plus PDL ran level or 5.7% ahead on an H100, at batch one on a 1B model. Nobody has run that on a served model at 1 to 16 concurrent (W55). On 18 December vLLM proposed keeping per-model, per-chip paths in their own directories, each checked against the general model's outputs in CI. SGLang's main branch has NVIDIA's megakernel on by default; its share of a 1.42x one-user gain was not separated.",
     "claims": [
       "C6",
       "C1"
@@ -359,7 +361,8 @@
           "2026-10-28-decagon-autoresearch",
           "2026-09-23-modal-trillion-tokens",
           "2026-11-30-speculate-or-learn",
-          "2026-12-02-vllm-eagle3-domain-collapse"
+          "2026-12-02-vllm-eagle3-domain-collapse",
+          "2026-12-29-relayspec-frozen-drafter-linear-maps"
         ]
       },
       {
@@ -374,7 +377,7 @@
       }
     ],
     "settles_when": "A provider measures a drafter trained on its own traffic against the drafting a model ships with, on the same model, traffic and batch sizes.",
-    "lean": "Open. The traffic-trained gains are mostly vendor-reported; the one outside test used an 8B on one GPU and found that training nonstop on the serving GPU cost as much as it gained. Public heads trained on English ran at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, because their cut-down vocabulary lacks basic tokens of the served language; a head trained on the model's own answers in that language removed the cap, on paper. A full-vocabulary head trained on English did little better, 0.97 to 1.14x on Chinese, Japanese and Korean at 16 clients, so the training data matters as well as the vocabulary. Built-in drafting removes per-model work for a provider serving many families; looped self-drafting held 1.65 to 3.2x at a full batch, on small models in its authors' own engine. On 12 December vLLM merged support for a small sparse model trained to draft with its own weights. By its makers' count it ran 2.2x for one request and 1.7x at 128 on one GB300, with no drafter to train. On 21 December an outside lab ran a 27B hybrid model drafting through its own adapters beside the small separate drafter released for it, in vLLM: 9.6% ahead for one request, level at 8 and 16, and 4% behind at 32, because its draft pass reads four times the weights. Neither kind of self-drafting has been run beside a traffic-trained drafter. On 29 December vLLM's training toolkit showed a separate drafter losing acceptance as the main weights kept changing, unless it was retrained with them: a cost a model that drafts for itself does not pay.",
+    "lean": "Open. The traffic-trained gains are mostly vendor-reported; the one outside test used an 8B on one GPU and found that training nonstop on the serving GPU cost as much as it gained. Public heads trained on English ran at 0.43 to 0.56x of plain decoding on Chinese and JSON traffic at 64 concurrent, because their cut-down vocabulary lacks basic tokens of the served language; a head trained on the model's own answers in that language removed the cap, on paper. A full-vocabulary head trained on English did little better, 0.97 to 1.14x on Chinese, Japanese and Korean at 16 clients, so the training data matters as well as the vocabulary. Built-in drafting removes per-model work for a provider serving many families; looped self-drafting held 1.65 to 3.2x at a full batch, on small models in its authors' own engine. On 12 December vLLM merged support for a small sparse model trained to draft with its own weights. By its makers' count it ran 2.2x for one request and 1.7x at 128 on one GB300, with no drafter to train. On 21 December an outside lab ran a 27B hybrid model drafting through its own adapters beside the small separate drafter released for it, in vLLM: 9.6% ahead for one request, level at 8 and 16, and 4% behind at 32, because its draft pass reads four times the weights. Neither kind of self-drafting has been run beside a traffic-trained drafter. On 29 December vLLM's training toolkit showed a separate drafter losing acceptance as the main weights kept changing, unless it was retrained with them: a cost a model that drafts for itself does not pay. The same day a paper showed a cheap repair for LoRA fine-tunes: a linear map fitted in a few GPU-hours let one frozen drafter serve a base model and its fine-tunes, 1.4x over leaving it unadapted, on models of 8B or less.",
     "claims": [
       "C12",
       "C2"
@@ -433,16 +436,17 @@
         ]
       },
       {
-        "held_by": "The authors of Contexture and CARTA",
-        "position": "No, not on an engine you run. The same trick lost 3 to 28 points across eight set-ups in one test. In the other it solved 61.3% against 72.6% and served 0.57x the requests, because each step rewrote a live cache.",
+        "held_by": "The authors of Contexture, CARTA and AKV",
+        "position": "No, not on an engine you run. The same trick lost 3 to 28 points across eight set-ups in one test. In the other it solved 61.3% against 72.6% and served 0.57x the requests, because each step rewrote a live cache. In a third, trimming tool results in the text cost one 120B model 1.85x what keeping everything did.",
         "signals": [
           "2026-11-20-contexture-runtime-context-eviction",
-          "2026-12-09-carta-compaction-with-the-cache"
+          "2026-12-09-carta-compaction-with-the-cache",
+          "2026-10-20-cache-engineering-akv"
         ]
       }
     ],
     "settles_when": "Masking, summarising and cache-timed trimming run in one engine on the same small model, with accuracy and sessions per GPU reported at several cache sizes.",
-    "lean": "By how often you cut. Masking at every step rewrites a live cache each time and lost on self-run engines. Cutting once at a set length kept over 90% of reads cached for one model in one harness, and another ran 1.6 to 2.1x faster on vLLM. Accuracy still depends on the model and the limit: at 32,000 tokens most open models lost little, at 8,000 all tested lost. No test puts rare cuts beside cache-timed ones.",
+    "lean": "By how often you cut, and where. Masking the text at every step rewrites a live cache each time and lost on self-run engines. Cutting once at a set length kept over 90% of reads cached for one model in one harness, and another ran 1.6 to 2.1x faster on vLLM. An engine built to drop entries inside the cache made frequent drops pay: 28% cheaper than summarising, by its authors. Accuracy still depends on the model and the limit: at 32,000 tokens most open models lost little, at 8,000 all tested lost. No test puts rare cuts beside cache-timed ones.",
     "claims": [
       "C14"
     ],

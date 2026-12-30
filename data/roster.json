@@ -14,6 +14,17 @@
       "read": "opened"
     },
     {
+      "who": "Tsinghua University and The Chinese University of Hong Kong",
+      "system": "AKV cache policies",
+      "kind": "Academic group",
+      "when": "2026-10-20",
+      "means": "agent",
+      "stage": "research",
+      "gist": "A served open model rewrites the policy for dropping tool results from the cache, scored on agent tasks. Its sixth version cost 7.1% less than the hand-written one.",
+      "signal": "2026-10-20-cache-engineering-akv",
+      "read": "opened"
+    },
+    {
       "who": "OpenAI",
       "system": "GPT-Ada kernels on the public board",
       "kind": "Model lab",

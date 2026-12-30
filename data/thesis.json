@@ -16,8 +16,8 @@
       "more": "map"
     },
     {
-      "head": "Forty-six teams have described a loop since mid-November",
-      "text": "Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, model labs, workload owners and academics, counting updates. Eighty-two more described versions earlier.",
+      "head": "Forty-seven teams have described a loop since mid-November",
+      "text": "Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, model labs, workload owners and academics, counting updates. Eighty-three more described versions earlier.",
       "signals": [
         "2026-11-inferact-autonomous-inference-system",
         "2026-11-04-together-compiler",
@@ -175,6 +175,11 @@
           "cycle": "2026-12-22",
           "confidence": 0.35,
           "why": "Red-team. Both halves of the lowering condition now have a case. Alibaba fits a routing policy to each cluster, then rolled the winner out to every similar cluster; retuning for a changed condition added 2 to 5% over the last tuned policy, and at most 3% across an engine upgrade. On 19 Dec an upstream engine matched a closed runtime's one-user speed inside a quarter, at lower precision. For the claim there are two vendors selling per-customer tuning, measured against stock settings or a customer's earlier endpoints. Nobody has published same-endpoint numbers."
+        },
+        {
+          "cycle": "2026-12-31",
+          "confidence": 0.35,
+          "why": "Held. W10 fell due and missed: in six weeks no provider published per-customer against class-level tuning on the same endpoints. A missed check is not one of the lowering conditions, and the cut of 22 December already counted the lean toward the class. The one new like-for-like number, a provider's workload-tuned drafter at 1.21 to 1.24x over the public one from 1 to 256 concurrent, is class-level and inside the old band."
         }
       ],
       "raise_if": "A provider publishes same-endpoint numbers showing per-customer tuning beating its own class-level stack by more than about 1.5x, or the cost of a bespoke engine keeps falling.",
@@ -457,6 +462,11 @@
           "cycle": "2026-12-23",
           "confidence": 0.5,
           "why": "Raised by 0.05 on two accounts read first-hand. Meituan's tuned 31B served customers beside a frontier model on split live traffic and ended level with it, at 70.5% lower serving cost per order. Crusoe's tuned 27B scored level with an older frontier model on 100 held-out legal tasks at about a fifth of the cost. Both are the seller's or owner's own numbers, and neither was followed for three months, so the raise condition is only half met. Against: moving a tuned model to another harness lost 25 to 39 points, and harness changes alone took one 30B from 29 to 78%."
+        },
+        {
+          "cycle": "2026-12-31",
+          "confidence": 0.5,
+          "why": "Held after its red-team. Two searches for tuned models overtaken by a general release or for more withdrawn tuning products found essays on both sides and one vendor's own claim, nothing measured. The legal board last changed on 22 December and still lists no tuned open model. A Coinbase account of post-training a fraud agent would not open. Neither named condition has moved since 23 December."
         }
       ],
       "raise_if": "A tuned open model shown head to head against a current frontier model on the customer's own task, with cost, and still ahead three months later.",
@@ -548,6 +558,11 @@
           "cycle": "2026-12-30",
           "confidence": 0.65,
           "why": "Held. vLLM's training toolkit now updates a drafter and the main weights inside running engines and sends only changed weights, 0.38 GiB where a full sync sent 57. A frozen drafter fell behind the weights it drafted for. Maintainers measured it inside a training loop, not on served traffic, so no outside test exists yet, and the post does not say whether vLLM's weight updates have left developer mode."
+        },
+        {
+          "cycle": "2026-12-31",
+          "confidence": 0.65,
+          "why": "Held. A paper kept one frozen drafter usable across LoRA fine-tunes with a fitted linear map, 1.4x over leaving it unadapted, on models of 8B or less by its authors. It lowers what weight updates cost on the drafter's side without testing either named condition."
         }
       ],
       "raise_if": "An outside group measures a model or drafter retrained on a deployment's own traffic against the frozen one, or a serving engine ships live weight updates as a supported feature rather than a developer mode.",
@@ -590,8 +605,8 @@
     {
       "id": "C14",
       "short": "Trim history when the cache is gone",
-      "statement": "On machines you run, shortening an agent's history raises the sessions each GPU can hold by double digits at little cost in accuracy, provided few live caches are lost: trim when the cached copy is already gone, or cut rarely and deeply. Frequent edits on the harness's own clock, or summaries by a small model never trained to write them, give much of that back.",
-      "plain": "Long histories fill the GPU's memory. Dropping the stale parts helps, but any edit throws away the cached copy, so the moment you do it matters as much as what you drop.",
+      "statement": "On machines you run, shortening an agent's history raises the sessions each GPU can hold by double digits at little cost in accuracy, provided few live caches are lost: trim when the cached copy is already gone, cut rarely and deeply, or drop entries inside the cache itself. Frequent edits to the text on the harness's own clock, or summaries by a small model never trained to write them, give much of that back.",
+      "plain": "Long histories fill the GPU's memory. Dropping the stale parts helps, but editing the text throws away the cached copy from that point, so how and when you do it matters as much as what you drop.",
       "why": "Compaction is usually the harness's decision, made without seeing the cache. Whoever runs the engine can see it, which makes this something a provider can offer and an API customer cannot build alone. Small open models are where it helps most and where it can hurt most.",
       "confidence": 0.5,
       "history": [
@@ -609,6 +624,11 @@
           "cycle": "2026-12-28",
           "confidence": 0.5,
           "why": "Lowered by 0.05, and the statement narrowed. A paper read first-hand cut history on the harness's clock, rarely and deeply, and a small model served on vLLM spent 1.6 to 2.1x less time in model calls with accuracy within two points. The claim had said the engine must choose the moment; that rested on one paper's replay, where cuts on the harness's clock gained 1.25x at best. Neither named condition has occurred: nothing merged, and no cache-timed system was rerun. Not cut further because the paper states no concurrency and never meets a cache-timed rival. W52 asks for that."
+        },
+        {
+          "cycle": "2026-12-31",
+          "confidence": 0.5,
+          "why": "Held, with a third route added to the statement. A Tsinghua paper from October, found today and read first-hand, has the engine drop tool results inside the cache while the text stays unchanged: 27.7% cheaper than summarising with scores 1.7 points higher, and 1.18x the output throughput, by its authors on three open models. An NTNU group then tested that engine on three other open models and found the next action barely changed, without measuring solved tasks. Neither raising condition is met: nothing is merged, and the outside test is of a different system than the two cache-timed ones and scores no accuracy."
         }
       ],
       "raise_if": "Cache-timed trimming merged into an open engine or reported in production by a provider, or either result reproduced by an outside group with accuracy measured.",

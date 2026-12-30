@@ -1,0 +1,64 @@
+{
+  "id": "2026-10-31-megakernels-residency-can-mislead",
+  "title": "Understanding GPU Megakernels: Why Residency Can Mislead",
+  "url": "https://arxiv.org/abs/2611.00495",
+  "org": "University of California, San Diego, and RadixArk",
+  "authors": "Xinwei Qiang, Ziyi Xu, Chang Chen, Zaifeng Pan, Zhongkai Yu, Yue Guan, Yufei Ding",
+  "published": "2026-10-31",
+  "added": "2026-12-31",
+  "kind": "paper",
+  "layers": [
+    "kernels",
+    "engine"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "Takes two published megakernels for a 1B model and rebuilds each as separate kernels from the same operator code, on one H100. With graph replay and dependent launch, which lets the next kernel start and load its weights early, the separate kernels ran 5.7% faster than one fused program and level with the other. Fusing a matrix multiply with its cross-GPU reduction won at 11 of 48 points.",
+  "changes": "The first outside attribution on an NVIDIA chip, and it backs Together's side of T1. At batch one, what a megakernel buys is an early start and early loading, and standard launch features recover both. W21 asked for this on a served model at 1 to 16 concurrent. That is still missing.",
+  "caveats": "One 1B model at batch one with a 32-token prompt, far from a served 700B model. The fused kernels were research code; the fused paths shipped in vLLM and SGLang were not tested. Against the megakernel as published the separate kernels were 3.4% slower; the 5.7% lead is over a version with its signalling made safe. The paper also argues for new GPU features.",
+  "numbers": [
+    {
+      "metric": "Decode-step time, separate kernels with graph replay and dependent launch",
+      "value": "5.7% lower (60.9 microseconds a step)",
+      "baseline": "ThunderKittens' megakernel with ordered completion signals; 3.4% slower than that megakernel as published",
+      "verification": "third-party",
+      "setup": "Llama-3.2-1B, BF16, batch one, 32-token prompt, one H100"
+    },
+    {
+      "metric": "Separate kernels with graph replay alone",
+      "value": "98.1 microseconds a step slower",
+      "baseline": "the same ordered megakernel",
+      "verification": "third-party",
+      "setup": "as above"
+    },
+    {
+      "metric": "The same rebuild of a second megakernel",
+      "value": "within 0.1%",
+      "baseline": "VDCores with ordered signals",
+      "verification": "third-party",
+      "setup": "as above, one decode step"
+    },
+    {
+      "metric": "Fusing a matrix multiply with its all-reduce",
+      "value": "over 1% faster at 11 of 48 points, over 1% slower at 31",
+      "baseline": "the two run in sequence, each tuned alone",
+      "verification": "self-reported",
+      "setup": "Qwen3-8B and Qwen3-32B projections, batch 1 to 256, eight H100s"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "Both published megakernels passed output tests with signalling that can read stale values; the fault was found by reading the compiled code."
+    },
+    {
+      "claim": "C6",
+      "direction": "complicates",
+      "note": "If standard launch features recover a fused path's gain, less code has to be written per model. Shown only at batch one on a 1B model."
+    }
+  ],
+  "also": [],
+  "read": "opened",
+  "status": "active"
+}

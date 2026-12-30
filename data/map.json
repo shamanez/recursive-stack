@@ -140,7 +140,7 @@
       "clock": "request",
       "status": "working",
       "bought": "About 3x for one request, 1 to 1.5x at 32 concurrent. Under full load an unmanaged draft can lose; trimming it each step, or capping each request's delay, kept 1.3 to 1.5x. A load-aware scheduler raised throughput by half. A self-training drafter adds 1.25x.",
-      "connects": "A drafter fits one model and quantisation: change the model (levers 1 and 6) and it is rebuilt, unless the model drafts for itself, as looped ones (lever 7) and one small sparse model do. Drafts compete with real requests for batch room and memory, so tune with lever 3.",
+      "connects": "A drafter fits one model and quantisation: change the model (levers 1, 6) and it is rebuilt, or in research refitted with a small map, unless the model drafts for itself, as looped ones (lever 7) do. Drafts compete with requests for batch room and memory: tune with lever 3.",
       "signals": [
         "2026-07-06-dspark",
         "2026-08-18-dflash-2",
@@ -160,7 +160,8 @@
         "2026-12-02-vllm-eagle3-domain-collapse",
         "2026-12-10-vllm-zaya-self-speculative",
         "2026-11-26-pipelilt",
-        "2026-12-29-vime-online-drafter-sparse-sync"
+        "2026-12-29-vime-online-drafter-sparse-sync",
+        "2026-12-29-relayspec-frozen-drafter-linear-maps"
       ],
       "claims": [
         "C2",
@@ -189,7 +190,7 @@
       "clock": "days",
       "status": "working",
       "bought": "43% more throughput under a per-user speed floor against the best published run. Merged agent-written kernels: 1.3 to 1.9x on decode. Agent-built engines for one model: 1.4 to 1.7x faster for one user than any published run. Isolated kernel gains mostly vanish.",
-      "connects": "This is where agent loops do most of their work today. Every lever above changes the shapes this one sees, so re-tuning any of them can undo it. It is redone for each new model and each new chip. Agent-built engines that rewrite the core do not port upstream.",
+      "connects": "Where agent loops do most of their work. Every lever above changes the shapes this one sees, so re-tuning any can undo it. Redone per new model and chip. Fused paths can hold extra weight copies: one cut the cache pool to a sixth. Agent-built engines do not port upstream.",
       "signals": [
         "2026-11-09-inferenceforge",
         "2026-10-16-vllm-kimi-k3-megakernel",
@@ -202,7 +203,9 @@
         "2026-12-15-vllm-trace-blamed-all-reduce",
         "2026-12-18-openai-etched-kernels",
         "2026-12-19-sglang-ties-tilert-glm53-mi355x",
-        "2026-09-22-vllm-hardware-agnostic-layers"
+        "2026-09-22-vllm-hardware-agnostic-layers",
+        "2026-10-31-megakernels-residency-can-mislead",
+        "2026-12-30-pytorch-tlx-muse-spark-open-mi350x"
       ],
       "claims": [
         "C1",
@@ -310,7 +313,7 @@
       "name": "What it carries forward",
       "question": "How much of this session's history should the next turn read again, and when should the rest go?",
       "then": "Keep everything until the window fills, then summarise it.",
-      "now": "In research, the engine drops stale tool results when the cache is already gone.",
+      "now": "In research, the engine drops stale tool results without re-reading what it keeps.",
       "how": [
         "choose",
         "train"
@@ -319,8 +322,8 @@
       "listens": "How full the cache pool is, whether this session's cached copy is still live, which tool results a later step made obsolete, and how well this model works from a summary.",
       "clock": "request",
       "status": "early",
-      "bought": "In research, trimming timed to the cache gave 20 to 73% more sessions per GPU at level accuracy. On the harness's clock, constant masking served 0.57x of doing nothing; rare deep cuts ran 1.6 to 2.1x faster on one small model.",
-      "connects": "An edit voids the cache from that point on, which undoes lever 2 unless the cache is already lost, and makes it a cheap moment to change model (lever 1). Fewer tokens kept means more sessions per GPU (lever 3). Summarising well is trained into the weights (lever 6).",
+      "bought": "In research, cache-timed trimming gave 20 to 73% more sessions per GPU at level accuracy; dropping tool results inside the cache cost 28% less than summarising. On the harness's clock, constant masking served 0.57x; rare deep cuts ran 1.6 to 2.1x faster.",
+      "connects": "Editing the text voids the cache from that point, which undoes lever 2 unless the cache is already lost or the engine edits the cache itself. A cheap moment to change model (lever 1). Fewer tokens kept means more sessions per GPU (lever 3). Summarising well is trained (lever 6).",
       "signals": [
         "2026-11-20-contexture-runtime-context-eviction",
         "2026-12-09-carta-compaction-with-the-cache",
@@ -328,7 +331,8 @@
         "2026-10-19-recap-trained-compaction",
         "2025-08-29-complexity-trap-masking",
         "2026-10-22-benchmarks-compaction-friendly",
-        "2026-09-22-cliffcompaction"
+        "2026-09-22-cliffcompaction",
+        "2026-10-20-cache-engineering-akv"
       ],
       "claims": [
         "C14"

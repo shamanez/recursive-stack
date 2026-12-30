@@ -1,0 +1,71 @@
+{
+  "id": "2026-12-29-relayspec-frozen-drafter-linear-maps",
+  "title": "RelaySpec: Adapting Frozen Speculative Drafters With Linear Maps",
+  "url": "https://arxiv.org/abs/2612.46444",
+  "org": "International Institute of Information Technology, Hyderabad",
+  "authors": "Aryama V Murthy, Yashas Kotre, Mukund Hebbar, Maneesh Kumar Singh, Priyesh Shukla",
+  "published": "2026-12-29",
+  "added": "2026-12-31",
+  "kind": "paper",
+  "layers": [
+    "model",
+    "serving"
+  ],
+  "mechanism": "hand",
+  "venue": "any",
+  "gist": "A drafter that reads the main model's hidden states stops fitting when that model is fine-tuned or swapped. RelaySpec leaves the drafter frozen and trains a small linear map from the new model's states to the ones the drafter knows. In vLLM, one frozen drafter then served a 4B model, a fine-tune of it and an 8B together, each request sent through its own map.",
+  "changes": "A cheap answer to the cost vLLM's toolkit showed a day earlier, a separate drafter going stale as weights change. For adapter fine-tunes of one base, the drafter need not be retrained or duplicated: a map fitted in a few GPU-hours recovers it. That softens how much a tuned model adds to lever 4.",
+  "caveats": "Authors' own runs on models of 8B or less, adapter fine-tunes only; full fine-tunes and larger models are untested, and crossing model families is the weak case. The unadapted drafter was not broken: it still ran 3.3 to 4.1x over plain decoding for one request. The serving test stops at 32 clients on one L40S.",
+  "numbers": [
+    {
+      "metric": "Throughput of a frozen drafter after fitting a map to a fine-tuned model",
+      "value": "1.40x on average",
+      "baseline": "the same drafter, unadapted, on the same fine-tune",
+      "verification": "self-reported",
+      "setup": "Five adapter fine-tunes of Qwen3-4B and Qwen3-8B, one request at a time, L40S"
+    },
+    {
+      "metric": "Aggregate throughput, three fine-tunes sharing one frozen drafter",
+      "value": "1.77x",
+      "baseline": "the unadapted drafter, same engine",
+      "verification": "self-reported",
+      "setup": "vLLM 0.28.0, one L40S, 32 concurrent clients"
+    },
+    {
+      "metric": "One frozen 4B drafter serving a 4B, its fine-tune and an 8B together",
+      "value": "2.91 to 3.83x",
+      "baseline": "plain decoding in vLLM",
+      "verification": "self-reported",
+      "setup": "1 to 32 concurrent clients"
+    },
+    {
+      "metric": "A 4B model's drafter moved to the 8B, one mixed fit",
+      "value": "99.4% of the throughput",
+      "baseline": "a drafter trained for the 8B",
+      "verification": "self-reported",
+      "setup": "Spec-Bench, one request at a time"
+    },
+    {
+      "metric": "Cost of one adaptation, end to end",
+      "value": "at most about 5 GPU-hours",
+      "baseline": "roughly 800,000 examples to train a drafter from scratch",
+      "verification": "self-reported",
+      "setup": "L40S, including generating the new model's outputs"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C12",
+      "direction": "complicates",
+      "note": "Keeping a drafter in step with changed weights need not mean retraining it; a small fitted map did most of the work on adapter fine-tunes."
+    },
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "A drafter fits one exact model: left unadapted on a fine-tune of its own base it gave up 1.4x."
+    }
+  ],
+  "also": [],
+  "read": "opened",
+  "status": "active"
+}

@@ -1,0 +1,87 @@
+{
+  "id": "2026-10-20-cache-engineering-akv",
+  "title": "Cache Engineering for Agents",
+  "url": "https://arxiv.org/abs/2610.28577",
+  "org": "Tsinghua University and The Chinese University of Hong Kong",
+  "authors": "Tianyu Fu, Ruoxi Wang, Zihan Min, Zhongqi Ren, Zhihao Li, Tengxuan Liu, Shengxu Mu, Hanling Zhang, Yu Wang",
+  "published": "2026-10-20",
+  "added": "2026-12-31",
+  "kind": "paper",
+  "layers": [
+    "serving",
+    "engine"
+  ],
+  "mechanism": "online",
+  "venue": "dedicated",
+  "gist": "Instead of rewriting an agent's history, the harness tells the engine which cached entries to drop. The text stays as it was and the rest of the cache is reused with no second read. The engine, AKV, is built on SGLang and keeps track of which cache follows from which drops. The policy tested keeps the latest 12 tool results. Three open models, four agent benchmarks.",
+  "changes": "A third way to shorten a history without losing its cache, beside timing the cut and cutting rarely. It makes frequent trimming safe, so C14's warning about frequent edits applies to edits of the text. An outside group has since tested the same engine on three open models.",
+  "caveats": "Authors' own runs, with cost by their own accounting at API prices. The serving table covers one 120B model on 80 coding tasks. The outside test compared single next actions, never solved tasks, and found no sign that kept entries carry dropped details. It needs a modified engine and nothing is merged. Published in October and missed here for two months.",
+  "numbers": [
+    {
+      "metric": "Cost per task when old tool results are dropped inside the cache",
+      "value": "27.7% lower, with scores 1.7 points higher",
+      "baseline": "summarising the history at a 96,000 or 192,000-token threshold",
+      "verification": "self-reported",
+      "setup": "GPT-OSS-120B, MiniMax-M2.7 and MiroThinker-1.7-Mini on four agent benchmarks; latest 12 tool results kept"
+    },
+    {
+      "metric": "Output throughput and P95 request latency in the AKV engine",
+      "value": "1.18x the throughput; P95 latency 1.51x better",
+      "baseline": "the same summarising set-up",
+      "verification": "self-reported",
+      "setup": "GPT-OSS-120B on 80 SWE-bench Verified tasks, across the concurrency levels tested, 8 and up"
+    },
+    {
+      "metric": "Cost of trimming the same tool results in the text instead",
+      "value": "1.85x",
+      "baseline": "keeping the full history",
+      "verification": "self-reported",
+      "setup": "GPT-OSS-120B, 100 BrowseComp-Plus tasks, latest 12 rounds of tool results kept"
+    },
+    {
+      "metric": "Per-task cost of a drop policy that a served model refined over six rounds",
+      "value": "17.8% lower; 7.1% below the hand-written policy",
+      "baseline": "the summarising set-up",
+      "verification": "self-reported",
+      "setup": "MiniMax-M2.7 refining on 20 BrowseComp-Plus tasks, scored on 100 held-out ones"
+    },
+    {
+      "metric": "Change in an agent's next action after old tool results leave the cache",
+      "value": "at least 83.7% smaller",
+      "baseline": "the change when the whole history is lost",
+      "verification": "third-party",
+      "setup": "NTNU, arXiv 2612.44916: gpt-oss-20b, Qwen3-30B-A3B and Tongyi-DeepResearch-30B on 25 tasks each from SWE-bench Verified and BrowseComp-Plus; up to 81.4% of the context dropped"
+    },
+    {
+      "metric": "First token after an eviction, rebuilding the cache from what was kept",
+      "value": "1.2 to 12.7x sooner",
+      "baseline": "rebuilding it from the full history",
+      "verification": "third-party",
+      "setup": "as above, on one or two A100s"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C14",
+      "direction": "supports",
+      "note": "Dropping stale tool results without losing the rest of the cache beat summarising on cost, score and throughput, on open models."
+    },
+    {
+      "claim": "C14",
+      "direction": "complicates",
+      "note": "The drops were frequent and still paid, because they were made in the cache and not in the text; the outside test did not measure solved tasks."
+    }
+  ],
+  "also": [
+    {
+      "label": "Outside test on three open models (NTNU, 28 Dec)",
+      "url": "https://arxiv.org/abs/2612.44916"
+    },
+    {
+      "label": "Code",
+      "url": "https://github.com/thu-nics/AKV"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

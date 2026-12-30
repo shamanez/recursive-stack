@@ -123,8 +123,9 @@
       "claims": [
         "C3"
       ],
-      "status": "open",
-      "lens": true
+      "status": "miss",
+      "lens": true,
+      "resolution": "Miss. Six weeks on, no provider has published per-customer against class-level tuning on the same endpoints. The nearest number is class-level: on 10 Dec GMI Cloud ran a workload-tuned drafter beside the public one on the same four GPUs and got 1.21 to 1.24x from 1 to 256 concurrent conversations, on its own synthetic roleplay data, with drafters trained on a customer's traffic listed as next. The two start-ups selling per-customer set-ups still measure against stock settings. W54 carries the question."
     },
     {
       "id": "W11",
@@ -268,8 +269,9 @@
         "C6",
         "C2"
       ],
-      "status": "open",
-      "lens": true
+      "status": "miss",
+      "lens": true,
+      "resolution": "Miss on its wording, though the first evidence arrived. A UC San Diego study of 31 Oct, found today, rebuilt two published megakernels as separate kernels on one H100: with graph replay and PDL they ran 5.7% faster than one fused program and level with the other. That is a 1B model at batch one, not a served model at 1 to 16 concurrent on traces. On AMD chips fused kernels keep beating stock engines, 1.26 to 2.6x on 30 Dec, at a cost in memory. W55 carries the rest."
     },
     {
       "id": "W22",
@@ -560,7 +562,7 @@
     {
       "id": "W45",
       "what": "Trimming an agent's history in step with the cache merged into vLLM, SGLang, llama.cpp or llm-d, or reported in production by a provider, with sessions per GPU before and after.",
-      "why": "Two research systems report gains of 14 to 73% and neither is merged. vLLM has two open pull requests for a compaction endpoint (56970 and 74716), which would give the engine a say in when it happens. On 24 Dec: a study on frontier models found summaries dropping rules stated once in about a third of cases while task scores held, so a result that meets this check should say what happened to pinned instructions as well as to accuracy.",
+      "why": "Two research systems report gains of 14 to 73% and neither is merged. vLLM has two open pull requests for a compaction endpoint (56970 and 74716), which would give the engine a say in when it happens. On 24 Dec: a study on frontier models found summaries dropping rules stated once in about a third of cases while task scores held, so a result that meets this check should say what happened to pinned instructions as well as to accuracy. On 31 Dec: a third route was found, dropping entries inside the cache while the text stays unchanged (AKV, built on SGLang, published in October). It would count here if merged or run in production.",
       "opened": "2026-12-23",
       "due": "2027-03-31",
       "claims": [
@@ -670,6 +672,33 @@
         "C1"
       ],
       "status": "open",
+      "lens": true
+    },
+    {
+      "id": "W54",
+      "what": "A provider or vendor publishing a per-customer tune against its own class-level tune on the same endpoints and traffic: a drafter, an engine build or a settings recipe.",
+      "why": "Successor to W10, missed on 31 Dec. It is the one result that settles T5. The like-for-like numbers so far are 20 to 45% and mostly class-level. GMI Cloud says drafters trained on a customer's own traffic are next, and two start-ups sell per-customer set-ups measured against stock settings. Above about 1.5x the value sits with whoever holds each customer's traffic; near 1.2x it stays in shared engines.",
+      "opened": "2026-12-31",
+      "due": "2027-03-31",
+      "claims": [
+        "C3"
+      ],
+      "status": "open",
+      "resolution": null,
+      "lens": true
+    },
+    {
+      "id": "W55",
+      "what": "A served open model of 100B parameters or more on one NVIDIA chip, its fused decode path measured against separate kernels with CUDA Graphs plus PDL, at 1 to 16 concurrent.",
+      "why": "Successor to W21, missed on 31 Dec. At batch one on a 1B model an outside study found graphs plus PDL level with or ahead of two megakernels, which backs Together's 98%. SGLang's main branch ships NVIDIA's megakernel on by default without separating its share. On AMD a fused path doubled the weights held and cut the cache pool to a sixth. A provider needs to know whether per-model fused code pays at its own batch sizes, memory included.",
+      "opened": "2026-12-31",
+      "due": "2027-03-31",
+      "claims": [
+        "C6",
+        "C2"
+      ],
+      "status": "open",
+      "resolution": null,
       "lens": true
     }
   ],
