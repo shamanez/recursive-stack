@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-30-moe-speculation-speedup-left",
+  "title": "How Much Speedup Is Left for Speculative Decoding on MoE Models?",
+  "url": "https://arxiv.org/abs/2612.47734",
+  "org": "City University of Hong Kong and Eastern Institute of Technology, Ningbo",
+  "authors": "Hongyu Li, Kuan Liu, Hong Huang, Huimin Lu, Yuan Chen, Xiaoyu Shen",
+  "published": "2026-12-30",
+  "added": "2027-01-01",
+  "kind": "paper",
+  "layers": [
+    "serving"
+  ],
+  "mechanism": "frame",
+  "venue": "any",
+  "gist": "An outside study of why reported gains from speculation on mixture-of-experts models disagree. On one 35B model in vLLM, the built-in head guessing three tokens gained 1.64x for one request, 1.30x at 16 and 1.50x at 64. A separate drafter guessing seven started level and fell below plain decoding at 64. The same drafters ranked differently in llama.cpp.",
+  "changes": "T10 gets a full load curve with plain decoding beside it, and it bends: down, then partly back up. The length of the draft decided whether speculation still paid at 64. A small mixture-of-experts model does not always gain with load.",
+  "caveats": "The load curve is for one model; the other mixture-of-experts models were not run across loads in vLLM. Sixty public prompts, short greedy replies, no agent sessions. The two drafters differ in kind as well as length, so length alone is not isolated. Throughput includes reading the prompt. Authors' own runs.",
+  "numbers": [
+    {
+      "metric": "Built-in head, three guesses, throughput gain at 1, 4, 16 and 64 concurrent",
+      "value": "1.64x, 1.40x, 1.30x, 1.50x",
+      "baseline": "plain decoding at the same load",
+      "verification": "self-reported",
+      "setup": "Qwen3.6-35B-A3B in vLLM, text prompts, all experts on the GPU"
+    },
+    {
+      "metric": "DFlash, seven guesses, at the same four loads",
+      "value": "1.61x, 1.42x, 1.29x, 0.85x",
+      "baseline": "plain decoding at the same load",
+      "verification": "self-reported",
+      "setup": "same model and engine"
+    },
+    {
+      "metric": "Doubling the tokens checked per round, one request",
+      "value": "1.84x to 1.61x",
+      "baseline": "a dense 27B went the other way, 2.59x to 2.78x",
+      "verification": "self-reported",
+      "setup": "built-in heads in vLLM, decoding time only"
+    },
+    {
+      "metric": "Shortening drafts adaptively",
+      "value": "5% slower",
+      "baseline": "the same drafter at fixed length; 45% faster when experts sit in host memory",
+      "verification": "self-reported",
+      "setup": "DFlash on the same 35B model"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "The best drafter changed with the batch size and the engine, and the best draft length with the kind of model."
+    }
+  ],
+  "also": [
+    {
+      "label": "Full text (HTML)",
+      "url": "https://arxiv.org/html/2612.47734"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

@@ -282,6 +282,20 @@
         "signal": "2026-11-30-speculate-or-learn"
       },
       {
+        "label": "Second small mixture-of-experts model, short draft",
+        "from": 1.64,
+        "to": 1.5,
+        "note": "Qwen3.6-35B-A3B in vLLM, built-in head, three guesses, 1 then 64 concurrent; 1.30x at 16. Measured by an academic group",
+        "signal": "2026-12-30-moe-speculation-speedup-left"
+      },
+      {
+        "label": "Same model, longer draft",
+        "from": 1.61,
+        "to": 0.85,
+        "note": "DFlash, seven guesses, same engine and loads; 1.29x at 16",
+        "signal": "2026-12-30-moe-speculation-speedup-left"
+      },
+      {
         "label": "Dense 8B, public English head on Chinese and JSON traffic",
         "from": 0.9,
         "to": 0.43,

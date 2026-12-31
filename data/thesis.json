@@ -99,6 +99,11 @@
           "cycle": "2026-12-29",
           "confidence": 0.75,
           "why": "Held after its red-team. Of five merged reverts read first-hand in vLLM and SGLang since 14 December, one undid an AI-assisted memory optimisation that crashed weight updates. The lowering condition names agent-written work reverted for correctness; this was a crash, one setting, and how much AI wrote is not stated. A second, written with Claude Code, was reverted the day it merged after a test clash and reopened. A production framework's winners held two unsafe kernels in twelve."
+        },
+        {
+          "cycle": "2027-01-01",
+          "confidence": 0.75,
+          "why": "Held. An outside benchmark on vLLM, SGLang and DeepSpeed history found the best agent building 59% of features fully correctly in one attempt, slower than the merged versions, and 16% on stacks of related ones. It tests feature work without a measuring harness, which the claim assumes, so it marks the limit of the claim and does not lower it. Two SGLang speed-ups were reverted on 31 December; neither says an agent wrote it."
         }
       ],
       "raise_if": "An independent group reproduces a vendor's agent-found gain, or a benchmark with end-to-end scoring shows agents beating shipped kernels in LLM serving by a clear margin.",
@@ -180,6 +185,11 @@
           "cycle": "2026-12-31",
           "confidence": 0.35,
           "why": "Held. W10 fell due and missed: in six weeks no provider published per-customer against class-level tuning on the same endpoints. A missed check is not one of the lowering conditions, and the cut of 22 December already counted the lean toward the class. The one new like-for-like number, a provider's workload-tuned drafter at 1.21 to 1.24x over the public one from 1 to 256 concurrent, is class-level and inside the old band."
+        },
+        {
+          "cycle": "2027-01-01",
+          "confidence": 0.35,
+          "why": "Held after its red-team. Four searches found no per-customer against class-level comparison. The nearest is a December paper that merged five domain drafters into one. The merged drafter had 14 points fewer guesses accepted, yet served mixed traffic 1.24 to 1.33x faster than routing each request to its specialist, because the batch stayed whole; for a single request the specialist won. That counts against per-customer drafters on a shared endpoint and says nothing about a dedicated one. Two small models on one A100, by its authors, so neither lowering condition is met."
         }
       ],
       "raise_if": "A provider publishes same-endpoint numbers showing per-customer tuning beating its own class-level stack by more than about 1.5x, or the cost of a bespoke engine keeps falling.",
@@ -192,7 +202,7 @@
       "statement": "Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships.",
       "plain": "The agent is not the hard part. The rig that catches a fake speed-up is.",
       "why": "Whoever owns the best evaluation rig, or the traffic to build one, owns the loop. It also tells you which published numbers to discount.",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "history": [
         {
           "cycle": "2026-11-19",
@@ -228,6 +238,11 @@
           "cycle": "2026-12-30",
           "confidence": 0.8,
           "why": "Held. Alibaba's loop on stock engines saw 95 of 99 unscreened proposals fail or gain nothing, and a warm measurement read 2% where a clean process read 17%. That supports the claim from inside a loop, by its authors, but it is neither a merged regression nor providers competing on evaluation."
+        },
+        {
+          "cycle": "2027-01-01",
+          "confidence": 0.85,
+          "why": "Raised by 0.05. The raising condition, more merged regressions traced to weak gates, had one case on 29 December. SGLang added two on 31 December. A CPU speed-up shown at up to 2.5x on invented routing made a real model's first token slower, and a fused kernel with byte-identical outputs was unsafe at sizes nobody tested. That is three in two engines inside a week. A new benchmark also found 184 of 1,116 agent submissions passing the obvious tests and failing deeper ones. Against going further: all three were caught and undone within days, two are off the GPU text path, and neither SGLang change is said to be agent-written."
         }
       ],
       "raise_if": "More merged regressions traced to weak gates, or providers competing on evaluation infrastructure instead of on agents.",

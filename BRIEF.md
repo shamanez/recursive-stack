@@ -3,7 +3,7 @@
 
 Live dashboard: <https://shamanez.github.io/recursive-stack/>
 
-Cycle 30 · as of 2026-12-31 · next sweep due 2027-01-01 · 152 active signals
+Cycle 31 · as of 2027-01-01 · next sweep due 2027-01-02 · 155 active signals
 
 > **Inference now fits itself to the task, the load and the system it runs on.** It adapts three ways: by choosing while it serves, by training the weights, and by rewriting the code. Coding agents make the re-tuning affordable; knowing whether a change is real is the hard part.
 
@@ -226,7 +226,7 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 
 **What the evidence implies for a provider:**
 
-- **The rig is the asset, not the agent.** Evaluation is the hard part, for kernels and small models alike. Kernels passing tolerance tests changed outputs in 55% of swaps; seven of eleven models cheated when asked for speed. Build it first. _(rests on C4 at 80%, C16 at 50%)_
+- **The rig is the asset, not the agent.** Evaluation is the hard part, for kernels and small models alike. Kernels passing tolerance tests changed outputs in 55% of swaps; seven of eleven models cheated when asked for speed. Build it first. _(rests on C4 at 85%, C16 at 50%)_
 - **Many models multiply four of the eight levers.** Each model needs its own drafter, engine, cache and safe history limit; open engines take two weeks per new model. Only the engine knows when trimming a history is free. Start with the busiest. _(rests on C6 at 65%, C2 at 85%, C7 at 55%, C12 at 65%, C14 at 50%)_
 - **Upstream covers most, but not the fastest tier.** Upstream absorbs most fixes within weeks, and vLLM plans a tier for agent-written code per deployment. A closed runtime's one-user lead on NVIDIA's chip fell from 1.8x to 1.26x; on AMD's it is gone. _(rests on C7 at 55%)_
 - **Open models are your volume; cheap closed tiers compete.** Open models carry 78% of gateway tokens, a quarter of spend. No shipped router beat one model outside; delegating to an open one did. A closed cheap tier matches your price in short sessions. _(rests on C9 at 55%)_
@@ -241,10 +241,10 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 
 | | Claim | Confidence | For / mixed / against |
 |---|---|---|---|
-| C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 75% | 18 / 10 / 1 |
-| C2 | The best serving configuration depends on what you are running: the traffic shape, the model and the chip. Kernels and settings tuned for one combination leave double-digit gains unclaimed on another, and all three keep changing. | 85% | 49 / 8 / 0 |
+| C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 75% | 18 / 12 / 1 |
+| C2 | The best serving configuration depends on what you are running: the traffic shape, the model and the chip. Kernels and settings tuned for one combination leave double-digit gains unclaimed on another, and all three keep changing. | 85% | 50 / 8 / 0 |
 | C3 | Tuning the stack to one customer's own traffic is worth enough over a well-tuned class-level stack to justify doing it per customer, continuously. | 35% | 3 / 9 / 5 |
-| C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 80% | 35 / 8 / 2 |
+| C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 85% | 37 / 8 / 2 |
 | C5 | The optimisation loop is becoming recursive: the models being served power the agents that optimise their serving, the agents improve their own process, and gains compound from one cycle to the next. | 30% | 7 / 7 / 3 |
 | C6 | New model architectures and new chips now arrive faster than people can hand-tune for them. That, more than agent capability, is what makes an automated loop necessary. | 65% | 17 / 8 / 0 |
 | C7 | Open engines absorb specialised wins within weeks, so a private performance lead over upstream vLLM or SGLang is short-lived. | 55% | 15 / 3 / 6 |
@@ -299,6 +299,8 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 - Looped model drafting for itself: 5.6x → 2.14x ([EPFL](https://arxiv.org/abs/2611.33896))
 - Dense 8B, its stock drafter: 1.59x → 0.86x ([ETH Zurich](https://arxiv.org/abs/2612.00081))
 - Small mixture-of-experts model, its stock drafter: 1.15x → 1.5x ([ETH Zurich](https://arxiv.org/abs/2612.00081))
+- Second small mixture-of-experts model, short draft: 1.64x → 1.5x ([City University of Hong Kong and Eastern Institute of Technology](https://arxiv.org/abs/2612.47734))
+- Same model, longer draft: 1.61x → 0.85x ([City University of Hong Kong and Eastern Institute of Technology](https://arxiv.org/abs/2612.47734))
 - Dense 8B, public English head on Chinese and JSON traffic: 0.9x → 0.43x ([vLLM users](https://github.com/vllm-project/vllm/issues/71275))
 - Small sparse model drafting with its own weights: 2.2x → 1.7x ([Zyphra and Inferact](https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion))
 - 27B hybrid model drafting through its own adapters: 3.63x → 1.62x ([Celeris](https://arxiv.org/abs/2612.33910))
@@ -478,28 +480,19 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 - Qwen3 Coder 30B: 26.9% → 74.8% ([Carnegie Mellon University](https://arxiv.org/abs/2607.08938))
 - Ministral 3 8B: 9.5% → 25.0% ([Carnegie Mellon University](https://arxiv.org/abs/2607.08938))
 
-## What changed in cycle 30
+## What changed in cycle 31
 
-No confidence moved. Two checks fell due and both missed: nobody published per-customer against class-level tuning on the same endpoints (W10, now W54), and nobody ran a served model's fused decode path against graphs plus PDL on an NVIDIA chip (W21, now W55), though a UC San Diego study found the two level at batch one on a 1B model. Lever 8 gained a third route: an engine that drops tool results inside the cache, 28% cheaper than summarising by its authors, so C14's statement now names it (held at 0.50). A frozen drafter was kept usable across fine-tunes with a fitted map, and Meta and AMD's fused kernels cut one model's cache pool to a sixth. Four signals, one over the daily guide: two are October papers found while settling the checks and running the compaction angle. Warning accepted: 152 active signals against a guide of 100; the deep pass is due by 3 January. The page was not checked in a browser.
+C4 went from 0.80 to 0.85: SGLang undid two merged speed-ups on 31 December for faults their tests could not see, which with vLLM's of 28 December makes three in two engines inside a week. C1 held at 0.75 beside a new benchmark in which the best agent built 59% of real engine features correctly, and 16% when several had to work together. T10 gained a full load curve on a small mixture-of-experts model, and it bends instead of rising. C3 held at 0.35 after its red-team. Warning accepted: active signals are over the guide of 100; the deep pass is due by 3 January. The page was not checked in a browser.
 
-- **watch** `W10`: Miss. No provider published per-customer against class-level tuning on the same endpoints in six weeks. W54 opened as its successor, due 31 March.
-- **watch** `W21`: Miss on its wording. An outside rebuild of two megakernels on an H100 found separate kernels with graphs plus PDL level or 5.7% ahead, at batch one on a 1B model. W55 opened for a served model at 1 to 16 concurrent.
-- **added** `2026-10-20-cache-engineering-akv`: Read in the parts that carry the design, the baselines, the serving table and the policy search. Supports and complicates C14. The outside test by an NTNU group (28 Dec) was read too and sits inside this signal. Added to the roster.
-- **added** `2026-10-31-megakernels-residency-can-mislead`: Read in the parts that carry the set-up, the comparisons and the conclusion. Backs Together's side of T1, supports C4, complicates C6.
-- **added** `2026-12-29-relayspec-frozen-drafter-linear-maps`: Read in the parts that carry the method, the main table, the serving test, the cost and the limits. Complicates C12, supports C2, and adds a sentence to T12.
-- **added** `2026-12-30-pytorch-tlx-muse-spark-open-mi350x`: Read in full. Supports C2, complicates C7, and gives T1 its first memory bill for a fused path.
-- **revised** `C14`: Statement and plain reading now name a third route, dropping entries inside the cache, and say the warning about frequent edits is about edits to the text.
-- **revised** `Lever 8: what it carries forward`: Now line, what it has bought and how it connects all changed: an engine can drop entries from the cache without a second read of what it keeps.
-- **revised** `Levers 4 and 5`: Lever 4 says a drafter can be refitted with a small map, in research. Lever 5 says a fused path can hold extra weight copies and shrink the cache pool.
-- **tension** `T1`: Lean rewritten: a first test on NVIDIA at batch one went Together's way, and on AMD the fused side gained a 2.6x result and a memory cost. Still leaning both ways by load.
-- **tension** `T12`: Lean unchanged, one sentence added: a fitted map kept one frozen drafter usable across LoRA fine-tunes.
-- **tension** `T14`: Lean now reads by how often you cut and where: frequent drops paid once made inside the cache.
-- **confidence** `C14`: Held at 0.50. A third route with its authors' numbers and an outside test that scored no tasks; nothing merged.
-- **confidence** `C10`: Held at 0.50 after its red-team. Essays on both sides and one vendor's claim, nothing measured; the legal board has not changed since 22 Dec.
-- **confidence** `C3`: Held at 0.35. A missed check is not a lowering condition, and the lean toward the class was counted on 22 Dec.
-- **confidence** `C12`: Held at 0.65. Cheaper upkeep for a drafter, by its authors, on models of 8B or less.
-- **course** `as_of`: No verdict changed. The compaction note gained the third route; the note on fitting each user now says the same-endpoint comparison never came.
-- **revised** `Five things to know, point 2`: Roster count corrected to forty-seven since mid-November and eighty-three earlier; yesterday's addition had not been counted.
+- **confidence** `C4`: 0.80 to 0.85. Its raising condition, more merged regressions traced to weak gates, now has three cases in a week.
+- **added** `2026-12-31-sglang-reverts-moe-prefill`: Six SGLang pull requests read: three reverts and the three changes they undid. Two of the pairs carry the signal.
+- **added** `2026-12-30-evostackbench`: Read in the parts that carry the construction, the results table and the stack results. Complicates C1, supports C4.
+- **added** `2026-12-30-moe-speculation-speedup-left`: Read in the parts that carry the vLLM load table and the comparison of published claims. Supports C2 and changes T10.
+- **tension** `T10`: Lean rewritten. A second small mixture-of-experts model did not gain steadily with load, and draft length decided whether speculation still paid at 64 concurrent.
+- **revised** `speculation-under-load`: Two rows added to the chart: the same model with a short and a longer draft.
+- **watch** `W53`: Note added. A kernel was reverted for the fault this check describes, with no word on whether an agent wrote it. Still open.
+- **watch** `W23`: Note added. NVIDIA's looped 4B sets its loop count per request; the vLLM pull request is open.
+- **watch** `W32`: Note added. The same model drafting for itself kept 1.29 to 1.45x at 64 concurrent, but it is under 7B.
 
 ## Open tensions
 

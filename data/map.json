@@ -161,7 +161,8 @@
         "2026-12-10-vllm-zaya-self-speculative",
         "2026-11-26-pipelilt",
         "2026-12-29-vime-online-drafter-sparse-sync",
-        "2026-12-29-relayspec-frozen-drafter-linear-maps"
+        "2026-12-29-relayspec-frozen-drafter-linear-maps",
+        "2026-12-30-moe-speculation-speedup-left"
       ],
       "claims": [
         "C2",
@@ -519,7 +520,8 @@
         "2026-12-04-nvidia-correct-but-unsafe-kernels",
         "2026-11-11-kernelarmor",
         "2026-12-28-vllm-reverts-cache-margin",
-        "2026-12-28-fastrsi"
+        "2026-12-28-fastrsi",
+        "2026-12-31-sglang-reverts-moe-prefill"
       ],
       "parts": [
         {

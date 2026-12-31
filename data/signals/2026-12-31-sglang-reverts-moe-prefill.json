@@ -1,0 +1,69 @@
+{
+  "id": "2026-12-31-sglang-reverts-moe-prefill",
+  "title": "Revert \"[Perf] [CPU] moe: Optimize INT4/MXFP4/FP8 quantized MoE prefill scheduling, Stage 2 pre-unpack, and epilogue (#62369)\"",
+  "url": "https://github.com/sgl-project/sglang/pull/63440",
+  "org": "SGLang contributors",
+  "published": "2026-12-31",
+  "added": "2027-01-01",
+  "kind": "repo",
+  "layers": [
+    "engine",
+    "kernels"
+  ],
+  "mechanism": "hand",
+  "venue": "any",
+  "gist": "SGLang merged a faster way to share out mixture-of-experts work on Intel CPUs, backed by layer benchmarks showing 1.03 to 2.5x, some with uneven routing made up for the test. Profiling a whole model on real chat prompts then found it slower, and its author undid it two days later. The same day a fused image-model kernel was undone within hours: its outputs had matched byte for byte, but its code was undefined for other head counts.",
+  "changes": "Two more merged speed-ups fell to what their tests left out, days after vLLM's. One had only layer timings on invented skew. The other had end-to-end timings and identical images, and was still unsafe at sizes nobody ran. An honest benchmark of the wrong inputs passes review.",
+  "caveats": "CPU serving and image generation, both off the main path of GPU text serving. Neither pull request says whether AI wrote the code. The authors caught and reverted their own work, so the process corrected itself. The first-token figures are the reverting author's, at three concurrent requests, and may include a companion change.",
+  "numbers": [
+    {
+      "metric": "Expert-layer time for a 2,048-token prompt",
+      "value": "341.8 ms with the change",
+      "baseline": "238.8 ms without it",
+      "verification": "public-run",
+      "setup": "Gemma 4 26B-A4B INT4 on two groups of 40 Xeon cores, real routing"
+    },
+    {
+      "metric": "Same change on the layer benchmark that justified it",
+      "value": "1.67x and 2.49x faster",
+      "baseline": "the previous scheduler, with synthetic skewed routing",
+      "verification": "public-run",
+      "setup": "same model family and format, Xeon, 40 threads"
+    },
+    {
+      "metric": "Mean time to first token after the revert",
+      "value": "1,489 ms",
+      "baseline": "1,825 ms with the change in place",
+      "verification": "public-run",
+      "setup": "same model, three concurrent requests, 2,048 tokens in and out"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "Two merged changes reverted for faults their tests could not see: unreal inputs in one, untested sizes in the other."
+    },
+    {
+      "claim": "C1",
+      "direction": "complicates",
+      "note": "Shows how merged optimisations fail, but neither pull request says an agent wrote it, so it does not count as agent work reverted."
+    }
+  ],
+  "also": [
+    {
+      "label": "The original CPU change",
+      "url": "https://github.com/sgl-project/sglang/pull/62369"
+    },
+    {
+      "label": "Revert of the fused image kernel",
+      "url": "https://github.com/sgl-project/sglang/pull/63675"
+    },
+    {
+      "label": "The original image kernel",
+      "url": "https://github.com/sgl-project/sglang/pull/61621"
+    }
+  ],
+  "read": "opened",
+  "status": "active"
+}

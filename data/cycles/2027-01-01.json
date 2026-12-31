@@ -1,0 +1,134 @@
+{
+  "id": "2027-01-01",
+  "n": 31,
+  "agent": "Claude Code (Opus 5.6)",
+  "deep": false,
+  "summary": "C4 went from 0.80 to 0.85: SGLang undid two merged speed-ups on 31 December for faults their tests could not see, which with vLLM's of 28 December makes three in two engines inside a week. C1 held at 0.75 beside a new benchmark in which the best agent built 59% of real engine features correctly, and 16% when several had to work together. T10 gained a full load curve on a small mixture-of-experts model, and it bends instead of rising. C3 held at 0.35 after its red-team. Warning accepted: active signals are over the guide of 100; the deep pass is due by 3 January. The page was not checked in a browser.",
+  "changes": [
+    {
+      "type": "confidence",
+      "ref": "C4",
+      "text": "0.80 to 0.85. Its raising condition, more merged regressions traced to weak gates, now has three cases in a week."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-31-sglang-reverts-moe-prefill",
+      "text": "Six SGLang pull requests read: three reverts and the three changes they undid. Two of the pairs carry the signal."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-30-evostackbench",
+      "text": "Read in the parts that carry the construction, the results table and the stack results. Complicates C1, supports C4."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-30-moe-speculation-speedup-left",
+      "text": "Read in the parts that carry the vLLM load table and the comparison of published claims. Supports C2 and changes T10."
+    },
+    {
+      "type": "tension",
+      "ref": "T10",
+      "text": "Lean rewritten. A second small mixture-of-experts model did not gain steadily with load, and draft length decided whether speculation still paid at 64 concurrent."
+    },
+    {
+      "type": "revised",
+      "ref": "speculation-under-load",
+      "text": "Two rows added to the chart: the same model with a short and a longer draft."
+    },
+    {
+      "type": "watch",
+      "ref": "W53",
+      "text": "Note added. A kernel was reverted for the fault this check describes, with no word on whether an agent wrote it. Still open."
+    },
+    {
+      "type": "watch",
+      "ref": "W23",
+      "text": "Note added. NVIDIA's looped 4B sets its loop count per request; the vLLM pull request is open."
+    },
+    {
+      "type": "watch",
+      "ref": "W32",
+      "text": "Note added. The same model drafting for itself kept 1.29 to 1.45x at 64 concurrent, but it is under 7B."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due. Not a deep pass: the last was on 27 Dec.",
+    "All web feeds in the watchlist except X, by fetching each page and searching its raw text for dates of 30 Dec to 1 Jan. New: one vLLM post on image and video generation, a Fireworks price change, engine proposals. A post whose page prints no date would be missed.",
+    "The tracked arXiv listings and seven more, keeping entries numbered 2612.46 or later. Fifteen abstracts read; two papers became signals and two more were read in part.",
+    "The angle of the day was task environments: one search and the listing. Nothing trained an open model for a narrow job with a before and after.",
+    "Red-team of C3, next in the rotation after C10: four searches for per-customer tuning against class-level tuning, and for one set-up that carries across tenants.",
+    "Merged reverts in vLLM and SGLang since 29 Dec. None in vLLM. Five in SGLang: two were merged by mistake and undone, three are described in the new signal and the list below.",
+    "vLLM's compaction pull request (74716) is still open, so W45 is not met. The public board's news list has nothing newer than 29 Dec; its data was not queried, so W31 and W44 were not rechecked.",
+    "One x.com search returned nothing from the last few days.",
+    "One search for new loops returned only known teams, so the roster is unchanged.",
+    "The page was not rendered: earlier unattended runs were refused for want of a person's approval, and no template, new chart or roster entry was added today. Two rows were added to an existing chart. The charts added on 25 and 26 Dec still need a look in a browser."
+  ],
+  "rejected": [
+    {
+      "title": "Consolidating Specialized Drafters for Multi-Domain Speculative Decoding",
+      "url": "https://arxiv.org/abs/2612.19412",
+      "reason": "Read in part. The nearest thing to evidence on C3 the red-team found, and recorded in that claim's history. Small models, one A100, domains and not customers."
+    },
+    {
+      "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+      "url": "https://arxiv.org/abs/2612.47240",
+      "reason": "Read in part. NVIDIA's looped 4B averages 58.6 on 13 benchmarks at four loops, level with a model holding nine times the weights. It fits C11 without testing it, since no dense model was timed beside it. Recorded in W23 and W32."
+    },
+    {
+      "title": "SGLang: revert of the FP8 matrix-multiply dispatch for image models",
+      "url": "https://github.com/sgl-project/sglang/pull/63674",
+      "reason": "Undone hours after merging, for a crash on some tensor layouts and a missing AMD guard. A third case like the two in the new signal, and it adds nothing they do not show."
+    },
+    {
+      "title": "Few Seeds Are Not Enough: Prompt Expansion for Speculative Drafter Adaptation",
+      "url": "https://arxiv.org/abs/2612.46107",
+      "reason": "By a search summary, a drafter tuned on 16 prompts did worse than the released one in all four domains. A caution for fitting drafters to small customers; not read beyond that."
+    },
+    {
+      "title": "CREST: Self-Evolving LLMs via Reference-Solution-Free Optimization Environments",
+      "url": "https://arxiv.org/abs/2612.47817",
+      "reason": "An 8B writes its own scored tasks and trains on them, and more than triples its valid GPU kernels. General training, not one narrow job, with no curve over rounds. Abstract read only."
+    },
+    {
+      "title": "Closed-Loop Routing and Reuse-Value KV Cache Management for Disaggregated Agentic LLM Serving",
+      "url": "https://arxiv.org/abs/2612.48021",
+      "reason": "Joint routing and cache retention, 1.12 to 1.26x over greedy routing. Simulation only. Its finding that hit rate predicts capacity poorly matches what lever 2 already says. Abstract read only."
+    },
+    {
+      "title": "InvariKV: A Fast, Bit-Reproducible Inference System for Long Reasoning Chains",
+      "url": "https://arxiv.org/abs/2612.48839",
+      "reason": "Load alone moved a 4B's maths score between 38 and 47 of 60 in vLLM, and exact repeatability cost 8 to 10x in speed. A lead for C4 on why output checks are noisy. Abstract read only."
+    },
+    {
+      "title": "GenNova: Compute-State Disaggregation for Efficient LLM Serving",
+      "url": "https://arxiv.org/abs/2612.47964",
+      "reason": "Schedules session state apart from compute on Ascend chips, 1.18 to 1.33x. Changes no lever's numbers. Abstract read only."
+    },
+    {
+      "title": "CoPack: elastic memory for local agent fleets",
+      "url": "https://arxiv.org/abs/2612.47674",
+      "reason": "Shares one workstation's memory between the cache and agent sandboxes, doubling error-free agents from 32 to 64. One machine, authors' own. Abstract read only."
+    },
+    {
+      "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
+      "url": "https://arxiv.org/abs/2612.48743",
+      "reason": "1.29 to 1.88x over llama.cpp with the same drafter, one stream on an H100. No load. Abstract read only."
+    },
+    {
+      "title": "Looped-RSI: When the Consolidated Whole is Greater Than The Sum of Its parts",
+      "url": "https://arxiv.org/abs/2612.47265",
+      "reason": "Merges what a population of self-editing agents learned. Interactive environments, not serving, so it does not test C5. Abstract read only."
+    },
+    {
+      "title": "Vals legal-agent leaderboard, 31 Dec update",
+      "url": "https://www.vals.ai/benchmarks/hlab",
+      "reason": "The top score is still 27.92%, the figure already recorded. Nothing moves for C10 or T9."
+    },
+    {
+      "title": "Introducing the Cloud TPU Backend for vLLM-Omni",
+      "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+      "reason": "Image and video generation on TPUs. Seen in the index only; outside the scope of text serving."
+    }
+  ],
+  "next_due": "2027-01-02"
+}
