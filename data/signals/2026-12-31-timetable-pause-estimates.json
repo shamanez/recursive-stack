@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-31-timetable-pause-estimates",
+  "title": "Timetable: Serving LLM Agents with Efficiency Contexts",
+  "url": "https://arxiv.org/abs/2612.49771",
+  "org": "University of Michigan, Microsoft Research, Tsinghua University and University of Wisconsin-Madison",
+  "authors": "Yi Chen and six co-authors",
+  "published": "2026-12-31",
+  "added": "2027-01-02",
+  "kind": "paper",
+  "layers": [
+    "serving",
+    "engine"
+  ],
+  "mechanism": "online",
+  "venue": "cluster",
+  "gist": "When an agent pauses to run a tool, its cache sits idle in GPU memory. Timetable asks the model that wrote the command how long it will take, in a side prompt that reuses the session's cache, and feeds back earlier times. vLLM then decides block by block whether to keep the cache or admit someone else.",
+  "changes": "Gives lever 3 a new thing to listen to: the model's own guess of how long a tool call will run. It also shows the keep-or-evict choice and the queue order must be made together.",
+  "caveats": "Authors' own runs on one GPU each with small models. The lead shrinks to 1.17x on an H100 set-up and 1.2x once a 150 GiB host-memory tier is on. A rival did better where tool calls were under a second. At light load its average latency was higher than one baseline's. A prototype, with no merge into vLLM mentioned.",
+  "numbers": [
+    {
+      "metric": "Throughput of Claude Code sessions, mostly long contexts",
+      "value": "2.1x",
+      "baseline": "the best of four baselines, including stock vLLM",
+      "verification": "self-reported",
+      "setup": "Devstral-Small, one A100"
+    },
+    {
+      "metric": "The same with a 150 GiB host-memory cache tier",
+      "value": "1.2x",
+      "baseline": "the best baseline with the same tier",
+      "verification": "self-reported",
+      "setup": "one A100, 1 job a minute"
+    },
+    {
+      "metric": "Throughput lost when the model's guesses are replaced by past averages",
+      "value": "21 to 37%",
+      "baseline": "the full system",
+      "verification": "self-reported",
+      "setup": "ablation, one A100"
+    },
+    {
+      "metric": "Throughput on a second model and harness",
+      "value": "up to 1.17x",
+      "baseline": "the best baseline",
+      "verification": "self-reported",
+      "setup": "GLM-4.7-Flash with OpenCode, H100"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C2",
+      "direction": "supports",
+      "note": "Which cache policy won changed with how long the tool calls ran and how much host memory there was, so the best setting followed the workload."
+    }
+  ],
+  "also": [],
+  "read": "opened",
+  "status": "active"
+}

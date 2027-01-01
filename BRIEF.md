@@ -3,7 +3,7 @@
 
 Live dashboard: <https://shamanez.github.io/recursive-stack/>
 
-Cycle 31 · as of 2027-01-01 · next sweep due 2027-01-02 · 155 active signals
+Cycle 32 · as of 2027-01-02 · next sweep due 2027-01-03 · 158 active signals
 
 > **Inference now fits itself to the task, the load and the system it runs on.** It adapts three ways: by choosing while it serves, by training the weights, and by rewriting the code. Coding agents make the re-tuning affordable; knowing whether a change is real is the hard part.
 
@@ -12,7 +12,7 @@ When you send a message to an AI model, a serving system turns it into an answer
 ## Five things to know
 
 - **Training has become part of serving.** Traffic-trained drafters gain 1.2 to 1.45x. Small models retrained on their own failures passed a frontier model at Shopify and matched one at Meituan. One legal tune went stale in three months. ([Together AI](https://www.together.ai/blog/aurora), [Together AI](https://www.together.ai/blog/adaptive-learning-speculator-system-atlas), [Shopify](https://shopify.engineering/sidekicks-continual-learning-loop), [Meituan](https://arxiv.org/abs/2611.02839), [Fireworks AI and Harvey](https://fireworks.ai/customers/harvey-tenet-kimi-k3-post-training))
-- **Forty-seven teams have described a loop since mid-November.** Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, model labs, workload owners and academics, counting updates. Eighty-three more described versions earlier. ([Inferact](https://inferact.ai/news/building-autonomous-inference-system), [Together AI](https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference), [Sarvam AI](https://www.sarvam.ai/blogs/sarvam-token-factory), [NVIDIA and University of Toronto](https://arxiv.org/abs/2612.02898), [vLLM project](https://vllm.ai/blog/2026-10-16-kimi-k3-megakernel), [NVIDIA](https://arxiv.org/abs/2612.38337))
+- **Forty-eight teams have described a loop since mid-November.** Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, model labs, workload owners and academics, counting updates. Eighty-three more described versions earlier. ([Inferact](https://inferact.ai/news/building-autonomous-inference-system), [Together AI](https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference), [Sarvam AI](https://www.sarvam.ai/blogs/sarvam-token-factory), [NVIDIA and University of Toronto](https://arxiv.org/abs/2612.02898), [vLLM project](https://vllm.ai/blog/2026-10-16-kimi-k3-megakernel), [NVIDIA](https://arxiv.org/abs/2612.38337))
 - **The prompt cache ties the levers together.** Nine-tenths of agent tokens are re-read context, cached per model and machine; a model change keeps 6%. Rewriting a session's history voids it too. So routing is sticky, and trimming has to be timed. ([Microsoft Azure Research and University of Illinois Urbana-Champaign](https://arxiv.org/abs/2608.00101), [Databricks](https://databricks.com/blog/smart-routing-unity-ai-gateway-match-frontier-quality-30-lower-cost-task), [vLLM team and Inferact](https://vllm.ai/blog/2026-09-08-vllm-agentx), [University of Waterloo](https://arxiv.org/abs/2611.33098), [Microsoft M365 Research and Indian Institute of Science](https://arxiv.org/abs/2610.22863), [Stony Brook University](https://arxiv.org/abs/2612.14381))
 - **Measuring is now harder than optimising.** Kernel speed-ups of several times vanish inside a full engine. Kernels passing standard tests changed a real model's outputs over half the time. Patches outrun review. Alibaba now checks a simulator against live traffic. ([Snowflake AI Research](https://arxiv.org/abs/2605.23215), [Authors of arXiv 2611.40607](https://arxiv.org/abs/2611.40607), [Together AI](https://www.together.ai/blog/road-to-together-compiler), [Shanghai Jiao Tong University](https://arxiv.org/abs/2612.14428))
 - **Not yet recursive; the commons lags at the edge.** Loops are bounded hillclimbs; nothing compounds yet. vLLM and SGLang absorb most wins within weeks. A closed runtime's one-user lead on NVIDIA's chip fell from 1.8x to 1.26x; on AMD's, open engines caught up. ([Z.ai](https://z.ai/blog/glm-built-its-inference-infrastructure), [University of Chicago](https://arxiv.org/abs/2610.04646), [Inferact and the vLLM team](https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep), [Tile-AI](https://github.com/tile-ai/TileRT), [NVIDIA and University of Toronto](https://arxiv.org/abs/2612.02898), [SemiAnalysis](https://inferencex.semianalysis.com/infx/inference/agentic), [SemiAnalysis](https://inferencex.semianalysis.com/infx/inference/agentic), [SemiAnalysis](https://inferencex.semianalysis.com/news/2026-12-20-dsv41-flash-gb300-sglang-nightly-min-latency))
@@ -33,7 +33,7 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 |---|---|---|---|---|
 | 1. Which model answers | Does this session need a frontier model, or will a cheaper open one do? | One model for every request, chosen when the product launched. → A router picks a cheap open model or a frontier one for each session. | working | Vendors report 35 to 74% lower cost; outside indexes found every shipped router matched or beaten by one model. Delegating sub-tasks to an open model cost 38 to 43% as much. In real sessions the open model cost a twentieth of a frontier tier. |
 | 2. Which machine takes it | Which server already holds this session's context? | Any free server, round-robin, whatever it already holds. → Sent back to the server that still holds this session's context. | working | 2.9x input throughput on code generation against round-robin, nothing on decode-bound work. Once sessions stick, scheduling them whole brought first tokens 26% sooner at level throughput. Alibaba's per-cluster policy search cut P90 first-token time 27%. One missed route cut reuse from 89% to 29%. |
-| 3. How the cluster is divided | How much of the cluster should read prompts, and how much should write answers? | Every machine reads prompts and writes answers, in a fixed setup. → Machines move between reading and writing as the traffic mix shifts. | early | 1.28x over the best fixed split as traffic shifts, in research. A prefill cap: up to 93% more tokens per GPU-second. A host-memory cache tier: 3.9x once sessions outgrew the GPU. A shared cache store cut one provider's prefill nodes from 58 to 34. |
+| 3. How the cluster is divided | How much of the cluster should read prompts, and how much should write answers? | Every machine reads prompts and writes answers, in a fixed setup. → Machines move between reading and writing as the traffic mix shifts. | early | 1.28x over the best fixed split as traffic shifts, in research. A prefill cap: up to 93% more tokens per GPU-second. A host-memory cache tier: 3.9x once sessions outgrew the GPU. Keeping caches by predicted tool time: 1.2x with such a tier, 2.1x without. |
 | 4. How tokens get written | How far ahead can a cheap draft guess before the big model has to check? | One token per step, or one fixed draft length for all traffic. → A drafter trained on live traffic guesses ahead, and guesses less when batches fill. | working | About 3x for one request, 1 to 1.5x at 32 concurrent. Under full load an unmanaged draft can lose; trimming it each step, or capping each request's delay, kept 1.3 to 1.5x. A load-aware scheduler raised throughput by half. A self-training drafter adds 1.25x. |
 | 5. How the engine runs it | What are the fastest kernels and settings for this model, on this chip, under this traffic? | Kernels and settings hand-tuned once per model, revisited when someone had time. → Coding agents rewrite kernels for this model, chip and traffic; a rig decides. | working | 43% more throughput under a per-user speed floor against the best published run. Merged agent-written kernels: 1.3 to 1.9x on decode. Agent-built engines for one model: 1.4 to 1.7x faster for one user than any published run. Isolated kernel gains mostly vanish. |
 | 6. What the model is | Could a smaller model, trained on this domain, do the job a bigger general one does now? | One general model for every customer, changed only at release. → Tuned to a domain, or retrained from live use in repeated rounds. | working | Shopify's small model beat a frontier one after six rounds on its own failures, for about 90% less; Meituan's 31B drew level in live service after five. A few hundred graded tasks lifted 9B models 2 to 34 points. Tunes go stale within months. |
@@ -75,6 +75,7 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 
 | First described | Who | What they did | Stage |
 |---|---|---|---|
+| 2026-12-31 | [Baidu: Fenjue & Sharinga](https://arxiv.org/abs/2612.50314) | Agents wrote every kernel for DeepSeek-V4.1-Flash on SGLang inside checks people designed, and rebuilt their own test rig. New models came up in days; the chip is unnamed. | research |
 | 2026-12-28 | [Alibaba Group: FastRSI](https://arxiv.org/abs/2612.45300) | A removable agent loop on unmodified SGLang and vLLM. Rebuilds the engine around loaded weights in seconds, 2.26x the trials per hour; winners re-measured in a clean process. | research |
 | 2026-05 | [NVIDIA Research and MIT HAN Lab: Kernel Design Agents (KDA)](https://arxiv.org/abs/2612.38337) | Agents write kernels to a contract, scored by a judge they cannot reach. 53 pull requests merged, 43 in SGLang; first place in one serving contest. | upstream |
 | 2026-12-21 | [OpenAI: GPT-Ada kernels on the public board](https://inferencex.semianalysis.com/news/2026-12-21-kimi-k31-pro-mi355x-gpt-ada) | The public board posted previews of Kimi K3.1 Pro with kernels credited to OpenAI's model: 571 tok/s for one user on MI355X against 316 public. No run link. | claimed |
@@ -218,7 +219,7 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 | The parts are one move | holding | They connect through the prompt cache and the model: change one lever and others must be redone. |
 | Fits each user | sharpen | Worth 23 to 45% on decoding so far, vendor-measured. Most gains are class-level and shared. |
 | Driven by RSI | sharpen | Driven by bounded agent hillclimbs. Nothing has been shown to compound. |
-| Small models that keep learning | sharpen | Real at two companies. Unsupervised rounds can collapse; fit the harness first, and check every round. |
+| Small models that keep learning | sharpen | Real at two companies. Gains come early, then flatten or collapse; fit the harness, check every round. |
 | Context compaction | sharpen | Pays when few live caches are lost: rare deep cuts, or cuts timed by the engine. |
 | Environments for one task | holding | Holds, but fit the harness before training. Graded tasks pay both ways; graders you can trust are scarce. |
 
@@ -241,21 +242,21 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 
 | | Claim | Confidence | For / mixed / against |
 |---|---|---|---|
-| C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 75% | 18 / 12 / 1 |
-| C2 | The best serving configuration depends on what you are running: the traffic shape, the model and the chip. Kernels and settings tuned for one combination leave double-digit gains unclaimed on another, and all three keep changing. | 85% | 50 / 8 / 0 |
+| C1 | Given a harness built by people, coding agents now find and land inference optimisations that survive end-to-end measurement in production engines. | 75% | 19 / 12 / 1 |
+| C2 | The best serving configuration depends on what you are running: the traffic shape, the model and the chip. Kernels and settings tuned for one combination leave double-digit gains unclaimed on another, and all three keep changing. | 85% | 51 / 8 / 0 |
 | C3 | Tuning the stack to one customer's own traffic is worth enough over a well-tuned class-level stack to justify doing it per customer, continuously. | 35% | 3 / 9 / 5 |
-| C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 85% | 37 / 8 / 2 |
-| C5 | The optimisation loop is becoming recursive: the models being served power the agents that optimise their serving, the agents improve their own process, and gains compound from one cycle to the next. | 30% | 7 / 7 / 3 |
-| C6 | New model architectures and new chips now arrive faster than people can hand-tune for them. That, more than agent capability, is what makes an automated loop necessary. | 65% | 17 / 8 / 0 |
+| C4 | Proposing optimisations has become cheap. Knowing whether one is real (on realistic inputs, end to end, with outputs intact) is the binding constraint, together with the human review that still gates what ships. | 85% | 38 / 8 / 2 |
+| C5 | The optimisation loop is becoming recursive: the models being served power the agents that optimise their serving, the agents improve their own process, and gains compound from one cycle to the next. | 30% | 7 / 8 / 3 |
+| C6 | New model architectures and new chips now arrive faster than people can hand-tune for them. That, more than agent capability, is what makes an automated loop necessary. | 65% | 18 / 8 / 0 |
 | C7 | Open engines absorb specialised wins within weeks, so a private performance lead over upstream vLLM or SGLang is short-lived. | 55% | 15 / 3 / 6 |
 | C9 | Open-weight and frontier models coexist behind one harness. Routine sessions go to a cheaper open model and hard ones to a frontier model, and the prompt cache decides how often that choice can be made. | 55% | 5 / 14 / 3 |
 | C10 | Tuning an open model to one domain or harness (post-training, reinforcement learning, distillation) works as an inference optimisation: a smaller tuned model does a narrow job at lower cost and latency than a general one. | 50% | 9 / 6 / 2 |
-| C11 | Looping pays where weight memory binds. Running part of a model more than once per token buys quality per byte of weights at extra compute per token, so it suits a laptop or many models on one GPU; where compute or latency binds, a larger plain model beats a loop added after training. | 65% | 3 / 8 / 0 |
+| C11 | Looping pays where weight memory binds. Running part of a model more than once per token buys quality per byte of weights at extra compute per token, so it suits a laptop or many models on one GPU; where compute or latency binds, a larger plain model beats a loop added after training. | 65% | 4 / 8 / 0 |
 | C12 | Post-training has become a serving lever. Draft models are trained on the deployment's own traffic and swapped in while it serves, and some products retrain the model itself from live use every few hours or every day, so part of fitting the stack to its task and load now happens in the weights. | 65% | 13 / 7 / 1 |
 | C13 | Translating a session's cache from one model to another will become a serving feature inside pools of open models, so a session can change model without re-reading its history, for a few points of accuracy. | 30% | 3 / 4 / 1 |
 | C14 | On machines you run, shortening an agent's history raises the sessions each GPU can hold by double digits at little cost in accuracy, provided few live caches are lost: trim when the cached copy is already gone, cut rarely and deeply, or drop entries inside the cache itself. Frequent edits to the text on the harness's own clock, or summaries by a small model never trained to write them, give much of that back. | 50% | 4 / 6 / 1 |
-| C15 | A small open model on one repeated job keeps improving from its own use. Once the harness has been fitted, that experience is better trained into the weights than carried in the prompt, because text in the prompt is paid for on every request. | 45% | 4 / 5 / 1 |
-| C16 | For a narrow job the scarce asset is the task environment: realistic tasks, simulated tools and a grader that is hard to fool. With one, a small open model can be chosen, fitted and trained to stand in for a frontier model. Without a grader you can trust, training teaches the model to cheat. | 50% | 5 / 5 / 0 |
+| C15 | A small open model on one repeated job keeps improving from its own use. Once the harness has been fitted, that experience is better trained into the weights than carried in the prompt, because text in the prompt is paid for on every request. | 40% | 4 / 5 / 2 |
+| C16 | For a narrow job the scarce asset is the task environment: realistic tasks, simulated tools and a grader that is hard to fool. With one, a small open model can be chosen, fitted and trained to stand in for a frontier model. Without a grader you can trust, training teaches the model to cheat. | 50% | 6 / 5 / 0 |
 
 ## The numbers that carry the argument
 
@@ -480,19 +481,21 @@ Inference is becoming adaptive. Eight parts of the stack that were set once now 
 - Qwen3 Coder 30B: 26.9% → 74.8% ([Carnegie Mellon University](https://arxiv.org/abs/2607.08938))
 - Ministral 3 8B: 9.5% → 25.0% ([Carnegie Mellon University](https://arxiv.org/abs/2607.08938))
 
-## What changed in cycle 31
+## What changed in cycle 32
 
-C4 went from 0.80 to 0.85: SGLang undid two merged speed-ups on 31 December for faults their tests could not see, which with vLLM's of 28 December makes three in two engines inside a week. C1 held at 0.75 beside a new benchmark in which the best agent built 59% of real engine features correctly, and 16% when several had to work together. T10 gained a full load curve on a small mixture-of-experts model, and it bends instead of rising. C3 held at 0.35 after its red-team. Warning accepted: active signals are over the guide of 100; the deep pass is due by 3 January. The page was not checked in a browser.
+C15 went from 0.45 to 0.40: in a simulated year of nightly training, a small model's gains stopped after about two weeks even with a perfect grader, and vanished when it judged itself. Baidu joined the roster with an agent-written engine on SGLang; it dropped the megakernel (T1) and rebuilt its own test rig, but shows no compounding, so C5 held at 0.30 after its red-team. Lever 3 gained a new input, the model's own guess of how long its tool call will run. Warning accepted: active signals are over the guide of 100, and the deep pass is due tomorrow. The page was not checked in a browser.
 
-- **confidence** `C4`: 0.80 to 0.85. Its raising condition, more merged regressions traced to weak gates, now has three cases in a week.
-- **added** `2026-12-31-sglang-reverts-moe-prefill`: Six SGLang pull requests read: three reverts and the three changes they undid. Two of the pairs carry the signal.
-- **added** `2026-12-30-evostackbench`: Read in the parts that carry the construction, the results table and the stack results. Complicates C1, supports C4.
-- **added** `2026-12-30-moe-speculation-speedup-left`: Read in the parts that carry the vLLM load table and the comparison of published claims. Supports C2 and changes T10.
-- **tension** `T10`: Lean rewritten. A second small mixture-of-experts model did not gain steadily with load, and draft length decided whether speculation still paid at 64 concurrent.
-- **revised** `speculation-under-load`: Two rows added to the chart: the same model with a short and a longer draft.
-- **watch** `W53`: Note added. A kernel was reverted for the fault this check describes, with no word on whether an agent wrote it. Still open.
-- **watch** `W23`: Note added. NVIDIA's looped 4B sets its loop count per request; the vLLM pull request is open.
-- **watch** `W32`: Note added. The same model drafting for itself kept 1.29 to 1.45x at 64 concurrent, but it is under 7B.
+- **confidence** `C15`: 0.45 to 0.40. A third controlled case against steady improvement, and the first with a perfect grader.
+- **added** `2026-11-18-nightly-learning-discernment`: A November paper the sweeps had missed. Read in the design, results and limitations. Challenges C15, supports C16.
+- **added** `2026-12-31-baidu-fenjue-sharinga`: Read in the evaluation, the loop and the list of dead ends. Roster entry added; supports C1, C4, C6 and C11, complicates C5.
+- **added** `2026-12-31-timetable-pause-estimates`: Read in the evaluation and discussion. Changes what lever 3 listens to and has bought.
+- **tension** `T1`: Baidu added to the side that deleted its megakernel; lean updated.
+- **tension** `T13`: Lean updated: learning in the weights needs a judge, and flattened even with a perfect one.
+- **watch** `W50`: Note added. A year of nightly rounds, but on a simulated benchmark. Still open.
+- **watch** `W55`: Note added. A large model, but single-GPU cuts on an unnamed chip. Still open.
+- **watch** `W24`: Note added. A looped and plain pair timed for one user, without memory or batch figures. Still open.
+- **course** `Small models that keep learning`: Verdict unchanged at sharpen; the tile now says gains come early, then flatten or collapse.
+- **model** `reflect`: Wording updated for Baidu. Still unproven.
 
 ## Open tensions
 

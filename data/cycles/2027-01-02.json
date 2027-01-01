@@ -1,0 +1,128 @@
+{
+  "id": "2027-01-02",
+  "n": 32,
+  "agent": "Claude Code (Opus 5.6)",
+  "deep": false,
+  "summary": "C15 went from 0.45 to 0.40: in a simulated year of nightly training, a small model's gains stopped after about two weeks even with a perfect grader, and vanished when it judged itself. Baidu joined the roster with an agent-written engine on SGLang; it dropped the megakernel (T1) and rebuilt its own test rig, but shows no compounding, so C5 held at 0.30 after its red-team. Lever 3 gained a new input, the model's own guess of how long its tool call will run. Warning accepted: active signals are over the guide of 100, and the deep pass is due tomorrow. The page was not checked in a browser.",
+  "changes": [
+    {
+      "type": "confidence",
+      "ref": "C15",
+      "text": "0.45 to 0.40. A third controlled case against steady improvement, and the first with a perfect grader."
+    },
+    {
+      "type": "added",
+      "ref": "2026-11-18-nightly-learning-discernment",
+      "text": "A November paper the sweeps had missed. Read in the design, results and limitations. Challenges C15, supports C16."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-31-baidu-fenjue-sharinga",
+      "text": "Read in the evaluation, the loop and the list of dead ends. Roster entry added; supports C1, C4, C6 and C11, complicates C5."
+    },
+    {
+      "type": "added",
+      "ref": "2026-12-31-timetable-pause-estimates",
+      "text": "Read in the evaluation and discussion. Changes what lever 3 listens to and has bought."
+    },
+    {
+      "type": "tension",
+      "ref": "T1",
+      "text": "Baidu added to the side that deleted its megakernel; lean updated."
+    },
+    {
+      "type": "tension",
+      "ref": "T13",
+      "text": "Lean updated: learning in the weights needs a judge, and flattened even with a perfect one."
+    },
+    {
+      "type": "watch",
+      "ref": "W50",
+      "text": "Note added. A year of nightly rounds, but on a simulated benchmark. Still open."
+    },
+    {
+      "type": "watch",
+      "ref": "W55",
+      "text": "Note added. A large model, but single-GPU cuts on an unnamed chip. Still open."
+    },
+    {
+      "type": "watch",
+      "ref": "W24",
+      "text": "Note added. A looped and plain pair timed for one user, without memory or batch figures. Still open."
+    },
+    {
+      "type": "course",
+      "ref": "Small models that keep learning",
+      "text": "Verdict unchanged at sharpen; the tile now says gains come early, then flatten or collapse."
+    },
+    {
+      "type": "model",
+      "ref": "reflect",
+      "text": "Wording updated for Baidu. Still unproven."
+    }
+  ],
+  "swept": [
+    "Inbox empty. No check was due; the next fall due on 31 Jan. Not a deep pass: the last was on 27 Dec, six days ago.",
+    "All web feeds in the watchlist except X, fetched and searched for dates of 30 Dec to 2 Jan. The llama.cpp page refused the request (429). New: vLLM proposals, Fireworks price changes, two PyTorch and Modular posts seen in the index only. A post whose page prints no date would be missed.",
+    "Fifteen arXiv queries covering the tracked listings, keeping entries numbered 2612.48 or later. Twenty-one abstracts read, three papers read in their main parts and a fourth in part.",
+    "The angle of the day was continual learning: one search and the listing. The search found the nightly-learning paper, published on 18 November.",
+    "Red-team of C5, the last in the rotation: two searches, for loops that plateau and for a trained student that beats its teacher. Nothing measured was found beyond what is already tracked. The rotation starts again at C4.",
+    "Merged reverts since 31 Dec: none in vLLM, and only the three already recorded in SGLang. vLLM's compaction (74716) and per-request loop (63150) pull requests are still open.",
+    "One search limited to x.com returned nothing new from the last few days. One search for new loops returned known teams only.",
+    "The public board's data was not queried, so W31 and W44 were not rechecked.",
+    "The page was not rendered. A roster row was added, which asks for a check, but starting the local server needs a person's approval and was refused in this unattended run. The charts added on 25 and 26 Dec still need a look."
+  ],
+  "rejected": [
+    {
+      "title": "How Faithful Is Environment Generation? Shared Drift in LLM-Built Benchmarks",
+      "url": "https://arxiv.org/abs/2612.49496",
+      "reason": "Read in part and recorded in C16's history. Strong on graders built by models, but it trains nothing, so it does not test the claim's main half."
+    },
+    {
+      "title": "Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects in LLM Inference Engines",
+      "url": "https://arxiv.org/abs/2612.49167",
+      "reason": "Of 636 defects in seven stacks, 39% gave wrong output silently and only 9% sat in attention kernels. Fits C4, which already has stronger cases. Abstract read only."
+    },
+    {
+      "title": "Sensitive Benchmark, Inert Patches",
+      "url": "https://arxiv.org/abs/2612.49863",
+      "reason": "None of 60 patches by a 7B model gave a verified speed-up, on a benchmark shown able to detect one. An old, small model on a maths library, not serving. Abstract read only."
+    },
+    {
+      "title": "EvoCost: Cost-Effective Agents via Harness Self-Evolution",
+      "url": "https://arxiv.org/abs/2612.50163",
+      "reason": "Harness edits cut agent cost 22.7% on average. A lead for C15 on fitting the harness first. Abstract read only."
+    },
+    {
+      "title": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+      "url": "https://arxiv.org/abs/2612.48915",
+      "reason": "Retested harness fixes often owed their success to luck: the old harness passed 31.9% of the time on tasks it had always failed. Not about serving. Abstract read only."
+    },
+    {
+      "title": "DLeap: Scaling Parallel Speculative Decoding via Conditional Context Retrieval",
+      "url": "https://arxiv.org/abs/2612.49871",
+      "reason": "A new drafter with up to 27% more speed-up at high concurrency, by its authors. Lever 4 already holds such gains. Abstract read only."
+    },
+    {
+      "title": "LoopDive: Cross-Depth Coupling for Speculative Decoding in Looped Transformers",
+      "url": "https://arxiv.org/abs/2612.50820",
+      "reason": "8.80x against 7.32x for an earlier method on one looped research model. No load given, so W32 does not move. Abstract read only."
+    },
+    {
+      "title": "Reprise: Adapting Post-Trained Reasoning Language Models for Looping",
+      "url": "https://arxiv.org/abs/2612.48999",
+      "reason": "Adds loops to 0.6B and 1.7B models for 5 to 10 points, with no serving time in the abstract. Abstract read only."
+    },
+    {
+      "title": "Not Every Loop Needs Every Bit: Adaptive Low-Bit Reuse for Looped Language Models",
+      "url": "https://arxiv.org/abs/2612.48228",
+      "reason": "Later loops reread fewer weight bits, 13.7% fewer reads for a third of a point. No dense model in the abstract. Abstract read only."
+    },
+    {
+      "title": "Share the Cache, Rewrite the State: Early-Exit Prefill for Hybrid Linear-Attention LLMs",
+      "url": "https://arxiv.org/abs/2612.50393",
+      "reason": "1.83x serving throughput in SGLang, but the model has to be trained for it. Abstract read only."
+    }
+  ],
+  "next_due": "2027-01-03"
+}

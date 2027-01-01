@@ -101,10 +101,10 @@
         "choose"
       ],
       "adapts": "The share of machines doing prefill against decode, the size of batches, and which cached contexts are kept or evicted.",
-      "listens": "The mix of long prompts and steady generation, and which contexts agents are still waiting to reuse.",
+      "listens": "The mix of long prompts and steady generation, which contexts agents are still waiting to reuse, and, in research, how long the model expects its own tool call to take.",
       "clock": "minutes",
       "status": "early",
-      "bought": "1.28x over the best fixed split as traffic shifts, in research. A prefill cap: up to 93% more tokens per GPU-second. A host-memory cache tier: 3.9x once sessions outgrew the GPU. A shared cache store cut one provider's prefill nodes from 58 to 34.",
+      "bought": "1.28x over the best fixed split as traffic shifts, in research. A prefill cap: up to 93% more tokens per GPU-second. A host-memory cache tier: 3.9x once sessions outgrew the GPU. Keeping caches by predicted tool time: 1.2x with such a tier, 2.1x without.",
       "connects": "It decides how full batches are, which sets how much speculation (lever 4) is worth and which shapes the kernels (lever 5) see. Evicting the wrong context undoes lever 2. Splitting prefill from decode left one provider drafting tokens decode never used.",
       "signals": [
         "2026-11-09-evolving-infra",
@@ -114,7 +114,8 @@
         "2026-09-30-alibaba-herschel",
         "2026-11-16-sarvam-token-factory",
         "2026-07-30-copilot-agent-traces",
-        "2026-11-dynamo-planner-retune"
+        "2026-11-dynamo-planner-retune",
+        "2026-12-31-timetable-pause-estimates"
       ],
       "claims": [
         "C2"
@@ -206,7 +207,8 @@
         "2026-12-19-sglang-ties-tilert-glm53-mi355x",
         "2026-09-22-vllm-hardware-agnostic-layers",
         "2026-10-31-megakernels-residency-can-mislead",
-        "2026-12-30-pytorch-tlx-muse-spark-open-mi350x"
+        "2026-12-30-pytorch-tlx-muse-spark-open-mi350x",
+        "2026-12-31-baidu-fenjue-sharinga"
       ],
       "claims": [
         "C1",
@@ -257,7 +259,8 @@
         "2026-05-14-orchard-harness-mismatch",
         "2026-12-18-solo-rl-from-recorded-sessions",
         "2026-06-03-experience-internalization-collapse",
-        "2026-12-29-vime-online-drafter-sparse-sync"
+        "2026-12-29-vime-online-drafter-sparse-sync",
+        "2026-11-18-nightly-learning-discernment"
       ],
       "claims": [
         "C10",

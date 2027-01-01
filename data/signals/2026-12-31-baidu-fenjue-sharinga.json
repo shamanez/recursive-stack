@@ -1,0 +1,94 @@
+{
+  "id": "2026-12-31-baidu-fenjue-sharinga",
+  "title": "Fenjue & Sharinga: Dual-Loop Verifiable Recursive Self-Improvement for Extreme Single-Stream and Multi-Concurrency LLM Serving",
+  "url": "https://arxiv.org/abs/2612.50314",
+  "org": "Baidu",
+  "authors": "Xiyang Chen and sixteen co-authors",
+  "published": "2026-12-31",
+  "added": "2027-01-02",
+  "kind": "paper",
+  "layers": [
+    "loop",
+    "engine",
+    "kernels"
+  ],
+  "mechanism": "agent",
+  "venue": "dedicated",
+  "gist": "Baidu spent 120 days having coding agents write every kernel and engine change for DeepSeek-V4.1-Flash on top of SGLang, while people set the models, architectures and checks. Over 1,500 candidates ran on GPUs. It chains small kernels in hardware after a fused forward pass lost, and reports 1.4k to 2.1k tok/s for one user on chat and code.",
+  "changes": "Adds another team that tried a megakernel on a large model and dropped it. Shows agents improving their own test rig, which is part of what C5 asks for, but no gain per cycle. Bring-up per model fell from months to days, by its own count.",
+  "caveats": "The chip is not named, so no speed here can be compared. Its step-by-step gains are over Baidu's own first port, and it says so; there is no stock SGLang row. The fused-path test is single-GPU cuts, not a served model. Bring-up times cover one user and short contexts; full coverage took 3 to 7 days. No merge upstream is mentioned.",
+  "numbers": [
+    {
+      "metric": "Time to bring up a new model family for one user",
+      "value": "1.5 to 3 days",
+      "baseline": "about 3 months for the first, GLM-5.1, which also built the tools",
+      "verification": "self-reported",
+      "setup": "eight unnamed GPUs, short to medium context"
+    },
+    {
+      "metric": "Time to reset the engine between trials, settings only",
+      "value": "about 16 ms",
+      "baseline": "about 200 s for a full restart",
+      "verification": "self-reported",
+      "setup": "eight GPUs, weights kept loaded"
+    },
+    {
+      "metric": "Cost of fusing mixture-of-experts layers into one kernel",
+      "value": "99 to 145 µs slower per step",
+      "baseline": "separate kernels chained in hardware",
+      "verification": "self-reported",
+      "setup": "single-GPU cuts, scaled to 40 layers"
+    },
+    {
+      "metric": "Gain over its own first port from later agent work",
+      "value": "+15% throughput",
+      "baseline": "its initial port, not stock SGLang",
+      "verification": "self-reported",
+      "setup": "eight GPUs, one user, 8K output after 23.4K input"
+    },
+    {
+      "metric": "Kernels for tree-shaped drafts that passed every exactness check and still lost",
+      "value": "33 of 33 retired",
+      "baseline": "a simulation had predicted about 5% gain",
+      "verification": "self-reported",
+      "setup": "eight GPUs, unseen prompts"
+    },
+    {
+      "metric": "Wall time of a looped version of the same model at matched accuracy",
+      "value": "+45 to +121%",
+      "baseline": "the unlooped model",
+      "verification": "self-reported",
+      "setup": "LiveCodeBench subset, three and two loops"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C1",
+      "direction": "supports",
+      "note": "Agents wrote all the kernel code for a large model on SGLang, inside checks people designed; the gains are measured end to end but only against its own earlier build."
+    },
+    {
+      "claim": "C4",
+      "direction": "supports",
+      "note": "Thirty-three bit-exact kernels predicted to gain 5% all lost on real prompts, and one harness bug passed a check by reading the wrong GPU."
+    },
+    {
+      "claim": "C5",
+      "direction": "complicates",
+      "note": "Agents upgraded their own test rig and skill notes, so the process did improve itself; people still chose each shift in approach, and no gain per cycle is given."
+    },
+    {
+      "claim": "C6",
+      "direction": "supports",
+      "note": "Bring-up for a new model family fell from about three months to days, credited to the loop, though the first figure includes building the tools."
+    },
+    {
+      "claim": "C11",
+      "direction": "supports",
+      "note": "A loop added to an existing model matched its accuracy at 1.45 to 2.21 times the wall time, so it did not pay where latency binds."
+    }
+  ],
+  "also": [],
+  "read": "opened",
+  "status": "active"
+}

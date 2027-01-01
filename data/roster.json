@@ -1449,6 +1449,17 @@
       "gist": "Agents set typed scheduling knobs and a compiler writes the kernel. Every kernel was correct on two research accelerators; direct code-writing managed 17 of 38.",
       "url": "https://arxiv.org/abs/2608.00894",
       "read": "opened"
+    },
+    {
+      "who": "Baidu",
+      "system": "Fenjue & Sharinga",
+      "kind": "Hyperscaler",
+      "when": "2026-12-31",
+      "means": "agent",
+      "stage": "research",
+      "gist": "Agents wrote every kernel for DeepSeek-V4.1-Flash on SGLang inside checks people designed, and rebuilt their own test rig. New models came up in days; the chip is unnamed.",
+      "signal": "2026-12-31-baidu-fenjue-sharinga",
+      "read": "opened"
     }
   ]
 }

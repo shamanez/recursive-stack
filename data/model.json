@@ -184,12 +184,13 @@
       "id": "reflect",
       "name": "Reflect",
       "does": "Revise the agents' own process from what failed.",
-      "hard": "Everyone names it as the goal. Almost no one has shown it. This step is what would make the loop recursive.",
+      "hard": "Everyone names it as the goal. Baidu's agents did rebuild their own test rig, cutting a trial's reset from minutes to milliseconds, but no one has shown gains that grow from cycle to cycle. This step is what would make the loop recursive.",
       "status": "unproven",
       "signals": [
         "2026-10-03-seis-self-evolving-inference",
         "2026-03-30-kernel-smith",
-        "2026-09-17-zai-glm-built-its-inference"
+        "2026-09-17-zai-glm-built-its-inference",
+        "2026-12-31-baidu-fenjue-sharinga"
       ]
     }
   ]

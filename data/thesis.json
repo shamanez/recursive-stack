@@ -16,7 +16,7 @@
       "more": "map"
     },
     {
-      "head": "Forty-seven teams have described a loop since mid-November",
+      "head": "Forty-eight teams have described a loop since mid-November",
       "text": "Agents that profile an engine, rewrite part of it, measure, and keep what wins: providers, open engines, chip vendors, model labs, workload owners and academics, counting updates. Eighty-three more described versions earlier.",
       "signals": [
         "2026-11-inferact-autonomous-inference-system",
@@ -286,6 +286,11 @@
           "cycle": "2026-12-30",
           "confidence": 0.3,
           "why": "Held. Alibaba's loop used the open model it was serving as its agent, so the first clause of the claim was shown again. Nothing carried from one cycle to the next, and no gain per cycle is reported."
+        },
+        {
+          "cycle": "2027-01-02",
+          "confidence": 0.3,
+          "why": "Held after its red-team. Two searches for a loop whose gains rise, or a student that beats its teacher on a production task, found neither. Baidu's report, which carries the label in its title, is the best case yet for the clause about agents improving their own process: they cut a trial's reset from about 200 seconds to 16 milliseconds and wrote their own skill notes and lists of dead ends. People still chose every shift in approach, and it gives no gain per cycle."
         }
       ],
       "raise_if": "A published curve where gain per cycle rises, or a model trained on optimisation traces that out-optimises its teacher on a production task.",
@@ -314,6 +319,11 @@
           "cycle": "2026-12-27",
           "confidence": 0.65,
           "why": "Held after its red-team, which found counter-evidence from September. On H100, vLLM's portable layers came within 3.4% of its CUDA-tuned ones for three recent models, with no kernels written per model. That is part of the lowering condition, but the baseline was not the per-model code behind vLLM's fastest results, and the authors do not expect it to hold on Blackwell."
+        },
+        {
+          "cycle": "2027-01-02",
+          "confidence": 0.65,
+          "why": "Held. Baidu says bringing up a new model family for one user fell from about three months to 1.5 to 3 days and credits its loop. That is the direction the raising condition names, but the results are not public, the chip is unnamed, and the three months included building the tools."
         }
       ],
       "raise_if": "Time from a model's release to a tuned public result keeps shrinking and is credited to agents, or more non-NVIDIA chips reach parity through agent-written kernels.",
@@ -656,7 +666,7 @@
       "statement": "A small open model on one repeated job keeps improving from its own use. Once the harness has been fitted, that experience is better trained into the weights than carried in the prompt, because text in the prompt is paid for on every request.",
       "plain": "A small model that does one job all day can get better at it. The open question is where the lessons should live: in notes it re-reads each time, or in the model itself.",
       "why": "This is continual learning from the side of whoever serves the model. If lessons belong in the weights, a provider needs a trainer, adapters per task and a way to swap them live. If they belong in the prompt, it needs more cache memory instead.",
-      "confidence": 0.45,
+      "confidence": 0.4,
       "history": [
         {
           "cycle": "2026-12-23",
@@ -672,6 +682,11 @@
           "cycle": "2026-12-26",
           "confidence": 0.45,
           "why": "Held. A paper that alternated harness and weight updates on a 9B rose from 83.0 to 90.5% in one turn, then fell to 31.5% by the fourth. It is a second controlled case of rounds going backwards, on a simulated benchmark and not in service, so no lowering condition is met."
+        },
+        {
+          "cycle": "2027-01-02",
+          "confidence": 0.4,
+          "why": "Lowered by 0.05. A November paper, read first-hand today, trained small models nightly for up to a simulated year. Judging its own work, the model rose for a week, then fell below where it started. Given the true outcome it rose for two weeks and stayed flat for the other fifty. That is the third controlled case against the word 'keeps', after those of 25 and 26 December, and the first where a perfect grader did not bring steady gains. The models were 0.6B and 1.7B with simulated users, and nothing was in service, so no named lowering condition is met. The half about weights against prompts is untouched."
         }
       ],
       "raise_if": "One stream of real work run both ways on the same small model, with serving cost counted, favours the weights; or a second company reports a small model improving over several rounds of live use.",
@@ -700,6 +715,11 @@
           "cycle": "2026-12-26",
           "confidence": 0.5,
           "why": "Held at 0.50 after its first red-team, which split the claim. A Carnegie Mellon group took a 26B from 31.4 to 80.2% on seven graded tasks by rewriting the harness alone, the second group to find this. That backs the environment as the asset and weakens the case for training. Another paper ran both on the same household tasks: weights alone reached 89.5%, harness alone 80.5%, both 97.0%. So the lowering condition, harness changes matching the trained model, is not met. One simulated benchmark is thin support for training."
+        },
+        {
+          "cycle": "2027-01-02",
+          "confidence": 0.5,
+          "why": "Held. Two papers back the scarcity of graders without testing training against a frontier model. Small models trained nightly collapsed when the judge let failures in. And when eight models built graders for 14 benchmarks, the graders rejected 7 to 51% of good answers and passed 8 to 20% of bad ones, with shared mistakes that voting did not remove."
         }
       ],
       "raise_if": "A small model trained in a task environment replaces a frontier model on live traffic with results published, or an outside group reproduces such a gain on tasks the environment's builder did not write.",

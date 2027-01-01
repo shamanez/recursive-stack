@@ -1,0 +1,64 @@
+{
+  "id": "2026-11-18-nightly-learning-discernment",
+  "title": "Learning through Discernment: when a small language model learns from user feedback on the job, and when it decays",
+  "url": "https://arxiv.org/abs/2611.23716",
+  "org": "Decentralized Science and Kasetsart University",
+  "authors": "Sirisilp Kongsilp",
+  "published": "2026-11-18",
+  "added": "2027-01-02",
+  "kind": "paper",
+  "layers": [
+    "model",
+    "loop"
+  ],
+  "mechanism": "online",
+  "venue": "local",
+  "gist": "A 0.6B and a 1.7B model worked by day and were fine-tuned each night on the attempts a judge accepted, for up to a simulated year. Judging itself, even with the user's words in view, it improved for a week, then lost it all. Given the true outcome, it rose for two weeks and then held level. Learning from simulated customers' thanks failed, because they thanked failed work.",
+  "changes": "The longest run yet of a small model learning from its own work. It stops improving within two weeks even with a perfect grader, and collapses without one. That weakens C15's word 'keeps' and backs C16's point that the grader is the scarce part.",
+  "caveats": "One author, very small models and simulated users throughout. Most of what was learned on the shopping benchmark was to finish a purchase, so there was little left to gain after that. Three to five runs per condition, and one year-long run with the true outcome. Notes in the prompt were not compared, and nothing was priced.",
+  "numbers": [
+    {
+      "metric": "Shopping score after a year of nightly training on the true outcome",
+      "value": "61 of 100",
+      "baseline": "15 at the start, 64 on day 14",
+      "verification": "self-reported",
+      "setup": "Qwen3 0.6B, one run"
+    },
+    {
+      "metric": "The same year with the model judging its own attempts",
+      "value": "5 of 100",
+      "baseline": "15 at the start, 52 at its day-6 peak",
+      "verification": "self-reported",
+      "setup": "Qwen3 0.6B, five runs, average"
+    },
+    {
+      "metric": "Customer-service tasks done after 30 nights of learning from customer reactions",
+      "value": "4%",
+      "baseline": "23% before learning; 13% when trained on the true outcome",
+      "verification": "self-reported",
+      "setup": "Qwen3 1.7B, three runs, simulated customers"
+    },
+    {
+      "metric": "Accepted customer conversations that had really succeeded",
+      "value": "20%",
+      "baseline": "100% would be a perfect judge",
+      "verification": "self-reported",
+      "setup": "47 of 232, Qwen3 1.7B"
+    }
+  ],
+  "bears_on": [
+    {
+      "claim": "C15",
+      "direction": "challenges",
+      "note": "With a perfect grader the gain arrived in the first two weeks and then stayed flat for a year; without one it vanished in the same time."
+    },
+    {
+      "claim": "C16",
+      "direction": "supports",
+      "note": "Across 97 runs the share of failed attempts among the lessons predicted the outcome, so the grader decided whether training helped."
+    }
+  ],
+  "also": [],
+  "read": "opened",
+  "status": "active"
+}
